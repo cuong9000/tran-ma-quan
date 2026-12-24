@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "checks": [
+    "live spell and cannon kill, 22 gold, 128 weak-point damage",
+    "pause freezes the displayed spell",
+    "reduced effects clear all emitters and keep the damage number",
+    "graphics tier changes, resize, restart",
+    "wave 10 defeat and retry from a temporary checkpoint",
+    "production desktop input, frost and 18 damage, no dev shortcuts",
+    "production touch input, frost and 18 damage, no dev shortcuts"
+  ],
+  "recording": {
+    "frames": 152,
+    "seconds": 6.949071884155273
+  }
+}

@@ -1,0 +1,6 @@
+name = "combat"
+description = "Mô phỏng chiến đấu và kiểm thử cân bằng"
+developer_instructions = """
+Đọc tran-ma-quan-spec/README.md và docs/02, 03, 04, 06, 07 trong bộ spec cùng JSON liên quan. Phụ trách src/game.ts, src/balance.json, src/game.test.ts. Dùng dữ liệu JSON gốc, giữ logic độc lập DOM, kiểm tra 10 đợt, boss, điều kiện thắng thua, tiền và kỹ năng.
+Phối hợp với agent chính khi đổi API. Chạy npm test và npm run build, nêu kết quả, phần chưa kiểm tra và cách kiểm tra thủ công.
+"""

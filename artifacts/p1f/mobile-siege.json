@@ -1,0 +1,91 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "mobile",
+  "state": "siege",
+  "requestedState": "siege",
+  "appliedState": "siege",
+  "runId": "p1f",
+  "seed": null,
+  "screenshotPath": "artifacts/p1f/mobile-siege.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 664
+    },
+    "drawingBuffer": {
+      "width": 390,
+      "height": 664
+    },
+    "alphaPixels": 4111,
+    "variance": 255,
+    "colorBuckets": 561,
+    "metrics": {
+      "colorBuckets": 764,
+      "colorEntropyBits": 8.09,
+      "edgeDensity": 0.624,
+      "luminance": {
+        "mean": 109.4,
+        "p5": 21.7,
+        "p95": 205.4,
+        "contrast": 183.7
+      },
+      "dominantColorShare": 0.051,
+      "nonBackgroundShare": 0.949
+    },
+    "renderBudget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 97,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 247924,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 42,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 7,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 63,
+        "calls": 97,
+        "triangles": 247924,
+        "points": 0,
+        "lines": 0,
+        "geometries": 42,
+        "textures": 7
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

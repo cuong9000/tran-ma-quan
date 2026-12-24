@@ -1,0 +1,19 @@
+{
+  "stageId": "hai_long_quan_01",
+  "stageName": "Hải Long Quan – First Siege",
+  "version": "1.0.0",
+  "fortressMaxHp": 1000,
+  "intermissionSeconds": 12,
+  "waves": [
+    {"wave":1,"groups":[{"enemyId":"infantry","count":8,"lane":"land","interval":1.2}]},
+    {"wave":2,"groups":[{"enemyId":"infantry","count":7,"lane":"land","interval":1.0},{"enemyId":"archer","count":3,"lane":"land","interval":2.0}]},
+    {"wave":3,"groups":[{"enemyId":"light_warship","count":3,"lane":"sea","interval":3.0}]},
+    {"wave":4,"groups":[{"enemyId":"cavalry","count":4,"lane":"land","interval":2.0},{"enemyId":"light_warship","count":2,"lane":"sea","interval":3.0}]},
+    {"wave":5,"groups":[{"enemyId":"sea_drake","count":1,"lane":"sea","interval":0}],"isMiniBoss":true},
+    {"wave":6,"groups":[{"enemyId":"transport_ship","count":2,"lane":"sea","interval":4.0},{"enemyId":"infantry","count":6,"lane":"land","interval":1.3}]},
+    {"wave":7,"groups":[{"enemyId":"sea_drake","count":2,"lane":"sea","interval":4.0},{"enemyId":"archer","count":4,"lane":"land","interval":1.8}]},
+    {"wave":8,"groups":[{"enemyId":"transport_ship","count":2,"lane":"sea","interval":3.0},{"enemyId":"cavalry","count":4,"lane":"land","interval":2.0}]},
+    {"wave":9,"groups":[{"enemyId":"light_warship","count":3,"lane":"sea","interval":2.5},{"enemyId":"transport_ship","count":1,"lane":"sea","interval":3.0},{"enemyId":"cavalry","count":4,"lane":"land","interval":1.8},{"enemyId":"archer","count":4,"lane":"land","interval":1.6}]},
+    {"wave":10,"groups":[{"enemyId":"hai_long_vuong","count":1,"lane":"sea","interval":0},{"enemyId":"infantry","count":6,"lane":"land","interval":1.5}],"isBossWave":true}
+  ]
+}

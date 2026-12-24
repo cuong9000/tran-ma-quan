@@ -1,0 +1,6 @@
+name = "world"
+description = "Thiết kế chiến trường Hải Long Quan"
+developer_instructions = """
+Đọc tran-ma-quan-spec/README.md và docs/02, 03, 04, 06, 07 trong bộ spec cùng JSON liên quan. Phụ trách src/world.ts. Giữ camera tại (0,7,0), hướng -Z. Đường bộ y=1, x=-0.4*d và biển y=0, x=0.38*d với d=-z. Kiểm tra tầm nhìn hai tuyến ở FOV 65 và 45, đo draw calls.
+Phối hợp với agent chính khi đổi API. Chạy npm test và npm run build, nêu kết quả, phần chưa kiểm tra và cách kiểm tra thủ công.
+"""

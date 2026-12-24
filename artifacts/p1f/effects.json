@@ -1,0 +1,41 @@
+{
+  "metrics": {
+    "before": {
+      "frame": 72,
+      "calls": 129,
+      "triangles": 365344,
+      "points": 0,
+      "lines": 0,
+      "geometries": 34,
+      "textures": 9
+    },
+    "ice": {
+      "frame": 90,
+      "calls": 129,
+      "triangles": 365552,
+      "points": 0,
+      "lines": 0,
+      "geometries": 35,
+      "textures": 9
+    },
+    "bolt": {
+      "frame": 106,
+      "calls": 129,
+      "triangles": 366912,
+      "points": 0,
+      "lines": 0,
+      "geometries": 35,
+      "textures": 9
+    },
+    "after": {
+      "frame": 178,
+      "calls": 128,
+      "triangles": 364592,
+      "points": 0,
+      "lines": 0,
+      "geometries": 35,
+      "textures": 9
+    }
+  },
+  "errors": []
+}

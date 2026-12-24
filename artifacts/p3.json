@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "runId": "p3c",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p3c/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p3c/mobile-active-play.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "ice",
+      "report": "artifacts/p3c/desktop-ice.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "ice",
+      "report": "artifacts/p3c/mobile-ice.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "lightning",
+      "report": "artifacts/p3c/desktop-lightning.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "lightning",
+      "report": "artifacts/p3c/mobile-lightning.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "ship-fire",
+      "report": "artifacts/p3c/desktop-ship-fire.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "ship-fire",
+      "report": "artifacts/p3c/mobile-ship-fire.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "critical",
+      "report": "artifacts/p3c/desktop-critical.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "critical",
+      "report": "artifacts/p3c/mobile-critical.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/p3c/desktop-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "splash",
+      "report": "artifacts/p3c/desktop-splash.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "siege",
+      "report": "artifacts/p3c/desktop-siege.json"
+    }
+  ],
+  "artifacts": [
+    "public/long-bay.webp",
+    "public/bastion.webp",
+    "public/insignia.webp",
+    "artifacts/p3c/effects.webm",
+    "artifacts/p3c/play.webm",
+    "artifacts/p3c/p3.webm",
+    "artifacts/p3c/p3-qa.json",
+    "artifacts/p3c/p3-motion.jpg",
+    "artifacts/p3c/build-desktop.png",
+    "artifacts/p3c/build-touch.png",
+    "artifacts/p3c/low.png",
+    "artifacts/p3c/reduced.png"
+  ]
+}

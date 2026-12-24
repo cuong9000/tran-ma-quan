@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "skills": [
+    {"id":"frost_array","name":"Băng Phong Trận","manaCost":35,"cooldownSeconds":18,"durationSeconds":4,"effect":"slow_or_freeze","targeting":"all_eligible_enemies_in_area"},
+    {"id":"heavenly_thunder","name":"Thiên Lôi Giáng Thế","manaCost":50,"cooldownSeconds":24,"effect":"multi_target_lightning_damage","targeting":"up_to_5_visible_targets"},
+    {"id":"heavenly_fire","name":"Thiên Hỏa Phần Thiên","manaCost":65,"cooldownSeconds":32,"effect":"area_damage","targeting":"selected_ground_or_sea_area"},
+    {"id":"sword_rain","name":"Vạn Kiếm Quy Tông","manaCost":80,"cooldownSeconds":45,"effect":"multi_target_homing_damage","targeting":"up_to_8_enemies"}
+  ]
+}

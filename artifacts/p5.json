@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "runId": "p5b",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "rewards",
+      "report": "artifacts/p5b/desktop-rewards.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rewards",
+      "report": "artifacts/p5b/mobile-rewards.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "evolution",
+      "report": "artifacts/p5b/desktop-evolution.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "evolution",
+      "report": "artifacts/p5b/mobile-evolution.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "second-draw",
+      "report": "artifacts/p5b/desktop-second-draw.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "second-draw",
+      "report": "artifacts/p5b/mobile-second-draw.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "imbued",
+      "report": "artifacts/p5b/desktop-imbued.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "imbued",
+      "report": "artifacts/p5b/mobile-imbued.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p5b/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p5b/mobile-active-play.json"
+    }
+  ],
+  "artifacts": [
+    "public/forge.webp",
+    "public/reward.webp",
+    "public/cards.webp",
+    "public/card-edge.svg",
+    "artifacts/p5b/p5-qa.json",
+    "artifacts/p5b/p5.webm",
+    "artifacts/p5b/evolved.png",
+    "artifacts/p5b/build-desktop.png",
+    "artifacts/p5b/build-touch.png",
+    "artifacts/p5b/cannon.png",
+    "artifacts/p5b/bow.png",
+    "artifacts/p5b/touch-reward.png",
+    "artifacts/p5b/touch-forge.png",
+    "artifacts/p5b/desktop-claimed.png"
+  ]
+}

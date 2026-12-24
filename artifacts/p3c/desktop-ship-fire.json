@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "desktop",
+  "state": "ship-fire",
+  "requestedState": "ship-fire",
+  "appliedState": "ship-fire",
+  "runId": "p3c",
+  "seed": null,
+  "screenshotPath": "artifacts/p3c/desktop-ship-fire.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "drawingBuffer": {
+      "width": 1280,
+      "height": 720
+    },
+    "alphaPixels": 4096,
+    "variance": 255,
+    "colorBuckets": 595,
+    "metrics": {
+      "colorBuckets": 820,
+      "colorEntropyBits": 8.21,
+      "edgeDensity": 0.686,
+      "luminance": {
+        "mean": 120.1,
+        "p5": 26.8,
+        "p95": 209,
+        "contrast": 182.2
+      },
+      "dominantColorShare": 0.028,
+      "nonBackgroundShare": 0.972
+    },
+    "renderBudget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 86,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 199327,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 35,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 22,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 129,
+        "calls": 86,
+        "triangles": 199327,
+        "points": 0,
+        "lines": 0,
+        "geometries": 35,
+        "textures": 22
+      },
+      "depth": 1,
+      "activeEffects": 8
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

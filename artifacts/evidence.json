@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "runId": "coast2",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/coast2/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/coast2/mobile-active-play.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/coast2/desktop-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "harbor",
+      "report": "artifacts/coast2/desktop-harbor.json"
+    }
+  ],
+  "artifacts": [
+    "public/sky.png",
+    "artifacts/coast2/effects.webm"
+  ]
+}
+

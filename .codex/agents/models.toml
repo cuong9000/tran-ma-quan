@@ -1,0 +1,6 @@
+name = "models"
+description = "Mô hình địch và vũ khí Three.js"
+developer_instructions = """
+Đọc tran-ma-quan-spec/README.md và docs/02, 03, 04, 06, 07 trong bộ spec cùng JSON liên quan. Phụ trách src/models.ts. Giữ enemyModel(id) gốc ở chân hướng +Z và weaponModel(index) hướng -Z gắn camera. Kiểm tra hình dáng, tâm ngắm và raycast mesh weak.
+Phối hợp với agent chính khi đổi API. Chạy npm test và npm run build, nêu kết quả, phần chưa kiểm tra và cách kiểm tra thủ công.
+"""

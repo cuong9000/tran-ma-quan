@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "checks": [
+    "preview 10 without hooks: frozen warning, 128 critical damage, pause, resume, 105 fortress hit, saved campaign intact",
+    "reduced motion, restored effects and restart",
+    "real-time playback from prepared states: warning, heart shot, wave impact, rage, final kill, delayed victory menu",
+    "lightning kill with surviving reinforcements keeps combat running",
+    "production desktop checkpoint, warning, Q and critical hit, no shortcuts",
+    "production touch checkpoint, warning, Q and critical hit, no shortcuts"
+  ],
+  "recording": {
+    "frames": 389,
+    "seconds": 10.990725994110107
+  }
+}

@@ -1,0 +1,47 @@
+# Trấn Ma Quan · Hải Long Quan
+
+## P5 · Thẻ nâng cấp và tiến hóa vũ khí
+
+[Chơi thử sau đợt 5](http://127.0.0.1:5190/?preview=forge) · [Video 19 giây](artifacts/p5b/p5.webm) · [Ảnh lò rèn](artifacts/p5b/desktop-evolution.png) · [Kiểm tra P5](artifacts/p5-evidence.md)
+
+Chọn **Lôi Điện** rồi **Xác nhận**. Vào **Tiến hóa vũ khí**, chọn nỏ bậc IV và bấm **Tiến hóa**. Trở lại, vào đợt 6, ngắm nhóm bộ binh bên trái và bắn để thấy tên phụ và sét lan. Lượt thử dùng bộ nhớ tạm trên Vite, giữ nguyên chiến dịch đang lưu. Muốn chơi từ đầu, mở [chiến dịch](http://127.0.0.1:5190/).
+
+Sau đợt 1–9, dùng chuột, cảm ứng hoặc phím 1–3 chọn thẻ. Mỗi lần nhận một thẻ miễn phí hoặc bỏ qua. Một thẻ tăng tối đa ba bậc. Trong lò rèn, phím 1–3 đổi vũ khí xem trước, nhấn bậc để so sánh, Esc quay lại. Thiết bị di động có thể xoay dọc khi chọn thẻ. Xem các thẻ đã nhận trong **Tạm dừng**.
+
+## P4 · Hải Long Vương
+
+Mở [đợt 10](http://127.0.0.1:5190/?preview=10) rồi chọn **Vào trận**. Lượt thử chọn sẵn Cung Thiên Long, dùng chỉ số cấp 1 và không ghi đè chiến dịch. Khi có cảnh báo sóng thần, nhấn **Q** để đóng băng rồi bắn vào lõi vàng trên ngực rồng. Phím **E** gọi sét đánh các mục tiêu trong tầm nhìn. Sau khi hạ rồng, diệt nốt quân địch còn lại để giữ thành.
+
+[Video trận đấu](artifacts/p4d/p4.webm) · [Ảnh sóng thần](artifacts/p4d/desktop-tsunami.png) · [Kiểm tra và hướng dẫn chạy lại](artifacts/p4-evidence.md)
+
+Mô hình rồng và chuyển động nằm trong src/longvuong.ts và src/actors.ts. Sóng thần và hiệu ứng tích lực nằm trong src/tsunami.ts và src/dragonAura.ts. Cảnh đêm dùng ảnh gốc assets/p4/storm.png, bản WebP trong public và ánh sáng trong src/bay.ts và src/world.ts.
+
+## P3 · Hiệu ứng chiến đấu
+
+Xem [video P3](artifacts/p3c/p3.webm) và [báo cáo kiểm tra](artifacts/p3-evidence.md). Chọn **Vào trận** trong bản thử đợt 4, dùng **Q** để đóng băng, **E** để gọi sét rồi nhấn **2** và bắn vào thuyền. Thử bắn xuống biển để xem cột nước. Khi Hải Long Vương chuẩn bị đánh, dùng **3** ngắm vào lõi vàng trên ngực để gây chí mạng.
+
+Sau khi khởi động Vite, vào [đợt 4](http://127.0.0.1:5190/?preview=4) và chọn **Vào trận** để thử kỵ binh và chiến thuyền. Liên kết này dành cho môi trường phát triển. Tiến độ của lượt chơi thử chỉ nằm trong bộ nhớ. Mở [chiến dịch](http://127.0.0.1:5190/) để chơi có lưu.
+
+Xem [báo cáo P1 và chuyển động chiến đấu](artifacts/p1-evidence.md). Ba ảnh gốc trong assets/p1 được chuyển sang WebP bằng `node pack-art.mjs`. Bản đóng gói đã có sẵn ảnh chạy trong public.
+
+Bản chơi thử WebGL 2. Dùng Node 24, chạy npm ci rồi npm run dev -- --host 127.0.0.1 --port 5190. Mở http://127.0.0.1:5190/ trong Chrome. Bản npm run build nằm ở dist, phục vụ qua HTTP tại gốc website.
+
+## Phối hợp agent
+
+Agent chính tích hợp src/main.ts, save.ts, style.css và kiểm tra trình duyệt. Ba vai trò độc lập trong .codex/agents gồm world (cảnh), models (mô hình), combat (luật chơi). Để tiếp tục, yêu cầu Codex gọi ba agent này song song và giao agent chính tích hợp. Kiểm tra cấu hình ở phiên mới. Bộ spec gốc nằm trong tran-ma-quan-spec. Ưu tiên JSON khi bảng gợi ý trong tài liệu khác cấu hình, nên chưa bật đường không.
+
+## Chơi và kiểm tra
+
+- Xuất trận, chọn vũ khí, vào trận. Di chuột, giữ chuột trái để bắn, chuột phải để ngắm gần, R nạp, 1–3 đổi vũ khí, Q/E dùng phép. Esc để nghỉ và trả chuột. Điện thoại xoay ngang, vuốt và giữ nút BẮN bằng ngón khác.
+- Bắn lính đầu tiên bằng nỏ, kiểm tra HP 52/70 và 29 viên. Thử đổi súng khi nạp. Thử tạm dừng và tải lại, chọn Tiếp tục để trở về đầu đợt. IndexedDB đọc được bản v1, lưu bản v2 gồm bậc vũ khí, thẻ và trạng thái đã nhận giữa hai đợt. Khi vào trận mới sẽ ghi đè, thắng sẽ xóa mốc. Định dạng không hợp lệ hoặc phiên bản chưa hỗ trợ bị bỏ qua.
+- Đợt 4 theo dõi kỵ binh và thuyền. Đợt 6 chờ thuyền đổ bộ. Đợt 10 nhắm lõi vàng trên ngực rồng khi có cảnh báo. Giữ tiền sửa thành và nâng cấp sát thương ở màn nghỉ.
+- npm test kiểm tra mô phỏng và bản lưu. npm run build kiểm tra TypeScript và đóng gói. Khi Vite chạy trên cổng 5190, node smoke.mjs kiểm tra Chrome desktop và cảm ứng giả lập, node campaign.mjs kiểm tra 10 đợt. Cần Chrome cài sẵn.
+- Smoke dùng đầu vào trình duyệt thật cho phát bắn đầu. Campaign chỉ chèn hook vào phản hồi dev trong Playwright để tăng tốc thời gian và gọi fire/hit trực tiếp, chuyển đợt bằng giao diện. Kịch bản chỉ nâng một lần thua ở đợt 10, sửa thành và nâng khi đủ tiền thì thắng. Chưa đánh giá cân bằng bằng người chơi, FPS thiết bị thật hay tương thích đa trình duyệt.
+
+## Danh mục tài nguyên
+
+- src/world.ts và src/bay.ts dựng cảnh thành, mặt nước, đường, cờ và tháp. src/models.ts, src/rider.ts, src/junk.ts và src/crossbow.ts dựng bảy loại địch và ba vũ khí. Dùng hình học Three.js và ảnh toàn cảnh ở xa. Chuyển động nằm trong src/actors.ts, src/weaponMotion.ts và src/spindrift.ts.
+- public/bolt.wav dùng cho nỏ và cung, blast.wav cho pháo và phép, gate.wav cho sát thương thành, sea.wav cho thuyền, boss.wav cho rồng. Hiệu ứng từ Sound, chưa có nhạc nền. Không kiểm định chất lượng nghe trên thiết bị thật.
+- src/balance.json bổ sung thời gian theo giây, khoảng cách theo đơn vị cảnh, tỉ lệ máu đổi pha 0–1, hệ số sát thương, số mục tiêu và quân đổ bộ, thưởng và chi phí. Chỉ số gốc lấy từ tran-ma-quan-spec/specs.
+- Hiệu ứng chiến đấu nằm trong src/magic.ts, src/pyro.ts và src/atmosphere.ts. src/post.ts xử lý độ sâu, quầng sáng và biến dạng cục bộ. Chế độ **Giảm hiệu ứng** giữ thông tin sát thương và trạng thái đóng băng.
+- Chưa có bản đồ thế giới, kho đồ ngoài chiến dịch hay bản phát hành công khai. Vite cảnh báo gói JS trên 500 kB trước gzip.

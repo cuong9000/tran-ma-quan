@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "weapons": [
+    {
+      "id": "repeating_crossbow",
+      "name": "Nỏ Liên Châu",
+      "nameEn": "Repeating Crossbow",
+      "role": "starter_rapid_fire",
+      "damage": 18,
+      "fireRatePerSecond": 5,
+      "magazineSize": 30,
+      "reloadSeconds": 2.0,
+      "range": 90,
+      "projectileType": "raycast",
+      "armorPenetration": 0.0,
+      "recommendedTargets": ["infantry", "light_warship"]
+    },
+    {
+      "id": "spirit_cannon",
+      "name": "Pháo Linh Lực",
+      "nameEn": "Spirit Cannon",
+      "role": "heavy_anti_armor",
+      "damage": 140,
+      "fireRatePerSecond": 0.55,
+      "magazineSize": 5,
+      "reloadSeconds": 3.2,
+      "range": 120,
+      "projectileType": "projectile",
+      "armorPenetration": 0.35,
+      "recommendedTargets": ["armored_warship", "boss"]
+    },
+    {
+      "id": "dragon_bow",
+      "name": "Cung Thiên Long",
+      "nameEn": "Dragon Bow",
+      "role": "precision_weakpoint",
+      "damage": 75,
+      "fireRatePerSecond": 1.1,
+      "magazineSize": 1,
+      "reloadSeconds": 1.1,
+      "range": 150,
+      "projectileType": "raycast",
+      "armorPenetration": 0.5,
+      "recommendedTargets": ["elite", "boss_weakpoint", "distant_target"]
+    }
+  ]
+}

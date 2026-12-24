@@ -1,0 +1,25 @@
+{
+  "waveBonus": 40,
+  "upgradeBaseCost": 100,
+  "damagePerLevel": 0.2,
+  "weakMultiplier": 2,
+  "manaPerSecond": 2,
+  "lightningDamage": 115,
+  "lightningTargets": 5,
+  "attackPeriod": 2.5,
+  "firstStrikeDelay": 1.5,
+  "landingTroops": 3,
+  "chargeDistance": 32,
+  "chargeMultiplier": 1.8,
+  "drakeCycle": 9,
+  "diveDuration": 2,
+  "boss": {
+    "summonAt": 0.66,
+    "rageAt": 0.33,
+    "period": 7,
+    "ragePeriod": 5,
+    "warning": 2.5,
+    "waveMultiplier": 3,
+    "summons": ["light_warship", "infantry"]
+  }
+}

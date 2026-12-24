@@ -1,0 +1,91 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "desktop",
+  "state": "harbor",
+  "requestedState": "harbor",
+  "appliedState": "harbor",
+  "runId": "coast2",
+  "seed": null,
+  "screenshotPath": "artifacts/coast2/desktop-harbor.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "drawingBuffer": {
+      "width": 1280,
+      "height": 720
+    },
+    "alphaPixels": 4096,
+    "variance": 248,
+    "colorBuckets": 353,
+    "metrics": {
+      "colorBuckets": 477,
+      "colorEntropyBits": 7.28,
+      "edgeDensity": 0.47,
+      "luminance": {
+        "mean": 120.2,
+        "p5": 29.2,
+        "p95": 228.2,
+        "contrast": 198.9
+      },
+      "dominantColorShare": 0.036,
+      "nonBackgroundShare": 0.964
+    },
+    "renderBudget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 21,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 190848,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 17,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 3,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 16,
+        "calls": 21,
+        "triangles": 190848,
+        "points": 0,
+        "lines": 0,
+        "geometries": 17,
+        "textures": 3
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

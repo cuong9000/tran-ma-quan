@@ -1,0 +1,65 @@
+{
+  "checks": [
+    "preview preserves campaign, pending selection, weapon previews, tier prerequisites and cost limits",
+    "production desktop · V1 to V2, pending and claimed rewards, single payment, first shot 21 plus split, reload wave 2",
+    "production touch · V1 to V2, pending and claimed rewards, single payment, first shot 21 plus split, reload wave 2"
+  ],
+  "errors": [],
+  "layout": [
+    {
+      "name": "preview",
+      "width": 1280,
+      "height": 720,
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 669,
+      "right": 1069
+    },
+    {
+      "name": "desktop-reward",
+      "width": 1366,
+      "height": 768,
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 739,
+      "right": 1140
+    },
+    {
+      "name": "desktop-forge",
+      "width": 1366,
+      "height": 768,
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 752,
+      "right": 1075
+    },
+    {
+      "name": "touch-reward",
+      "width": 812,
+      "height": 375,
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 365,
+      "right": 681
+    },
+    {
+      "name": "touch-forge",
+      "width": 812,
+      "height": 375,
+      "overflow": [
+        0,
+        0
+      ],
+      "bottom": 371,
+      "right": 603
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "runId": "p1f",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p1f/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p1f/mobile-active-play.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "siege",
+      "report": "artifacts/p1f/desktop-siege.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "siege",
+      "report": "artifacts/p1f/mobile-siege.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/p1f/desktop-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "harbor",
+      "report": "artifacts/p1f/desktop-harbor.json"
+    }
+  ],
+  "artifacts": [
+    "public/long-bay.webp", "public/bastion.webp", "public/insignia.webp",
+    "artifacts/p1f/effects.webm", "artifacts/p1f/play.webm"
+  ]
+}
+
+
+
+
+
+
+

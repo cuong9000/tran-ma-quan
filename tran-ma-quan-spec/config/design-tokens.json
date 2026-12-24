@@ -1,0 +1,20 @@
+{
+  "color": {
+    "deepNavy": "#172C43",
+    "oceanBlue": "#176A91",
+    "spiritCyan": "#16B9D4",
+    "ancientGold": "#C79A4B",
+    "demonPurple": "#702D70",
+    "dangerRed": "#E94C43",
+    "stone": "#A77B48",
+    "success": "#25B77B"
+  },
+  "typography": {
+    "display": "Decorative serif or brush-inspired display face; use only for title/logo",
+    "ui": "Legible sans-serif",
+    "body": "Legible sans-serif"
+  },
+  "shape": {"panelRadius": 12, "buttonRadius": 8, "pillRadius": 999},
+  "spacing": {"xs": 4, "sm": 8, "md": 16, "lg": 24, "xl": 32},
+  "feedback": {"critical": "dangerRed", "playerMagic": "spiritCyan", "reward": "ancientGold", "enemyMagic": "demonPurple"}
+}

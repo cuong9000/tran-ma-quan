@@ -1,0 +1,20 @@
+node_modules/
+dist/
+*.dat
+*.zip
+/*.png
+
+# Local tooling, credentials and temporary captures
+/.agents/
+/.codex/*
+!/.codex/agents/
+.env
+.env.*
+!.env.example
+*.log
+/artifacts/*/
+!/artifacts/coast2/
+!/artifacts/p1f/
+!/artifacts/p3c/
+!/artifacts/p4d/
+!/artifacts/p5b/

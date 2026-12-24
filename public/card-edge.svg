@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 414" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="brass" x1="0" x2=".22" y2="1">
+   <stop stop-color="#fffbd1"/><stop offset=".11" stop-color="#ffc65a"/><stop offset=".22" stop-color="#90521d"/>
+   <stop offset=".33" stop-color="#fffad0"/><stop offset=".38" stop-color="#faa734"/><stop offset=".55" stop-color="#8d4507"/>
+   <stop offset=".63" stop-color="#ffef86"/><stop offset=".7" stop-color="#ffe9a7"/><stop offset=".81" stop-color="#8d470c"/>
+   <stop offset=".935" stop-color="#e5ae4a"/><stop offset="1" stop-color="#ffffcc"/>
+  </linearGradient>
+  <linearGradient id="shine" x2=".4" y2="1"><stop stop-color="#f9faff"/><stop offset=".16" stop-color="#ffffff44"/><stop offset=".48" stop-color="#10022633"/><stop offset=".63" stop-color="#fff5d777"/><stop offset="1" stop-color="#050017bb"/></linearGradient>
+  <g id="curl" fill="url(#brass)" stroke="#603409" stroke-width=".9">
+   <path d="M3 49C7 17 36 37 36 12Q37 2 61 4C33 5 57 26 27 26C16 26 6 37 3 49Z"/>
+   <path d="M7 66C6 18 37 31 33 41C30 48 22 43 26 40C20 41 12 43 7 66M43 19Q47 4 80 8Q54 9 43 19"/>
+  </g>
+  <g id="tide" fill="url(#brass)" stroke="#623706" stroke-width=".9">
+   <path d="M2 208Q6 239 33 250Q61 266 148 255L139 263H33Q1 257 2 208Z"/>
+   <path d="M10 235C-1 191 35 200 23 218Q13 207 18 227C23 244 50 251 71 251C44 255 21 247 10 235"/>
+   <path d="M108 255C31 260 45 217 29 225Q20 228 32 235C23 222 75 261 108 255M3 239Q8 252 22 259Q5 256 6 286Z"/>
+   <path d="M32 263Q81 273 116 261L137 263Q84 279 32 263"/>
+  </g>
+ </defs>
+ <path d="M22 3H278L297 22V392L278 411H22L3 392V22Z" fill="none" stroke="#412205" stroke-width="6"/>
+ <path d="M22 3H278L297 22V392L278 411H22L3 392V22Z" fill="none" stroke="url(#brass)" stroke-width="4"/>
+ <path d="M24 8H276L292 24V390L276 406H24L8 390V24Z" fill="none" stroke="url(#brass)" stroke-width="1.4"/>
+ <use xlink:href="#curl"/><use xlink:href="#curl" transform="translate(300 0) scale(-1 1)"/>
+ <use xlink:href="#curl" transform="translate(0 414) scale(1 -1)"/><use xlink:href="#curl" transform="translate(300 414) scale(-1 -1)"/>
+ <use xlink:href="#tide"/><use xlink:href="#tide" transform="translate(300 0) scale(-1 1)"/>
+ <path d="M125 259L150 246L175 259L150 274Z" fill="url(#brass)" stroke="#663c18"/>
+ <path d="M136 258L150 249L164 258L150 270Z" fill="url(#shine)" stroke="#fff0ac"/>
+</svg>

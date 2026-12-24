@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "runId": "p4d",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/p4d/desktop-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "boss",
+      "report": "artifacts/p4d/mobile-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tsunami",
+      "report": "artifacts/p4d/desktop-tsunami.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tsunami",
+      "report": "artifacts/p4d/mobile-tsunami.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "breach",
+      "report": "artifacts/p4d/desktop-breach.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "breach",
+      "report": "artifacts/p4d/mobile-breach.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "rage",
+      "report": "artifacts/p4d/desktop-rage.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rage",
+      "report": "artifacts/p4d/mobile-rage.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "critical",
+      "report": "artifacts/p4d/desktop-critical.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "plunge",
+      "report": "artifacts/p4d/desktop-plunge.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "summon",
+      "report": "artifacts/p4d/desktop-summon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p4d/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p4d/mobile-active-play.json"
+    }
+  ],
+  "artifacts": [
+    "public/storm.webp",
+    "public/crest.svg",
+    "artifacts/p4d/p4.webm",
+    "artifacts/p4d/p4-qa.json",
+    "artifacts/p4d/p4-motion.jpg",
+    "artifacts/p4d/real-freeze.png",
+    "artifacts/p4d/reduced.png",
+    "artifacts/p4d/survivors.png",
+    "artifacts/p4d/build-desktop.png",
+    "artifacts/p4d/build-touch.png"
+  ]
+}

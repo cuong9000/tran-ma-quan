@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "enemies": [
+    {"id":"infantry","name":"Bộ Binh Ma Quân","lane":"land","hp":70,"armor":0,"speed":2.2,"fortressDamage":5,"rewardGold":8,"behavior":"ground_path_follow"},
+    {"id":"archer","name":"Ma Cung Thủ","lane":"land","hp":55,"armor":0,"speed":1.5,"fortressDamage":8,"rewardGold":10,"behavior":"ranged_stop_and_attack"},
+    {"id":"cavalry","name":"Ma Kỵ Binh","lane":"land","hp":130,"armor":0.15,"speed":4.0,"fortressDamage":14,"rewardGold":18,"behavior":"ground_charge"},
+    {"id":"light_warship","name":"Thuyền Đột Kích","lane":"sea","hp":180,"armor":0.1,"speed":3.0,"fortressDamage":12,"rewardGold":22,"behavior":"sea_waypoint_attack"},
+    {"id":"transport_ship","name":"Thuyền Vận Binh","lane":"sea","hp":260,"armor":0.2,"speed":1.8,"fortressDamage":5,"rewardGold":30,"behavior":"sea_approach_deploy"},
+    {"id":"sea_drake","name":"Thủy Quái","lane":"sea","hp":420,"armor":0.25,"speed":2.0,"fortressDamage":20,"rewardGold":45,"behavior":"dive_emerge_attack"},
+    {"id":"hai_long_vuong","name":"Hải Long Vương","lane":"sea","hp":3200,"armor":0.3,"speed":1.0,"fortressDamage":35,"rewardGold":250,"behavior":"boss_multi_phase","isBoss":true}
+  ]
+}
