@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import {displayDetails,finishPreview,forgeDial} from './forgeDetails'
 
 type Point = [number,number,number]
 const gold=0xe79e32, pale=0xffdc82, bronze=0x834010, ink=0x121c2c
@@ -79,24 +80,15 @@ function fittings(weapon:number,rank:number){
  // Close the flat backs of the first-person models where they were cropped
  // outside the combat camera. These fittings belong only to the display rig.
  if(rank===1){
-  const size=weapon===0?50:146,y=weapon===0?-198:-295,z=weapon===0?-184:-276
-  const n=weapon===0?4:18
+  const size=146,y=-295,z=-276,n=18
   for(let j=0;j<n;j++){
    const a=(j+.5)*2*Math.PI/n
    const tip=(r:number,d:number):Point=>[Math.sin(a)*r*size,y+Math.cos(a)*r*size,z+d]
    rod(tip(.73,0),tip(1.14,-12),size*.125,gold,size*.045)
   }
-  if(weapon===0){
-   add(new T.BoxGeometry(147,114,16).translate(0,-200,-193),bronze)
-   add(new T.BoxGeometry(137,104,16).translate(0,-200,-189),ink)
-   add(new T.BoxGeometry(146,116,7).translate(0,-200,-195),gold)
-  }else{
-   for(const d of [-117,-51,-18]){
-    add(new T.TorusGeometry(160,10,6,40).translate(0,y,z+d),gold)
-   }
-   for(const d of [-108,-59,-25])add(new T.TorusGeometry(159,5,6,40).translate(0,y,z+d),bronze)
-   add(new T.TorusGeometry(126,5,6,40).translate(0,y,z),pale)
-  }
+  for(const d of [-117,-51,-18])add(new T.TorusGeometry(160,10,6,40).translate(0,y,z+d),gold)
+  for(const d of [-108,-59,-25])add(new T.TorusGeometry(159,5,6,40).translate(0,y,z+d),bronze)
+  add(new T.TorusGeometry(126,5,6,40).translate(0,y,z),pale)
   seal([0,y,z],size*.82)
  }else for(const side of [-1,1]){
   const p=(x:number,y:number,z:number):Point=>[side*x,y,-z]
@@ -225,7 +217,9 @@ function showroom(model:T.Group,i:number){
   cut.setIndex(keep)
   mesh.geometry=cut
  }
- if(i!==2)copy.add(fittings(i,1))
+ if(i===1)copy.add(fittings(i,1))
+ finishPreview(copy,i)
+ copy.add(displayDetails(i))
  if(i!==1){
   for(const s of [-1,1]){
    const base=i===0?new T.Vector3(0,-137,-309):new T.Vector3(-.134,-.158,-.375)
@@ -240,60 +234,137 @@ function showroom(model:T.Group,i:number){
  return copy
 }
 
+export type ForgeView={yaw:number,pitch:number,zoom:number,flash:number,dialTime?:number}
+
+// Keep a compact sample from the actual visible, indexed surface. The shared
+// source buffers contain discarded vertices from the first-person gloves.
+function silhouette(model:T.Group){
+ model.updateWorldMatrix(false,true)
+ const point=new T.Vector3(),occupied=new Set<number>(),out:number[]=[]
+ model.traverseVisible(node=>{
+  if(!(node instanceof T.Mesh))return
+  const g=node.geometry as T.BufferGeometry
+  const position=g.attributes.position
+  for(let j=0;j<(g.index?.count??position.count);j++){
+   point.fromBufferAttribute(position,g.index?g.index.getX(j):j).applyMatrix4(node.matrixWorld)
+   const key=Math.round(point.x*125)+256*Math.round(point.y*125)+65536*Math.round(point.z*125)
+   if(occupied.has(key))continue
+   occupied.add(key)
+   out.push(point.x,point.y,point.z)
+  }
+ })
+ return new Float32Array(out)
+}
+
+function frame(camera:T.PerspectiveCamera,rotation:T.Matrix4,points:Float32Array,aspect:number,zoom:number){
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity
+ const m=rotation.elements
+ for(let j=0;j<points.length;j+=3){
+  const x=points[j],y=points[j+1],z=points[j+2]
+  const d=camera.position.z-(x*m[2]+y*m[6]+z*m[10])
+  const u=(x*m[0]+y*m[4]+z*m[8])/d,v=(x*m[1]+y*m[5]+z*m[9])/d
+  x0=Math.min(x0,u);x1=Math.max(x1,u)
+  y0=Math.min(y0,v);y1=Math.max(y1,v)
+ }
+ const height=Math.max((x1-x0)/aspect,y1-y0)*1.075/zoom
+ const midX=(x0+x1)*.5,midY=(y0+y1)*.5
+ // An off-axis frustum keeps the silhouette centered while rotating around
+ // the true mechanical pivot. Framing remains stable on narrow phone screens.
+ camera.projectionMatrix.makePerspective(
+  (midX-height*aspect*.5)*camera.near,(midX+height*aspect*.5)*camera.near,
+  (midY+height*.5)*camera.near,(midY-height*.5)*camera.near,camera.near,camera.far
+ )
+ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+}
+
 export function createForge(guns:T.Group[],environment:T.Texture){
- const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,12)
- camera.position.z=4
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.05,12)
+ camera.position.z=2.15
  scene.environment=environment
- scene.environmentIntensity=.78
+ scene.environmentIntensity=.39
+ scene.environmentRotation.set(.13,-.36,.31)
  const rig=new T.Group()
- scene.add(rig,new T.HemisphereLight(0xfff4db,0x9ebee6,.80))
+ let dial:ReturnType<typeof forgeDial>|undefined
+ scene.add(rig,new T.HemisphereLight(0xfff2e2,0x6c91c3,.5))
  function light(c:number,k:number,x:number,y:number,z:number){
   const lamp=new T.DirectionalLight(c,k)
   lamp.position.set(x,y,z)
   scene.add(lamp)
+  return lamp
  }
- light(0xffdb9b,2.1,-3,4,2)
- light(0x7efbff,4,0,1,-2)
- light(0xffd093,1.2,2,-1,1)
- const previews=guns.map((gun,i)=>{
-  const model=showroom(gun,i)
+ const key=light(0xffe1b7,3.5,-3,5,2)
+ light(0x5feaff,5,-1,1,-2.4)
+ const bounce=light(0xff9d46,1.1,2,-1,1)
+ // Snapshot the original hierarchy before combat adds animated drawstrings
+ // or tier parts. Material detailing and buffers remain lazy until opened.
+ const originals=guns.map(g=>g.clone())
+ const previews:T.Group[]=[],outlines=new Map<number,Float32Array>()
+ const base=new T.Euler(),orbit=new T.Quaternion()
+ const views=[[.395,-.34,.20],[.36,2.31,.05],[.68,.37,-2.25]]
+ const parts=guns.map(()=>[] as {battle:T.Group,preview:T.Group}[])
+ function prepare(i:number){
+  if(previews[i])return
+  const model=showroom(originals[i],i)
   const center=[[0,-.168,-.651],[0,-.295,-.745],[-.184,-.202,-.772]][i]
   model.position.set(-center[0],-center[1],-center[2])
   rig.add(model)
-  return model
- })
- const parts=guns.map(()=>[] as {battle:T.Group,preview:T.Group}[])
+  previews[i]=model
+ }
  function set(i:number,tier:number,mode:'battle'|'preview'){
+  if(mode==='preview')prepare(i)
   for(let rank=2;rank<=5;rank++){
    let pair=parts[i][rank]
    if(!pair&&rank<=tier){
     const battle=fittings(i,rank)
     const preview=battle.clone()
+    finishPreview(preview,i)
     battle.visible=preview.visible=false
-    guns[i].add(battle)
-    previews[i].add(preview)
     pair=parts[i][rank]={battle,preview}
    }
-   if(pair)pair[mode].visible=rank<=tier
+   if(!pair)continue
+   const fitting=pair[mode]
+   fitting.visible=rank<=tier
+   if(fitting.visible&&!fitting.parent){
+    const parent=mode==='preview'?previews[i]:guns[i]
+    parent.add(fitting)
+   }
   }
  }
  return {
   sync(tiers:number[]){tiers.forEach((tier,i)=>set(i,tier,'battle'))},
-  render(renderer:T.WebGLRenderer,i:number,tier:number,time:number,aspect:number){
+  dispose(){dial?.dispose()},
+  render(renderer:T.WebGLRenderer,i:number,tier:number,time:number,aspect:number,view?:ForgeView){
+   if(!Number.isFinite(aspect)||aspect<=0)return
    set(i,tier,'preview')
    previews.forEach((model,j)=>{model.visible=i===j})
-   const phase=Math.sin(time*.83)
-   const [angle,yaw,roll,width,height,offset]=[
-    [.40,.18,.012,1.44,tier>=4?.68:.59,tier>=4?-.017:.038],
-    [.16,1.19,-.024,1.42,tier>=4?.68:.55,tier>=4?-.03:.003],
-    [.43,.09,-2.24,1.41,tier===5?.71:.59,tier===5?-.029:.025]
-   ][i]
-   rig.rotation.set(angle+phase*.019,yaw+.11*phase,roll,'XYZ')
-   rig.position.y=offset+.007*Math.sin(time*1.62)
-   const h=Math.max(height,width/aspect)*.5
-   camera.top=h;camera.bottom=-h
-   camera.right=h*aspect;camera.left=-camera.right
-   camera.updateProjectionMatrix()
+   const id=i*10+tier
+   let points=outlines.get(id)
+   if(!points){
+    rig.rotation.set(0,0,0)
+    rig.updateMatrixWorld()
+    points=silhouette(previews[i])
+    outlines.set(id,points)
+   }
+   const [angle,yaw,roll]=views[i]
+   const flash=T.MathUtils.clamp(view?.flash??0,0,1)
+   const phase=Math.sin(time*.64)
+   key.intensity=3.5+flash*2
+   bounce.intensity=1.1+flash*8
+   base.set(angle,yaw,roll,'XYZ')
+   rig.quaternion.setFromEuler(base)
+   const pitch=T.MathUtils.clamp(view?.pitch??0,-1.4,1.4)
+   orbit.setFromEuler(base.set(pitch+.015*phase,(view?.yaw??0)+.09*phase,0,'XYZ'))
+   rig.quaternion.premultiply(orbit)
+   rig.updateMatrix()
+   frame(camera,rig.matrix,points,aspect,T.MathUtils.clamp(view?.zoom??1,.6,2.2))
+   if(view&&!dial){
+    dial=forgeDial()
+    scene.add(dial.sprite)
+   }
+   if(dial){
+    dial.sprite.visible=!!view
+    if(view)dial.pose(camera,view.dialTime??time,flash)
+   }
    renderer.render(scene,camera)
   }
  }

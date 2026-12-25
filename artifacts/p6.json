@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "runId": "p6e",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "home",
+      "report": "artifacts/p6e/desktop-home.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "home",
+      "report": "artifacts/p6e/mobile-home.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "home-save",
+      "report": "artifacts/p6e/desktop-home-save.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "home-save",
+      "report": "artifacts/p6e/mobile-home-save.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "world-map",
+      "report": "artifacts/p6e/desktop-world-map.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "world-map",
+      "report": "artifacts/p6e/mobile-world-map.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "other-region",
+      "report": "artifacts/p6e/desktop-other-region.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "other-region",
+      "report": "artifacts/p6e/mobile-other-region.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "arsenal",
+      "report": "artifacts/p6e/desktop-arsenal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "arsenal",
+      "report": "artifacts/p6e/mobile-arsenal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "arsenal-cannon",
+      "report": "artifacts/p6e/desktop-arsenal-cannon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "arsenal-cannon",
+      "report": "artifacts/p6e/mobile-arsenal-cannon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "arsenal-bow",
+      "report": "artifacts/p6e/desktop-arsenal-bow.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "arsenal-bow",
+      "report": "artifacts/p6e/mobile-arsenal-bow.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "settings",
+      "report": "artifacts/p6e/desktop-settings.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "settings",
+      "report": "artifacts/p6e/mobile-settings.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p6e/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p6e/mobile-active-play.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p6e/qa.json",
+    "artifacts/p6e/p6.webm",
+    "artifacts/p6e/touch-map.png",
+    "artifacts/p6e/touch-arsenal.png",
+    "artifacts/p6e/touch-start.png",
+    "artifacts/p6e/desktop-start.png"
+  ]
+}

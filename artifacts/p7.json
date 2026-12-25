@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "runId": "p7b",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "preparation",
+      "report": "artifacts/p7b/desktop-preparation.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "preparation",
+      "report": "artifacts/p7b/mobile-preparation.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss-brief",
+      "report": "artifacts/p7b/desktop-boss-brief.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "boss-brief",
+      "report": "artifacts/p7b/mobile-boss-brief.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p7b/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p7b/mobile-active-play.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "low-health",
+      "report": "artifacts/p7b/desktop-low-health.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "low-health",
+      "report": "artifacts/p7b/mobile-low-health.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/p7b/desktop-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "boss",
+      "report": "artifacts/p7b/mobile-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "pause",
+      "report": "artifacts/p7b/desktop-pause.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "pause",
+      "report": "artifacts/p7b/mobile-pause.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "victory",
+      "report": "artifacts/p7b/desktop-victory.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "victory",
+      "report": "artifacts/p7b/mobile-victory.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "defeat",
+      "report": "artifacts/p7b/desktop-defeat.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "defeat",
+      "report": "artifacts/p7b/mobile-defeat.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p7b/qa.json",
+    "artifacts/p7b/touch-small-boss.png",
+    "artifacts/p7b/touch-small-boss-brief.png",
+    "artifacts/p7b/touch-pause.png",
+    "artifacts/p7b/touch-combat.png",
+    "artifacts/p7b/landscape-combat.png",
+    "artifacts/p7b/landscape-briefing.png",
+    "artifacts/p7b/landscape-victory.png"
+  ]
+}

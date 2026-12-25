@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "desktop",
+  "state": "arsenal-cannon",
+  "requestedState": "arsenal-cannon",
+  "appliedState": "arsenal-cannon",
+  "runId": "p6e",
+  "seed": null,
+  "screenshotPath": "artifacts/p6e/desktop-arsenal-cannon.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "drawingBuffer": {
+      "width": 1280,
+      "height": 720
+    },
+    "alphaPixels": 4096,
+    "variance": 255,
+    "colorBuckets": 359,
+    "metrics": {
+      "colorBuckets": 515,
+      "colorEntropyBits": 5.83,
+      "edgeDensity": 0.428,
+      "luminance": {
+        "mean": 49.6,
+        "p5": 10.6,
+        "p95": 168.8,
+        "contrast": 158.2
+      },
+      "dominantColorShare": 0.163,
+      "nonBackgroundShare": 0.837
+    },
+    "renderBudget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 18,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 65762,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 50,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 5,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 68,
+        "calls": 18,
+        "triangles": 65762,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 5
+      },
+      "depth": 1,
+      "activeEffects": 1
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

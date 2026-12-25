@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "runId": "p51e",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "rewards",
+      "report": "artifacts/p51e/desktop-rewards.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rewards",
+      "report": "artifacts/p51e/mobile-rewards.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "evolution",
+      "report": "artifacts/p51e/desktop-evolution.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "evolution",
+      "report": "artifacts/p51e/mobile-evolution.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "second-draw",
+      "report": "artifacts/p51e/desktop-second-draw.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "second-draw",
+      "report": "artifacts/p51e/mobile-second-draw.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "forge-cannon",
+      "report": "artifacts/p51e/desktop-forge-cannon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "forge-cannon",
+      "report": "artifacts/p51e/mobile-forge-cannon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "forge-bow",
+      "report": "artifacts/p51e/desktop-forge-bow.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "forge-bow",
+      "report": "artifacts/p51e/mobile-forge-bow.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "received",
+      "report": "artifacts/p51e/desktop-received.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "received",
+      "report": "artifacts/p51e/mobile-received.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "forged",
+      "report": "artifacts/p51e/desktop-forged.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "forged",
+      "report": "artifacts/p51e/mobile-forged.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p51e/desktop-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p51e/mobile-active-play.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p51e/p51-qa.json",
+    "artifacts/p51e/p51.webm",
+    "artifacts/p51e/touch-reward.png",
+    "artifacts/p51e/touch-forge.png",
+    "artifacts/p51e/orbit.png",
+    "artifacts/p51e/orbit-touch.png",
+    "artifacts/p51e/touch-initial.png",
+    "artifacts/p51e/touch-reset.png",
+    "artifacts/p51e/build-desktop.png",
+    "artifacts/p51e/build-touch.png"
+  ]
+}

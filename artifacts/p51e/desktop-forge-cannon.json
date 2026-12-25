@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "desktop",
+  "state": "forge-cannon",
+  "requestedState": "forge-cannon",
+  "appliedState": "forge-cannon",
+  "runId": "p51e",
+  "seed": null,
+  "screenshotPath": "artifacts/p51e/desktop-forge-cannon.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "drawingBuffer": {
+      "width": 1280,
+      "height": 720
+    },
+    "alphaPixels": 4096,
+    "variance": 255,
+    "colorBuckets": 356,
+    "metrics": {
+      "colorBuckets": 516,
+      "colorEntropyBits": 5.75,
+      "edgeDensity": 0.416,
+      "luminance": {
+        "mean": 48.8,
+        "p5": 10.6,
+        "p95": 167.4,
+        "contrast": 156.8
+      },
+      "dominantColorShare": 0.161,
+      "nonBackgroundShare": 0.839
+    },
+    "renderBudget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 18,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 65762,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 55,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 11,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 87,
+        "calls": 18,
+        "triangles": 65762,
+        "points": 0,
+        "lines": 0,
+        "geometries": 55,
+        "textures": 11
+      },
+      "depth": 1,
+      "activeEffects": 0
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

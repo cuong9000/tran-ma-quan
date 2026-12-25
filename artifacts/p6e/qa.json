@@ -1,0 +1,266 @@
+{
+  "checks": [
+    "desktop · five regions, four locked, controls and settings",
+    "desktop · 15 previews, choice persisted, new game from map starts at tier I",
+    "desktop · preview, equip, cancel, return, resume preserve checkpoint, restored crossbow II in wave 2",
+    "touch · five regions, four locked, controls and settings",
+    "touch · 15 previews, choice persisted, new game from map starts at tier I",
+    "touch · preview, equip, cancel, return, resume preserve checkpoint, restored crossbow II in wave 2"
+  ],
+  "layout": [
+    {
+      "mode": "desktop",
+      "state": "home",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "settings",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "map",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "region-0",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "region-2",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "region-3",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "region-4",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "arsenal",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "saved",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "saved-arsenal",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "confirm",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "home",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "settings",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "map",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "region-0",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "region-2",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "region-3",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "region-4",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "landscape-map",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "arsenal",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "saved",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "saved-arsenal",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "confirm",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "excess": [
+        0,
+        0
+      ]
+    }
+  ],
+  "errors": []
+}

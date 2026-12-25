@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "desktop",
+  "state": "forge-bow",
+  "requestedState": "forge-bow",
+  "appliedState": "forge-bow",
+  "runId": "p51e",
+  "seed": null,
+  "screenshotPath": "artifacts/p51e/desktop-forge-bow.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "drawingBuffer": {
+      "width": 1280,
+      "height": 720
+    },
+    "alphaPixels": 4096,
+    "variance": 255,
+    "colorBuckets": 362,
+    "metrics": {
+      "colorBuckets": 572,
+      "colorEntropyBits": 5.67,
+      "edgeDensity": 0.387,
+      "luminance": {
+        "mean": 46.3,
+        "p5": 10.6,
+        "p95": 147.8,
+        "contrast": 137.2
+      },
+      "dominantColorShare": 0.163,
+      "nonBackgroundShare": 0.837
+    },
+    "renderBudget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 21,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 36204,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 58,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 11,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 100,
+        "calls": 21,
+        "triangles": 36204,
+        "points": 0,
+        "lines": 0,
+        "geometries": 58,
+        "textures": 11
+      },
+      "depth": 1,
+      "activeEffects": 0
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

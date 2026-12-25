@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 500" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="metal" x2=".63" y2=".74"><stop stop-color="#975618"/><stop offset=".5" stop-color="#ffe6a0"/><stop offset=".72" stop-color="#915727"/><stop offset="1" stop-color="#fdce6d"/></linearGradient>
+  <g id="edge" fill="url(#metal)">
+   <path d="M4 106V28L28 4H112L50 8L29 9L10 29Z"/>
+   <path d="M12 43L32 10L48 13Q30 15 12 43M12 53Q15 39 31 33Q15 45 18 64Z"/>
+   <path d="M22 23L35 19L32 30L22 33Z"/>
+   <path d="M20 22L36 9H102Q47 12 39 15Z"/>
+   <path d="M155 6L191 9L200 19L180 12Z"/>
+   <path d="M166 12L184 16L191 21L172 16Z"/>
+   <path fill="none" stroke="#efd49a" stroke-width=".9" d="M10 178L10 62L16 77V119L10 137M12 37Q21 23 50 21"/>
+  </g>
+  <pattern id="wave" width="36" height="26" patternUnits="userSpaceOnUse">
+   <g stroke="#b6e4f1" stroke-width="1" fill="none">
+    <path id="fan" d="M0 14a18 12 0 0 1 36 0M4 14a14 9 0 0 1 28 0M9 14a9 5 0 0 1 18 0"/>
+    <use xlink:href="#fan" x="-18" y="13"/><use xlink:href="#fan" x="18" y="13"/>
+   </g>
+  </pattern>
+ </defs>
+ <rect width="400" height="500" fill="url(#wave)" opacity=".035"/>
+ <use xlink:href="#edge"/><use xlink:href="#edge" transform="translate(400 0) scale(-1 1)"/>
+ <use xlink:href="#edge" transform="translate(0 500) scale(1 -1)"/><use xlink:href="#edge" transform="translate(400 500) scale(-1 -1)"/>
+</svg>

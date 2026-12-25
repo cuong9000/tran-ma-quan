@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "mobile",
+  "state": "arsenal-bow",
+  "requestedState": "arsenal-bow",
+  "appliedState": "arsenal-bow",
+  "runId": "p6e",
+  "seed": null,
+  "screenshotPath": "artifacts/p6e/mobile-arsenal-bow.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 664
+    },
+    "drawingBuffer": {
+      "width": 390,
+      "height": 664
+    },
+    "alphaPixels": 4111,
+    "variance": 255,
+    "colorBuckets": 359,
+    "metrics": {
+      "colorBuckets": 595,
+      "colorEntropyBits": 5.79,
+      "edgeDensity": 0.441,
+      "luminance": {
+        "mean": 57.5,
+        "p5": 13.8,
+        "p95": 190.9,
+        "contrast": 177.1
+      },
+      "dominantColorShare": 0.196,
+      "nonBackgroundShare": 0.804
+    },
+    "renderBudget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 21,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 36204,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 47,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 5,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 69,
+        "calls": 21,
+        "triangles": 36204,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 5
+      },
+      "depth": 0,
+      "activeEffects": 1
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

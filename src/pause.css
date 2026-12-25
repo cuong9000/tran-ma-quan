@@ -1,0 +1,39 @@
+.portal.overlay.paused section{background:radial-gradient(ellipse,#000d1e7a,#000f22cc);backdrop-filter:blur(3px)}
+.paused .truce{
+ width:min(440px,98%);padding:clamp(22px,4vh,42px) clamp(22px,3.8vw,44px) clamp(16px,3vh,34px);
+ background:url('/inlay.svg') center/100% 100% no-repeat,radial-gradient(ellipse at 50% 0,#185261,#06182a 52%,#020c1a 80%,#0d2b40)
+}
+.truce-seal{
+ height:clamp(46px,8.7vh,96px);aspect-ratio:1;margin:0 auto 10px;background:url('/insignia.webp') 0 0/300% 200%;
+ mix-blend-mode:screen;filter:drop-shadow(0 0 9px #ffad2340)
+}
+.truce .land-kind{margin:0;padding:0;font-size:clamp(12px,1.85vh,16px);letter-spacing:.16em;color:#ffde8d}
+.truce h2{font-size:clamp(36px,6.6vh,60px);letter-spacing:.01em;margin:5px auto 6px;color:#ffedae}
+.truce-wave,.truce-stats,.truce-stats span{display:flex;align-items:center;justify-content:center}
+.truce-wave{font-size:clamp(13px,2vh,17px);color:#ddfaff;gap:.8em}
+.truce-wave i{width:5px;height:5px;background:#ffde75;rotate:45deg}
+.truce-stats{
+ padding:9px 0;margin:clamp(12px,2.4vh,24px) auto;gap:1.6em;font:bold clamp(16px,2.7vh,23px) var(--display);
+ background:var(--rule) center top/100% 1px no-repeat,var(--rule) center bottom/100% 1px no-repeat,linear-gradient(90deg,transparent,#02111fcf,transparent)
+}
+.truce-stats span{gap:.4em}
+.truce-stats i{width:1.35em;aspect-ratio:1;background:url('/insignia.webp') 0 0/300% 200%;mix-blend-mode:screen}
+.truce-stats svg{font-size:1.36em}
+.truce .collected{justify-content:center;gap:3px;margin:8px auto}
+.truce .collected span{font-size:11px;padding-right:3px}
+.truce .collected .spell{width:23px;height:23px}
+.truce .gate-action{margin:0 auto 10px;font-size:clamp(21px,3.65vh,31px)}
+.truce .hall-link{font-size:clamp(18px,2.87vh,24px);margin:0;height:clamp(44px,6.65vh,60px);padding-left:21%}
+.paused #note{position:static;text-align:center;display:block;color:#cbdeea;font-size:11px;margin:6px auto 0}
+@media(max-height:570px) and (orientation:landscape){
+ .paused .truce{width:min(740px,99%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;padding:20px 4%}
+ .truce .hall-link{padding-left:12%}
+ .truce .gate-action{font-size:20px}
+ .truce-stats{margin:12px auto 0;gap:1em}
+ .truce .land-kind{letter-spacing:.1em}
+ .truce-seal{height:54px}
+}
+@media(max-width:360px){
+ .truce .hall-link{padding-left:12%}
+ .truce .land-kind{gap:.5em;letter-spacing:.11em}
+}

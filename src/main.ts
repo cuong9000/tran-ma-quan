@@ -15,10 +15,14 @@ import {Game,type Enemy} from './game'
 import {checkpoint,restore,snapshot,type CampaignRecord} from './save'
 import {createForge} from './evolution'
 import {showcase} from './showcase'
-import {Workshop,roman,collected} from './workshop'
+import {Workshop} from './workshop'
+import {Portal} from './portal'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {camera as cfg} from '../tran-ma-quan-spec/specs/battlefield-hai-long-quan.json'
-import stage from '../tran-ma-quan-spec/specs/waves-hai-long-quan.json'
+import {battleHud} from './battleHud'
+import {briefing} from './briefing'
+import {outcome} from './outcome'
+import {pausePanel} from './pause'
 
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),hud=$('#hud'),canvas=document.querySelector('canvas')!
@@ -49,6 +53,7 @@ const post=createPost(renderer,scene,camera)
 const effects=createEffects(post)
 const tsunami=createTsunami(post.root,post.depth)
 const aura=dragonAura(post.root)
+const drawHud=battleHud(hud)
 const drawBoss=bossHud(hud)
 const weather={storm:0,flare:0,rage:0}
 const ambientFX=spindrift(scene)
@@ -66,7 +71,8 @@ renderer.shadowMap.type=T.PCFShadowMap
 for(const m of scene.children)if(m instanceof T.InstancedMesh&&m.material instanceof T.MeshLambertMaterial)m.receiveShadow=m.castShadow=true
 camera.add(...guns)
 const forge=createForge(guns,scene.environment)
-const workshop=new Workshop(),display=showcase(renderer,forge,workshop)
+const workshop=new Workshop(),display=showcase(renderer,forge,workshop,scene.environment)
+const portal=new Portal(scene.environment)
 const animateWeapon=weaponMotion(guns)
 const game=new Game()
 const prefs={quality:1,sensitivity:1,invert:false,volume:.5,sfx:1,reduced:false}
@@ -127,44 +133,69 @@ function save(){
 }
 
 let yaw=0,pitch=-8,zoom=false,firing=false,tap=false,settings=false,last='',startGold=0
-const btn=(id:string,label:string,primary=false)=>`<button data-a="${id}" class="${primary?'primary':''}">${label}</button>`
 function show(){
  const arrived=game.state!==last
  const s=last=game.state
  const resting=s==='intermission'
  if(resting&&arrived)workshop.reset(game)
  main.className=resting?'workshop '+(workshop.forging?'forging':'rewards')+(prefs.reduced?' still':''):''
- if(!resting)display.clear()
+ const browsing=s==='menu'&&portal.page==='arsenal'&&!settings
+ canvas.classList.toggle('cartography',s==='menu'&&portal.page==='map')
+ if(!resting&&!browsing&&s!=='preparation')display.clear()
  if(arrived)forge.sync(game.tiers)
  hud.hidden=s!=='combat';main.hidden=!hud.hidden
  if(!hud.hidden)return
  firing=tap=zoom=false
  if(document.pointerLockElement)document.exitPointerLock()
  if(resting){
+  const focused=document.activeElement instanceof HTMLButtonElement?document.activeElement.dataset.a:null
+  const wasKeyboard=document.activeElement?.matches(':focus-visible')
   $('section').innerHTML=workshop.html(game,earned,warning)
   display.refresh()
+  if(wasKeyboard&&focused){
+   const next=main.querySelector<HTMLButtonElement>('[data-a="'+focused+'"]:enabled')??
+    main.querySelector<HTMLButtonElement>('.seal:enabled, .tabs [aria-pressed=true], .blessing[aria-pressed=true]:enabled')
+   next?.focus({preventScroll:true})
+  }
+  return
+ }
+ const still=prefs.reduced?' still':''
+ const section=$('main section')
+ if(s==='preparation'){
+  const focused=document.activeElement?.matches(':focus-visible')?(document.activeElement as HTMLElement).dataset.a:null
+  main.className='workshop forging preparation'+still
+  section.innerHTML=briefing(game)
+  $('#note').textContent=warning
+  display.refresh({weapon:game.weapon,tier:game.tiers[game.weapon]})
+  if(focused)section.querySelector<HTMLButtonElement>('[data-a="'+focused+'"]')?.focus({preventScroll:true})
   return
  }
  let html=''
- const stats=`<p>Thành ${game.hp} / 1000　◆ ${game.gold} Kim Nguyên　◇ ${game.gems} Linh Thạch</p>`
  if(settings){
  const range=(key:'volume'|'sfx'|'sensitivity',label:string,max=1)=>`<label>${label}<input type="range" data-pref="${key}" min="${max===1?0:.2}" max="${max}" step=".05" value="${prefs[key]}"></label>`
  html='<h2>Thiết lập</h2>'+range('sensitivity','Độ nhạy',3)+range('volume','Âm lượng tổng')+range('sfx','Hiệu ứng âm thanh')+
  `<label>Đồ họa<select data-pref="quality">${['Thấp','Vừa','Cao'].map((x,i)=>`<option value="${i}" ${i===prefs.quality?'selected':''}>${x}</option>`).join('')}</select></label>
  <label>Đảo trục Y<input type="checkbox" data-pref="invert" ${prefs.invert?'checked':''}></label>
- <label>Giảm hiệu ứng<input type="checkbox" data-pref="reduced" ${prefs.reduced?'checked':''}></label>`+btn('settings','Trở lại')
- }else if(s==='menu'){
- html='<h1>Trấn Ma Quan</h1><small>IMMORTAL SIEGE</small><p>Giữ vững cửa ải trước 10 đợt ma quân<br>từ sơn đạo và biển Đông.</p>'+
- (saved?btn('continue',saved.version===2&&saved.intermission?'Tiếp tục · Sau đợt '+saved.wave:'Tiếp tục · Đợt '+saved.wave,true):'')+btn('start',saved?'Chơi mới':'Xuất trận',!saved)+btn('settings','Thiết lập')
- }else if(s==='preparation'){
- html='<h2>Đợt '+game.wave+' · '+(game.wave===10?'Hải Long Vương':[...new Set(stage.waves[game.wave-1].groups.map(g=>g.lane==='land'?'Sơn đạo':'Hải cảng'))].join(' & '))+'</h2>'+
- (game.wave===10?'<p>Ngắm lõi vàng trên ngực rồng khi sóng thần dâng. Dùng Băng Phong Trận để kéo dài thời gian ngắm.</p>':'')+
- weapons.map((w,i)=>btn(String(i+1),(game.weapon===i?'✓ ':'')+w.name+' '+roman[game.tiers[i]]+' · '+Math.round(game.stats(i).damage))).join('')+collected(game)+
- '<p>Di chuột để ngắm · Chuột trái bắn · Chuột phải phóng to<br>1–3 Đổi vũ khí · R Nạp đạn · Esc Tạm dừng<br>Q Băng Phong Trận (35) · E Thiên Lôi Giáng Thế (50)<br>Điện thoại · Vuốt để ngắm, giữ BẮN để tấn công.</p>'+btn('next','Vào trận',true)+btn('menu','Trở lại')
- }else if(s==='paused'){
- html='<h2>Tạm dừng</h2>'+stats+collected(game)+btn('resume','Tiếp tục',true)+btn('settings','Thiết lập')+btn('restart','Chơi lại từ đầu')+btn('menu','Về trang chủ')
- }else html='<h2>'+(s==='victory'?'Đại thắng':'Thất thủ')+' · Đợt '+game.wave+'</h2>'+stats+(saved?btn('continue','Thử lại đợt này',true):'')+btn('restart','Chơi lại từ đầu')+btn('menu','Về trang chủ')
- $('section').innerHTML='<small>◆　HẢI LONG QUAN　◆</small>'+html+'<p id="note">'+warning+'</p>'
+ <label>Giảm hiệu ứng<input type="checkbox" data-pref="reduced" ${prefs.reduced?'checked':''}></label>`+'<button data-a="settings">Trở lại</button>'
+ }
+ if(s==='menu'){
+  portal.show(main,saved,html,warning,prefs.reduced)
+  if(browsing)display.refresh(portal)
+  return
+ }
+ if(s==='paused'){
+  main.className='portal overlay paused'+still
+  section.innerHTML=settings?'<div class="hall-modal">'+html+'</div>':pausePanel(game)
+ }else{
+  main.className='battle-screen '+s+still
+  section.innerHTML=outcome(game,!!saved)
+ }
+ if(warning){
+  const note=document.createElement('div')
+  note.id='note';note.role='status';note.textContent=warning
+  if(s==='paused')section.firstElementChild?.append(note)
+  else section.append(note)
+ }
 }
 main.oninput=e=>{
  const el=e.target as HTMLInputElement
@@ -177,12 +208,14 @@ function visible(e:Enemy){
  return Math.abs(projected.x)<=1&&Math.abs(projected.y)<=1&&projected.z<1
 }
 function action(a:string){
+ if(a==='menu'||game.state==='menu')portal.handle(a,saved)
  if(a==='settings')settings=!settings
  if(a==='start'||a==='restart'||a==='continue'){
  game.start()
  earned=0
  if(a==='continue'&&saved)earned=restore(game,saved)
- else preparePreview()
+ else if(preview)preparePreview()
+ else game.switchWeapon(portal.equipped)
  }
  if(game.state==='intermission')workshop.handle(a,game,save)
  if(a==='menu'){game.start();game.state='menu'}
@@ -226,9 +259,21 @@ document.onclick=e=>{
  if(a&&a!=='fire')action(a)
 }
 window.onkeydown=e=>{
- if(e.repeat||settings)return
+ if(e.repeat)return
  const a=e.key.toLowerCase()
+ if(settings){if(a==='escape')action('settings');return}
+ if(game.state==='menu'){
+  if(a==='escape'&&portal.page!=='home')action('home')
+  if(portal.page==='arsenal'&&['1','2','3'].includes(a))action('weapon-'+(+a-1))
+  if(portal.page==='map'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault()
+   action('region-'+((portal.region+(e.key==='ArrowLeft'?4:1))%5))
+   document.querySelector<HTMLButtonElement>('.map-pin[aria-pressed=true]')?.focus()
+  }
+  return
+ }
  if(game.state==='combat')action(a==='escape'?'pause':a)
+ else if(game.state==='paused'&&a==='escape')action('resume')
  else if(game.state==='preparation'&&['1','2','3'].includes(a))action(a)
  else if(game.state==='intermission'){
   if(a==='escape'&&workshop.forging)action('cards')
@@ -393,8 +438,18 @@ function write(id:string,value:string){
  const element=$(id)
  if(element.textContent!==value)element.textContent=value
 }
+function drawThreat(id:string,enemy:Enemy|undefined,arrow:string){
+ const el=$(id)
+ if(!enemy){if(el.textContent)el.textContent='';return}
+ const label=enemy.def.isBoss?'Rồng':enemy.def.lane==='sea'?'Biển':'Bộ'
+ const direction=id==='#left'?arrow+' '+label:label+' '+arrow
+ if(el.textContent!==direction)el.textContent=direction
+ el.classList.toggle('sea',enemy.def.lane==='sea')
+ el.classList.toggle('urgent',enemy.critical)
+}
+const threatPriority=(e:Enemy)=>Number(e.critical)*2+Number(!!e.def.isBoss)
 function combat(dt:number){
- let left='',right='',danger='',boss:Enemy|undefined
+ let left:Enemy|undefined,right:Enemy|undefined,vertical='',danger='',boss:Enemy|undefined
  let count=0
  for(const e of game.enemies){
   if(e.hidden)continue
@@ -408,16 +463,18 @@ function combat(dt:number){
    projected.set(e.x,e.y+height,e.z).project(camera)
    label.className='marker'
    label.hidden=false
-   label.style.left=(projected.x+1)*50+'%'
+   label.style.left='clamp(9px,'+(projected.x+1)*50+'%,100% - 9px)'
    label.style.top=(1-projected.y)*50+'%'
    label.style.color=e.frozen?'#82ffff':e.critical?'#ff6351':'#ffd679'
    const symbol=e.frozen?'❄':e.critical?'!':'▾'
    if(label.textContent!==symbol)label.textContent=symbol
   }else{
-   const label=(e.critical?'⚠ ':'')+(e.def.lane==='sea'?'Biển':'Bộ')
-   if(projected.x< -1)left='◀ '+label
-   else if(projected.x>1)right=label+' ▶'
-   else left=(projected.y>0?'▲ ':'▼ ')+label
+   // A later unit in the same lane must not mask an imminent attack.
+   if(projected.x>1){
+    if(!right||threatPriority(e)>threatPriority(right))right=e
+   }else if(!left||threatPriority(e)>threatPriority(left)){
+    left=e;vertical=projected.x< -1?'':projected.y>0?'▲':'▼'
+   }
   }
  }
  for(;count<markers.length;count++)markers[count].hidden=true
@@ -461,21 +518,73 @@ function combat(dt:number){
  const target=h?.enemy
  write('#target',!target||!target.hp||target.def.isBoss?'':target.def.name+' · '+target.hp+'/'+target.maxHp+(h?.weak?' ✧':''))
  const notice=fall.snapshot||boss&&(boss.critical||boss.age<2||boss.phase===2)?'':game.message
- write('#left',left);write('#right',right);write('#alert',notice||danger)
- write('#hp','Thành '+Math.ceil(game.hp/10)+'%')
- $('#hp').style.setProperty('--w',game.hp/10+'%')
- write('#wave','Đợt '+game.wave+'/10 · Còn '+game.remaining)
- write('#money','◆ '+game.gold+'　◇ '+game.gems)
- write('#ammo',w.name+(game.tiers[i]>1?' '+roman[game.tiers[i]]:'')+'　'+(game.reloadLeft?'Nạp '+(Math.ceil(game.reloadLeft*10)/10).toFixed(1)+'s':game.ammo+' / '+w.magazineSize))
- write('#mana','Linh lực '+Math.floor(game.mana))
- $('#mana').style.setProperty('--w',game.mana+'%')
- for(let j=0;j<3;j++)$('[data-a="'+(j+1)+'"]').classList.toggle('on',i===j)
- game.cooldowns.forEach((c,j)=>write(j?'[data-a=e]':'[data-a=q]',(j?'E Lôi ':'Q Băng ')+(c?Math.ceil(c)+'s':j?'50':'35')))
+ drawThreat('#left',left,vertical||'◀');drawThreat('#right',right,'▶')
+ write('#alert',notice&&notice!=='Đợt '+game.wave?notice:danger)
+ drawHud(game,zoom,prefs.reduced)
 }
 let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  setPausedForScreenshot(value:boolean){captureFrozen=value},
  setState(state:string){
+  if(['preparation','boss-brief','low-health','pause','victory','defeat'].includes(state)){
+   zoom=firing=tap=settings=false
+   game.start();show();stepFrame(0)
+   if(state==='preparation')return {state}
+   if(state==='boss-brief'){
+    game.wave=10;game.switchWeapon(2);show()
+    return {state}
+   }
+   // Isolated visual fixtures. Do not call save() or overwrite a player's checkpoint.
+   demoReward(3);game.pickCard(game.offers[0])
+   if(state==='victory')game.wave=9
+   game.next()
+   saved=snapshot(game,0)
+   if(state==='victory'){
+    const fx=game.onEffect
+    game.onEffect=undefined
+    for(let n=0;n<300&&game.remaining;n++){
+     for(const enemy of [...game.enemies])if(!enemy.hidden)game.hit(enemy,2,true)
+     game.update(.1)
+    }
+    game.onEffect=fx
+    if(String(game.state)!=='victory')throw Error('Victory capture did not finish')
+    saved=undefined
+   }else if(state==='defeat'){
+    game.update(240)
+    if(String(game.state)!=='defeat')throw Error('Defeat capture did not finish')
+   }else{
+    game.update(10)
+    if(state==='pause')game.pause()
+    else{
+     game.hp=237;game.mana=19;game.cooldowns[0]=7
+     game.fire();game.reload();game.update(.6)
+    }
+   }
+   pitch=-9;yaw=0;time=10;show();stepFrame(0)
+   return {state}
+  }
+  if(['home','home-save','world-map','other-region','arsenal','arsenal-cannon','arsenal-bow','settings'].includes(state)){
+   settings=false
+   action('menu')
+   saved=undefined
+   if(state==='home-save'){
+    demoReward(5)
+    saved=snapshot(game,earned)
+    action('menu')
+   }
+   portal.equipped=0
+   if(state.includes('arsenal')){
+    action('arsenal')
+    if(state!=='arsenal'){
+     action(state==='arsenal-bow'?'weapon-2':'weapon-1');action('tier-5')
+    }
+   }else if(state==='world-map'||state==='other-region'){
+    action('map')
+    if(state==='other-region')action('region-3')
+   }else if(state==='settings')action('settings')
+   else show()
+   return {state}
+  }
   if(state==='imbued'){
    demoReward(5)
    game.pickCard(1)
@@ -491,10 +600,16 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
    if(!hitDuration)throw Error('Missed imbued shot')
    return {state}
   }
-  if(state==='rewards'||state==='evolution'||state==='second-draw'){
+  if(['rewards','evolution','second-draw','forge-cannon','forge-bow','received','forged'].includes(state)){
    demoReward(state==='second-draw'?2:5)
    show()
-   if(state==='evolution')action('forge')
+   if(state==='received')action('claim')
+   if(['evolution','forge-cannon','forge-bow','forged'].includes(state))action('forge')
+   if(state==='forged')action('evolve')
+   if(state==='forge-cannon'||state==='forge-bow'){
+    action(state==='forge-cannon'?'weapon-1':'weapon-2')
+    action('tier-5')
+   }
    return {state}
   }
   const dragonStates=['boss','critical','weak-point','breach','tsunami','summon','rage','plunge','last-shot','last-stand','duel']
@@ -549,7 +664,6 @@ function stepFrame(dt:number){
  const active=game.state==='combat'
  const elapsed=game.state==='paused'?0:dt,clear=game.state==='menu'||game.state==='preparation'
  if(game.state!=='paused')time+=dt
- if(game.state==='menu'){yaw=-5+Math.sin(time*.15)*5;pitch=-8}
  camera.rotation.set(pitch*Math.PI/180,yaw*Math.PI/180,0,'YXZ')
  // Preserve a view of the two approaches in portrait without moving the aim ray.
  const narrowFov=2*Math.atan(.636/camera.aspect)*180/Math.PI
@@ -600,8 +714,14 @@ function stepFrame(dt:number){
 }
 renderer.setAnimationLoop(now=>{
  const dt=captureFrozen?0:Math.min(.1,Math.max(0,(now-previous)/1000));previous=now
- const elapsed=stepFrame(dt)
- if(!display.render(prefs.reduced?0:time)&&game.state!=='intermission')post.render(elapsed)
+ if(game.state==='menu'){
+  if(!display.render(dt,prefs.reduced,captureFrozen))portal.render(renderer,dt,prefs.reduced||captureFrozen)
+ }else{
+  const resting=game.state==='intermission'&&last==='intermission'
+  if(resting)game.update(dt)
+  const elapsed=resting?dt:stepFrame(dt)
+  if(!display.render(elapsed,prefs.reduced,captureFrozen)&&game.state!=='intermission')post.render(elapsed)
+ }
  if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_DIAGNOSTICS__:{
   renderer:{...renderer.info.render,...renderer.info.memory},
   depth:post.depth.uHasDepth.value,activeEffects:post.root.children.filter(c=>c.visible).length
@@ -609,6 +729,8 @@ renderer.setAnimationLoop(now=>{
 })
 if(import.meta.hot)import.meta.hot.dispose(()=>{
  renderer.setAnimationLoop(null)
+ display.dispose()
+ portal.dispose()
  tsunami.dispose()
  aura.dispose()
  effects.dispose()

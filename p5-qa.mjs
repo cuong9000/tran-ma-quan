@@ -2,8 +2,10 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {preview} from 'vite'
+import {PNG} from 'pngjs'
 
-const dir='artifacts/'+JSON.parse(readFileSync('artifacts/p5.json')).runId
+const variant=process.argv.includes('--p51')?'p51':'p5'
+const dir='artifacts/'+JSON.parse(readFileSync('artifacts/'+variant+'.json')).runId
 mkdirSync(dir,{recursive:true})
 const report={checks:[],errors:[],layout:[]}
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -34,6 +36,54 @@ async function layout(page,name){
  console.log(name,result)
  report.layout.push({name,...result})
  assert.ok(result.right<=result.width+1&&result.overflow[0]<=1)
+ if(variant==='p51')assert.ok(result.bottom<=result.height+1&&result.overflow[1]<=1)
+}
+async function orbit(page,touch){
+ await page.emulateMedia({reducedMotion:'reduce'})
+ const view=page.locator('#showcase')
+ const {x,y,width,height}=await view.boundingBox()
+ const px=x+width*.28,py=y+height*.44
+ const capture=async name=>{
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+  const shot=await page.screenshot()
+  if(name)writeFileSync(dir+'/'+name+'.png',shot)
+  return PNG.sync.read(shot)
+ }
+ const before=await capture(touch?'touch-initial':undefined)
+ function difference(after){
+  let count=0
+  for(let i=Math.ceil(y+8);i<y+height-8;i++)for(let j=Math.ceil(x+8);j<x+width-8;j++){
+   const k=(i*before.width+j)*4
+   if(Math.abs(before.data[k]-after.data[k])>30)count++
+  }
+  return count/(width*height)
+ }
+ if(touch){
+  const cdp=await page.context().newCDPSession(page)
+  const move=(type,t)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:px+width*t,y:py+height*t*.5}]})
+  await move('touchStart',0)
+  for(const t of [.09,.18,.27,.36])await move('touchMove',t)
+  await move('touchEnd')
+  await cdp.detach()
+ }else{
+  await page.mouse.move(px,py)
+  await page.mouse.down()
+  await page.mouse.move(px+width*.31,py+height*.12,{steps:6})
+  await page.mouse.up()
+ }
+ const turned=difference(await capture(touch?'orbit-touch':'orbit'))
+ assert.ok(turned>.03,'drag should change the model pose, delta '+turned)
+ const reset=page.locator('[data-view=reset]')
+ if(touch)await reset.tap()
+ else await reset.click()
+ const restored=difference(await capture(touch?'touch-reset':undefined))
+ assert.ok(restored<.01,'reset should restore the model pose, delta '+restored)
+ await view.press('ArrowRight')
+ assert.ok(difference(await capture())>.018,'keyboard rotation should move the model')
+ await view.press('Home')
+ assert.ok(difference(await capture())<.01,'Home should restore the model pose')
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ pass((touch?'touch':'mouse')+' drag, reset, ArrowRight and Home with reduced motion, '+(turned*100).toFixed(1)+'% pixels changed')
 }
 function controls(p,touch=false){
  p.setDefaultTimeout(15000)
@@ -57,6 +107,7 @@ try{
  await use('tier-5')
  assert.ok(await p.locator('[data-a=evolve]').isDisabled())
  await use('weapon-1');await use('tier-5');await snap('cannon')
+ if(variant==='p51')await orbit(p,false)
  await use('weapon-2');await use('tier-4');await snap('bow')
  await use('weapon-0');await use('evolve')
  await snap('evolved')
@@ -99,6 +150,7 @@ try{
   await use('forge')
   await layout(page,mode+'-forge')
   await snap(mode+'-forge')
+  if(touch&&variant==='p51')await orbit(page,true)
   await use('evolve')
   const record=await stored(page)
   assert.deepEqual(record.tiers,[2,1,1])
@@ -131,7 +183,7 @@ try{
  }
  assert.deepEqual(report.errors,[])
 }finally{
- writeFileSync(dir+'/p5-qa.json',JSON.stringify(report,null,2))
+ writeFileSync(dir+'/'+variant+'-qa.json',JSON.stringify(report,null,2))
  await server?.close()
  await browser.close()
 }

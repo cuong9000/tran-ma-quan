@@ -3,18 +3,23 @@ import {cards, maxTier, tierCost} from './progression'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {fortress} from '../tran-ma-quan-spec/specs/battlefield-hai-long-quan.json'
 import balance from './balance.json'
+import {icon} from './treasure'
 import './workshop.css'
 
 export const roman=['','I','II','III','IV','V']
-const tones=['#28dbdf','#c187ff','#ff8234','#78e353','#ffcc54','#59adff']
-const colors=['#005768','#491485','#8e280e','#126246','#9b5911','#154db3']
 const trim=(v:number)=>Number(v.toFixed(2)).toLocaleString('vi-VN')
-const button=(a:string,label:string,cl='',extra='')=>`<button class="${cl}" data-a="${a}" ${extra}>${label}</button>`
+const button=(a:string,label:string,cl='',extra='')=>`<button type="button" class="${cl}" data-a="${a}" ${extra}>${label}</button>`
 const pressed=(active:boolean)=>'aria-pressed="'+active+'"'
-const gem=(n:number)=>`<span class="gem" title="Linh Thạch">♦ ${n}</span>`
-const coin=(n:number)=>`<span class="coin" title="Kim Nguyên">${n}</span>`
+const gem=(n:number)=>`<span class="gem" title="Linh Thạch" aria-label="${n} Linh Thạch">${icon('gem')}${n}</span>`
+const coin=(n:number)=>`<span class="coin" title="Kim Nguyên" aria-label="${n} Kim Nguyên">${icon('coin')}${n.toLocaleString('vi-VN')}</span>`
 const art=(id:number)=>`<i class="spell" style="background-position:${id%3*50}% ${id>2?100:0}%"></i>`
-
+const flourish=`<svg aria-hidden="true" viewBox="0 0 144 32" fill="none" stroke="currentColor">
+ <path d="M0 17H65Q77 17 79 10T73 3C62 3 63 14 77 14C91 14 89 2 105 2Q91 7 99 12Q106 17 125 16M61 22Q95 29 110 15M38 13Q96 12 86 24C80 33 74 25 80 24" />
+ <path fill="currentColor" stroke="none" d="M7 17Q60 18 91 15Q75 21 47 18ZM49 9C72 12 83 2 96 2C78 6 81 16 49 9ZM69 20Q104 27 110 8Q121 2 128 7Q114 6 111 14Q99 32 69 20ZM125 16L135 10L144 16L135 22ZM111 16L117 13L123 16L117 19Z"/>
+ </svg>`
+const heading=(text:string)=>`<h2>${flourish}<span>${text}</span>${flourish}</h2>`
+const names=['Nỏ','Pháo','Cung']
+const tints=['#4ff2e4','#ce98ff','#ffac4c','#95ec89','#ffe07b','#7fcdff']
 export function collected(game:Game){
  return '<div class="collected">'+game.ranks.map((n,id)=>n?
   `<span title="${cards[id].description(n)}">${art(id)}${cards[id].name} ${roman[n]}</span>`:'').join('')+'</div>'
@@ -53,67 +58,90 @@ export class Workshop {
   }
  }
 
+
  html(game:Game,earned:number,warning:string){
-  const back=this.forging?button('cards','« Trở lại'):button('menu','« Trang chủ')
-  return `<div class="work-top">${back}<div class="purse">${coin(game.gold)} ${gem(game.gems)}</div></div>
+  const back=this.forging?button('cards',icon('back')+'Trở lại','return'):button('menu',icon('back')+'Trang chủ','return')
+  return `<div class="work-top">${back}
+   <div class="purse">${coin(game.gold)}${gem(game.gems)}</div></div>
    ${this.forging?this.forge(game):this.reward(game,earned)}
    <div id="note" role="status">${warning}</div>`
  }
 
  private reward(game:Game,earned:number){
   const claimed=game.picked!==-1
-  const choice=game.offers.map(id=>{
+  const choice=game.offers.map((id,index)=>{
    const selected=this.chosen===id
    const rank=game.ranks[id]+Number(game.picked!==id)
-   const badge=claimed&&selected?'✓ Đã nhận':'Bậc '+roman[rank]
-   return button('select-'+id,`<span class="shell">${art(id)}
-    <span class="detail"><b>${cards[id].name}</b><span>${cards[id].description(rank)}</span></span>
-    <span class="filigree"></span></span><em>${badge}</em>`,
-    'blessing',`style="--tone:${tones[id]};--ink:${colors[id]}" ${pressed(selected)} ${claimed?'disabled':''}`)
+   const badge=claimed&&selected?'Đã nhận':'Bậc '+roman[rank]
+   const description=cards[id].description(rank).replace(/(\d+%?)/g,'<strong>$1</strong>')
+   return button('select-'+id,`
+    <span class="inscription">
+     <span class="rank">${badge}</span>
+     <span class="detail"><b>${cards[id].name}</b><span>${description}</span></span>
+     <span class="pick-mark" aria-hidden="true">${icon('check')}</span>
+    </span>`,
+    'blessing',`style="--tone:${tints[id]}" data-art="${id}" aria-keyshortcuts="${index+1}" ${pressed(selected)} ${claimed?'disabled':''}`)
   }).join('')
-  const headline=claimed?'Đã nhận '+cards[game.picked].name:'Chọn nâng cấp'
-  return `<div class="reward-title"><h2>${headline}</h2>
-   <div>Đợt ${game.wave} · +${earned} Kim Nguyên <span>◆</span> ${claimed?'Hiệu lực đến hết trận':'Chọn 1 trong 3 thẻ miễn phí'}</div></div>
+  const service=(a:'repair'|'upgrade',label:string,summary:string,price:number,disabled:boolean)=>
+   button(a,icon(a)+`<span>${label}<small>${summary}</small></span>`+coin(price),'service',disabled?'disabled':'')
+  const full=game.hp>=fortress.maxHp
+  return `<div class="reward-title">
+   <div class="milestone">Đợt ${game.wave} hoàn thành <i></i> +${earned} Kim Nguyên</div>
+   ${heading(claimed?'Đã nhận '+cards[game.picked].name:'Chọn nâng cấp')}
+   <div class="guidance">${claimed?'Hiệu lực đến hết chiến dịch':'Chọn 1 trong 3 thẻ miễn phí'}</div></div>
    <div class="deck ${claimed?'claimed':''}">${choice}</div>
-   <div class="decision">${claimed?button('next','Vào đợt '+(game.wave+1)+' »','seal'):button('claim','Xác nhận','seal')}</div>
+   <div class="decision">${claimed?button('next','Vào đợt '+(game.wave+1),'seal'):button('claim','Xác nhận','seal')}
+    ${claimed?'':button('next','Bỏ qua thẻ'+icon('back'),'skip')}</div>
    <div class="camp">
-   ${button('forge','Tiến hóa vũ khí','forge-link')}
-   ${button('repair',`Sửa thành +${fortress.repairAmount}　${coin(fortress.repairCost)}<sub>Thành ${game.hp} / ${fortress.maxHp}</sub>`,'',game.hp>=fortress.maxHp||game.gold<fortress.repairCost?'disabled':'')}
-   ${button('upgrade',`Tăng sát thương　${coin(game.upgradeCost)}<sub>Cấp ${game.level} · +${balance.damagePerLevel*100}% cơ bản</sub>`,'',game.gold<game.upgradeCost?'disabled':'')}
-   ${claimed?'':button('next','Bỏ qua thẻ »','skip')}
+   ${button('forge',icon('forge')+'<span>Tiến hóa vũ khí</span>'+icon('back'),'forge-link')}
+   ${service('repair','Sửa thành',full?'Thành đã đầy máu':game.hp+' / '+fortress.maxHp+'  +'+fortress.repairAmount,fortress.repairCost,full||game.gold<fortress.repairCost)}
+   ${service('upgrade','Tăng sát thương','Cấp '+game.level+' · +'+balance.damagePerLevel*100+'% cơ bản',game.upgradeCost,game.gold<game.upgradeCost)}
    </div>`
  }
 
  private forge(game:Game){
   const i=this.weapon,t=this.tier,current=game.tiers[i]
-  const tabs=weapons.map((w,j)=>button('weapon-'+j,w.name+' '+roman[game.tiers[j]],'',pressed(i===j))).join('')
+  const tabs=weapons.map((w,j)=>button('weapon-'+j,`<i style="background-position:${50*j}% 100%"></i><span class="long-name">${w.name}</span><span class="short-name">${names[j]}</span>`,'',pressed(i===j)+' aria-label="'+w.name+' bậc '+roman[game.tiers[j]]+'"')).join('')
   const strip=Array.from({length:maxTier},(_,j)=>{
    const n=j+1,owned=n<=current
-   const state=n===current?'Đang dùng':owned?'Đã mở':'Xem trước'
-   return button('tier-'+n,`<img alt=""><b>${roman[n]}</b>${n>current+1?'<i aria-hidden="true"></i>':''}`,
+   const state=n===current?'Đang dùng':owned?'Đã mở':n===current+1?'Xem trước':'Còn khóa'
+   const symbol=n>current+1?'lock':owned?'check':null
+   return button('tier-'+n,`<img alt=""><b>${roman[n]}</b>${symbol?icon(symbol):''}`,
     n>current+1?'locked':owned?'owned':'',pressed(t===n)+' aria-label="Bậc '+roman[n]+' · '+state+'"')
   }).join('')
   const before=game.stats(i),after=game.stats(i,t)
-  const stat=(label:string,from:number,to:number,unit='')=>
-   `<div>${label}<b>${trim(from)}${unit}${from===to?'':` <span>→ ${trim(to)}${unit}</span>`}</b></div>`
+  const stat=(symbol:'attack'|'speed'|'reload',label:string,from:number,to:number,unit='')=>
+   `<div class="stat">${icon(symbol)}<span>${label}</span><b>${trim(from)}${unit}</b>${from===to?'':`<i>→</i><strong>${trim(to)}${unit}</strong>`}</div>`
   const cost=tierCost(t)
   const enough=cost.gold<=game.gold&&cost.gems<=game.gems
   const allowed=t===current+1&&enough
   const missing=[cost.gold>game.gold?(cost.gold-game.gold)+' Kim Nguyên':'',cost.gems>game.gems?(cost.gems-game.gems)+' Linh Thạch':''].filter(Boolean)
   const hint=t<current?'Đã mở · Đang dùng bậc '+roman[current]:
    t===current?(this.forged?'Đã tiến hóa lên bậc ':'Đang dùng bậc ')+roman[t]+(current===maxTier?' · Tối đa':''):
-   t>current+1?'Cần mở bậc '+roman[t-1]+' trước':enough?'Từ bậc '+roman[current]+' lên bậc '+roman[t]:'Còn thiếu '+missing.join(' và ')
-  const costLabel=coin(cost.gold)+(cost.gems?' '+gem(cost.gems):'')
+   t>current+1?'Cần mở bậc '+roman[t-1]+' trước':enough?'':'Thiếu '+missing.join(' và ')
+  const costLabel=coin(cost.gold)+(cost.gems?gem(cost.gems):'')
   const cta=t<=current?(current===maxTier?button('cards','Trở lại','seal'):button('tier-'+(current+1),'Xem bậc '+roman[current+1],'seal')):
-   button('evolve','Tiến hóa　'+costLabel,'seal',allowed?'':'disabled')
-  return `<div class="forge-title"><h2>Tiến hóa vũ khí</h2><div class="tabs">${tabs}</div></div>
-   <div id="showcase" class="${this.forged?'success':''}" aria-label="${weapons[i].name} bậc ${roman[t]}"></div>
-   <div class="compare ${t<current?'past':''}">
-    ${stat('Sát thương',before.damage,after.damage)}
-    ${stat('Tốc độ bắn',before.fireRatePerSecond,after.fireRatePerSecond,'/s')}
-    ${stat('Nạp đạn',before.reloadSeconds,after.reloadSeconds,'s')}
-   </div>
-   <div class="tiers">${strip}</div>
-   <div class="condition" role="status">${hint}</div><div class="decision">${cta}</div>`
+   button('evolve','Tiến hóa','seal',allowed?'':'disabled')
+  return `<div class="forge-title">${heading('Tiến hóa vũ khí')}<div class="tabs">${tabs}</div></div>
+   <div class="forge-body" style="--aura:${['#1cdada','#ffa93c','#b084ff'][i]}">
+    <div class="viewer">
+     <div id="showcase" class="${this.forged?'success':''}" tabindex="0" role="group" aria-label="${weapons[i].name} bậc ${roman[t]}. Kéo hoặc dùng phím mũi tên để xoay. Nhấn Home để đặt lại."></div>
+     <div class="orbit-actions"><span>${icon('swirl')}Kéo để xoay</span>
+     <button type="button" data-view="reset" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn">↺</button></div>
+     <div class="tiers">${strip}</div>
+    </div>
+    <div class="recipe ${t<current?'past':''} ${this.forged?'finished':''}">
+     <div class="weapon-title"><h3>${weapons[i].name}</h3>
+     <div class="grade">Bậc ${roman[current]}${t===current?'':` <i>→</i> <strong>Bậc ${roman[t]}</strong>`}</div></div>
+     <div class="compare">
+      ${stat('attack','Sát thương',before.damage,after.damage)}
+      ${stat('speed','Tốc độ bắn',before.fireRatePerSecond,after.fireRatePerSecond,'/s')}
+      ${stat('reload','Nạp đạn',before.reloadSeconds,after.reloadSeconds,'s')}
+     </div>
+     <div class="cost-area">${t>current?`<div class="cost"><span>Chi phí</span>${costLabel}</div>`:''}
+     <div class="condition" role="status">${hint}</div></div>
+     <div class="decision">${cta}</div>
+    </div>
+   </div>`
  }
 }

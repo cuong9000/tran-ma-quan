@@ -1,8 +1,28 @@
 # Trấn Ma Quan · Hải Long Quan
 
-## P5 · Thẻ nâng cấp và tiến hóa vũ khí
+## P7 · Chuẩn bị và chiến đấu
 
-[Chơi thử sau đợt 5](http://127.0.0.1:5190/?preview=forge) · [Video 19 giây](artifacts/p5b/p5.webm) · [Ảnh lò rèn](artifacts/p5b/desktop-evolution.png) · [Kiểm tra P5](artifacts/p5-evidence.md)
+[Chơi trên máy](http://127.0.0.1:5190/) · [Thử đợt 4](http://127.0.0.1:5190/?preview=4) · [Hải Long Vương](http://127.0.0.1:5190/?preview=10) · [Ảnh HUD](artifacts/p7b/desktop-active-play.png) · [Kiểm tra P7](artifacts/final-evidence.md)
+
+Chọn **Xuất trận** hoặc **Tiếp tục**. Ở màn chuẩn bị, xem quân địch theo đợt và sát thương từng vũ khí. Kéo để xoay mô hình hoặc dùng các phím mũi tên khi đã chọn vùng xem. Nhấn **1–3** để chọn nỏ, pháo hoặc cung rồi bấm **Vào trận**.
+
+Di chuột để ngắm, giữ chuột trái để bắn, giữ chuột phải để phóng to. **R** nạp đạn, **Q** đóng băng, **E** gọi sét, **Esc** tạm dừng hoặc tiếp tục. Trên điện thoại, vuốt để ngắm, giữ **Bắn**, chạm nút tâm ngắm để bật hoặc tắt phóng to. Thanh dưới tên vũ khí cho biết số đạn còn lại hoặc tiến độ nạp. Vòng trên kỹ năng hiển thị thời gian hồi.
+
+Sau khi thất thủ, **Thử lại đợt này** khôi phục trang bị ở đầu đợt. Các đường dẫn thử đợt chỉ hoạt động trên máy chủ phát triển và giữ nguyên bản lưu chiến dịch.
+
+## P6 · Trang chủ, bản đồ thế giới và kho vũ khí
+
+[Chơi trên máy](http://127.0.0.1:5190/) · [Video](artifacts/p6e/p6.webm) · [Bản đồ](artifacts/p6e/desktop-world-map.png) · [Kho vũ khí](artifacts/p6e/desktop-arsenal-bow.png) · [Kiểm tra P6](artifacts/final-evidence.md)
+
+Chọn **Bản đồ thế giới** để xem năm vùng. Bấm công trình, tên vùng hoặc dùng phím trái và phải. **Hải Long Quan** là chiến dịch chơi được. Chọn **Xuất trận** hoặc **Tiếp tục** ngay trên bản đồ. Bốn vùng khác mở phần giới thiệu, chưa có trận đánh.
+
+Trong **Kho vũ khí**, dùng phím **1–3** hoặc chọn nỏ, pháo, cung. Kéo để xoay, chọn bậc I–V để xem thông số cơ bản. **Chọn khởi đầu** lưu loại vũ khí trên trình duyệt. Mỗi lượt mới bắt đầu ở bậc I. **Tiếp tục** khôi phục trang bị trong bản lưu. Nhấn **Esc** để quay lại.
+
+## P5.1 · Thẻ 3D và lò rèn
+
+[Chơi thử sau đợt 5](http://127.0.0.1:5190/?preview=forge) · [Video](artifacts/p51e/p51.webm) · [Thẻ nâng cấp](artifacts/p51e/desktop-rewards.png) · [Lò rèn](artifacts/p51e/desktop-evolution.png) · [Kiểm tra P5.1](artifacts/final-evidence.md)
+
+Kéo trực tiếp trên mô hình để xoay nỏ, pháo hoặc cung. Nếu dùng bàn phím, nhấn **Tab** đến vùng vũ khí rồi dùng phím mũi tên. Nhấn **Home** hoặc nút **↺** để trở về góc ban đầu. Cả năm bậc đều có thể xem trước. Bảng bên cạnh cho biết mức thay đổi chỉ số, giá và điều kiện mở khóa.
 
 Chọn **Lôi Điện** rồi **Xác nhận**. Vào **Tiến hóa vũ khí**, chọn nỏ bậc IV và bấm **Tiến hóa**. Trở lại, vào đợt 6, ngắm nhóm bộ binh bên trái và bắn để thấy tên phụ và sét lan. Lượt thử dùng bộ nhớ tạm trên Vite, giữ nguyên chiến dịch đang lưu. Muốn chơi từ đầu, mở [chiến dịch](http://127.0.0.1:5190/).
 
@@ -44,4 +64,4 @@ Agent chính tích hợp src/main.ts, save.ts, style.css và kiểm tra trình d
 - public/bolt.wav dùng cho nỏ và cung, blast.wav cho pháo và phép, gate.wav cho sát thương thành, sea.wav cho thuyền, boss.wav cho rồng. Hiệu ứng từ Sound, chưa có nhạc nền. Không kiểm định chất lượng nghe trên thiết bị thật.
 - src/balance.json bổ sung thời gian theo giây, khoảng cách theo đơn vị cảnh, tỉ lệ máu đổi pha 0–1, hệ số sát thương, số mục tiêu và quân đổ bộ, thưởng và chi phí. Chỉ số gốc lấy từ tran-ma-quan-spec/specs.
 - Hiệu ứng chiến đấu nằm trong src/magic.ts, src/pyro.ts và src/atmosphere.ts. src/post.ts xử lý độ sâu, quầng sáng và biến dạng cục bộ. Chế độ **Giảm hiệu ứng** giữ thông tin sát thương và trạng thái đóng băng.
-- Chưa có bản đồ thế giới, kho đồ ngoài chiến dịch hay bản phát hành công khai. Vite cảnh báo gói JS trên 500 kB trước gzip.
+- Tranh nền và logo nằm trong assets/p6. Bản chạy dùng hai tệp WebP trong public. Chưa có bản phát hành công khai. Vite cảnh báo gói JS trên 500 kB trước gzip.
