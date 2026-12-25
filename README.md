@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Hải Long Quan
 
+## Triển khai game2
+
+Khi đẩy lên `main`, [GitHub Actions](https://github.com/cuong9000/tran-ma-quan/actions/workflows/game2.yml) chạy kiểm thử và build. Chỉ khi thành công, workflow mới cập nhật nhánh `game2-build`. Cron trên hosting kiểm tra nhánh đó mỗi 5 phút bằng deploy key chỉ đọc. So sánh [mã phiên bản đang chạy](https://game2.cuongnm.click/game2-version.txt) với commit trên main.
+
+Trên cPanel, bản cài của [script đồng bộ](ops/game2-sync.sh) nằm ở `~/.game2-release/sync.sh`, ngoài thư mục web. Chạy `bash ~/.game2-release/sync.sh` để đồng bộ ngay. Xem `~/.game2-release/sync.log` khi gặp lỗi. Khi sửa script cần cập nhật riêng bản cài trên hosting. Để quay lại phiên bản trước, revert thay đổi trên main rồi đẩy commit mới.
+
 ## P7 · Chuẩn bị và chiến đấu
 
 [Chơi trên máy](http://127.0.0.1:5190/) · [Thử đợt 4](http://127.0.0.1:5190/?preview=4) · [Hải Long Vương](http://127.0.0.1:5190/?preview=10) · [Ảnh HUD](artifacts/p7b/desktop-active-play.png) · [Kiểm tra P7](artifacts/final-evidence.md)

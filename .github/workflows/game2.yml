@@ -1,0 +1,73 @@
+name: Publish game2
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: game2-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            public
+            tran-ma-quan-spec/specs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game2-web
+          path: dist/
+          if-no-files-found: error
+          retention-days: 2
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: game2-web
+          path: site
+      - name: Publish static files to game2-build
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test -s index.html
+          test -d assets
+          printf '%s\n' "$GITHUB_SHA" > game2-version.txt
+          git init -q -b game2-build
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          gh auth setup-git --hostname github.com
+          git ls-remote --heads origin > "$RUNNER_TEMP/game2-refs"
+          grep -q "^$GITHUB_SHA[[:space:]]refs/heads/main$" "$RUNNER_TEMP/game2-refs"
+          if grep -q 'refs/heads/game2-build$' "$RUNNER_TEMP/game2-refs"; then
+            git fetch --depth=1 origin game2-build
+            git update-ref HEAD FETCH_HEAD
+          fi
+          git add -f .
+          git commit -qm "Build $GITHUB_SHA" --allow-empty
+          git push origin HEAD:refs/heads/game2-build
