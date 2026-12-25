@@ -1,10 +1,29 @@
 # Trấn Ma Quan · Hải Long Quan
 
+## P9 · Thiên Hỏa và Vạn Kiếm
+
+[Chơi thử đợt 4](http://127.0.0.1:5190/?preview=4) · [Thử đòn chí mạng ở đợt 10](http://127.0.0.1:5190/?preview=10) · [Báo cáo P9](artifacts/final-evidence.md)
+
+| Phím | Nút cảm ứng | Cách dùng | Linh lực | Hồi chiêu |
+|---|---|---|---:|---:|
+| F | Hỏa | Ngắm vào giữa nhóm địch. Thiên thạch rơi quanh địch gần tâm ngắm nhất và để lại vùng cháy. | 65 | 32 giây |
+| G | Kiếm | 24 kiếm tự tìm tối đa 8 địch, ưu tiên kẻ sắp đánh thành. | 80 | 45 giây |
+
+Bắn trúng địch để tích Tuyệt kỹ. Bắn vào điểm yếu tăng thêm 5 điểm. Khi đủ 100 điểm, lần dùng Kiếm tiếp theo miễn linh lực và vẫn cần chờ hồi chiêu. Hạ thêm địch trong 4 giây để giữ Liên trảm. Mỗi mạng sau mạng đầu cộng thêm từ 1 đến 5 Kim Nguyên. Khi hạ Hải Long Vương, thời gian chậm lại trong khoảnh khắc đầu. Bật **Giảm hiệu ứng** để bỏ đoạn quay chậm.
+
+## P8 · Âm thanh và thiết lập
+
+[Chơi trên máy](http://127.0.0.1:5190/) · [Nghe hai hướng ở đợt 4](http://127.0.0.1:5190/?preview=4) · [Hải Long Vương](http://127.0.0.1:5190/?preview=10) · [Ảnh thiết lập](artifacts/p8b/desktop-settings.png) · [Báo cáo P8](artifacts/final-evidence.md)
+
+Chạm biểu tượng loa ở góc dưới bên phải để nghe nhạc sảnh, hoặc chọn **Xuất trận** để vào chơi. Nhạc bắt đầu sau thao tác đầu tiên. Khi đeo tai nghe, quay về phía tiếng vó ngựa hoặc tiếng tàu để tìm địch. Nghe tiếng sóng dồn hai nhịp khi đối mặt Hải Long Vương, hãy ngắm vào lõi vàng.
+
+Nhấn **M** để bật hoặc tắt tiếng. Mở **Thiết lập** từ sảnh hoặc màn tạm dừng để chỉnh riêng âm lượng tổng, nhạc và hiệu ứng. **Nghe thử** phát âm thanh Băng Phong Trận. **Giảm hiệu ứng** hoặc chế độ giảm chuyển động của thiết bị sẽ tạm tắt rung. Nút **Mặc định** đặt lại tùy chọn trên trình duyệt và giữ nguyên tiến độ.
+
 ## Triển khai game2
 
-Khi đẩy lên `main`, [GitHub Actions](https://github.com/cuong9000/tran-ma-quan/actions/workflows/game2.yml) chạy kiểm thử và build. Chỉ khi thành công, workflow mới cập nhật nhánh `game2-build`. Cron trên hosting kiểm tra nhánh đó mỗi 5 phút bằng deploy key chỉ đọc. So sánh [mã phiên bản đang chạy](https://game2.cuongnm.click/game2-version.txt) với commit trên main.
+Khi kiểm tra P8, GitHub thông báo tài khoản đang bị vô hiệu hóa Actions. Chưa có nhánh `game2-build` và chưa cài lịch đồng bộ. P8 hiện chạy cục bộ.
 
-Trên cPanel, bản cài của [script đồng bộ](ops/game2-sync.sh) nằm ở `~/.game2-release/sync.sh`, ngoài thư mục web. Chạy `bash ~/.game2-release/sync.sh` để đồng bộ ngay. Xem `~/.game2-release/sync.log` khi gặp lỗi. Khi sửa script cần cập nhật riêng bản cài trên hosting. Để quay lại phiên bản trước, revert thay đổi trên main rồi đẩy commit mới.
+Sau khi kích hoạt lại [GitHub Actions](https://github.com/cuong9000/tran-ma-quan/actions/workflows/game2.yml), mỗi lần đẩy lên `main` sẽ chạy kiểm thử và build. Workflow chỉ cập nhật `game2-build` khi thành công. Kế hoạch triển khai dùng [script đồng bộ](ops/game2-sync.sh) ở `~/.game2-release/sync.sh` trên cPanel và deploy key chỉ đọc. Chạy `bash ~/.game2-release/sync.sh` để kiểm tra trước khi đặt cron 5 phút một lần. Đối chiếu [mã phiên bản đang chạy](https://game2.cuongnm.click/game2-version.txt) với commit trên main. Nhật ký dự kiến nằm ở `~/.game2-release/sync.log`.
 
 ## P7 · Chuẩn bị và chiến đấu
 
@@ -67,7 +86,7 @@ Agent chính tích hợp src/main.ts, save.ts, style.css và kiểm tra trình d
 ## Danh mục tài nguyên
 
 - src/world.ts và src/bay.ts dựng cảnh thành, mặt nước, đường, cờ và tháp. src/models.ts, src/rider.ts, src/junk.ts và src/crossbow.ts dựng bảy loại địch và ba vũ khí. Dùng hình học Three.js và ảnh toàn cảnh ở xa. Chuyển động nằm trong src/actors.ts, src/weaponMotion.ts và src/spindrift.ts.
-- public/bolt.wav dùng cho nỏ và cung, blast.wav cho pháo và phép, gate.wav cho sát thương thành, sea.wav cho thuyền, boss.wav cho rồng. Hiệu ứng từ Sound, chưa có nhạc nền. Không kiểm định chất lượng nghe trên thiết bị thật.
+- `src/sound.ts` trộn nhạc và tiếng động bằng Web Audio. Ba vòng nhạc gốc từ Sound nằm trong `public` gồm `lanterns.wav`, `siege.wav` và `tempest.wav`. Game dùng lại `blast.wav`, `gate.wav`, `sea.wav` và `boss.wav`. `src/foley.ts` tạo 17 tiếng động ngắn, gồm tiếng nỏ và tiếng cung riêng. Game giữ tệp nỏ cũ trong thư mục tài nguyên nhưng không tải khi chơi.
 - src/balance.json bổ sung thời gian theo giây, khoảng cách theo đơn vị cảnh, tỉ lệ máu đổi pha 0–1, hệ số sát thương, số mục tiêu và quân đổ bộ, thưởng và chi phí. Chỉ số gốc lấy từ tran-ma-quan-spec/specs.
 - Hiệu ứng chiến đấu nằm trong src/magic.ts, src/pyro.ts và src/atmosphere.ts. src/post.ts xử lý độ sâu, quầng sáng và biến dạng cục bộ. Chế độ **Giảm hiệu ứng** giữ thông tin sát thương và trạng thái đóng băng.
-- Tranh nền và logo nằm trong assets/p6. Bản chạy dùng hai tệp WebP trong public. Chưa có bản phát hành công khai. Vite cảnh báo gói JS trên 500 kB trước gzip.
+- Tranh nền và logo nằm trong assets/p6. Bản chạy dùng hai tệp WebP trong public. Vite cảnh báo gói JS trên 500 kB trước gzip.

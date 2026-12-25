@@ -149,11 +149,11 @@ test('chain respects range, jumps from a kill, and secondary kills pay exactly o
   a.hp = b.hp = c.hp = 4
   const gold = g.gold
   g.hit(a,0,false)
-  expect(g.gold).toBe(gold+16)
+  expect(g.gold).toBe(gold+16+2*5) // Two kills at the combo cap.
   expect(g.enemies).toEqual([c])
   expect(g.hit(b,0,false)).toBe(0)
   g.hit(c,0,false)
-  expect(g.gold).toBe(gold+24+40)
+  expect(g.gold).toBe(gold+24+3*5+40)
   expect(g.state).toBe('intermission')
 })
 
@@ -216,6 +216,6 @@ test('a lethal burn resolves the boss wave once and emits its death for the sink
   expect(g.state).toBe('victory')
   g.update(5)
   expect(killed).toEqual([boss.uid])
-  expect(g.gold).toBe(gold+250+40)
+  expect(g.gold).toBe(gold+250+40+5)
   expect(g.gems).toBe(1)
 })

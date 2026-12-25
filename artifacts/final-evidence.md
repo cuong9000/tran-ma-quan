@@ -1,3 +1,66 @@
+# Trấn Ma Quan · P9 · Tuyệt kỹ và liên trảm
+
+[Thiên Hỏa](p9b/desktop-meteor.png) · [Vạn Kiếm](p9b/mobile-blades.png) · [Liên trảm](p9b/mobile-combo.png) · [Chí mạng](p9b/mobile-critical.png) · [Hải Long Vương](p9b/desktop-boss.png) · [Kiểm tra bản build](p9b/qa.json)
+
+Hai kỹ năng dùng chi phí và hồi chiêu từ `skills.json`. Các thông số cân bằng mới là lựa chọn cho bản thử. Thiên Hỏa khóa vùng bán kính 12 đơn vị, gây 105 sát thương sau 0,55 giây rồi đốt thêm 3 lần, mỗi lần 22 sát thương. Vạn Kiếm gây 180 sát thương mỗi mục tiêu. Mã định danh địch giúp kiếm không đánh nhầm lính mới khi tái sử dụng mô hình. Liên trảm kéo dài 4 giây từ lần hạ địch gần nhất và cộng tối đa 5 vàng mỗi mạng. Năng lượng tích từ sát thương vũ khí và điểm yếu, được lưu cùng thời gian hồi cả bốn chiêu. Bản lưu cũ khởi tạo hai chiêu mới ở trạng thái sẵn sàng.
+
+Agent magic9 dựng hiệu ứng Three.js, hud9 làm giao diện, phần tích hợp xử lý luật chiến đấu, nhập liệu, lưu và kiểm thử. Đã chạy `npm test` với 41 kiểm thử, `npm run build`, `node p9-qa.mjs` trên Chrome với phím F/G và chạm Hỏa/Kiếm. Cả bốn lượt đều có liên trảm và trừ linh lực. Bộ `artifacts/p9.json` xác nhận 10 ảnh kèm báo cáo WebGL và 1 báo cáo tương tác. Bản ZIP cục bộ có 26 tệp khớp dist. Vite cảnh báo gói JS 870,96 kB trước gzip. Chưa thử máy di động thật hoặc phát hành. Không quay video.
+
+# Trấn Ma Quan · P8 · Âm thanh và thiết lập
+
+[Chơi trên máy](http://127.0.0.1:5190/) · [Đợt 4](http://127.0.0.1:5190/?preview=4) · [Đợt 10](http://127.0.0.1:5190/?preview=10) · [Danh sách bằng chứng](p8.json) · [Kiểm tra âm thanh](p8b/qa.json) · [Hồi quy P7](p8b/regression.json) · [Hồi quy P6](p8b/p6-regression.json)
+
+**Đạt trên Chrome cục bộ.** Kho dự án chưa định nghĩa mốc P8. Phạm vi lựa chọn dựa trên mục 6 và 10 của [đặc tả gameplay](../tran-ma-quan-spec/docs/02-gameplay-specification.md) và mục 6 của [đặc tả giao diện](../tran-ma-quan-spec/docs/05-ui-ux-specification.md). Giữ nguyên hai kỹ năng, luật chiến đấu và bản lưu chiến dịch v2.
+
+| Màn hình | Máy tính | Cảm ứng giả lập |
+|---|---|---|
+| Trang chủ | [Nút loa](p8b/desktop-home.png) | [Sảnh](p8b/mobile-home.png) |
+| Thiết lập | [Bật tiếng](p8b/desktop-settings.png) · [Tắt tiếng](p8b/muted.png) | [Dọc](p8b/mobile-settings.png) · [320 × 568](p8b/small-settings.png) · [667 × 375](p8b/landscape-settings.png) |
+| Thiết lập khi tạm dừng | [Máy tính](p8b/desktop-paused-settings.png) | [Điện thoại](p8b/mobile-paused-settings.png) |
+| Hai hướng địch | [Đợt 4](p8b/desktop-active-play.png) | [Đợt 4](p8b/mobile-active-play.png) |
+| Hải Long Vương | [Cảnh báo](p8b/desktop-boss.png) | [Cảnh báo](p8b/mobile-boss.png) |
+
+## Cách thử P8
+
+1. Bấm loa ở sảnh. Trong **Thiết lập**, kéo từng thanh, bấm **Nghe thử**, sau đó nhấn **M**. Trình duyệt ghi lựa chọn vào `tmqSettings`. Đặt lại mặc định chỉ ảnh hưởng đến tùy chọn.
+2. Vào đợt 4 với tai nghe. Vó ngựa và tiếng tàu phát ở hai phía tùy hướng nhìn. Đổi vũ khí bằng **1–3**, bắn, nạp bằng **R**, thử **Q** và **E**. Nhấn **Esc** để nghe nhạc nhỏ lại. Khi vào Thiết lập, nhạc trở về mức chơi để nghe thử.
+3. Ở đợt 10, nghe tiếng rồng khi vào trận và cảnh báo trước sóng thần. Lúc bắn pháo hoặc khi thành trúng đòn, camera nghiêng nhẹ quanh tâm ngắm. Chế độ giảm hiệu ứng và tùy chọn giảm chuyển động của thiết bị đều tạm ngắt rung. Trở về chế độ thường sẽ khôi phục lựa chọn trước đó.
+
+## Âm thanh và giao diện
+
+- Agent options thực hiện bảng Thiết lập. Agent foley thực hiện nhóm tiếng động ngắn. Phần tích hợp gồm phím tắt, tiếng bật lẫy nỏ, nhạc, Web Audio, phản hồi khi trúng đòn, lưu lựa chọn, kiểm tra tự động và thử trực tiếp.
+- Sound tạo một bản nhạc gốc không lời dài 96 giây. Phần đầu dùng sáo và dây gảy, phần giữa chuyển sang trống chiến, phần cuối tăng cường bè đồng và tiết tấu cho cảnh giông bão. Đã nghe bản gốc, đoạn nối và chuỗi tiếng động. [Công cụ cắt và nối](../ops/prepare-score.mjs) tạo ba vòng PCM mono 24 kHz từ bản gốc stereo 48 kHz lưu cục bộ. Game chỉ cần các tệp đã xử lý trong `public`.
+- [Sảnh](../public/lanterns.wav) dài 30,8 giây, [giao chiến](../public/siege.wav) dài 32 giây và [trận rồng](../public/tempest.wav) dài 30 giây. Tổng cộng 4.454.532 byte. Trình duyệt chỉ tải bản cần dùng sau tương tác. Mỗi lần đổi nhạc, bản cũ nhỏ dần trong 0,6 giây. Trình duyệt ngừng xử lý âm thanh khi ẩn trang.
+- [Bộ trộn](../src/sound.ts) giữ tối đa 12 tiếng động đang hoạt động, giới hạn đỉnh âm lượng, dùng 4 mẫu âm thanh cũ và [17 tiếng động tạo tại chỗ](../src/foley.ts). Tệp `bolt.wav` cũ rất nhỏ tiếng nên P8 dùng tiếng nỏ mới. Các cảnh báo bằng chữ và hình vẫn hiển thị khi tắt tiếng.
+
+## Đo trên bản P8
+
+- Build và 36 kiểm thử đạt. Ảnh tĩnh dùng cùng trạng thái cố định với P6 và P7 để so sánh sảnh, bảng mới và HUD. Cả 10 lần kiểm tra WebGL đều trong giới hạn tài nguyên trên Intel UHD 770. Đợt 4 trên máy tính có 75 lệnh vẽ và 215.198 tam giác. Đợt 10 có 78 lệnh vẽ và 203.645 tam giác. Đây là số liệu từng khung hình, chưa đo FPS điện thoại thật.
+- [Kịch bản Chrome](../p8-qa.mjs) dùng thao tác bàn phím, chuột và chạm. Trên bản build, đo tín hiệu Web Audio sau bộ nén bằng `AnalyserNode`. Không tải WAV trước tương tác. Tắt tiếng khi nghe thử và sau khi tiếp tục đều cho RMS bằng 0. Khi tạm dừng, hệ số nhạc giảm từ 0,374 xuống 0,0825. Tiếp tục trận vẫn dùng vòng nhạc cũ. Tệp nhạc sảnh cố ý làm hỏng trong kiểm thử tạo thông báo và người chơi vẫn vào trận được.
+- Kiểm tra riêng trên máy chủ phát triển dùng đợt 4 và 10. Hệ số trái và phải lúc vào đợt 4 lần lượt là −0,609 và +0,611. Đã kiểm tra tín hiệu cảnh báo, thành bị đánh, phát cuối vào lõi rồng, hai âm thanh kết trận, dừng nhạc và chơi lại. Thử ẩn trang dùng sự kiện mô phỏng. Bản build loại bỏ các hàm dựng tình huống kiểm thử.
+- 15 lượt kiểm tra giao diện P8, 58 lượt P7 và 23 lượt P6 đạt. Đã thử vùng chạm từ 44 px, xoay màn hình, tiêu điểm bàn phím, giảm chuyển động, lưu tùy chọn và tiếp tục chiến dịch. Không quay video. Kiểm tra trên Chrome máy tính và thiết bị giả lập, chưa nghe qua loa điện thoại thật.
+
+## Tái kiểm tra và đóng gói
+
+Chạy `npm run dev -- --host 127.0.0.1 --port 5190` trong cửa sổ riêng. Các kịch bản tự mở máy chủ xem trước bản build trên các cổng 5193–5195. Khi chụp cho phiên bản mới, đổi mã lượt chạy và đường dẫn tương ứng trong `artifacts/p8.json`.
+
+```powershell
+npm test
+npm run build
+node artifacts/inspect.mjs --manifest artifacts/p8.json --url http://127.0.0.1:5190
+node p8-qa.mjs
+node p7-qa.mjs artifacts/p8-source/p7
+node p6-qa.mjs artifacts/p8-source/p6
+$run = (Get-Content artifacts/p8.json -Raw | ConvertFrom-Json).runId
+Copy-Item artifacts/p8-source/p7/qa.json "artifacts/$run/regression.json"
+Copy-Item artifacts/p8-source/p6/qa.json "artifacts/$run/p6-regression.json"
+python .agents/skills/threejs-game-director/scripts/check_evidence.py . --manifest artifacts/p8.json
+```
+
+Đã xác nhận 16 mục bằng chứng. [Gói web cục bộ](http://127.0.0.1:5190/tran-ma-quan-p8-web.zip) có 26 tệp trùng từng byte với `dist`, dung lượng 11.003.953 byte. SHA-256 `98f750be2723d92d1c4a0b7084ec1328c712439f9d2bf710fa9bf9ff1d01292a`. Phục vụ nội dung `dist` qua HTTP tại thư mục gốc. Vite cảnh báo gói JavaScript 862,27 kB trước gzip, 253,82 kB sau gzip. Bản P8 chưa phát hành. Tại lần kiểm tra này GitHub Actions đang bị vô hiệu hóa trên tài khoản và chưa có nhánh phát hành.
+
+---
+
 # Trấn Ma Quan · P7 · Từ chuẩn bị đến kết trận
 
 [Chơi trên máy](http://127.0.0.1:5190/) · [Đợt 4](http://127.0.0.1:5190/?preview=4) · [Đợt 10](http://127.0.0.1:5190/?preview=10) · [Danh sách bằng chứng](p7.json) · [Kiểm tra tương tác](p7b/qa.json) · [Kiểm tra lại P6](p7b/p6-regression.json)

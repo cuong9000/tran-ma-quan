@@ -1,0 +1,647 @@
+{
+  "checks": [
+    "desktop · first gesture only, no up-front WAV requests, speaker restores the same loop",
+    "Keyboard focus and system reduced motion override, previous choice restored",
+    "desktop · independent gains, mute and preview, storage, reduced motion, reset",
+    "desktop · 3 weapons, reload start and finish, both spells, paused mix, muted resume, restart",
+    "Dragon score, warning and impact, return to the hall",
+    "End sounds and loop cleanup on both results, restart from victory",
+    "Mixed wave · land and sea approach on opposite sides",
+    "Simulated visibility change · pauses combat, suspends audio and resumes",
+    "Intentionally invalid hall music · notice, preview and combat remain functional",
+    "touch · first gesture only, no up-front WAV requests, speaker restores the same loop",
+    "touch · independent gains, mute and preview, storage, reduced motion, reset",
+    "touch · 3 weapons, reload start and finish, both spells, paused mix, muted resume, restart",
+    "15 layouts and no runtime errors"
+  ],
+  "layout": [
+    {
+      "mode": "home",
+      "width": 1280,
+      "height": 720,
+      "targets": 5,
+      "problems": []
+    },
+    {
+      "mode": "settings",
+      "width": 1280,
+      "height": 720,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "paused options",
+      "width": 1280,
+      "height": 720,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "home",
+      "width": 390,
+      "height": 664,
+      "targets": 5,
+      "problems": []
+    },
+    {
+      "mode": "settings",
+      "width": 390,
+      "height": 664,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 320,
+      "height": 568,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 360,
+      "height": 640,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 375,
+      "height": 812,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 568,
+      "height": 320,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 667,
+      "height": 375,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 812,
+      "height": 375,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 844,
+      "height": 390,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 768,
+      "height": 1024,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "options",
+      "width": 390,
+      "height": 664,
+      "targets": 12,
+      "problems": []
+    },
+    {
+      "mode": "paused options",
+      "width": 390,
+      "height": 664,
+      "targets": 12,
+      "problems": []
+    }
+  ],
+  "mix": [
+    {
+      "mode": "desktop",
+      "name": "before input",
+      "state": "locked",
+      "rms": 0,
+      "volume": null,
+      "music": null,
+      "sfx": null,
+      "loops": [],
+      "cues": 0
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0078152,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 2
+    },
+    {
+      "mode": "desktop",
+      "name": "speaker off",
+      "state": "running",
+      "rms": 0,
+      "volume": 0,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 2
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0096482,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 3
+    },
+    {
+      "mode": "desktop",
+      "name": "mute during preview",
+      "state": "running",
+      "rms": 0,
+      "volume": 0,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 7
+    },
+    {
+      "mode": "desktop",
+      "name": "music off",
+      "state": "running",
+      "rms": 0,
+      "volume": 0.73,
+      "music": 0,
+      "sfx": 0.4,
+      "loops": [
+        30.8
+      ],
+      "cues": 8
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0488508,
+      "volume": 0.73,
+      "music": 0.408,
+      "sfx": 0,
+      "loops": [
+        30.8
+      ],
+      "cues": 9
+    },
+    {
+      "mode": "desktop",
+      "name": "effects off",
+      "state": "running",
+      "rms": 0.0495407,
+      "volume": 0.73,
+      "music": 0.408,
+      "sfx": 0,
+      "loops": [
+        30.8
+      ],
+      "cues": 9
+    },
+    {
+      "mode": "desktop",
+      "name": "persisted mute",
+      "state": "running",
+      "rms": 0,
+      "volume": null,
+      "music": null,
+      "sfx": null,
+      "loops": [],
+      "cues": 0
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0036698,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 2
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 32",
+      "state": "running",
+      "rms": 0.0402584,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 6
+    },
+    {
+      "mode": "desktop",
+      "name": "paused",
+      "state": "running",
+      "rms": 0.0059153,
+      "volume": 0.5,
+      "music": 0.0825,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 17
+    },
+    {
+      "mode": "desktop",
+      "name": "audition in pause",
+      "state": "running",
+      "rms": 0.0221765,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 18
+    },
+    {
+      "mode": "desktop",
+      "name": "resume muted",
+      "state": "running",
+      "rms": 0,
+      "volume": 0,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 18
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 32",
+      "state": "running",
+      "rms": 0.0138271,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 22
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0142577,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 25
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30",
+      "state": "running",
+      "rms": 0.0290211,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": null,
+      "loops": [
+        30
+      ],
+      "cues": 1
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0142577,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 8
+    },
+    {
+      "mode": "desktop",
+      "name": "victory",
+      "state": "running",
+      "rms": 0.0046088,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [],
+      "cues": 13
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0073355,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 15
+    },
+    {
+      "mode": "desktop",
+      "name": "defeat",
+      "state": "running",
+      "rms": 0,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [],
+      "cues": 16
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 32",
+      "state": "running",
+      "rms": 0.0228489,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 3
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 32",
+      "state": "running",
+      "rms": 0.0273856,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 4
+    },
+    {
+      "mode": "desktop",
+      "name": "loop 32",
+      "state": "running",
+      "rms": 0.0161579,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 6
+    },
+    {
+      "mode": "touch",
+      "name": "before input",
+      "state": "locked",
+      "rms": 0,
+      "volume": null,
+      "music": null,
+      "sfx": null,
+      "loops": [],
+      "cues": 0
+    },
+    {
+      "mode": "touch",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0080594,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 2
+    },
+    {
+      "mode": "touch",
+      "name": "speaker off",
+      "state": "running",
+      "rms": 0,
+      "volume": 0,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 2
+    },
+    {
+      "mode": "touch",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0085124,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 3
+    },
+    {
+      "mode": "touch",
+      "name": "mute during preview",
+      "state": "running",
+      "rms": 0,
+      "volume": 0,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 5
+    },
+    {
+      "mode": "touch",
+      "name": "music off",
+      "state": "running",
+      "rms": 0,
+      "volume": 0.73,
+      "music": 0,
+      "sfx": 0.4,
+      "loops": [
+        30.8
+      ],
+      "cues": 5
+    },
+    {
+      "mode": "touch",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0478078,
+      "volume": 0.73,
+      "music": 0.408,
+      "sfx": 0,
+      "loops": [
+        30.8
+      ],
+      "cues": 6
+    },
+    {
+      "mode": "touch",
+      "name": "effects off",
+      "state": "running",
+      "rms": 0.0463538,
+      "volume": 0.73,
+      "music": 0.408,
+      "sfx": 0,
+      "loops": [
+        30.8
+      ],
+      "cues": 6
+    },
+    {
+      "mode": "touch",
+      "name": "persisted mute",
+      "state": "running",
+      "rms": 0,
+      "volume": null,
+      "music": null,
+      "sfx": null,
+      "loops": [],
+      "cues": 0
+    },
+    {
+      "mode": "touch",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0042601,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 2
+    },
+    {
+      "mode": "touch",
+      "name": "loop 32",
+      "state": "running",
+      "rms": 0.0166828,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 6
+    },
+    {
+      "mode": "touch",
+      "name": "paused",
+      "state": "running",
+      "rms": 0.0241617,
+      "volume": 0.5,
+      "music": 0.0825,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 19
+    },
+    {
+      "mode": "touch",
+      "name": "audition in pause",
+      "state": "running",
+      "rms": 0.0263452,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 20
+    },
+    {
+      "mode": "touch",
+      "name": "resume muted",
+      "state": "running",
+      "rms": 0,
+      "volume": 0,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 20
+    },
+    {
+      "mode": "touch",
+      "name": "loop 32",
+      "state": "running",
+      "rms": 0.022054,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        32
+      ],
+      "cues": 23
+    },
+    {
+      "mode": "touch",
+      "name": "loop 30.8",
+      "state": "running",
+      "rms": 0.0132911,
+      "volume": 0.5,
+      "music": 0.374,
+      "sfx": 1,
+      "loops": [
+        30.8
+      ],
+      "cues": 26
+    }
+  ],
+  "errors": [],
+  "approaches": [
+    {
+      "seconds": 0.96,
+      "loop": false,
+      "pan": -0.609
+    },
+    {
+      "seconds": 1.4,
+      "loop": false,
+      "pan": 0.611
+    }
+  ]
+}

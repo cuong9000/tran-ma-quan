@@ -22,3 +22,5 @@ dist/
 !/artifacts/p6baseline/
 !/artifacts/p6e/
 !/artifacts/p7b/
+!/artifacts/p8b/
+!/artifacts/p9b/

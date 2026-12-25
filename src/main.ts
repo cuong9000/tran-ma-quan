@@ -23,6 +23,11 @@ import {battleHud} from './battleHud'
 import {briefing} from './briefing'
 import {outcome} from './outcome'
 import {pausePanel} from './pause'
+import {defaults,readPreferences} from './preferences'
+import {settingsPanel,refreshSettings} from './settings'
+import {soundtrack} from './sound'
+import {ImpactRoll,panOf} from './impact'
+import {createSalvo} from './salvo'
 
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),hud=$('#hud'),canvas=document.querySelector('canvas')!
@@ -32,7 +37,7 @@ function fatal(){
 }
 if(!canvas.getContext('webgl2',{antialias:true,alpha:true})){fatal();throw Error('WebGL2 unavailable')}
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();renderer.setAnimationLoop(null);document.exitPointerLock();fatal()})
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();renderer.setAnimationLoop(null);sound.dispose();document.exitPointerLock();fatal()})
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(cfg.defaultFov,1,.05,550)
 camera.position.set(0,7,0)
 scene.add(camera)
@@ -51,6 +56,7 @@ renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.toneMappingExposure=.94
 const post=createPost(renderer,scene,camera)
 const effects=createEffects(post)
+const salvo=createSalvo(post.root)
 const tsunami=createTsunami(post.root,post.depth)
 const aura=dragonAura(post.root)
 const drawHud=battleHud(hud)
@@ -75,8 +81,21 @@ const workshop=new Workshop(),display=showcase(renderer,forge,workshop,scene.env
 const portal=new Portal(scene.environment)
 const animateWeapon=weaponMotion(guns)
 const game=new Game()
-const prefs={quality:1,sensitivity:1,invert:false,volume:.5,sfx:1,reduced:false}
-try{Object.assign(prefs,JSON.parse(localStorage.tmqSettings||'{}'))}catch{}
+const prefs=readPreferences()
+const sound=soundtrack(prefs,message=>{
+ const note=document.getElementById('audio-note')
+ if(note)note.textContent=message
+})
+const roll=new ImpactRoll()
+const stillMotion=matchMedia('(prefers-reduced-motion:reduce)')
+game.onThreat=(kind,enemy)=>{
+ if(last!=='combat')return
+ const pan=panOf(enemy,yaw)
+ if(kind==='strike'){
+  sound.play('gate',pan)
+  roll.kick(enemy.def.isBoss?1:.57)
+ }else sound.play(enemy.def.isBoss?'danger':enemy.def.lane==='land'?'march':'sea',pan)
+}
 function resize(){
  renderer.shadowMap.enabled=prefs.quality===2
  renderer.setPixelRatio(Math.min(devicePixelRatio,[.65,1,1.65][prefs.quality]))
@@ -85,14 +104,6 @@ function resize(){
  post.resize(prefs.quality,prefs.reduced)
 }
 window.onresize=resize;resize()
-const sounds=new Map<string,HTMLAudioElement[]>()
-function play(name:string,speed=1){
- if(!prefs.volume||!prefs.sfx)return
- if(!sounds.has(name))sounds.set(name,Array.from({length:4},()=>new Audio(import.meta.env.BASE_URL+name+'.wav')))
- const pool=sounds.get(name)!,a=pool.shift()!
- pool.push(a);a.volume=prefs.volume*prefs.sfx;a.playbackRate=speed;a.currentTime=0
- a.play().catch(()=>{})
-}
 const requested=import.meta.env.DEV?new URLSearchParams(location.search).get('preview'):null
 const preview=requested==='4'?4:requested==='10'?10:requested==='forge'?5:0
 let earned=0
@@ -134,9 +145,16 @@ function save(){
 
 let yaw=0,pitch=-8,zoom=false,firing=false,tap=false,settings=false,last='',startGold=0
 function show(){
- const arrived=game.state!==last
+ const previousState=last,arrived=game.state!==last
  const s=last=game.state
  const resting=s==='intermission'
+ sound.scene(s,game.wave,settings)
+ if(arrived){
+  if(s==='defeat')sound.play('loss')
+  if(resting&&previousState==='combat')sound.play('loot')
+  if(s==='preparation'||s==='combat')sound.prepare(game.wave)
+ }
+ if(s==='victory'&&(arrived||main.hidden))sound.play('win')
  if(resting&&arrived)workshop.reset(game)
  main.className=resting?'workshop '+(workshop.forging?'forging':'rewards')+(prefs.reduced?' still':''):''
  const browsing=s==='menu'&&portal.page==='arsenal'&&!settings
@@ -170,22 +188,22 @@ function show(){
   if(focused)section.querySelector<HTMLButtonElement>('[data-a="'+focused+'"]')?.focus({preventScroll:true})
   return
  }
- let html=''
  if(settings){
- const range=(key:'volume'|'sfx'|'sensitivity',label:string,max=1)=>`<label>${label}<input type="range" data-pref="${key}" min="${max===1?0:.2}" max="${max}" step=".05" value="${prefs[key]}"></label>`
- html='<h2>Thiết lập</h2>'+range('sensitivity','Độ nhạy',3)+range('volume','Âm lượng tổng')+range('sfx','Hiệu ứng âm thanh')+
- `<label>Đồ họa<select data-pref="quality">${['Thấp','Vừa','Cao'].map((x,i)=>`<option value="${i}" ${i===prefs.quality?'selected':''}>${x}</option>`).join('')}</select></label>
- <label>Đảo trục Y<input type="checkbox" data-pref="invert" ${prefs.invert?'checked':''}></label>
- <label>Giảm hiệu ứng<input type="checkbox" data-pref="reduced" ${prefs.reduced?'checked':''}></label>`+'<button data-a="settings">Trở lại</button>'
+  main.className='portal overlay options'+still
+  section.innerHTML=settingsPanel(prefs)
+  refreshSettings(main,prefs,stillMotion.matches)
+  $('#audio-note').textContent=sound.notice
+  return
  }
  if(s==='menu'){
-  portal.show(main,saved,html,warning,prefs.reduced)
+  portal.show(main,saved,warning,prefs.reduced)
   if(browsing)display.refresh(portal)
+  if(portal.page==='home')updateSoundButton()
   return
  }
  if(s==='paused'){
   main.className='portal overlay paused'+still
-  section.innerHTML=settings?'<div class="hall-modal">'+html+'</div>':pausePanel(game)
+  section.innerHTML=pausePanel(game)
  }else{
   main.className='battle-screen '+s+still
   section.innerHTML=outcome(game,!!saved)
@@ -197,10 +215,36 @@ function show(){
   else section.append(note)
  }
 }
+function updateSoundButton(){
+ const button=main.querySelector<HTMLButtonElement>('.sound-switch')
+ if(!button)return
+ const enabled=sound.started&&!prefs.muted&&prefs.volume>0&&(prefs.music>0||prefs.sfx>0)
+ const label=enabled?'Tắt tiếng':'Bật âm thanh'
+ button.dataset.a=enabled?'mute':'listen'
+ button.title=label+' (M)'
+ button.setAttribute('aria-label',label)
+ button.setAttribute('aria-pressed',String(enabled))
+}
+stillMotion.addEventListener('change',()=>{
+ if(settings)refreshSettings(main,prefs,stillMotion.matches)
+})
+function applyPreferences(graphics=false){
+ if(graphics)resize()
+ sound.mix()
+ updateSoundButton()
+ if(settings){
+  main.classList.toggle('still',prefs.reduced)
+  refreshSettings(main,prefs,stillMotion.matches)
+ }
+ try{localStorage.setItem('tmqSettings',JSON.stringify(prefs))}
+ catch{if(settings)$('#audio-note').textContent='Thiết lập chỉ có hiệu lực trong lần chơi này.'}
+}
 main.oninput=e=>{
  const el=e.target as HTMLInputElement
- if(el.dataset.pref)Object.assign(prefs,{[el.dataset.pref]:el.type==='checkbox'?el.checked:Number(el.value)})
- resize();try{localStorage.tmqSettings=JSON.stringify(prefs)}catch{}
+ const key=el.dataset.pref
+ if(!key||!Object.hasOwn(defaults,key))return
+ Object.assign(prefs,{[key]:el.type==='checkbox'?el.checked:Number(el.value)})
+ applyPreferences(key==='quality'||key==='reduced')
 }
 const projected=new T.Vector3()
 function visible(e:Enemy){
@@ -208,6 +252,26 @@ function visible(e:Enemy){
  return Math.abs(projected.x)<=1&&Math.abs(projected.y)<=1&&projected.z<1
 }
 function action(a:string){
+ if(a==='mute'||a==='listen'){
+  prefs.muted=a==='mute'
+  if(!prefs.muted){
+   if(!prefs.volume)prefs.volume=defaults.volume
+   if(!prefs.music&&!prefs.sfx)prefs.sfx=defaults.sfx
+  }
+  applyPreferences()
+  if(!prefs.muted)sound.play('tap')
+  return
+ }
+ if(a==='test-sound'){sound.play('ice');return}
+ if(a==='reset-settings'){
+  Object.assign(prefs,defaults)
+  applyPreferences(true)
+  sound.play('back')
+  return
+ }
+ const beforeWeapon=game.weapon
+ const beforeCard=game.picked
+ const keyboardSettings=a==='settings'&&document.activeElement?.matches(':focus-visible')
  if(a==='menu'||game.state==='menu')portal.handle(a,saved)
  if(a==='settings')settings=!settings
  if(a==='start'||a==='restart'||a==='continue'){
@@ -228,8 +292,7 @@ function action(a:string){
  const first=game.enemies[0]
  const mixed=!first?.def.isBoss&&game.enemies.some(e=>e.def.lane!==first?.def.lane)
  yaw=mixed?0:first?.def.lane==='sea'? -20:21;pitch=mixed?-9:-4
- if(game.wave===10){yaw=-20.8;pitch=.65;play('boss')}
- else if(game.enemies.some(e=>e.def.lane==='sea'))play('sea')
+ if(game.wave===10){yaw=-20.8;pitch=.65}
  }
  if(['next','resume'].includes(a)&&game.state==='combat'&&matchMedia('(pointer:fine)').matches)
  canvas.requestPointerLock?.()?.catch(()=>{})
@@ -238,13 +301,22 @@ function action(a:string){
  save()
  }
  if(['1','2','3'].includes(a))game.switchWeapon(+a-1)
- if(a==='r')game.reload()
+ if(a==='r'&&!game.reloadLeft){
+  game.reload()
+  if(game.reloadLeft)sound.play('load')
+ }
  if(a==='zoom')zoom=!zoom
+ if(a==='f'||a==='g'){
+  game.skill(a==='f'?2:3,visible,e=>{
+   projected.set(e.x,e.y+1.6,e.z).project(camera)
+   return (projected.x*camera.aspect)**2+projected.y**2
+  })
+ }
  if(a==='q'||a==='e'){
  const ice=a==='q'
  const before=game.enemies.map(e=>({e,hp:e.hp}))
  if(game.skill(ice?0:1,visible)){
- play('blast',a==='q'?1.7:.8)
+ sound.play(ice?'ice':'thunder')
  if(!prefs.reduced)for(const {e,hp} of before)if(ice?e.frozen>0:e.hp<hp){
   effects.cast(e,ice)
   if(!e.hp)fall.begin(e)
@@ -253,14 +325,34 @@ function action(a:string){
  }
  if((game.state==='intermission'||game.state==='victory')&&last==='combat')return
  show()
+ if(keyboardSettings)main.querySelector<HTMLElement>(settings?'[data-pref=volume]':'[data-a=settings]')?.focus({preventScroll:true})
+ if(a==='next'){
+  if(game.wave===10)sound.play('boss')
+  else{
+   const land=game.enemies.find(e=>e.def.lane==='land')
+   const sea=game.enemies.find(e=>e.def.lane==='sea')
+   if(land)sound.play('march',panOf(land,yaw))
+   if(sea)sound.play('sea',panOf(sea,yaw))
+  }
+ }else if(a==='claim'&&beforeCard!==game.picked)sound.play('loot')
+ else if((a==='evolve'&&workshop.forged)||a==='repair'||a==='upgrade')sound.play('forge')
+ else if(beforeWeapon!==game.weapon||a.startsWith('weapon-')||a==='equip')sound.play('draw')
+ else if(['home','menu','cards','pause'].includes(a)||a==='settings'&&!settings)sound.play('back')
+ else if(a==='resume'||game.state!=='combat')sound.play('tap')
 }
 document.onclick=e=>{
  const a=(e.target as Element).closest<HTMLElement>('[data-a]')?.dataset.a
  if(a&&a!=='fire')action(a)
+ else if(game.state==='menu')updateSoundButton()
 }
 window.onkeydown=e=>{
  if(e.repeat)return
  const a=e.key.toLowerCase()
+ if(a==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  action(prefs.muted||!prefs.volume||(!prefs.music&&!prefs.sfx)||main.querySelector('.sound-switch[data-a=listen]')?'listen':'mute')
+  return
+ }
+ if(game.state==='menu')updateSoundButton()
  if(settings){if(a==='escape')action('settings');return}
  if(game.state==='menu'){
   if(a==='escape'&&portal.page!=='home')action('home')
@@ -319,6 +411,23 @@ function recycle(m:T.Group){
 }
 const departures=new Departures(recycle)
 const fall=new DragonFall(recycle)
+game.onSalvo=(i,targets)=>{
+ if(!prefs.reduced)salvo.cast(i,targets)
+ sound.play(i===2?'thunder':'draw',0,i===2?.79:1.25)
+}
+game.onSpellHit=(enemy,amount,first)=>{
+ if(!prefs.reduced){
+  if(!enemy.hp)fall.begin(enemy)
+  if(first)salvo.critical(enemy)
+ }
+ sound.play(first?'critical':'hit',panOf(enemy,yaw))
+ if(visible(enemy)){
+  mark.textContent='−'+amount
+  mark.classList.remove('critical')
+  hitTime=0;hitDuration=.52
+  contactPoint.set(enemy.x,enemy.y+2,enemy.z)
+ }
+}
 const contact=new T.InstancedMesh(new T.PlaneGeometry(2,2).rotateX(-Math.PI/2),new T.ShaderMaterial({
  transparent:true,depthWrite:false,
  vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
@@ -399,6 +508,8 @@ function impact(hit:ReturnType<typeof trace>,index:number){
  if(!hit)return
  const damage=game.hit(hit.enemy,index,hit.weak)
  if(!damage)return
+ sound.play(hit.weak?'critical':'hit',panOf(hit.enemy,yaw))
+ if(hit.weak&&!prefs.reduced)salvo.critical(hit.enemy)
  if(!prefs.reduced){
   effects.hit(hit.enemy,hit.point,index,hit.weak)
   if(!hit.enemy.hp)fall.begin(hit.enemy)
@@ -483,7 +594,9 @@ function combat(dt:number){
  const h=trace(w.range)
  cross.classList.toggle('weak',!!h?.weak)
  if((firing||tap)&&game.fire()){
-  play(i===1?'blast':'bolt',i===2?.72:1)
+  sound.play(i===1?'blast':i===2?'bow':'bolt',0,1+(game.ammo%3-1)*.035)
+  if(i===1)roll.kick(.83)
+  if(game.reloadLeft)sound.play('load')
   effects.muzzle(guns[i],i,muzzle)
   if(i===1){
    const p=shots.find(p=>!p.left)!
@@ -526,7 +639,7 @@ let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  setPausedForScreenshot(value:boolean){captureFrozen=value},
  setState(state:string){
-  if(['preparation','boss-brief','low-health','pause','victory','defeat'].includes(state)){
+  if(['preparation','boss-brief','low-health','pause','paused-settings','victory','defeat'].includes(state)){
    zoom=firing=tap=settings=false
    game.start();show();stepFrame(0)
    if(state==='preparation')return {state}
@@ -554,7 +667,10 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
     if(String(game.state)!=='defeat')throw Error('Defeat capture did not finish')
    }else{
     game.update(10)
-    if(state==='pause')game.pause()
+    if(state==='pause'||state==='paused-settings'){
+     game.pause()
+     settings=state==='paused-settings'
+    }
     else{
      game.hp=237;game.mana=19;game.cooldowns[0]=7
      game.fire();game.reload();game.update(.6)
@@ -614,14 +730,14 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   }
   const dragonStates=['boss','critical','weak-point','breach','tsunami','summon','rage','plunge','last-shot','last-stand','duel']
   const boss=dragonStates.includes(state)
-  if(!boss&&!['active-play','harbor','siege','ice','lightning','ship-fire','splash','broadside'].includes(state))throw Error(state)
+  if(!boss&&!['active-play','harbor','siege','ice','lightning','ship-fire','splash','broadside','meteor','blades','combo'].includes(state))throw Error(state)
   zoom=firing=tap=settings=false
   game.start();show();stepFrame(0)
   const cannon=state==='harbor'||state==='ship-fire'||state==='splash'||state==='broadside'
   game.wave=boss?10:state==='harbor'?3:state==='siege'?9:4
   game.next()
   const age=state==='breach'?1.04:state==='tsunami'?27.54:state==='boss'?26.65:state==='duel'?25.23:state==='summon'?17:state==='rage'?24:boss?26:10
-  game.update(age)
+  game.update(state==='combo'?3:age)
   if(['summon','rage','plunge','last-shot','last-stand'].includes(state)){
    const dragon=game.enemies.find(e=>e.def.isBoss)!
    const cap=state==='summon'?2000:state==='rage'?950:120
@@ -636,6 +752,10 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   time=10;show();stepFrame(0)
   const step=(seconds:number)=>{
    for(let remaining=seconds;remaining>1e-8;remaining-=1/60)stepFrame(Math.min(1/60,remaining))
+  }
+  if(['meteor','blades','combo'].includes(state)){
+   action(state==='meteor'?'f':'g')
+   step(state==='combo'?.73:.38)
   }
   if(state==='ice'||state==='lightning'){
    action('q');step(.43)
@@ -661,14 +781,18 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  }
 }})
 function stepFrame(dt:number){
+ // Slow the simulation and the fall together, including surviving reinforcements.
+ if(fall.snapshot&&fall.progress<.12&&!prefs.reduced&&!stillMotion.matches)dt*=.37
  const active=game.state==='combat'
  const elapsed=game.state==='paused'?0:dt,clear=game.state==='menu'||game.state==='preparation'
  if(game.state!=='paused')time+=dt
- camera.rotation.set(pitch*Math.PI/180,yaw*Math.PI/180,0,'YXZ')
  // Preserve a view of the two approaches in portrait without moving the aim ray.
  const narrowFov=2*Math.atan(.636/camera.aspect)*180/Math.PI
- const hp=game.hp
+ const hp=game.hp,loading=game.reloadLeft>0
  game.update(dt)
+ if(active&&loading&&!game.reloadLeft&&game.state==='combat')sound.play('ready')
+ const kick=roll.update(elapsed,active&&prefs.shake&&!prefs.reduced&&!stillMotion.matches)
+ camera.rotation.set(pitch*Math.PI/180,yaw*Math.PI/180,kick,'YXZ')
  fall.update(elapsed,clear||prefs.reduced)
  const dragon=game.enemies.find(e=>e.def.isBoss)??fall.snapshot
  const closeUp=dragon&&!prefs.reduced&&!fall.snapshot?1-T.MathUtils.smoothstep(dragon.age,1.5,3.1):0
@@ -687,7 +811,6 @@ function stepFrame(dt:number){
  drawBoss(dragon,!!fall.snapshot)
  ambientFX(game.enemies,prefs.reduced)
  if(game.hp<hp){
-  play('gate')
   if(!prefs.reduced)hud.animate([{boxShadow:'inset 0 0 100px #c32'},{boxShadow:'none'}],400)
  }
  sync()
@@ -708,6 +831,7 @@ function stepFrame(dt:number){
  if(game.state==='victory'&&main.hidden&&!fall.snapshot)show()
  if(!active&&game.state!=='paused')for(const p of shots){p.left=0;p.ball.visible=false}
  effects.update(elapsed,clear||prefs.reduced)
+ salvo.update(elapsed,clear||prefs.reduced||game.state==='intermission')
  post.update(elapsed,clear||prefs.reduced)
  feedback(elapsed,clear)
  return elapsed
@@ -729,6 +853,8 @@ renderer.setAnimationLoop(now=>{
 })
 if(import.meta.hot)import.meta.hot.dispose(()=>{
  renderer.setAnimationLoop(null)
+ sound.dispose()
+ salvo.dispose()
  display.dispose()
  portal.dispose()
  tsunami.dispose()

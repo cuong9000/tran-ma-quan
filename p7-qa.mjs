@@ -3,7 +3,7 @@ import {preview} from 'vite'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
-const dir='artifacts/'+JSON.parse(readFileSync('artifacts/p7.json')).runId
+const dir=process.argv[2]||'artifacts/'+JSON.parse(readFileSync('artifacts/p7.json')).runId
 mkdirSync(dir,{recursive:true})
 const report={checks:[],layout:[],errors:[]}
 function pass(s){console.log('PASS',s);report.checks.push(s)}
@@ -154,7 +154,8 @@ try{
   await use('continue')
   assert.match(await p.locator('h2').innerText(),/Đợt 10/)
   assert.match(await el('3').innerText(),/Cung Thiên Long III/)
-  assert.deepEqual(await campaign(p),save)
+  // The two extra spells start ready when a pre-P9 campaign is resumed.
+  assert.deepEqual(await campaign(p),{...save,cooldowns:[...save.cooldowns,0,0],ultimate:0})
   await use('menu')
   pass(mode+' · bản lưu đợt 10, sáu thẻ, thất thủ trong trận thật, thử lại vẫn giữ chỉ số và trang bị')
   await p.goto(dev+'?preview=10')

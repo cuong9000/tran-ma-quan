@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "runId": "p9b",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "blades",
+      "report": "artifacts/p9b/desktop-blades.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "blades",
+      "report": "artifacts/p9b/mobile-blades.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "meteor",
+      "report": "artifacts/p9b/desktop-meteor.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "meteor",
+      "report": "artifacts/p9b/mobile-meteor.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "combo",
+      "report": "artifacts/p9b/desktop-combo.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "combo",
+      "report": "artifacts/p9b/mobile-combo.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "critical",
+      "report": "artifacts/p9b/desktop-critical.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "critical",
+      "report": "artifacts/p9b/mobile-critical.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/p9b/desktop-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "boss",
+      "report": "artifacts/p9b/mobile-boss.json"
+    }
+  ],
+  "artifacts": ["artifacts/p9b/qa.json"]
+}

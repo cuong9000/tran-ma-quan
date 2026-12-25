@@ -1,0 +1,768 @@
+{
+  "checks": [
+    "desktop · build, chọn vũ khí, bắn, nạp, đổi, dùng hai phép, tạm dừng, thiết lập, tiếp tục, chơi lại, về nhà",
+    "desktop · bản lưu đợt 10, sáu thẻ, thất thủ trong trận thật, thử lại vẫn giữ chỉ số và trang bị",
+    "desktop · phát cuối vào lõi rồng từ tình huống kiểm thử, hiện Đại thắng, chơi lại",
+    "touch · build, chọn vũ khí, bắn, nạp, đổi, dùng hai phép, tạm dừng, thiết lập, tiếp tục, chơi lại, về nhà",
+    "landscape · bản lưu đợt 10, sáu thẻ, thất thủ trong trận thật, thử lại vẫn giữ chỉ số và trang bị",
+    "landscape · phát cuối vào lõi rồng từ tình huống kiểm thử, hiện Đại thắng, chơi lại",
+    "58 bố cục, nút tối thiểu 44 px, không tràn màn hình, không có lỗi trình duyệt"
+  ],
+  "layout": [
+    {
+      "mode": "desktop",
+      "state": "preparation",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "combat",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "spells",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "pause",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "settings",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "boss-brief",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "pause-six-cards",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "defeat",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "preview",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "desktop",
+      "state": "victory",
+      "w": 1280,
+      "h": 720,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "preparation",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "combat",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "spells",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "pause",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "settings",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "landscape",
+      "state": "boss-brief",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "landscape",
+      "state": "boss",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "landscape",
+      "state": "pause-six-cards",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "landscape",
+      "state": "defeat",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "landscape",
+      "state": "preview",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "landscape",
+      "state": "victory",
+      "w": 812,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss-brief",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "low-health",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "pause",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "defeat",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "victory",
+      "w": 390,
+      "h": 664,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss-brief",
+      "w": 360,
+      "h": 640,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "low-health",
+      "w": 360,
+      "h": 640,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss",
+      "w": 360,
+      "h": 640,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "pause",
+      "w": 360,
+      "h": 640,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "defeat",
+      "w": 360,
+      "h": 640,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "victory",
+      "w": 360,
+      "h": 640,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss-brief",
+      "w": 320,
+      "h": 568,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "low-health",
+      "w": 320,
+      "h": 568,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss",
+      "w": 320,
+      "h": 568,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "pause",
+      "w": 320,
+      "h": 568,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "defeat",
+      "w": 320,
+      "h": 568,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "victory",
+      "w": 320,
+      "h": 568,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss-brief",
+      "w": 667,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "low-health",
+      "w": 667,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss",
+      "w": 667,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "pause",
+      "w": 667,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "defeat",
+      "w": 667,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "victory",
+      "w": 667,
+      "h": 375,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss-brief",
+      "w": 844,
+      "h": 390,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "low-health",
+      "w": 844,
+      "h": 390,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss",
+      "w": 844,
+      "h": 390,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "pause",
+      "w": 844,
+      "h": 390,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "defeat",
+      "w": 844,
+      "h": 390,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "victory",
+      "w": 844,
+      "h": 390,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss-brief",
+      "w": 768,
+      "h": 1024,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "low-health",
+      "w": 768,
+      "h": 1024,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "boss",
+      "w": 768,
+      "h": 1024,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "pause",
+      "w": 768,
+      "h": 1024,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "defeat",
+      "w": 768,
+      "h": 1024,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "touch",
+      "state": "victory",
+      "w": 768,
+      "h": 1024,
+      "clipped": [],
+      "small": [],
+      "overlap": [],
+      "excess": [
+        0,
+        0
+      ]
+    }
+  ],
+  "errors": []
+}

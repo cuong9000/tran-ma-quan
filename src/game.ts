@@ -80,10 +80,18 @@ export class Game {
   tiers = weapons.map(() => 1)
   ranks = cards.map(() => 0)
   picked = -1
+  onThreat?: (kind:'warning'|'strike', enemy:Enemy) => void
   onEffect?: (kind:'split'|'chain'|'burn', source:Enemy, target:Enemy, damage:number, weapon:number) => void
   mana = 100
   weapon = 0
-  cooldowns = [0,0]
+  cooldowns = skills.map(()=>0)
+  ultimate=0
+  combo=0
+  comboLeft=0
+  comboBonus=0
+  onSalvo?: (i:number,targets:Enemy[])=>void
+  onSpellHit?: (e:Enemy,amount:number,first:boolean)=>void
+  private salvos:{i:number,x:number,z:number,ids:number[],left:number,tick:number}[]=[]
   enemies: Enemy[] = []
   intermissionLeft = 0
 
@@ -121,10 +129,13 @@ export class Game {
   }
 
   start() {
-    const {uid, onEffect} = this
+    const {uid, onEffect, onThreat,onSalvo,onSpellHit} = this
     Object.assign(this, new Game())
     this.uid = uid
     this.onEffect = onEffect
+    this.onThreat = onThreat
+    this.onSalvo=onSalvo
+    this.onSpellHit=onSpellHit
     this.state = 'preparation'
   }
 
@@ -132,6 +143,8 @@ export class Game {
     if (this.state === 'intermission') this.wave++
     else if (this.state !== 'preparation') return
     this.picked = -1
+    this.combo=this.comboLeft=this.comboBonus=0
+    this.salvos.length=0
     this.elapsed = this.cursor = this.intermissionLeft = this.nextShip = 0
     this.state = 'combat'
     this.notify(stage.waves[this.wave-1].isBossWave ? 'Hải Long Vương xuất hiện!' : 'Đợt ' + this.wave)
@@ -208,6 +221,7 @@ export class Game {
     const w = this.stats(i)
     const armor = e.def.armor * (1 - w.armorPenetration)
     const actual = this.damage(e, Math.round(w.damage * (1 - armor) * (weak ? balance.weakMultiplier : 1)))
+    this.ultimate=Math.min(100,this.ultimate+Math.ceil(actual/8)+(weak?5:0))
     if (this.ranks[2] && e.hp > 0) {
       // Refresh duration, preserving time to the next tick even under rapid fire.
       e.burn ??= {ticks:0, left:burnInterval, weapon:i}
@@ -251,7 +265,11 @@ export class Game {
     const actual = Math.min(amount, e.hp)
     e.hp -= actual
     if (e.hp === 0) {
-      this.gold += e.def.rewardGold
+      this.combo++
+      this.comboLeft=4
+      const bonus=Math.min(5,this.combo-1)
+      this.comboBonus+=bonus
+      this.gold += e.def.rewardGold+bonus
       if (e.def.isBoss || e.def.behavior === 'dive_emerge_attack') this.gems++
       this.retire(e)
       this.checkClear()
@@ -259,28 +277,53 @@ export class Game {
     return actual
   }
 
-  skill(i: number, visible?: (e: Enemy) => boolean) {
+  skill(i: number, visible?: (e: Enemy) => boolean, aim?: (e:Enemy)=>number) {
     const skill = skills[i]
-    if (this.state !== 'combat' || i < 0 || i > 1 || !skill || this.cooldowns[i]) return false
-    if (this.mana < skill.manaCost) {
+    if (this.state !== 'combat' || !Number.isInteger(i) || !skill || this.cooldowns[i]) return false
+    const free=i===3&&this.ultimate>=100
+    if (!free&&this.mana < skill.manaCost) {
       this.notify('Không đủ linh lực')
       return false
     }
-    const targets = this.enemies.filter(e => !e.hidden && (i === 0 || !visible || visible(e)))
+    const targets = this.enemies.filter(e => !e.hidden && (i === 0 || i===3 || !visible || visible(e)))
     if (!targets.length) {
       this.notify('Chưa có mục tiêu')
       return false
     }
     this.notify(skill.name)
-    this.mana -= skill.manaCost
+    if(free)this.ultimate=0
+    else this.mana -= skill.manaCost
     this.cooldowns[i] = skill.cooldownSeconds
-    if (i === 0) {
+    if(i>=2){
+      if(i===2&&aim)targets.sort((a,b)=>aim(a)-aim(b))
+      else targets.sort((a,b)=>Number(b.critical)-Number(a.critical)||b.z-a.z)
+      const {x,z}=targets[0]
+      const chosen=targets.slice(0,i===2?1:8)
+      this.salvos.push({i,x,z,ids:chosen.map(e=>e.uid),left:.55,tick:0})
+      this.onSalvo?.(i,chosen)
+    }else if (i === 0) {
       for (const e of targets) e.frozen = skill.durationSeconds!
     } else {
       targets.sort((a,b) => Number(b.critical)-Number(a.critical) || b.z-a.z)
       for (const e of targets.slice(0,balance.lightningTargets)) this.damage(e,balance.lightningDamage)
     }
     return true
+  }
+
+  private advanceSalvos(dt:number){
+    for(let j=this.salvos.length-1;j>=0;j--){
+      const cast=this.salvos[j]
+      if((cast.left-=dt)>1e-9)continue
+      const fire=cast.i===2
+      const targets=this.enemies.filter(e=>!e.hidden&&(fire?
+        Math.hypot(e.x-cast.x,e.z-cast.z)<=12:cast.ids.includes(e.uid)))
+      for(const e of targets){
+        const amount=this.damage(e,fire?(cast.tick?22:105):180)
+        this.onSpellHit?.(e,amount,cast.tick===0)
+      }
+      if(!fire||++cast.tick===4)this.salvos.splice(j,1)
+      else cast.left+=.6
+    }
   }
 
   private spawn(id: string, depth = 65) {
@@ -334,6 +377,7 @@ export class Game {
     e.attack -= dt
     if (e.attack <= 1e-9) {
       this.hp -= e.def.fortressDamage * b.waveMultiplier
+      this.onThreat?.('strike',e)
       e.lastSurge=e.age
       e.attack = e.phase === 2 ? b.ragePeriod : b.period
     }
@@ -370,6 +414,7 @@ export class Game {
     e.attack -= dt
     if (e.attack <= 0) {
       this.hp -= e.def.fortressDamage
+      this.onThreat?.('strike',e)
       e.attack = balance.attackPeriod
     }
     e.critical = e.attack < 1.2
@@ -397,10 +442,16 @@ export class Game {
         }
       }
       this.elapsed += dt
+      if(this.comboLeft>0&&(this.comboLeft-=dt)<=1e-9){
+        this.combo=this.comboBonus=this.comboLeft=0
+      }
       const schedule = schedules[this.wave-1]
       while (schedule[this.cursor]?.time <= this.elapsed+1e-9) this.spawn(schedule[this.cursor++].id)
+      this.advanceSalvos(dt)
       for (let i=this.enemies.length-1; i>=0; i--) {
-        this.advance(this.enemies[i],dt)
+        const enemy=this.enemies[i],warned=enemy.critical
+        this.advance(enemy,dt)
+        if(!warned&&enemy.critical&&enemy.hp>0&&!enemy.hidden)this.onThreat?.('warning',enemy)
         if (this.hp <= 0) {
           this.hp = 0
           this.state = 'defeat'

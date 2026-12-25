@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "desktop",
+  "state": "blades",
+  "requestedState": "blades",
+  "appliedState": "blades",
+  "runId": "p9b",
+  "seed": null,
+  "screenshotPath": "artifacts/p9b/desktop-blades.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "drawingBuffer": {
+      "width": 1280,
+      "height": 720
+    },
+    "alphaPixels": 4096,
+    "variance": 255,
+    "colorBuckets": 562,
+    "metrics": {
+      "colorBuckets": 732,
+      "colorEntropyBits": 8.29,
+      "edgeDensity": 0.748,
+      "luminance": {
+        "mean": 120.6,
+        "p5": 23.2,
+        "p95": 213.9,
+        "contrast": 190.6
+      },
+      "dominantColorShare": 0.028,
+      "nonBackgroundShare": 0.972
+    },
+    "renderBudget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 90,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 216467,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 47,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 25,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 226,
+        "calls": 90,
+        "triangles": 216467,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 25
+      },
+      "depth": 1,
+      "activeEffects": 2
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

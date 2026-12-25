@@ -5,7 +5,7 @@ type Base={wave:number,hp:number,gold:number,gems:number,level:number,mana:numbe
 export type RecordV1=Base & {version:1}
 type RecordV2=Base & {
  version:2, intermission:boolean, earned:number, weapon:number, tiers:number[],
- ranks:number[], picked:number, cooldowns:number[]
+ ranks:number[], picked:number, cooldowns:number[], ultimate?:number
 }
 export type CampaignRecord=RecordV1|RecordV2
 
@@ -13,7 +13,7 @@ export function snapshot(game:Game,earned:number):RecordV2{
  const {wave,hp,gold,gems,level,mana,weapon,tiers,ranks,picked,cooldowns,state}=game
  const intermission=state==='intermission'
  return {version:2,wave,hp,gold,gems,level,mana,weapon,intermission,earned:intermission?earned:0,
-  tiers:[...tiers],ranks:[...ranks],picked:intermission?picked:-1,cooldowns:[...cooldowns]}
+  tiers:[...tiers],ranks:[...ranks],picked:intermission?picked:-1,cooldowns:[...cooldowns],ultimate:game.ultimate}
 }
 
 // Call after start(). A V1 checkpoint already points to the upcoming wave.
@@ -22,7 +22,8 @@ export function restore(game:Game,data:CampaignRecord){
  Object.assign(game,{wave,hp,gold,gems,level,mana})
  if(data.version===1)return 0
  const {tiers,ranks,picked,weapon,cooldowns,intermission,earned}=data
- Object.assign(game,{tiers:[...tiers],ranks:[...ranks],picked,weapon,cooldowns:[...cooldowns]})
+ Object.assign(game,{tiers:[...tiers],ranks:[...ranks],picked,weapon,ultimate:data.ultimate??0,
+  cooldowns:game.cooldowns.map((_,i)=>cooldowns[i]??0)})
  if(intermission)game.state='intermission'
  return earned
 }
@@ -41,10 +42,11 @@ export function migrate(value:unknown):CampaignRecord|undefined{
  const {intermission,earned,weapon,tiers,ranks,picked,cooldowns}=v
  if(typeof intermission!=='boolean'||(intermission&&wave===10)||!Number.isSafeInteger(earned)||earned<0||
    !inRange(weapon,2)||!list(tiers,3,t=>inRange(t,5,1))||!list(ranks,cards.length,r=>inRange(r,3))||
-   !list(cooldowns,2,c=>Number.isFinite(c)&&c>=0)||!inRange(picked,cards.length-1,-1))return
+   ![2,4].includes(cooldowns?.length)||!list(cooldowns,cooldowns.length,c=>Number.isFinite(c)&&c>=0)||
+   !inRange(v.ultimate??0,100)||!inRange(picked,cards.length-1,-1))return
  if((!intermission&&(earned||picked!==-1))||ranks.reduce((a,b)=>a+b,0)>wave-1+Number(picked!==-1))return
  if(picked!==-1&&(!ranks[picked]||!offerIds(wave,ranks,picked).includes(picked)))return
- return {version:2,wave,hp,gold,gems,level,mana,intermission,earned,weapon,tiers:[...tiers],ranks:[...ranks],picked,cooldowns:[...cooldowns]}
+ return {version:2,wave,hp,gold,gems,level,mana,intermission,earned,weapon,tiers:[...tiers],ranks:[...ranks],picked,cooldowns:[...cooldowns],ultimate:v.ultimate??0}
 }
 export async function checkpoint(data?:CampaignRecord|null){
  const db=await new Promise<IDBDatabase>((resolve,reject)=>{

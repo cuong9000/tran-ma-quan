@@ -3,7 +3,7 @@ import {preview} from 'vite'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
-const dir='artifacts/'+JSON.parse(readFileSync('artifacts/p6.json')).runId
+const dir=process.argv[2]||'artifacts/'+JSON.parse(readFileSync('artifacts/p6.json')).runId
 mkdirSync(dir,{recursive:true})
 const report={checks:[],layout:[],errors:[]}
 function pass(s){console.log('PASS',s);report.checks.push(s)}

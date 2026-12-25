@@ -1,0 +1,29 @@
+{
+  "passed": [
+    {
+      "touch": false,
+      "k": "f",
+      "mana": 37,
+      "combo": "Liên trảm ×3\n+3"
+    },
+    {
+      "touch": false,
+      "k": "g",
+      "mana": 22,
+      "combo": "Liên trảm ×3\n+3"
+    },
+    {
+      "touch": true,
+      "k": "f",
+      "mana": 36,
+      "combo": "Liên trảm ×4\n+6"
+    },
+    {
+      "touch": true,
+      "k": "g",
+      "mana": 21,
+      "combo": "Liên trảm ×3\n+3"
+    }
+  ],
+  "errors": []
+}

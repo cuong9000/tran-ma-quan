@@ -40,7 +40,14 @@ function home(s:CampaignRecord|undefined,warning:string){
  <nav aria-label="Trấn Ma Quan">
  ${hallLink('map','Bản đồ thế giới')}${hallLink('arsenal','Kho vũ khí')}${hallLink('settings','Thiết lập')}${s?hallLink('new','Chơi mới'):''}
  </nav>
- </div>${warning?`<p role="alert" id="note">${warning}</p>`:''}`
+ </div>
+ <button class="sound-switch" type="button" aria-keyshortcuts="M">
+  <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M3 12h5l9-7v22l-9-7H3z" fill="#ffc76533"/>
+   <path class="waves" d="M21 11q5 5 0 10M25 7q9 9 0 18"/>
+   <path class="quiet" d="M22 13l6 6m0-6-6 6"/>
+  </svg>
+ </button>${warning?`<p role="alert" id="note">${warning}</p>`:''}`
 }
 function worldMap(index:number,s?:CampaignRecord){
  const active=index===1
@@ -104,17 +111,14 @@ export class Portal{
   }
  }
 
- show(root:HTMLElement,s:CampaignRecord|undefined,settings:string,warning:string,still:boolean){
+ show(root:HTMLElement,s:CampaignRecord|undefined,warning:string,still:boolean){
   const section=root.querySelector('section')!
   const focus=document.activeElement
   const keep=focus instanceof HTMLButtonElement&&focus.matches(':focus-visible')?focus.dataset.a:undefined
   this.panel=null
   this.pins=[]
   root.className='portal '+this.page+(still?' still':'')
-  if(settings){
-   root.className='portal overlay'
-   section.innerHTML=`<div class="hall-modal">${settings}</div>`
-  }else if(this.page==='new'&&s){
+  if(this.page==='new'&&s){
    root.className='portal overlay'
    section.innerHTML=`<div class="hall-modal"><h2>Chơi mới?</h2>
     <p>Bạn đang ở Hải Long Quan · ${progress(s)}. Khi vào trận đầu tiên, lượt mới sẽ thay thế tiến độ này.</p>

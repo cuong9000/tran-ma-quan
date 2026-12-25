@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:5190",
+  "mode": "mobile",
+  "state": "meteor",
+  "requestedState": "meteor",
+  "appliedState": "meteor",
+  "runId": "p9b",
+  "seed": null,
+  "screenshotPath": "artifacts/p9b/mobile-meteor.png",
+  "gpu": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 664
+    },
+    "drawingBuffer": {
+      "width": 390,
+      "height": 664
+    },
+    "alphaPixels": 4111,
+    "variance": 255,
+    "colorBuckets": 654,
+    "metrics": {
+      "colorBuckets": 925,
+      "colorEntropyBits": 8.51,
+      "edgeDensity": 0.718,
+      "luminance": {
+        "mean": 128.8,
+        "p5": 17.2,
+        "p95": 235.1,
+        "contrast": 217.9
+      },
+      "dominantColorShare": 0.04,
+      "nonBackgroundShare": 0.96
+    },
+    "renderBudget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 76,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 217120,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 40,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 10,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 64,
+        "calls": 76,
+        "triangles": 217120,
+        "points": 0,
+        "lines": 0,
+        "geometries": 40,
+        "textures": 10
+      },
+      "depth": 0,
+      "activeEffects": 3
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}
