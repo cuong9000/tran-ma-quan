@@ -3,7 +3,8 @@ import {Game,type Enemy} from '../src/game'
 import {centre} from '../src/cannon'
 import {pose,Departures} from '../src/actors'
 import {junk} from '../src/junk'
-import {marine,marineRanks} from '../src/marines'
+import {marine} from '../src/marines'
+import {unitRanks} from '../src/unitRanks'
 import {rider} from '../src/rider'
 import {reserveModels} from '../src/reserveModels'
 import {spindrift} from '../src/spindrift'
@@ -17,7 +18,7 @@ export type SceneId='thuyen-chim'|'do-bo'|'cung-thu'
 // pooled Three.js models. No save, test hooks, remote assets or player input.
 export function replay(scene:T.Scene,layer:T.Group,depth:DepthUniforms,camera=new T.PerspectiveCamera(40,1,.05,550)){
  const actors=new Map<number,T.Group>(),idle=new Map<string,T.Group[]>()
- const ranks=marineRanks(scene),fleet=reserveModels(scene),spray=spindrift(scene)
+ const ranks=unitRanks(scene),fleet=reserveModels(scene),spray=spindrift(scene)
  const pyro=createPyro(layer,depth)
  const shots=broadsideFx(layer)
  function release(m:T.Group){

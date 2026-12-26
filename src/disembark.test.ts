@@ -3,7 +3,8 @@ import {Game,frostDuration,type Enemy} from './game'
 import {cargoLabel,cargoSize} from './landing'
 import * as T from 'three'
 import {junk} from './junk'
-import {lowerRamp,marine,marineRanks} from './marines'
+import {lowerRamp,marine} from './marines'
+import {unitRanks} from './unitRanks'
 import {rider} from './rider'
 import {pose} from './actors'
 import {beachEye,gangway,rampStart} from './shore'
@@ -127,7 +128,7 @@ test('aiming at either mounted file hits the same surface as its rendered instan
  g.update(6.5)
  const pair=g.enemies.filter(e=>e.beach&&e.id==='cavalry'&&Math.abs(e.track)<2)
  expect(pair).toHaveLength(2)
- const scene=new T.Scene(),ranks=marineRanks(scene)
+ const scene=new T.Scene(),ranks=unitRanks(scene)
  const models=pair.map(e=>{
   const m=rider()
   pose(m,e,false)
@@ -164,7 +165,7 @@ test('frost holds the bow at full draw and instanced archers release independent
  g.update(.4)
  pose(rig,a,false)
  expect(weights[0]).toBeCloseTo(1)
- const scene=new T.Scene(),ranks=marineRanks(scene)
+ const scene=new T.Scene(),ranks=unitRanks(scene)
  rig.updateMatrixWorld()
  ranks.add(rig,a)
  g.update(frostDuration-.4+.15)

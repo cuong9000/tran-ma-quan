@@ -6,12 +6,15 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 
 const label=process.argv.includes('--baseline')?'before':'after'
-const dir='artifacts/p19/profile-'+label
+const abyss=process.argv.includes('--p20')
+const dir=abyss?'artifacts/p20/profile':'artifacts/p19/profile-'+label
+const state=abyss?'abyss':'shore'
+const url='http://127.0.0.1:4196/'
 mkdirSync(dir,{recursive:true})
 const write=(file,data)=>writeFileSync(dir+'/'+file+'.json',JSON.stringify(data,null,2)+'\n')
 const modes=['desktop','mobile'],runId=label+'-'+Date.now()
 const rows=[],errors=[]
-write('manifest',{version:1,runId,captures:modes.map(mode=>({mode,state:'shore',report:dir+'/'+mode+'.json'})),artifacts:[dir+'/results.json']})
+write('manifest',{version:1,runId,captures:modes.map(mode=>({mode,state,report:dir+'/'+mode+'.json'})),artifacts:[dir+'/results.json']})
 const site=await preview({preview:{port:4196,strictPort:true,host:'127.0.0.1'}})
 let browser
 try{
@@ -61,9 +64,25 @@ try{
    }
    requestAnimationFrame(record)
   },mobile)
-  await p.goto('http://127.0.0.1:4196/')
+  if(abyss){
+   // Fail the first attempt, then use the dialog's reload button to boot
+   // the real production build in the same tab without a test-only URL.
+   await p.addInitScript(()=>{
+    if(sessionStorage.getItem('testedNoGL'))return
+    sessionStorage.setItem('testedNoGL','1')
+    const get=HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext=function(type,...args){
+     return type==='webgl2'?null:get.call(this,type,...args)
+    }
+   })
+  }
+  await p.goto(url)
+  if(abyss){
+   assert.match(await p.locator('dialog[open] #recovery-title').innerText(),/WebGL 2/)
+   await p.locator('#recovery-reload')[mobile?'tap':'click']()
+  }
   const click=id=>p.locator('[data-a="'+id+'"]:visible').first()[mobile?'tap':'click']()
-  for(const id of ['map','region-1','start','2','next'])await click(id)
+  for(const id of ['map',abyss?'region-4':'region-1','start','2','next'])await click(id)
   await p.waitForFunction(()=>window.elapsed>=16400,null,{timeout:120000})
   const screenshotPath=dir+'/'+mode+'.png'
   const stats=await sharp(await p.screenshot({path:screenshotPath})).resize(240,135).png().toBuffer().then(b=>sharp(b).stats())
@@ -74,19 +93,24 @@ try{
    return {samples:window.samples,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',region:canvas.dataset.region,
     debug:!!(window.__THREE_GAME_TEST_HOOKS__||window.__THREE_GAME_DIAGNOSTICS__),size:[canvas.width,canvas.height]}
   })
-  assert.equal(region,'coast')
+  assert.equal(region,abyss?'abyss':'coast')
   assert.equal(debug,false)
   assert.ok(samples.length>=20)
   const avg=key=>samples.reduce((s,x)=>s+x[key],0)/samples.length
   const peak=key=>Math.max(...samples.map(x=>x[key]))
   const metrics={colorEntropyBits:stats.entropy,deviation:stats.channels[0].stdev}
+  if(abyss){
+   await p.evaluate(()=>document.querySelector('canvas.battle-view').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext())
+   assert.match(await p.locator('#recovery-checkpoint[data-ready=true]').innerText(),/Ma Vực chưa có mốc lưu/)
+  }
   const result={ok:metrics.colorEntropyBits>3&&metrics.deviation>12&&!pageErrors.length&&!consoleErrors.length,metrics}
   const row={mode,size,gpu,frames:samples.length,fps:+(1000/avg('dt')).toFixed(1),meanMs:+avg('dt').toFixed(2),
    p95Ms:+samples.map(x=>x.dt).sort((a,b)=>a-b)[Math.floor(.95*samples.length)].toFixed(2),
    calls:peak('calls'),triangles:peak('triangles'),textures:peak('textures'),buffers:peak('buffers')}
+  if(abyss)Object.assign(row,{region,debug,reloadedFromNoGL:true,lossWithoutSave:true})
   rows.push(row)
   errors.push(...pageErrors,...consoleErrors)
-  write(mode,{runId,state:'shore',requestedState:'shore',appliedState:'shore',viewport,screenshotPath,...row,pageErrors,consoleErrors,result})
+  write(mode,{runId,state,requestedState:state,appliedState:state,viewport,screenshotPath,...row,pageErrors,consoleErrors,result})
   console.log(row,errors.slice(0,2))
   assert.ok(result.ok)
   await p.close()

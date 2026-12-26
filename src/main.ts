@@ -16,7 +16,9 @@ import {aimingFromShore,beachEye,shoreDepth} from './shore'
 import {cargoLabel} from './landing'
 import {enemyModel,weaponModel} from './models'
 import {junk} from './junk'
-import {marine,marineRanks} from './marines'
+import {marine} from './marines'
+import {unitRanks,usesRanks} from './unitRanks'
+import {bindBattleInput} from './touchInput'
 import {Game,frostDuration,type Enemy} from './game'
 import {frostFx} from './frostFx'
 import {aimHeight,creature,mapCampaigns,maxTroops,isCampaign,saveKeys,stages,type Campaign} from './campaigns'
@@ -53,16 +55,37 @@ import {battlement} from './battlement'
 import {centre,fraction,fuse,shellSpeed,surface,type Fuse,type Blast} from './cannon'
 import {PiercingLine,arrowLimit} from './pierce'
 import {cannonFx} from './cannonFx'
+import {showRecovery} from './contextRecovery'
 
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),hud=$('#hud'),canvas=document.querySelector('canvas')!
-function fatal(){
- hud.hidden=true;main.hidden=false
- main.innerHTML='<section>Không thể hiển thị WebGL 2. Hãy bật tăng tốc đồ họa và thử lại.<br><button onclick="location.reload()">Tải lại</button></section>'
+await bootGame()
+
+async function bootGame(){
+let contextLost=false
+if(!canvas.getContext('webgl2',{antialias:true,alpha:true})){
+ main.hidden=true
+ showRecovery()
+ return
 }
-if(!canvas.getContext('webgl2',{antialias:true,alpha:true})){fatal();throw Error('WebGL2 unavailable')}
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();renderer.setAnimationLoop(null);tour.dispose();sound.dispose();document.exitPointerLock();fatal()})
+canvas.addEventListener('webglcontextlost',e=>{
+ e.preventDefault()
+ if(contextLost)return
+ contextLost=true
+ renderer.setAnimationLoop(null)
+ // Input is bound after the initial save read, before combat is possible.
+ if(game.state==='combat')releaseBattleInput()
+ game.pause()
+ window.onresize=null
+ // Disconnect the trigger so a pending region load cannot start a game.
+ main.querySelector('[aria-busy=true]')?.remove()
+ main.hidden=hud.hidden=true
+ tour.dispose()
+ sound.dispose()
+ if(document.pointerLockElement)document.exitPointerLock()
+ showRecovery(game.campaign,!!preview)
+})
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(cfg.defaultFov,1,.05,550)
 camera.position.set(0,7,0)
 scene.add(camera)
@@ -234,6 +257,7 @@ function save(){
 let yaw=0,pitch=-8,zoom=false,firing=false,tap=false,settings=false,last='',startGold=0
 const zoomHint=matchMedia('(pointer:coarse)').matches?'Chạm nút ngắm':'Giữ chuột phải'
 function show(){
+ if(contextLost)return
  const previousState=last,arrived=game.state!==last
  camera.position.y=game.beach?beachEye:7
  const s=last=game.state
@@ -260,7 +284,7 @@ function show(){
  if(arrived)forge.sync(game.tiers)
  hud.hidden=s!=='combat';main.hidden=!hud.hidden
  if(!hud.hidden)return
- firing=tap=zoom=false
+ releaseBattleInput()
  if(document.pointerLockElement)document.exitPointerLock()
  if(resting){
   const focused=document.activeElement instanceof HTMLButtonElement?document.activeElement.dataset.a:null
@@ -375,7 +399,7 @@ async function loadEntry(campaign:Campaign,a:string){
  if(trigger.isConnected)action(a)
 }
 function action(a:string){
- if(tour.active)return
+ if(contextLost||tour.active)return
  if(a==='world'&&game.state==='victory'){
   game.start()
   game.state='menu'
@@ -515,7 +539,7 @@ document.onclick=e=>{
  else if(game.state==='menu')updateSoundButton()
 }
 window.onkeydown=e=>{
- if(e.repeat)return
+ if(e.repeat||contextLost)return
  const a=e.key.toLowerCase()
  if(tour.active){
   if(['escape','enter',' '].includes(a)){e.preventDefault();tour.skip()}
@@ -549,55 +573,36 @@ window.onkeydown=e=>{
  }
 }
 function pause(){if(game.state==='combat')action('pause')}
-document.onvisibilitychange=()=>{if(document.hidden){tour.pause();pause()}}
+document.onvisibilitychange=()=>{if(document.hidden){releaseBattleInput();tour.pause();pause()}}
 document.onpointerlockchange=()=>{if(!document.pointerLockElement)pause()}
 canvas.oncontextmenu=e=>e.preventDefault()
-let drag=-1,dx=0,dy=0,fireId=-1
-document.onpointerdown=e=>{
- if(game.state!=='combat')return
- if(e.target===canvas&&e.pointerType==='touch'){drag=e.pointerId;dx=e.clientX;dy=e.clientY}
- else if(e.target===canvas||(e.target as HTMLElement).dataset.a==='fire'){
- if(e.button===0){fireId=e.pointerId;tap=firing=true}
- if(e.button===2)zoom=true
+const releaseBattleInput=bindBattleInput(document,window,canvas,{
+ active:()=>!contextLost&&game.state==='combat',
+ fire(down,cancelled){
+  firing=down
+  if(down||cancelled)tap=down
+ },
+ zoom:down=>{zoom=down},
+ aim(x,y,touch){
+  const k=prefs.sensitivity*(zoom?.06:.105)*(touch?2:1)
+  yaw=T.MathUtils.clamp(yaw-x*k,cfg.yawMin,cfg.yawMax)
+  pitch=T.MathUtils.clamp(pitch-y*k*(prefs.invert?-1:1),game.beach?-68:game.invasion?-36:cfg.pitchMin,cfg.pitchMax)
  }
-}
-document.onpointerup=document.onpointercancel=(e:PointerEvent)=>{
- if(e.pointerId===drag)drag=-1
- if(e.pointerId===fireId&&(e.button===0||e.type==='pointercancel')){firing=false;fireId=-1}
- if(e.button===2||e.type==='pointercancel'&&e.pointerType==='mouse')zoom=false
-}
-// Pointer down/up only cover the first press and last release of a mouse
-// chord. Track the intermediate button too, including under pointer lock.
-document.addEventListener('mousedown',e=>{
- if(game.state!=='combat'||e.target!==canvas||(e.buttons&3)!==3)return
- if(e.button===0)tap=firing=true
- if(e.button===2)zoom=true
 })
-document.addEventListener('mouseup',e=>{
- if(e.button===0)firing=false
- if(e.button===2)zoom=false
-})
-document.onpointermove=e=>{
- if(game.state!=='combat')return
- const touch=e.pointerType==='touch'
- if(touch&&drag!==e.pointerId)return
- const k=prefs.sensitivity*(zoom?.06:.105)*(touch?2:1)
- yaw=T.MathUtils.clamp(yaw-(touch?e.clientX-dx:e.movementX)*k,cfg.yawMin,cfg.yawMax)
- pitch=T.MathUtils.clamp(pitch-(touch?e.clientY-dy:e.movementY)*k*(prefs.invert?-1:1),game.beach?-68:game.invasion?-36:cfg.pitchMin,cfg.pitchMax)
- dx=e.clientX;dy=e.clientY
-}
 await gateReady
-if(preview){
+if(preview&&!contextLost){
  try{
   await prepare(previewCampaign)
-  game.start(previewCampaign)
-  preparePreview()
+  if(!contextLost){
+   game.start(previewCampaign)
+   preparePreview()
+  }
  }catch{
   game.campaign=previewCampaign
   warning='Không tải được chiến trường. Chọn Xuất trận để thử lại.'
  }
 }
-show()
+if(!contextLost)show()
 const markers:HTMLElement[]=[]
 const ray=new T.Raycaster(),center=new T.Vector2(),targets:T.Object3D[]=[]
 const models=new Map<number,T.Group>(),pool=new Map<string,T.Group[]>()
@@ -687,7 +692,7 @@ contact.frustumCulled=false
 scene.add(contact)
 const footprint=new T.Object3D()
 const reserves=reserveModels(scene)
-const marines=marineRanks(scene)
+const units=unitRanks(scene)
 let ranks:ReturnType<typeof legion>|undefined
 let incursion:ReturnType<typeof incursionFx>|undefined,wall:T.Group|undefined
 const muzzle=new T.Vector3(),endPoint=new T.Vector3()
@@ -718,7 +723,7 @@ const shots=Array.from({length:4},()=>{
 function sync(forceClear=false){
  lightSpirits(game.campaign)
  targets.length=0
- marines.clear()
+ units.clear()
  contact.count=0
  const clear=forceClear||prefs.reduced||game.state==='menu'||game.state==='preparation'
  if(game.mountain&&!ranks)ranks=legion(scene)
@@ -761,6 +766,7 @@ function sync(forceClear=false){
    continue
   }
   let m=models.get(e.uid)
+  const batched=usesRanks(e)
   const vessel=e.landing||e.id==='light_warship'
   const lowShip=!!vessel&&prefs.quality===0
   const poolKey=lowShip?kind+'-low':kind
@@ -770,7 +776,7 @@ function sync(forceClear=false){
    m=pool.get(poolKey)!.pop()??dress(foot?marine(e.id==='archer'):vessel?junk(!!e.landing,!!e.landing,lowShip):enemyModel(kind),kind)
    m.userData.stagger=0
    m.name=poolKey;m.userData.enemy=e
-   if(!e.beach)scene.add(m)
+   if(!batched)scene.add(m)
    models.set(e.uid,m)
   }
   m.visible=!e.hidden
@@ -783,7 +789,7 @@ function sync(forceClear=false){
    m.rotation.x-=flinch*(e.def.isBoss?.014:.087)*(1-(e.landing?.ramp??0))
   }
   m.updateMatrixWorld()
-  if(e.beach)marines.add(m,e)
+  if(batched)units.add(m,e)
   targets.push(m)
   if(e.def.lane==='sky'||e.id==='abyss_ward')continue
   const land=e.def.lane==='land',radius=e.def.behavior==='abyss_slam'?4.2:e.id==='dread_rider'?1.75:
@@ -1148,8 +1154,7 @@ function beginVictory(){
   try{personalBest=keepBest(game)}
   catch{warning='Không thể lưu thành tích trên thiết bị này.'}
  }
- firing=tap=zoom=false
- drag=fireId=-1
+ releaseBattleInput()
  last='victory'
  hud.hidden=main.hidden=true
  if(document.pointerLockElement)document.exitPointerLock()
@@ -1721,7 +1726,7 @@ function stepFrame(dt:number){
  feedback(elapsed,clear)
  return elapsed
 }
-renderer.setAnimationLoop(now=>{
+if(!contextLost)renderer.setAnimationLoop(now=>{
  const dt=captureFrozen?0:Math.min(.1,Math.max(0,(now-previous)/1000));previous=now
  if(game.state==='menu'){
   if(!display.render(dt,prefs.reduced,captureFrozen))portal.render(renderer,dt,prefs.reduced||captureFrozen)
@@ -1775,7 +1780,7 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  tour.dispose()
  incursion?.dispose()
  reserves.dispose()
- marines.dispose()
+ units.dispose()
  volleys.dispose()
  cannon.dispose()
  sound.dispose()
@@ -1792,3 +1797,4 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  post.dispose()
  renderer.dispose()
 })
+}

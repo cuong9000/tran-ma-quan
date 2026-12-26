@@ -1,0 +1,18 @@
+#context-recovery{
+ width:min(460px,92vw);max-height:92dvh;overflow:auto;text-align:center;
+ border:1px solid #dfb671;border-radius:8px;outline:1px solid #dfb67166;outline-offset:-6px;
+ background:linear-gradient(150deg,#153756,#061023 67%);color:#ffe5a7;
+ padding:clamp(18px,4vh,35px) clamp(20px,4vw,36px);box-shadow:0 14px 62px #000b
+}
+#context-recovery::backdrop{background:linear-gradient(#051021bc,#050a18ed),url('/gate.webp') center/cover}
+#context-recovery,#context-recovery *{touch-action:pan-y}
+#context-recovery small{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+#context-recovery h2{font:700 clamp(24px,5vh,34px)/1.12 'Times New Roman',serif;margin:.4em 0;outline:none}
+#recovery-checkpoint{font-size:clamp(14px,2.4vh,16px);line-height:1.5;margin:.65em auto 1.1em;text-wrap:balance}
+#recovery-reload{min-height:46px;margin:auto;padding:10px 32px;font-size:16px;touch-action:manipulation}
+#recovery-reload:focus-visible{outline:2px solid #98ebff;outline-offset:3px}
+@media(max-height:350px){
+ #context-recovery{padding-block:14px}
+ #context-recovery small{display:none}
+ #context-recovery h2{margin:0}
+}

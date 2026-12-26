@@ -3,7 +3,8 @@ import * as T from 'three'
 import {aftermath} from './aftermath'
 import {duration,unlock,victoryFlight} from './afterFlight'
 import {junk} from './junk'
-import {marine,marineRanks} from './marines'
+import {marine} from './marines'
+import {unitRanks} from './unitRanks'
 import {Game} from './game'
 
 const regions=['coast','mountain','grove','heaven','abyss'] as const
@@ -79,7 +80,7 @@ test('lighter ships preserve hull and ramp contacts and reduce draw count',()=>{
 })
 
 test('a full beach shares a single boot draw without losing limbs',()=>{
- const g=new Game(),scene=new T.Scene(),ranks=marineRanks(scene)
+ const g=new Game(),scene=new T.Scene(),ranks=unitRanks(scene)
  g.startPass('coast');g.next();g.update(16)
  const rig=marine(false),bow=marine(true)
  const boot=(rig.getObjectByName('legL')!.children[0] as T.Mesh).geometry
