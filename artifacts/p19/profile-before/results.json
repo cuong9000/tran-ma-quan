@@ -1,0 +1,38 @@
+{
+  "runId": "before-1798303957096",
+  "rows": [
+    {
+      "mode": "desktop",
+      "size": [
+        1280,
+        720
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 249,
+      "fps": 59.3,
+      "meanMs": 16.87,
+      "p95Ms": 16.8,
+      "calls": 78,
+      "triangles": 204045,
+      "textures": 35,
+      "buffers": 493
+    },
+    {
+      "mode": "mobile",
+      "size": [
+        548,
+        253
+      ],
+      "gpu": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 249,
+      "fps": 59.3,
+      "meanMs": 16.87,
+      "p95Ms": 16.8,
+      "calls": 63,
+      "triangles": 204030,
+      "textures": 20,
+      "buffers": 491
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,34 @@
+{
+  "runId": "after-1798306128081",
+  "state": "shore",
+  "requestedState": "shore",
+  "appliedState": "shore",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p19/profile-after/desktop.png",
+  "mode": "desktop",
+  "size": [
+    1280,
+    720
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "frames": 246,
+  "fps": 58.6,
+  "meanMs": 17.07,
+  "p95Ms": 16.8,
+  "calls": 78,
+  "triangles": 204687,
+  "textures": 35,
+  "buffers": 487,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.257252513634739,
+      "deviation": 47.81404727121738
+    }
+  }
+}

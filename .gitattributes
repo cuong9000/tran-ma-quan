@@ -1,0 +1,3 @@
+# The single-file replay embeds WebGL shader strings and an encoded panorama.
+artifacts/beach/shipwreck.html -text -diff linguist-generated=true
+ops/*.sh text eol=lf

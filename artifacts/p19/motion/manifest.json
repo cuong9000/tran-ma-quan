@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "runId": "motion-1798306254344",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "thuyen-chim",
+      "report": "artifacts/p19/motion/desktop-thuyen-chim.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "do-bo",
+      "report": "artifacts/p19/motion/desktop-do-bo.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cung-thu",
+      "report": "artifacts/p19/motion/desktop-cung-thu.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "thuyen-chim",
+      "report": "artifacts/p19/motion/mobile-thuyen-chim.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "do-bo",
+      "report": "artifacts/p19/motion/mobile-do-bo.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cung-thu",
+      "report": "artifacts/p19/motion/mobile-cung-thu.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p19/motion/landing.webm",
+    "artifacts/p19/motion/thuyen-chim.webm",
+    "artifacts/p19/motion/do-bo.webm",
+    "artifacts/p19/motion/cung-thu.webm"
+  ]
+}

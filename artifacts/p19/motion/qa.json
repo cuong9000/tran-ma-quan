@@ -1,0 +1,35 @@
+{
+  "runId": "motion-1798306254344",
+  "clips": [
+    {
+      "id": "landing",
+      "bytes": 3488261
+    },
+    {
+      "id": "thuyen-chim",
+      "bytes": 3219833
+    },
+    {
+      "id": "do-bo",
+      "bytes": 3130312
+    },
+    {
+      "id": "cung-thu",
+      "bytes": 2945271
+    }
+  ],
+  "errors": [],
+  "gameplay": {
+    "phase": "combat",
+    "wave": 1,
+    "ashore": 40,
+    "run": {
+      "fromWave": 1,
+      "seconds": 20.11569999999981,
+      "shots": 1,
+      "hits": 0,
+      "weakHits": 0
+    },
+    "frozen": 51
+  }
+}

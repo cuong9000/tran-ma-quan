@@ -1,0 +1,21 @@
+{
+  "mode": "desktop",
+  "state": "do-bo",
+  "runId": "motion-1798306254344",
+  "requestedState": "do-bo",
+  "appliedState": "do-bo",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p19/motion/desktop-do-bo.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.453871013520256,
+      "deviation": 53.37414512658039
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

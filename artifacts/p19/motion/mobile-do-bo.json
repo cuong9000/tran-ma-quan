@@ -1,0 +1,21 @@
+{
+  "mode": "mobile",
+  "state": "do-bo",
+  "runId": "motion-1798306254344",
+  "requestedState": "do-bo",
+  "appliedState": "do-bo",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screenshotPath": "artifacts/p19/motion/mobile-do-bo.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.703512714680983,
+      "deviation": 62.696144560753275
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

@@ -1,0 +1,21 @@
+{
+  "mode": "desktop",
+  "state": "cung-thu",
+  "runId": "motion-1798306254344",
+  "requestedState": "cung-thu",
+  "appliedState": "cung-thu",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p19/motion/desktop-cung-thu.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.450477427686565,
+      "deviation": 66.99235935690774
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}
