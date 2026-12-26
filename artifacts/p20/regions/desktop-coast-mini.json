@@ -1,0 +1,399 @@
+{
+  "runId": "regions-1798307155917",
+  "mode": "desktop",
+  "state": "coast-mini",
+  "requestedState": "coast-mini",
+  "appliedState": "coast-mini",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p20/regions/desktop-coast-mini.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 41.03049042080604,
+      "colorEntropyBits": 7.032263585133478
+    }
+  },
+  "renderer": {
+    "frame": 436,
+    "calls": 170,
+    "triangles": 561371,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 93,
+    "textures": 41
+  },
+  "simTime": 10.999999999999972,
+  "fortress": 1138,
+  "phase": "combat",
+  "run": {
+    "fromWave": 1,
+    "seconds": 28.40000000000057,
+    "shots": 1,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "stars": 0,
+  "personalBest": false,
+  "unified": true,
+  "wave": 5,
+  "waveKills": 0,
+  "waveTarget": 18,
+  "pendingCards": 3,
+  "cardBreak": false,
+  "gold": 1358,
+  "gems": 1,
+  "ranks": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tiers": [
+    2,
+    1,
+    1
+  ],
+  "training": {
+    "walls": 1,
+    "repair": 0,
+    "mana": 0,
+    "power": 0,
+    "haste": 0
+  },
+  "muster": 0,
+  "mini": true,
+  "miniId": "sea_drake",
+  "bossSlain": false,
+  "assault": true,
+  "kills": 52,
+  "quota": 200,
+  "troops": 33,
+  "tour": 0,
+  "region": "coast",
+  "landing": {
+    "shells": [],
+    "escorts": [
+      {
+        "side": -1,
+        "attack": 1.5,
+        "warning": false
+      },
+      {
+        "side": 1,
+        "attack": 4.5,
+        "warning": false
+      }
+    ],
+    "volleyParts": 0,
+    "ships": [
+      {
+        "uid": 123,
+        "x": 0,
+        "z": -67.66666666666715,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "cavalry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "archer",
+          "infantry",
+          "archer",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 124,
+        "x": -11,
+        "z": -71.66666666666715,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "cavalry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "archer",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 125,
+        "x": 11,
+        "z": -75.66666666666715,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "cavalry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "archer",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 126,
+        "x": -22,
+        "z": -95.66666666666693,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "cavalry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "archer",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 127,
+        "x": 22,
+        "z": -99.66666666666693,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "cavalry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "archer",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      }
+    ],
+    "soldiers": [
+      {
+        "id": "cavalry",
+        "x": -1.04,
+        "y": 1,
+        "z": -12,
+        "uid": 90,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 1.2970925830340458,
+        "y": 0.9076866504863438,
+        "z": -15.846266990273126,
+        "uid": 91,
+        "jumping": false
+      },
+      {
+        "id": "cavalry",
+        "x": -5.2,
+        "y": 1,
+        "z": -12,
+        "uid": 92,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": -3.569590460419507,
+        "y": 0.9878973917589158,
+        "z": -14.242052164821686,
+        "uid": 93,
+        "jumping": false
+      },
+      {
+        "id": "cavalry",
+        "x": 3.12,
+        "y": 1,
+        "z": -12,
+        "uid": 94,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 5.34261284022223,
+        "y": 1,
+        "z": -12.42671558491691,
+        "uid": 95,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": -1.2806315789473683,
+        "y": 0.9199999999999999,
+        "z": -15.6,
+        "uid": 96,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 1.4815687677283655,
+        "y": 0.7696926540614589,
+        "z": -18.606146918770822,
+        "uid": 97,
+        "jumping": false
+      },
+      {
+        "id": "cavalry",
+        "x": -9.36,
+        "y": 1,
+        "z": -12,
+        "uid": 98,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": -9.911940366888052,
+        "y": 0.8187465299725929,
+        "z": -17.625069400548142,
+        "uid": 99,
+        "jumping": false
+      },
+      {
+        "id": "cavalry",
+        "x": 7.280000000000001,
+        "y": 1,
+        "z": -12,
+        "uid": 100,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 10.917057898009176,
+        "y": 0.9705857390106112,
+        "z": -14.58828521978778,
+        "uid": 101,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": -6.403157894736841,
+        "y": 0.9199999999999999,
+        "z": -15.6,
+        "uid": 102,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": -4.126293277606225,
+        "y": 0.8490869780246947,
+        "z": -17.018260439506108,
+        "uid": 103,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 4.555732936788723,
+        "y": 0.7420088477823396,
+        "z": -19.15982304435321,
+        "uid": 104,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 7.814786162510555,
+        "y": 0.7088115189944839,
+        "z": -19.823769620110323,
+        "uid": 105,
+        "jumping": false
+      },
+      {
+        "id": "archer",
+        "x": -6.735557395310444e-17,
+        "y": 0.43911687675582667,
+        "z": -25.217662464883468,
+        "uid": 106,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": -11.205678459028759,
+        "y": 0.6804955527472082,
+        "z": -20.390088945055837,
+        "uid": 109,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 14.731618210725722,
+        "y": 0.6535400437279585,
+        "z": -20.92919912544083,
+        "uid": 111,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": -4.914382850377445,
+        "y": 0.6525817039741281,
+        "z": -20.94836592051744,
+        "uid": 113,
+        "jumping": false
+      },
+      {
+        "id": "infantry",
+        "x": 8.73712002654416,
+        "y": 0.5708245629579605,
+        "z": -22.58350874084079,
+        "uid": 115,
+        "jumping": false
+      }
+    ],
+    "driftwood": 110,
+    "intercepted": 0,
+    "yaw": 0,
+    "pitch": -31.5,
+    "ready": true
+  },
+  "pressure": 0.4444444444444444,
+  "scars": 0,
+  "reserves": 4,
+  "coverage": 0,
+  "inFlight": 0,
+  "zoom": false,
+  "weapon": 0,
+  "ammo": 30,
+  "aligned": 0,
+  "boltCharge": 0,
+  "rapidLeft": 0,
+  "mana": 99.79999999999802,
+  "reload": 0,
+  "blades": 0,
+  "rainTrails": 0,
+  "swordCooldown": 0,
+  "fireCooldown": 0,
+  "stormCooldown": 0,
+  "stormSegments": 0,
+  "frostCooldown": 0.5999999999999489,
+  "iceShells": 0,
+  "snowflakes": 0,
+  "iceFragments": 0,
+  "fireVisible": false,
+  "fallingRock": false,
+  "embers": 0,
+  "living": 33,
+  "jumping": 0,
+  "spiritBatches": 1,
+  "depth": 1,
+  "activeEffects": 3,
+  "pageErrors": [],
+  "consoleErrors": []
+}

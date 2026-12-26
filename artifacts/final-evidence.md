@@ -1,5 +1,14 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P20 · Hiệu năng Ma Vực và độ ổn định khi chơi
+
+[Báo cáo và cách kiểm tra](p20/README.md) · [Ma Đế](p20/regions/desktop-abyss-boss.png) · [Cảm ứng dọc](p20/recovery/mobile-portrait.png) · [Mất WebGL](p20/recovery/mobile-lost.png) · [Sau khi tải lại](p20/recovery/mobile-restored.png)
+
+- Ma Vực giữ 74 đơn vị và 360.933 tam giác ở cảnh trùm trên máy tính. Lượt vẽ giảm 327 → 229. Trên cấu hình cảm ứng giả lập, lượt vẽ giảm 170 → 121.
+- Đạt 371 kiểm thử trong 43 tệp. Cả năm vùng qua hai điều kiện thắng trên Chrome có hỗ trợ thử trận. Ở Hải Long Quan, hai lượt bắn tự động thắng, một lượt bắn chậm thất thủ rồi chơi lại thành công.
+- Hai hồ sơ Chrome khôi phục được mốc trại 3, nâng cấp và vào lại đợt 4. Đã thử xoay màn hình, ẩn trang, mất WebGL, mở game thiếu WebGL 2 và tải lại.
+- Bản dựng từ Git khớp cả 47 tệp với bản đã chạy trên máy. Đã kiểm tra gói web cục bộ. Còn kiểm tra Android, iOS thật và xác nhận CI trước phát hành.
+
 ## P19.1–P19.7 · Kiểm thử trước phát hành
 
 [Báo cáo P19](p19/README.md) · [Số liệu cân bằng](p19/balance.md) · [Ảnh chiến trường](p19/assault.jpg) · [Phim hậu chiến năm vùng](p19/victories.jpg)

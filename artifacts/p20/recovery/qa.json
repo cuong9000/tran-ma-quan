@@ -1,0 +1,30 @@
+{
+  "runId": "recovery-1798307560903",
+  "runs": [
+    {
+      "mode": "desktop",
+      "checkpoint": 3,
+      "retained": true,
+      "resumed": 4,
+      "walls": 1,
+      "weaponTier": 2
+    },
+    {
+      "mode": "mobile",
+      "touch": {
+        "initial": 30,
+        "held": 26,
+        "rotated": 26,
+        "afterTap": 23,
+        "pausedOnHide": true
+      },
+      "checkpoint": 3,
+      "retained": true,
+      "resumed": 4,
+      "walls": 1,
+      "weaponTier": 2,
+      "previewRetained": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "runId": "after-1798307617983",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "abyss",
+      "report": "artifacts/p20/profile/desktop.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss",
+      "report": "artifacts/p20/profile/mobile.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p20/profile/results.json"
+  ]
+}

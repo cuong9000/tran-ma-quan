@@ -1,0 +1,38 @@
+{
+  "runId": "after-1798307617983",
+  "state": "abyss",
+  "requestedState": "abyss",
+  "appliedState": "abyss",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p20/profile/mobile.png",
+  "mode": "mobile",
+  "size": [
+    548,
+    253
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "frames": 252,
+  "fps": 60,
+  "meanMs": 16.66,
+  "p95Ms": 16.8,
+  "calls": 23,
+  "triangles": 142382,
+  "textures": 15,
+  "buffers": 408,
+  "region": "abyss",
+  "debug": false,
+  "reloadedFromNoGL": true,
+  "lossWithoutSave": true,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.326979811710771,
+      "deviation": 60.039970868635734
+    }
+  }
+}

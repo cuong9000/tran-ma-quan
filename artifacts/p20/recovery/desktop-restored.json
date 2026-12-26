@@ -1,0 +1,21 @@
+{
+  "runId": "recovery-1798307560903",
+  "mode": "desktop",
+  "state": "restored",
+  "requestedState": "restored",
+  "appliedState": "restored",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p20/recovery/desktop-restored.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 6.622965048591141,
+      "deviation": 65.14266764544679
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

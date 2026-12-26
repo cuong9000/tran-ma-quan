@@ -1,0 +1,128 @@
+{
+  "runId": "regions-1798307155917",
+  "mode": "mobile",
+  "state": "coast-camp",
+  "requestedState": "coast-camp",
+  "appliedState": "coast-camp",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p20/regions/mobile-coast-camp.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 63.1880216574142,
+      "colorEntropyBits": 5.887329540913925
+    }
+  },
+  "renderer": {
+    "frame": 230,
+    "calls": 18,
+    "triangles": 5388,
+    "points": 0,
+    "lines": 0,
+    "geometries": 86,
+    "textures": 21
+  },
+  "simTime": 11.39999999999997,
+  "fortress": 1000,
+  "phase": "intermission",
+  "run": {
+    "fromWave": 1,
+    "seconds": 17.400000000000023,
+    "shots": 1,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "stars": 0,
+  "personalBest": false,
+  "unified": true,
+  "wave": 3,
+  "waveKills": 14,
+  "waveTarget": 14,
+  "pendingCards": 2,
+  "cardBreak": false,
+  "gold": 1117,
+  "gems": 1,
+  "ranks": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tiers": [
+    1,
+    1,
+    1
+  ],
+  "training": {
+    "walls": 0,
+    "repair": 0,
+    "mana": 0,
+    "power": 0,
+    "haste": 0
+  },
+  "muster": 0,
+  "mini": false,
+  "bossSlain": false,
+  "assault": true,
+  "kills": 36,
+  "quota": 200,
+  "troops": 4,
+  "tour": 0,
+  "region": "coast",
+  "landing": {
+    "shells": [],
+    "escorts": [
+      {
+        "side": 1,
+        "attack": 4.5,
+        "warning": false
+      }
+    ],
+    "volleyParts": 0,
+    "ships": [],
+    "soldiers": [],
+    "driftwood": 0,
+    "intercepted": 0,
+    "yaw": 0,
+    "pitch": -31.5,
+    "ready": true
+  },
+  "pressure": 0.2222222222222222,
+  "scars": 0,
+  "reserves": 3,
+  "coverage": 0,
+  "inFlight": 0,
+  "zoom": false,
+  "weapon": 0,
+  "ammo": 30,
+  "aligned": 0,
+  "boltCharge": 0,
+  "rapidLeft": 0,
+  "mana": 77.79999999999927,
+  "reload": 0,
+  "blades": 0,
+  "rainTrails": 0,
+  "swordCooldown": 0,
+  "fireCooldown": 0,
+  "stormCooldown": 0,
+  "stormSegments": 0,
+  "frostCooldown": 11.599999999999918,
+  "iceShells": 0,
+  "snowflakes": 0,
+  "iceFragments": 88,
+  "fireVisible": false,
+  "fallingRock": false,
+  "embers": 0,
+  "living": 4,
+  "jumping": 0,
+  "spiritBatches": 0,
+  "depth": 0,
+  "activeEffects": 3,
+  "pageErrors": [],
+  "consoleErrors": []
+}

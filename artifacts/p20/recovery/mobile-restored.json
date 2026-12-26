@@ -1,0 +1,21 @@
+{
+  "runId": "recovery-1798307560903",
+  "mode": "mobile",
+  "state": "restored",
+  "requestedState": "restored",
+  "appliedState": "restored",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p20/recovery/mobile-restored.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 6.707642840934568,
+      "deviation": 63.222288317571746
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,21 @@
+{
+  "runId": "recovery-1798307560903",
+  "mode": "mobile",
+  "state": "lost",
+  "requestedState": "lost",
+  "appliedState": "lost",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p20/recovery/mobile-lost.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 5.401975929766195,
+      "deviation": 40.504332411556504
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
