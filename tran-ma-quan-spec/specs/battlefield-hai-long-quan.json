@@ -13,7 +13,7 @@
   "lanes": [
     {"id":"land_main_road","type":"land","description":"Mountain road toward the fortress gate","spawnAnchor":"land_spawn_a","target":"gate_attack_zone","enabled":true},
     {"id":"sea_harbor","type":"sea","description":"Ocean approach toward harbor landing","spawnAnchor":"sea_spawn_a","target":"harbor_landing_zone","enabled":true},
-    {"id":"sky_approach","type":"sky","description":"Upper air approach reserved for later iteration","spawnAnchor":"sky_spawn_a","target":"fortress_air_zone","enabled":false}
+    {"id":"sky_approach","type":"sky","description":"Raptors circle above the bay and dive at the fortress","spawnAnchor":"sky_spawn_a","target":"fortress_air_zone","enabled":true}
   ],
   "fortress": {"maxHp":1000,"repairCost":100,"repairAmount":150},
   "environment": {"timeOfDay":"day","weather":"clear","waterStyle":"stylized_ocean"}

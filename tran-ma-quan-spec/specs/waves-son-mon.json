@@ -1,0 +1,19 @@
+{
+  "stageId": "son_mon_01",
+  "stageName": "Sơn Môn",
+  "version": "1.0.0",
+  "fortressMaxHp": 1000,
+  "intermissionSeconds": 12,
+  "waves": [
+    {"wave":1,"groups":[{"enemyId":"vanguard","count":39,"lane":"land","interval":0}]},
+    {"wave":2,"groups":[{"enemyId":"archer","count":4,"lane":"land","interval":0},{"enemyId":"vanguard","count":52,"lane":"land","interval":0}]},
+    {"wave":3,"groups":[{"enemyId":"cavalry","count":3,"lane":"land","interval":0},{"enemyId":"vanguard","count":78,"lane":"land","interval":0},{"enemyId":"catapult","count":1,"lane":"land","interval":0}]},
+    {"wave":4,"groups":[{"enemyId":"cavalry","count":3,"lane":"land","interval":0},{"enemyId":"catapult","count":2,"lane":"land","interval":0},{"enemyId":"bull_demon","count":1,"lane":"land","interval":0},{"enemyId":"vanguard","count":120,"lane":"land","interval":0}]},
+    {"wave":5,"groups":[{"enemyId":"siege_ram","count":2,"lane":"land","interval":0},{"enemyId":"cavalry","count":3,"lane":"land","interval":0},{"enemyId":"vanguard","count":91,"lane":"land","interval":0},{"enemyId":"archer","count":4,"lane":"land","interval":0}],"isMiniBoss":true},
+    {"wave":6,"groups":[{"enemyId":"bull_demon","count":1,"lane":"land","interval":0},{"enemyId":"catapult","count":1,"lane":"land","interval":0},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":4},{"enemyId":"vanguard","count":117,"lane":"land","interval":0}]},
+    {"wave":7,"groups":[{"enemyId":"siege_ram","count":1,"lane":"land","interval":0},{"enemyId":"catapult","count":2,"lane":"land","interval":0},{"enemyId":"bull_demon","count":1,"lane":"land","interval":0},{"enemyId":"cavalry","count":3,"lane":"land","interval":0},{"enemyId":"vanguard","count":130,"lane":"land","interval":0}]},
+    {"wave":8,"groups":[{"enemyId":"catapult","count":2,"lane":"land","interval":0},{"enemyId":"storm_hawk","count":1,"lane":"sky","interval":0},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":4},{"enemyId":"cavalry","count":3,"lane":"land","interval":0},{"enemyId":"vanguard","count":143,"lane":"land","interval":0}]},
+    {"wave":9,"groups":[{"enemyId":"bull_demon","count":2,"lane":"land","interval":0},{"enemyId":"catapult","count":2,"lane":"land","interval":0},{"enemyId":"cavalry","count":3,"lane":"land","interval":0},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":4.5},{"enemyId":"vanguard","count":156,"lane":"land","interval":0}]},
+    {"wave":10,"groups":[{"enemyId":"mountain_king","count":1,"lane":"land","interval":0},{"enemyId":"catapult","count":1,"lane":"land","interval":0},{"enemyId":"vanguard","count":117,"lane":"land","interval":0},{"enemyId":"archer","count":3,"lane":"land","interval":0}],"isBossWave":true}
+  ]
+}

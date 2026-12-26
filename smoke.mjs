@@ -12,7 +12,7 @@ await p.goto('http://127.0.0.1:5190')
 const click=a=>p.locator('[data-a="'+a+'"]').first()[mobile?'tap':'click']()
 await p.waitForSelector('[data-a=start]')
 if(!mobile)await p.screenshot({path:'menu.png'})
-await click('start');await click('next')
+await click('start');await click('classic');await click('next')
 await p.waitForSelector('#ammo:not(:empty)')
 if(mobile)await click('fire')
 else {await p.mouse.down();await p.mouse.up()}

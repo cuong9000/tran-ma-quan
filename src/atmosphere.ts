@@ -1,10 +1,12 @@
 import * as T from 'three'
 import type {Enemy} from './game'
-import {shipYaw} from './bay'
+import {shipYaw} from './campaigns'
 import {arrowTip} from './models'
 import {createMagic} from './magic'
 import {createPyro} from './pyro'
 import type {createPost} from './post'
+import type {MeteorField} from './meteor'
+import type {ThunderChain} from './storm'
 
 const cyan=0x23dcff,gold=0xff9425
 export function createEffects(post:ReturnType<typeof createPost>){
@@ -40,11 +42,24 @@ export function createEffects(post:ReturnType<typeof createPost>){
   else out.copy(arrowTip)
   return gun.localToWorld(out)
  }
- function fire(start:T.Vector3,end:T.Vector3,i:number){
-  const amber=i===2,heavy=i===1,life=heavy?.18:amber?.21:.12
-  const width=heavy?.115:amber?.046:.027
-  stroke(start,end,width,amber?gold:cyan,life)
+ function fire(start:T.Vector3,end:T.Vector3,i:number,rapid=false){
+  const amber=i===2,heavy=i===1,life=heavy?.18:amber?.21:rapid?.16:.12
+  const width=heavy?.115:amber?.046:rapid?.039:.027
+  stroke(start,end,width,amber||rapid?gold:cyan,life)
   stroke(start,end,width*.41,0xfff9e8,life*.74)
+  if(rapid){
+   // A short pair of jade fins folds into the bolt just beyond the muzzle.
+   delta.subVectors(end,start).normalize()
+   tangent.crossVectors(delta,axis).normalize()
+   normal.crossVectors(tangent,delta)
+   for(const side of [-1,1]){
+    a.copy(start).addScaledVector(tangent,.045*side)
+    b.copy(start).addScaledVector(delta,.44).addScaledVector(tangent,.12*side).addScaledVector(normal,.045)
+    stroke(a,b,.012,0xffce62,.105).v.copy(delta).multiplyScalar(2)
+    a.copy(start).addScaledVector(delta,1.68)
+    stroke(b,a,.019,0x30ffdd,.135).v.copy(delta).multiplyScalar(2)
+   }
+  }
   // Two twisting gold filaments wind along the longbow's line of fire.
   if(amber)for(const side of [-1,1]){
    a.copy(start)
@@ -57,21 +72,67 @@ export function createEffects(post:ReturnType<typeof createPost>){
   }
   if(heavy)sparks(start,false,.13)
  }
+ // Two ribbons flare out at entry, then spiral back onto the last target.
+ // Spread perpendicular to the arrow so even a head-on shot reads clearly.
+ const tangent=new T.Vector3(),normal=new T.Vector3()
+ function pierce(start:T.Vector3,end:T.Vector3){
+  delta.subVectors(end,start)
+  if(delta.lengthSq()<.001)return
+  delta.normalize()
+  tangent.crossVectors(delta,axis).normalize()
+  normal.crossVectors(tangent,delta)
+  const size=T.MathUtils.clamp(start.distanceTo(end)*.12,.75,2)
+  for(const side of [-1,1]){
+   a.copy(start)
+   for(let n=1;n<=24;n++){
+    const t=n/24,angle=5.7*t-.5,r=side*size*Math.sin(Math.PI*Math.sqrt(t))
+    b.lerpVectors(start,end,t).addScaledVector(tangent,r*Math.cos(angle)).addScaledVector(normal,r*Math.sin(angle))
+    stroke(a,b,size*(.025+.04*(1-t)),side<0?0x37f8eb:0xffcb57,.24+.15*t)
+     .v.subVectors(b,start).addScaledVector(delta,-b.distanceTo(start)).multiplyScalar(1.25)
+    a.copy(b)
+   }
+  }
+ }
  function trail(start:T.Vector3,end:T.Vector3){
   stroke(start,end,.175,0x168aff,.154)
   stroke(start,end,.081,0x68fdff,.094)
  }
- function death(e:Enemy){
+ function ramStrike(e:Enemy){
+  const start=-e.z-(e.def.isBoss?8:5),slope=e.x/-e.z
+  a.set(slope*start,e.y+1.6,-start)
+  pyro.explode(a,'cannon')
+  for(let j=1;j<=15;j++){
+   const d=start-(start-4)*j/15
+   b.set(slope*d+Math.sin(j*4.8)*.32,1.35+.18*Math.sin(j*3.6),-d)
+   stroke(a,b,.38,0xff4407,.52)
+   stroke(a,b,.14,0xffea76,.37)
+   a.copy(b)
+  }
+  sparks(a,true,1.5)
+ }
+ // Run once per hull, including indirect hits and spells that bypass hit().
+ function sink(e:Enemy,beach:boolean){
   a.set(e.x,e.y,e.z)
   if(e.frozen)magic.thaw(a)
-  if(e.def.isBoss){
+  a.y+=1.4
+  pyro.explode(a,'ship',shipYaw(e))
+  post.pulse(a,1.5,.064)
+  if(beach)pyro.wreckage.sink(e)
+ }
+ function death(e:Enemy){
+  if(e.id==='light_warship'||e.id==='transport_ship')return
+  if(e.id==='naval_shell'){sparks(a.set(e.x,e.y,e.z),true,1.52);return}
+  if(e.id==='sky_blade'){sparks(a.set(e.x,e.y,e.z),false,1.12);return}
+  if(e.id==='firestone'){pyro.explode(a.set(e.x,e.y,e.z),'cannon');return}
+  a.set(e.x,e.y,e.z)
+  if(e.frozen)magic.thaw(a)
+  if(e.def.behavior==='siege_ram'){
+   a.y+=2;pyro.explode(a,'cannon');post.pulse(a,1.4,.08)
+  }else if(e.def.isBoss){
    a.y+=7.6
    post.pulse(a,1.8,.08)
-  }else if(e.def.lane==='land'){
+  }else if(e.def.lane!=='sea'){
    a.y+=1;pyro.explode(a,'land')
-  }else if(e.id==='light_warship'||e.id==='transport_ship'){
-   a.y+=1.4;pyro.explode(a,'ship',shipYaw(e))
-   post.pulse(a,1.5,.064)
   }else pyro.explode(a,'water')
  }
  function cast(e:Enemy,ice:boolean){
@@ -92,7 +153,7 @@ export function createEffects(post:ReturnType<typeof createPost>){
  }
  const from=new T.Vector3(),to=new T.Vector3()
  function location(out:T.Vector3,e:Enemy){
-  return out.set(e.x,e.y+(e.def.isBoss?7:e.def.lane==='land'?1.3:e.id==='sea_drake'?1.6:3),e.z)
+  return out.set(e.x,e.y+(e.def.isBoss?7:e.def.lane!=='sea'?1.3:e.id==='sea_drake'?1.6:3),e.z)
  }
  function blessing(kind:'split'|'chain'|'burn',source:Enemy,target:Enemy,origin:T.Vector3){
   location(to,target)
@@ -122,8 +183,9 @@ export function createEffects(post:ReturnType<typeof createPost>){
   if(kind!=='burn')sparks(to,false,.72)
   if(!target.hp)death(target)
  }
- function update(dt:number,clear:boolean){
-  magic.update(dt,clear);pyro.update(dt,clear)
+ function update(dt:number,clear:boolean,field?:MeteorField,mountain=false,low=false,quiet=false,storm?:ThunderChain){
+  magic.update(dt,clear,quiet?undefined:storm,low)
+  pyro.update(dt,clear,field,mountain,low,quiet)
   if(clear)cursor=0
   let n=0
   for(const s of pool){
@@ -149,5 +211,10 @@ export function createEffects(post:ReturnType<typeof createPost>){
   batch.geometry.dispose();batch.material.dispose();batch.dispose()
  }
  function splash(point:T.Vector3){pyro.explode(point,'water')}
- return {cast,hit,fire,blessing,muzzle,trail,splash,update,dispose}
+ function burst(point:T.Vector3,water:boolean){
+  pyro.explode(point,water?'water':'cannon')
+  post.pulse(point,.86,.05)
+ }
+ return {cast,hit,fire,pierce,blessing,muzzle,trail,splash,burst,ramStrike,sink,update,dispose,meteor:pyro.meteor,wreckage:pyro.wreckage,
+  get stormSegments(){return magic.stormSegments}}
 }

@@ -11,9 +11,9 @@
     {"wave":4,"groups":[{"enemyId":"cavalry","count":4,"lane":"land","interval":2.0},{"enemyId":"light_warship","count":2,"lane":"sea","interval":3.0}]},
     {"wave":5,"groups":[{"enemyId":"sea_drake","count":1,"lane":"sea","interval":0}],"isMiniBoss":true},
     {"wave":6,"groups":[{"enemyId":"transport_ship","count":2,"lane":"sea","interval":4.0},{"enemyId":"infantry","count":6,"lane":"land","interval":1.3}]},
-    {"wave":7,"groups":[{"enemyId":"sea_drake","count":2,"lane":"sea","interval":4.0},{"enemyId":"archer","count":4,"lane":"land","interval":1.8}]},
+    {"wave":7,"groups":[{"enemyId":"sea_drake","count":2,"lane":"sea","interval":4.0},{"enemyId":"archer","count":4,"lane":"land","interval":1.8},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":3.5}]},
     {"wave":8,"groups":[{"enemyId":"transport_ship","count":2,"lane":"sea","interval":3.0},{"enemyId":"cavalry","count":4,"lane":"land","interval":2.0}]},
-    {"wave":9,"groups":[{"enemyId":"light_warship","count":3,"lane":"sea","interval":2.5},{"enemyId":"transport_ship","count":1,"lane":"sea","interval":3.0},{"enemyId":"cavalry","count":4,"lane":"land","interval":1.8},{"enemyId":"archer","count":4,"lane":"land","interval":1.6}]},
+    {"wave":9,"groups":[{"enemyId":"light_warship","count":3,"lane":"sea","interval":2.5},{"enemyId":"transport_ship","count":1,"lane":"sea","interval":3.0},{"enemyId":"cavalry","count":4,"lane":"land","interval":1.8},{"enemyId":"archer","count":4,"lane":"land","interval":1.6},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":4.5},{"enemyId":"storm_hawk","count":1,"lane":"sky","interval":0}]},
     {"wave":10,"groups":[{"enemyId":"hai_long_vuong","count":1,"lane":"sea","interval":0},{"enemyId":"infantry","count":6,"lane":"land","interval":1.5}],"isBossWave":true}
   ]
 }

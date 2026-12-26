@@ -1,11 +1,14 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {Forge} from './meshForge'
+import {boardingParty} from './marines'
+import {gangway as ramp} from './shore'
 
 type Point = [number, number, number]
 const iron=0x25212a, timber=0x44272a, pitch=0x140f1a, red=0x992025
 const gilt=0xe6ae51, bronze=0x976137, rim=0xffdf96, ember=0xff942f
 const wood=0, metal=1, fabric=2, lamp=3
-const prototypes=new Map<boolean,T.Group>()
+const prototypes=new Map<string,T.Group>()
 const up=new T.Vector3(0,1,0)
 
 // Shared neutral linen grain. The cloth mesh supplies the colour and batten shadows.
@@ -36,33 +39,36 @@ const materials=[
 
 // Build once per variant and merge by material to keep rigging cheap on mobile.
 class Yard {
+  constructor(private low:boolean){}
   layers:T.BufferGeometry[][]=materials.map(()=>[])
   put(g:T.BufferGeometry,color:number,layer=wood){
     const rgb=new T.Color(color)
     const data=new Float32Array(3*g.attributes.position.count)
     for(let i=0;i<data.length;i+=3)rgb.toArray(data,i)
     g.setAttribute('color',new T.BufferAttribute(data,3))
-    this.layers[layer].push(g)
+    // On a small screen the fittings share the hull shader. Keep their
+    // vertex colours, ropes and pennants readable in the silhouette.
+    this.layers[this.low&&layer===metal?wood:layer].push(g)
   }
   box(p:Point,size:Point,c:number,layer=wood,ry=0,rz=0){
     this.put(new T.BoxGeometry(...size).rotateZ(rz).rotateY(ry).translate(...p),c,layer)
   }
   oval(p:Point,size:Point,c:number,layer=wood,rz=0){
-    this.put(new T.SphereGeometry(1,9,6).scale(...size).rotateZ(rz).translate(...p),c,layer)
+    this.put(new T.SphereGeometry(1,this.low?6:9,this.low?4:6).scale(...size).rotateZ(rz).translate(...p),c,layer)
   }
   beam(a:Point,b:Point,r:number,c:number,layer=wood,end=r,n=5){
     const d=new T.Vector3(...b).sub(new T.Vector3(...a))
     const m=new T.Vector3(...a).addScaledVector(d,.5)
-    const g=new T.CylinderGeometry(end,r,d.length(),n,1,end===r&&r<.08)
+    const g=new T.CylinderGeometry(end,r,d.length(),this.low?Math.max(3,Math.ceil(n*.6)):n,1,end===r&&r<.08)
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(up,d.normalize()))
     this.put(g.translate(m.x,m.y,m.z),c,layer)
   }
   curve(path:Point[],r:number,c:number,layer=wood,segments=9){
     const line=new T.CatmullRomCurve3(path.map(p=>new T.Vector3(...p)))
-    this.put(new T.TubeGeometry(line,segments,r,5,false),c,layer)
+    this.put(new T.TubeGeometry(line,this.low?Math.ceil(segments*.6):segments,r,this.low?3:5,false),c,layer)
   }
   sheet(w:number,h:number,fn:(u:number,v:number)=>Point,c:number,layer=wood){
-    const panel=new T.PlaneGeometry(1,1,w,h), pos=panel.attributes.position
+    const panel=new T.PlaneGeometry(1,1,this.low?Math.max(2,Math.ceil(w*.6)):w,this.low&&h>3?3:h), pos=panel.attributes.position
     for(let i=0;i<pos.count;i++)pos.setXYZ(i,...fn(pos.getX(i)+.5,pos.getY(i)+.5))
     panel.computeVertexNormals()
     this.put(panel,c,layer)
@@ -70,6 +76,7 @@ class Yard {
   finish(){
     const g=new T.Group()
     this.layers.forEach((items,i)=>{
+      if(!items.length)return
       const mesh=new T.Mesh(mergeGeometries(items),materials[i])
       mesh.name=['hull','bronze','sails','lanterns'][i]
       g.add(mesh)
@@ -79,13 +86,13 @@ class Yard {
   }
 }
 
-function hull(y:Yard,transport:boolean){
+function hull(y:Yard,transport:boolean,carrier:boolean){
   const breadth=transport?2.84:2.49
   // Cross-sections from the square transom to the flared stem. The sheer line
   // rises at both ends while the submerged keel narrows towards the centre.
   function edge(t:number,h:number,side:number):Point{
-    const shear=.48*(1-t)**4+1.08*t**6
-    const width=breadth*(.79+.25*Math.sin(Math.PI*t)-.76*t**5)
+    const shear=.48*(1-t)**4+(carrier?.76:1.08)*t**6
+    const width=breadth*(.79+.25*Math.sin(Math.PI*t)-(carrier?.35:.76)*t**5)
     return [side*width*(.56+.44*Math.sin(h*1.44)), -1.03+(2.83+shear)*h,-5.35+10.7*t+(h-1)*1.68*(t-.45)]
   }
   for(const s of [-1,1]){
@@ -133,7 +140,15 @@ function hull(y:Yard,transport:boolean){
       y.beam([x,h+.37,z],[x,h+.2,z],.05,red,wood,.011)
     }
   }
-  y.sheet(14,2,(u,v)=>edge(u,.971,v*2-1),0x755031)
+  if(carrier){
+    for(let i=0;i<12;i++){
+      y.sheet(16,1,(u,v)=>edge(u,.971,(i+v*.96)/6-1),[0x4c2e22,0x5d402e,0x593222][i%3])
+    }
+    for(const s of [-1,1]){
+      y.box([s*2.03,1.898,-.94],[.8,.35,1.66],0x39212a)
+      for(let j=-1;j<=1;j++)y.box([s*2.03,1.901,-.94+j*.59],[.86,.41,.067],bronze)
+    }
+  }else y.sheet(14,2,(u,v)=>edge(u,.971,v*2-1),0x755031)
   y.sheet(2,3,(u,v)=>edge(0,v,u*2-1),timber)
   y.box([0,2.73,-3.96],[3.17,1.45,2.14],timber)
   y.box([0,3.61,-3.95],[4.26,.18,2.78],iron)
@@ -184,20 +199,25 @@ function hull(y:Yard,transport:boolean){
   }
 }
 
-function rig(y:Yard,transport:boolean){
+// The near rig and the fleet LOD share the camber and outline of each sail.
+export function sail(z:number,bottom:number,h:number,width:number,lean:number){
+  return (u:number,t:number,bulge=0):Point=>{
+    const x=(u-.5)*width*(1-.28*t**4-.1*(1-t)**3)
+    return [x+lean*t,bottom+h*t+x*(.18+.07*t)+.11*(2*u-1)**2,
+      z+.18+.36*(1-(2*u-1)**2)+.13*x+bulge]
+  }
+}
+
+function rig(y:Yard,transport:boolean,carrier:boolean){
   const low=transport?.86:1
   function mast(z:number,bottom:number,height:number,width:number,n:number,lean:number){
-    const shade=transport?[0xba412d,0xb32f26,0xb83e21]:[0x891f19,0x73151e,0x8c2c29]
+    const shade=carrier?[0x97604b,0xa96b4a,0xa46851]:transport?[0xba412d,0xb32f26,0xb83e21]:[0x891f19,0x73151e,0x8c2c29]
     const h=height*low, top:Point=[0,bottom+h+.72,z]
     y.beam([0,1.79,z],top,.13,timber,wood,.079,8)
     y.beam(top,[0,top[1]+.33,z],.104,gilt,metal,.044,7)
-    const cloth=(u:number,t:number,bulge=0):Point=>{
-      const x=(u-.5)*width*(1-.28*t**4-.1*(1-t)**3)
-      return [x+lean*t,bottom+h*t+x*(.18+.07*t)+.11*(2*u-1)**2,
-        z+.18+.36*(1-(2*u-1)**2)+.13*x+bulge]
-    }
+    const cloth=sail(z,bottom,h,width,lean)
     for(let i=0;i<n;i++){
-      const c=transport&&i===n-2?0xe5a85e:shade[(i*7+n)%3]
+      const c=carrier&&i===0?0x5f2423:transport&&i===n-2?(carrier?0x914331:0xe5a85e):shade[(i*7+n)%3]
       y.sheet(12,5,(u,v)=>cloth(u,(i+v)/n,.14*Math.sin(v*Math.PI)+.023*Math.sin(20*u+i)*Math.sin(v*Math.PI)),c,fabric)
     }
     for(let i=0;i<=n;i++){
@@ -220,6 +240,13 @@ function rig(y:Yard,transport:boolean){
     }
     y.sheet(10,1,(u,v)=>[-u*1.74,top[1]+.23-.23*u+.095*Math.sin(6*u)-(1-v)*(.38-.32*u),z+.17*Math.sin(9*u)],transport?0xffc756:red, fabric)
   }
+  if(carrier){
+    // Clear the bow so the men and the ramp stay visible from the keep.
+    mast(-3.53,4.15,5.42,4.28,6,-1.48)
+    mast(-.51,4.41,5.76,5.06,8,.89)
+    y.beam([0,9.53,-3.53],[0,10.08,-.51],.033,pitch)
+    return
+  }
   mast(-3.53,4.15,3.97,4.28,5,-.67)
   mast(-.34,2.91,6.48,5.24,8,.31)
   mast(2.76,3.07,4.68,3.65,6,.55)
@@ -228,17 +255,40 @@ function rig(y:Yard,transport:boolean){
   y.beam(high,[0,3.73+4.68*low,2.76],.024,pitch)
 }
 
+function gangway(){
+  const m=new T.Group()
+  m.name='gangway'
+  const length=Math.hypot(ramp.run,ramp.deck+ramp.wade)
+  const half=length/2
+  // The top of the plank, not its axis, meets the deck at the bow.
+  m.position.set(0,ramp.deck-.065*ramp.run/length,ramp.bow-.065*(ramp.deck+ramp.wade)/length)
+  const f=new Forge()
+  for(let i=-3;i<=3;i++)f.box([.304*i,0,half/2],[.295,.13,half],i%2?0x8c5841:0xb47444)
+  for(let j=0;j<5;j++)f.box([0,.073,.22+j*.4],[2.22,.054,.08],timber)
+  for(const s of [-1,1]){
+    f.box([s*1.09,.045,half/2],[.115,.2,half],bronze)
+    f.rod([s*.77,.079,0],[s*1.19,.079,0],.087,gilt)
+  }
+  const span=f.finish('gangway-span')
+  const tip=span.clone()
+  tip.position.z=half
+  m.add(span,tip)
+  return m
+}
+
 // Local +Z is the bow. The parent controls heave, heading and lifecycle.
-export function junk(transport:boolean):T.Group{
-  let ship=prototypes.get(transport)
+export function junk(transport:boolean,carrier=false,low=false):T.Group{
+  const key=(carrier?'carrier':transport?'transport':'warship')+(low?'-low':'')
+  let ship=prototypes.get(key)
   if(!ship){
-    const yard=new Yard()
-    hull(yard,transport)
-    rig(yard,transport)
+    const yard=new Yard(low)
+    hull(yard,transport,carrier)
+    rig(yard,transport,carrier)
     ship=yard.finish()
+    if(carrier)ship.add(gangway(),boardingParty())
     // Broad beam when projected head-on down the harbor lane.
     ship.scale.x=transport?1.22:1.23
-    prototypes.set(transport,ship)
+    prototypes.set(key,ship)
   }
   return ship.clone()
 }

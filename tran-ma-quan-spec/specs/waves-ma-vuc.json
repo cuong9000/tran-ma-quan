@@ -1,0 +1,19 @@
+{
+  "stageId": "ma_vuc_01",
+  "stageName": "Ma Vực",
+  "version": "1.0.0",
+  "fortressMaxHp": 1000,
+  "intermissionSeconds": 12,
+  "waves": [
+    {"wave":1,"groups":[{"enemyId":"dread_guard","count":9,"lane":"land","interval":3,"rankSize":3}]},
+    {"wave":2,"groups":[{"enemyId":"dread_guard","count":9,"lane":"land","interval":3,"rankSize":3},{"enemyId":"dread_rider","count":2,"lane":"land","interval":4.3,"delay":1.1}]},
+    {"wave":3,"groups":[{"enemyId":"abyss_ward","count":1,"lane":"land","interval":0},{"enemyId":"dread_guard","count":8,"lane":"land","interval":3,"rankSize":3},{"enemyId":"dread_rider","count":1,"lane":"land","interval":4.3,"delay":1.1}]},
+    {"wave":4,"groups":[{"enemyId":"abyss_ward","count":2,"lane":"land","interval":0},{"enemyId":"dread_guard","count":10,"lane":"land","interval":3.39,"rankSize":3},{"enemyId":"dread_rider","count":2,"lane":"land","interval":4.3,"delay":1.1},{"enemyId":"blood_hawk","count":1,"lane":"sky","interval":6.1,"delay":3.5}]},
+    {"wave":5,"groups":[{"enemyId":"blood_marshal","count":1,"lane":"land","interval":0},{"enemyId":"abyss_ward","count":2,"lane":"land","interval":0},{"enemyId":"dread_guard","count":8,"lane":"land","interval":3.39,"rankSize":3},{"enemyId":"dread_rider","count":1,"lane":"land","interval":4.3,"delay":1.1}],"isMiniBoss":true},
+    {"wave":6,"groups":[{"enemyId":"abyss_ward","count":1,"lane":"land","interval":0},{"enemyId":"dread_guard","count":11,"lane":"land","interval":3.39,"rankSize":3},{"enemyId":"dread_rider","count":2,"lane":"land","interval":4.3,"delay":1.1},{"enemyId":"bull_demon","count":1,"lane":"land","interval":5.6},{"enemyId":"blood_hawk","count":1,"lane":"sky","interval":6.1,"delay":3.5}]},
+    {"wave":7,"groups":[{"enemyId":"abyss_ward","count":2,"lane":"land","interval":0},{"enemyId":"dread_guard","count":10,"lane":"land","interval":3.39,"rankSize":3},{"enemyId":"dread_rider","count":3,"lane":"land","interval":4.3,"delay":1.1},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":6.1,"delay":3.5}]},
+    {"wave":8,"groups":[{"enemyId":"abyss_ward","count":1,"lane":"land","interval":0},{"enemyId":"dread_guard","count":12,"lane":"land","interval":3.39,"rankSize":3},{"enemyId":"dread_rider","count":2,"lane":"land","interval":4.3,"delay":1.1},{"enemyId":"bull_demon","count":2,"lane":"land","interval":5.6},{"enemyId":"storm_hawk","count":1,"lane":"sky","interval":6.1,"delay":3.5}]},
+    {"wave":9,"groups":[{"enemyId":"abyss_ward","count":2,"lane":"land","interval":0},{"enemyId":"dread_guard","count":13,"lane":"land","interval":3.39,"rankSize":3},{"enemyId":"dread_rider","count":3,"lane":"land","interval":4.3,"delay":1.1},{"enemyId":"bull_demon","count":1,"lane":"land","interval":5.6},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":6.1,"delay":3.5}]},
+    {"wave":10,"groups":[{"enemyId":"demon_emperor","count":1,"lane":"land","interval":0},{"enemyId":"abyss_ward","count":2,"lane":"land","interval":0},{"enemyId":"dread_guard","count":9,"lane":"land","interval":3.39,"rankSize":3},{"enemyId":"dread_rider","count":2,"lane":"land","interval":4.3,"delay":1.1},{"enemyId":"storm_hawk","count":1,"lane":"sky","interval":6.1,"delay":3.5}],"isBossWave":true}
+  ]
+}

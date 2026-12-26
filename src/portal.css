@@ -57,7 +57,7 @@ main.portal{
 .hall-link:hover,.hall-link:focus-visible{background:linear-gradient(90deg,transparent,#25687885,transparent)}
 .home-menu:has(.saved-at) h1{margin-bottom:2.8vh}
 .home-menu:has(.saved-at) nav{margin-top:1.8vh}
-.saved-at{font:650 clamp(12px,min(1.2vw,2.1vh),24px) system-ui;letter-spacing:.05em;margin:0 0 1.5vh;padding:0}
+.saved-at{font:650 clamp(12px,min(1.2vw,2.1vh),24px) system-ui;letter-spacing:.05em;margin:0 0 1.5vh;padding:0;max-width:100%;white-space:normal;text-wrap:balance}
 .home-menu:has(.saved-at) .hall-link{height:clamp(44px,6.9vh,85px)}
 .portal #note{position:absolute;bottom:0;left:var(--safe);font-size:12px}
 .portal.overlay section{
@@ -116,8 +116,22 @@ canvas.cartography{background:#021023 url('/forge.webp') center/cover}
 .map-info h3{font:bold 2.05em var(--display);color:#ffdf98;margin:.35em 0 .6em}
 .map-info .land-kind{margin:0;font:700 .82em system-ui;letter-spacing:.15em}
 .map-info p{border-block:1px solid;border-image:var(--rule) 1;padding:1.2em .1em;margin:0 auto 1.4em;line-height:1.58;text-wrap:pretty}
+.map-info:has(.map-best) p{margin-bottom:0;padding-block:.8em}
+.map-best{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.32em .75em;
+ padding:.85em 0;margin-bottom:.92em;font-size:.93em;
+ border-bottom:1px solid;border-image:var(--rule) 1;
+ background:linear-gradient(90deg,transparent,#0e42495e,transparent)
+}
+.map-best strong{font:bold 1.14em var(--display);color:#ffde96}
+.map-best span{display:flex;color:#ffcf56;font:bold 1.55em/1 Georgia,serif;letter-spacing:.1em;text-shadow:0 0 .48em #ffa0007a}
+.map-best b{color:#d8dce2;text-shadow:none}
+.map-best div{flex-basis:100%;color:#b7fff3;font-variant-numeric:tabular-nums;line-height:1.4}
 .portal .map-info button{margin:1em auto 0;width:100%;font-size:1.28em;min-height:clamp(44px,6.5vh,90px);white-space:nowrap}
 .portal .map-info .to-port{font-size:1em;width:90%}
+.map-play{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.portal .map-play button{width:100%;font-size:clamp(12px,1.15vw,18px);padding-inline:0;letter-spacing:0}
+.map-play [data-a=raid]{background:#0c434a;color:#affff4;border:1px solid #7ab2a3;border-radius:5px}
 .stages,.sealed{display:flex;align-items:center;justify-content:center;gap:.5em}
 .sealed{font-size:1.1em;color:#cfdbda}
 .stages{gap:.66em;margin-top:1em}
@@ -194,3 +208,13 @@ canvas.cartography{background:#021023 url('/forge.webp') center/cover}
  .home-menu:has(.saved-at) .hall-link{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.portal *{transition:none!important;animation:none!important}}
+@media(max-height:550px),(max-aspect-ratio:107/100){
+ .map-info:has(.map-best) p{padding-block:.44em}
+ .map-best{font-size:12px;padding:.42em 0;gap:.1em .6em;margin-bottom:.45em}
+ .map-best div{font-size:11px}
+}
+@media(max-height:415px) and (orientation:landscape),(max-height:650px) and (orientation:portrait){
+ .map-info:has(.map-best) p{display:none}
+ .map-info:has(.map-best) h3{margin-bottom:.2em}
+ .map-best{border-top:1px solid;border-image:var(--rule) 1}
+}

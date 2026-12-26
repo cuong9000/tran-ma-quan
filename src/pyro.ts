@@ -1,5 +1,8 @@
 import * as T from 'three'
 import type {DepthUniforms} from './post'
+import type {MeteorField} from './meteor'
+import {meteorFx} from './meteorFx'
+import {shipwreckFx} from './shipwreck'
 
 type Kind='ship'|'cannon'|'critical'|'land'|'water'
 const duration:Record<Kind,number>={ship:2.65,cannon:1.28,critical:.54,land:.72,water:.96}
@@ -163,6 +166,8 @@ function sheets(root:T.Group,depth:DepthUniforms,noise:T.Texture,glow:boolean){
 
 export function createPyro(root:T.Group,depth:DepthUniforms){
  const noise=billows(),cloud=sheets(root,depth,noise,false),light=sheets(root,depth,noise,true)
+ const meteor=meteorFx(root,depth,noise,cloud.put,light.put)
+ const wreckage=shipwreckFx(root,cloud.put,light.put)
  const pool=Array.from({length:16},()=>({kind:'land' as Kind,p:new T.Vector3(),yaw:0,t:0,life:0,key:0}))
  const pieces=new T.InstancedMesh(new T.OctahedronGeometry(),new T.ShaderMaterial({
   transparent:true,depthWrite:false,
@@ -237,7 +242,9 @@ export function createPyro(root:T.Group,depth:DepthUniforms){
   }
  }
 
- function update(dt:number,clear:boolean){
+ function update(dt:number,clear:boolean,field?:MeteorField,mountain=false,low=false,quiet=false){
+  if(clear||quiet)wreckage.clear()
+  meteor.update(field,mountain,low,quiet||clear)
   pieces.count=0
   for(let j=0;j<pool.length;j++){
    const e=pool[j]
@@ -308,8 +315,8 @@ export function createPyro(root:T.Group,depth:DepthUniforms){
   if(pieces.count)pieces.instanceMatrix.needsUpdate=pieces.instanceColor!.needsUpdate=true
  }
  function dispose(){
-  cloud.dispose();light.dispose();noise.dispose()
+  wreckage.dispose();meteor.dispose();cloud.dispose();light.dispose();noise.dispose()
   pieces.removeFromParent();pieces.dispose();pieces.geometry.dispose();pieces.material.dispose()
  }
- return {explode,update,dispose}
+ return {explode,update,dispose,meteor,wreckage}
 }

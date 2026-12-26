@@ -146,6 +146,7 @@ try{
   assert.equal(await page.evaluate(()=>('__THREE_GAME_TEST_HOOKS__' in window)||('__THREE_GAME_DIAGNOSTICS__' in window)),false)
   const use=id=>page.locator('[data-a="'+id+'"]:visible').first()[mobile?'tap':'click']()
   await use('start')
+  await use('classic')
   assert.match(await page.locator('h2').innerText(),/Đợt 1 ·/)
   await page.evaluate(async()=>new Promise((resolve,reject)=>{
    const open=indexedDB.open('hai-long-quan',1)

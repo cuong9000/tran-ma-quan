@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Enemy } from './game'
+import {shipYaw} from './campaigns'
 
 // Camera stays on one turret. Align the painted arch at u=.296 with atan(-.4).
 // The near surface and causeway meet that distant shoreline at a radius of 86.
@@ -14,9 +15,7 @@ const panoramaUV = `
  }`
 
 export type Weather={storm:number,flare:number,rage:number}
-export function bay(scene:T.Scene, noise:T.Texture){
- const panorama=new T.TextureLoader().load(import.meta.env.BASE_URL+'long-bay.webp')
- const night=new T.TextureLoader().load(import.meta.env.BASE_URL+'storm.webp')
+export function bay(scene:T.Object3D, noise:T.Texture, panorama:T.Texture, night:T.Texture){
  night.colorSpace=T.SRGBColorSpace
  night.wrapS=T.MirroredRepeatWrapping
  panorama.colorSpace=T.SRGBColorSpace
@@ -146,14 +145,11 @@ export function bay(scene:T.Scene, noise:T.Texture){
   uniforms.t.value=t
   let n=0
   for(const e of enemies){
-   if((e.id==='transport_ship'||e.id==='light_warship')&&n<6){
+   if(!e.reserve&&(e.id==='transport_ship'||e.id==='light_warship')&&n<6){
     const yaw=shipYaw(e)
     uniforms.wakes.value[n++].set(e.x,e.z,Math.sin(yaw),Math.cos(yaw))
    }
   }
   uniforms.ships.value=n
  }
-}
-export function shipYaw(e:Enemy){
- return Math.atan2(-e.x,-e.z)+(e.track<0?-.28:.36)
 }

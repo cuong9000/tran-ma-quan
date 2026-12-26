@@ -36,7 +36,7 @@ test('effects are cached, finite, have headroom and quiet endpoints',()=>{
   return {getChannelData:()=>samples}
  }} as unknown as BaseAudioContext
  const names:FoleyId[]=['tap','back','draw','load','ready','hit','critical','ice','thunder',
-  'march','danger','forge','loot','win','loss','bow','bolt']
+  'march','danger','screech','ratchet','forge','loot','win','loss','bow','bolt']
  for(const name of names){
   const buf=makeFoley(ctx,name)
   expect(makeFoley(ctx,name)).toBe(buf)

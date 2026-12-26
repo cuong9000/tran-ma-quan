@@ -136,7 +136,7 @@ try{
   await page.waitForSelector('[data-a=start]')
   assert.equal(await page.evaluate(()=>('__THREE_GAME_TEST_HOOKS__' in window)||('__THREE_GAME_DIAGNOSTICS__' in window)),false)
   const use=id=>page.locator('[data-a="'+id+'"]').first()[mobile?'tap':'click']()
-  await use('start');await use('next')
+  await use('start');await use('classic');await use('next')
   await page.waitForSelector('#ammo:not(:empty)')
   assert.match(await page.locator('#wave').textContent(),/1\/10/)
   if(mobile){await use('q');await use('fire')}

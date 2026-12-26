@@ -69,6 +69,7 @@ try{
   await navigate(prod+'?preview=10')
   assert.equal(await p.evaluate(()=>('__THREE_GAME_TEST_HOOKS__' in window)||('__THREE_GAME_DIAGNOSTICS__' in window)),false)
   await use('start')
+  await use('classic')
   assert.match(await p.locator('h2').innerText(),/Đợt 1 ·/)
   await check('preparation')
   for(const n of ['2','3','1']){
@@ -154,8 +155,9 @@ try{
   await use('continue')
   assert.match(await p.locator('h2').innerText(),/Đợt 10/)
   assert.match(await el('3').innerText(),/Cung Thiên Long III/)
-  // The two extra spells start ready when a pre-P9 campaign is resumed.
-  assert.deepEqual(await campaign(p),{...save,cooldowns:[...save.cooldowns,0,0],ultimate:0})
+  // A pre-P9 checkpoint starts with two ready spells and no purchased P11 ranks.
+  assert.deepEqual(await campaign(p),{...save,cooldowns:[...save.cooldowns,0,0],ultimate:0,
+   training:{walls:0,repair:0,mana:0,power:0,haste:0}})
   await use('menu')
   pass(mode+' · bản lưu đợt 10, sáu thẻ, thất thủ trong trận thật, thử lại vẫn giữ chỉ số và trang bị')
   await p.goto(dev+'?preview=10')
@@ -179,7 +181,7 @@ try{
    for(const [width,height] of [[390,664],[360,640],[320,568],[667,375],[844,390],[768,1024]]){
     await p.setViewportSize({width,height})
     for(const state of ['boss-brief','low-health','boss','pause','defeat','victory']){
-     await p.evaluate(s=>{const h=window.__THREE_GAME_TEST_HOOKS__;h.setPausedForScreenshot(true);h.setState(s)},state)
+     await p.evaluate(s=>{const h=window.__THREE_GAME_TEST_HOOKS__;h.setPausedForScreenshot(true);return h.setState(s)},state)
      await check(state)
      if(width===320&&['boss','boss-brief'].includes(state))await snap('small-'+state)
     }

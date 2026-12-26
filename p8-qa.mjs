@@ -196,6 +196,7 @@ try{
   }
   await use('settings')
   await use('start')
+  await use('classic')
   await use('next')
   await loop(32)
   assert.ok((await cues()).some(c=>c.seconds===.96))

@@ -1,11 +1,16 @@
 import type {Game} from './game'
+import {isCampaign,saveKeys,type Campaign} from './campaigns'
 import {cards,offerIds} from './progression'
+import {campAfter,campaigns} from './pass'
+import {restoreRun,type Run} from './honours'
+import {branches,initialTraining,training,trainingValue,type Training} from './training'
 
-type Base={wave:number,hp:number,gold:number,gems:number,level:number,mana:number}
+type Base={wave:number,hp:number,gold:number,gems:number,level:number,mana:number,campaign?:Exclude<Campaign,'coast'>}
 export type RecordV1=Base & {version:1}
 type RecordV2=Base & {
+ unified?:true, kills?:number, run?:Run,
  version:2, intermission:boolean, earned:number, weapon:number, tiers:number[],
- ranks:number[], picked:number, cooldowns:number[], ultimate?:number
+ ranks:number[], picked:number, cooldowns:number[], ultimate?:number, training?:Training
 }
 export type CampaignRecord=RecordV1|RecordV2
 
@@ -13,16 +18,20 @@ export function snapshot(game:Game,earned:number):RecordV2{
  const {wave,hp,gold,gems,level,mana,weapon,tiers,ranks,picked,cooldowns,state}=game
  const intermission=state==='intermission'
  return {version:2,wave,hp,gold,gems,level,mana,weapon,intermission,earned:intermission?earned:0,
-  tiers:[...tiers],ranks:[...ranks],picked:intermission?picked:-1,cooldowns:[...cooldowns],ultimate:game.ultimate}
+  ...(game.unified?{unified:true,kills:game.kills,run:{...game.run}}:{}),
+  tiers:[...tiers],ranks:[...ranks],picked:intermission?picked:-1,cooldowns:[...cooldowns],ultimate:game.ultimate,
+  training:{...game.training},...(game.campaign==='coast'?{}:{campaign:game.campaign})}
 }
 
 // Call after start(). A V1 checkpoint already points to the upcoming wave.
 export function restore(game:Game,data:CampaignRecord){
  const {wave,hp,gold,gems,level,mana}=data
- Object.assign(game,{wave,hp,gold,gems,level,mana})
+ Object.assign(game,{wave,hp,gold,gems,level,mana,campaign:data.campaign??'coast'})
  if(data.version===1)return 0
+ if(data.unified)Object.assign(game,{unified:true,assault:true,kills:data.kills,run:restoreRun(data.run,wave)})
  const {tiers,ranks,picked,weapon,cooldowns,intermission,earned}=data
  Object.assign(game,{tiers:[...tiers],ranks:[...ranks],picked,weapon,ultimate:data.ultimate??0,
+  training:data.training?{...data.training}:initialTraining(),
   cooldowns:game.cooldowns.map((_,i)=>cooldowns[i]??0)})
  if(intermission)game.state='intermission'
  return earned
@@ -35,8 +44,20 @@ function list(v:unknown,n:number,test:(x:number)=>boolean):v is number[]{
 export function migrate(value:unknown):CampaignRecord|undefined{
  if(!value||typeof value!=='object')return
  const v=value as CampaignRecord
+ const campaign:unknown=v.campaign
+ if(campaign!==undefined&&(v.version!==2||!isCampaign(campaign)||campaign==='coast'))return
  const {wave,hp,gold,gems,level,mana}=v
- if(![wave,level,gold,gems].every(Number.isSafeInteger)||![hp,mana].every(Number.isFinite)||wave<1||wave>10||level<1||gold<0||gems<0||hp<=0||hp>1000||mana<0||mana>100)return
+ const levels=initialTraining()
+ if(v.version===2&&v.training!==undefined){
+  if(!v.training||typeof v.training!=='object'||Array.isArray(v.training))return
+  for(const key of branches){
+   const rank=v.training[key]
+   if(!inRange(rank,training[key].cost.length))return
+   levels[key]=rank
+  }
+ }
+ if(![wave,level,gold,gems].every(Number.isSafeInteger)||![hp,mana].every(Number.isFinite)||wave<1||wave>10||level<1||gold<0||gems<0||
+    hp<=0||hp>trainingValue('walls',levels.walls)||mana<0||mana>trainingValue('mana',levels.mana))return
  if(v.version===1)return {version:1,wave,hp,gold,gems,level,mana}
  if(v.version!==2)return
  const {intermission,earned,weapon,tiers,ranks,picked,cooldowns}=v
@@ -44,11 +65,21 @@ export function migrate(value:unknown):CampaignRecord|undefined{
    !inRange(weapon,2)||!list(tiers,3,t=>inRange(t,5,1))||!list(ranks,cards.length,r=>inRange(r,3))||
    ![2,4].includes(cooldowns?.length)||!list(cooldowns,cooldowns.length,c=>Number.isFinite(c)&&c>=0)||
    !inRange(v.ultimate??0,100)||!inRange(picked,cards.length-1,-1))return
- if((!intermission&&(earned||picked!==-1))||ranks.reduce((a,b)=>a+b,0)>wave-1+Number(picked!==-1))return
+ const taken=ranks.reduce((a,b)=>a+b,0)
+ if(v.unified!==undefined){
+  const {totals}=campaigns[v.campaign??'coast']
+  if(v.unified!==true||!intermission||!campAfter(wave)||
+    !inRange(v.kills!,totals[wave+1]-1,totals[wave])||taken>wave||
+    (picked!==-1)!==(taken===wave))return
+ }else if((!intermission&&(earned||picked!==-1))||taken>wave-1+Number(picked!==-1))return
  if(picked!==-1&&(!ranks[picked]||!offerIds(wave,ranks,picked).includes(picked)))return
- return {version:2,wave,hp,gold,gems,level,mana,intermission,earned,weapon,tiers:[...tiers],ranks:[...ranks],picked,cooldowns:[...cooldowns],ultimate:v.ultimate??0}
+ return {version:2,wave,hp,gold,gems,level,mana,intermission,earned,weapon,tiers:[...tiers],ranks:[...ranks],picked,cooldowns:[...cooldowns],ultimate:v.ultimate??0,training:levels,
+  ...(v.unified?{unified:true,kills:v.kills,run:restoreRun(v.run,wave)}:{}),...(v.campaign?{campaign:v.campaign}:{})}
 }
-export async function checkpoint(data?:CampaignRecord|null){
+export async function checkpoint(data?:CampaignRecord|null,campaign:Campaign=data?.campaign??'coast',unified=data?.version===2&&!!data.unified){
+ // Keep the original coast key in place so old v1 and v2 checkpoints still work.
+ const key=unified?campaign+'-unified':saveKeys[campaign]
+ if(data&&((data.campaign??'coast')!==campaign||(data.version===2&&!!data.unified)!==unified))throw Error('Wrong campaign slot')
  const db=await new Promise<IDBDatabase>((resolve,reject)=>{
  const req=indexedDB.open('hai-long-quan',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('campaign')
@@ -58,8 +89,11 @@ export async function checkpoint(data?:CampaignRecord|null){
  return new Promise<CampaignRecord|undefined>((resolve,reject)=>{
  const tx=db.transaction('campaign',data===undefined?'readonly':'readwrite')
  const store=tx.objectStore('campaign')
- const req=data===undefined?store.get(1):data?store.put(data,1):store.delete(1)
- tx.oncomplete=()=>resolve(migrate(req.result))
+ const req=data===undefined?store.get(key):data?store.put(data,key):store.delete(key)
+ tx.oncomplete=()=>{
+  const record=migrate(req.result)
+  resolve(record&&(record.campaign??'coast')===campaign&&(record.version===2&&!!record.unified)===unified?record:undefined)
+ }
  tx.onabort=()=>reject(tx.error)
  db.close()
  })

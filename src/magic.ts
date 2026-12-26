@@ -1,9 +1,12 @@
 import * as T from 'three'
 import type {DepthUniforms} from './post'
 import {skills} from '../tran-ma-quan-spec/specs/skills.json'
+import {stormFx} from './stormFx'
+import type {ThunderChain} from './storm'
+import balance from './balance.json'
 
 const freeze = skills[0].durationSeconds!
-const frostSlots = 24, thunderSlots = 5, tau = Math.PI * 2
+const frostSlots = 24, thunderSlots = balance.lightningTargets, tau = Math.PI * 2
 const smooth = T.MathUtils.smoothstep
 const noise = (seed:number) => {
   const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453
@@ -216,6 +219,7 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
   const branch=Array.from({length:branchSteps+1},()=>new T.Vector3())
   const tangent=new T.Vector3(),view=new T.Vector3(),camera=new T.Vector3(0,7,0)
   let vertices=0
+  let stormSegments=0
   function writeStrip(path:T.Vector3[],width:number,alpha:number,hot:number,first=0){
     const end=path.length-1
     for(let i=first;i<=end;i++){
@@ -281,7 +285,33 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
     }
   }
 
-  const batches=[seal,shards,glints]
+  const charms=batch('Thunder • talismans',new T.PlaneGeometry(1.34,3.68),4,transform,`
+    vec2 p=st*2.-1.;
+    float x=abs(p.x),y=p.y;
+    float trim=max(x,abs(y)+.27*x);
+    float edge=1.-smoothstep(.915,1.,trim);
+    float frame=1.-smoothstep(.025,.096,abs(trim-.85));
+    float diamond=1.-smoothstep(.04,.18,abs(x+3.*abs(y-.49)-.44));
+    float rune=1.-smoothstep(.048,.19,abs(p.x+.23+1.31*y-.52*step(.0,-y)));
+    rune*=1.-smoothstep(.27,.34,abs(y));
+    rune=max(rune,step(x,.48)*(1.-smoothstep(.02,.058,abs(y))));
+    float bars=step(x,.48)*(1.-smoothstep(.018,.05,abs(abs(y+.5)-.076)));
+    float tip=step(.62,abs(y))*step(x,.072);
+    vec3 ink=mix(vec3(.022,.004,.13),vec3(.28,.043,.78),1.-x*x);
+    vec3 gold=mix(vec3(1.85,.82,.09),vec3(2.1,1.85,1.26),v.y);
+    vec3 color=mix(ink,gold,max(frame,max(diamond,max(bars,tip))));
+    color=mix(color,vec3(1.4,2.1,2.6),rune);
+    gl_FragColor=vec4(color,edge*v.x*smoothstep(.0,.24,clearance()));
+  `)
+  charms.renderOrder=7
+  const chain=stormFx(writeStrip,glint,(x,y,z,scale,tilt,alpha,hot)=>{
+    if(alpha<.01)return
+    dummy.position.set(x,y,z)
+    dummy.rotation.set(0,Math.atan2(-x,-z),tilt,'YXZ')
+    dummy.scale.setScalar(scale)
+    append(charms,alpha,hot,0)
+  })
+  const batches=[seal,shards,glints,charms]
   function cast(point:T.Vector3,ice:boolean,sea:boolean,boss:boolean){
     const slot=ice?frostIndex++%frostSlots:frostSlots+lightningIndex++%thunderSlots
     const c=casts[slot]
@@ -292,7 +322,7 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
     for(const c of casts)if(c.ice&&c.age<freeze&&c.point.distanceToSquared(point)<.01)
       c.age=Math.max(c.age,freeze-.44)
   }
-  function update(dt:number,clear:boolean){
+  function update(dt:number,clear:boolean,storm?:ThunderChain,low=false){
     if(clear)frostIndex=lightningIndex=0
     for(const b of batches)b.count=0
     vertices=0
@@ -300,8 +330,10 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
       c.age=clear?Infinity:c.age+dt
       if(c.age>=(c.ice?freeze:1.18)) continue
       if(c.ice)iceField(c)
-      else thunder(c)
+      else if(!storm)thunder(c)
     }
+    if(storm&&!clear)chain(storm,low)
+    stormSegments=storm?vertices/4:0
     for(const b of batches){
       b.visible=b.count>0
       if(b.visible){b.instanceMatrix.needsUpdate=true;b.instanceColor!.needsUpdate=true}
@@ -316,5 +348,5 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
     for(const b of batches){root.remove(b);b.geometry.dispose();b.material.dispose();b.dispose()}
     root.remove(arc);bolts.dispose();arc.material.dispose()
   }
-  return {cast,thaw,update,dispose}
+  return {cast,thaw,update,dispose,get stormSegments(){return stormSegments}}
 }

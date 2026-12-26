@@ -1,9 +1,17 @@
-import {bay,type Weather} from './bay'
-import type {Enemy} from './game'
+import type {bay,Weather} from './bay'
+import type {beachWorld} from './beachWorld'
+import type {BattleAssets} from './battleAssets'
+import {fieldHeight,type Campaign} from './campaigns'
+import type {buildHeaven} from './heavenWorld'
+import type {buildAbyss} from './abyssWorld'
+import type {buildGrove} from './groveWorld'
+import type {Enemy,Game} from './game'
+import {passWeather,siegeSky} from './passWeather'
+import {regionWeather} from './regionWeather'
 import * as THREE from 'three'
 
 // Scenery stays out of combat queries. One batch per reusable shape.
-export function world(scene: THREE.Scene) {
+export function world(scene: THREE.Scene,assets:BattleAssets) {
   let seed = 71
   const rand = () => (seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 4294967296
   scene.fog = new THREE.FogExp2(0xa7cbeb, .0075)
@@ -23,8 +31,14 @@ export function world(scene: THREE.Scene) {
   noise.minFilter = THREE.LinearMipmapLinearFilter
   noise.magFilter = THREE.LinearFilter
   noise.needsUpdate = true
-  const water=bay(scene,noise)
-  const atlas=new THREE.TextureLoader().load(import.meta.env.BASE_URL+'bastion.webp')
+  const coast=new THREE.Group(),pass=new THREE.Group()
+  scene.add(coast,pass)
+  const causeway=new THREE.Group(),beach=new THREE.Group()
+  coast.add(causeway,beach)
+  let water:ReturnType<typeof bay>|undefined
+  let tide:ReturnType<typeof beachWorld>|undefined
+  const climate=regionWeather(coast)
+  const atlas=assets.texture('bastion')
   atlas.colorSpace=THREE.SRGBColorSpace
   atlas.anisotropy=4
   const cube=new THREE.BoxGeometry()
@@ -39,6 +53,7 @@ export function world(scene: THREE.Scene) {
   }
   crag.computeVertexNormals()
   const batches=new Map<THREE.BufferGeometry, {matrix:THREE.Matrix4,color:THREE.Color}[]>()
+  let autumnPass=false
   const obj=new THREE.Object3D()
   function add(geo:THREE.BufferGeometry, color:number,x:number,y:number,z:number,w:number,h:number,d:number,yaw=0, roll=0, light=1){
     obj.position.set(x,y,z)
@@ -52,13 +67,13 @@ export function world(scene: THREE.Scene) {
   const crown=new THREE.IcosahedronGeometry(.5)
   function pine(x:number,y:number,z:number,s:number){
     add(pillar,0x48382e,x,y+s*.44,z,s*.09,s*.91,s*.09,0,.13)
-    const autumn=rand()<.07
+    const autumn=rand()<(autumnPass?.72:.07)
     for(let i=0;i<7;i++){
       const k=(1-i*.094)*s,angle=i*2.4+x
       const px=x+Math.cos(angle)*k*.26,py=y+s*(.41+.106*i),pz=z+Math.sin(angle)*k*.28
-      const leaf=autumn?0xd8762a:i<4?0x265848:0x45734c
+      const leaf=autumn?(autumnPass?0xb82718:0xd8762a):i<4?0x265848:0x45734c
       add(crown,leaf,px,py,pz,k*.89,k*.44,k*.9,angle,.12,.53+.38*rand())
-      add(crown,autumn?0xffb941:0x82a650,px+k*.043,py+k*.11,pz,k*.69,k*.24,k*.66,angle+.5,.15,.48+rand()*.54)
+      add(crown,autumn?(autumnPass?0xff6923:0xffb941):0x82a650,px+k*.043,py+k*.11,pz,k*.69,k*.24,k*.66,angle+.5,.15,.48+rand()*.54)
     }
   }
   function island(x:number,z:number,w:number,h:number){
@@ -159,8 +174,8 @@ export function world(scene: THREE.Scene) {
 
   // Causeway follows the same axis as the ground waypoints.
   const angle=Math.atan(.4)
-  add(cube,granite,-15.6,-.62,-39,9.32,3.1,78,angle)
-  for(let i=0;i<78;i++){
+  add(cube,granite,-22.3,-.62,-55.7,9.32,3.1,114,angle)
+  for(let i=0;i<114;i++){
     const d=39+(i-38.5)*Math.cos(angle)
     for(let j=-3;j<=3;j++){
       const offset=j*1.33
@@ -200,6 +215,8 @@ export function world(scene: THREE.Scene) {
   }
   for(const d of [12,23,39,56,68])banner(-.4*d-5,1,-d,1.1)
   banner(10.7,1,-11,1.19)
+  const coastBatches=new Map(batches)
+  batches.clear()
   // Low parapet leaves the near attack zones clear at full downward pitch.
   add(cube,granite,0,3.9,0,10,1,5)
   for(let i=-6;i<=6;i++){
@@ -284,17 +301,265 @@ export function world(scene: THREE.Scene) {
         diffuseColor.rgb*=.8+.2*smoothstep(.2,1.,abs(abs(lateral)-1.66));
       }`)
   }
-  for(const [geometry,items] of batches){
-    const mesh=new THREE.InstancedMesh(geometry,geometry===cloth?silk:material,items.length)
-    items.forEach(({matrix,color},i)=>{
-      mesh.setMatrixAt(i,matrix)
-      mesh.setColorAt(i,color)
-    })
-    scene.add(mesh)
+  function commit(group:THREE.Object3D,source=batches){
+    for(const [geometry,items] of source){
+      const mesh=new THREE.InstancedMesh(geometry,geometry===cloth?silk:material,items.length)
+      items.forEach(({matrix,color},i)=>{
+        mesh.setMatrixAt(i,matrix)
+        mesh.setColorAt(i,color)
+      })
+      mesh.castShadow=mesh.receiveShadow=geometry!==cloth
+      group.add(mesh)
+    }
+    source.clear()
   }
-  return (seconds:number,enemies:Enemy[],weather:Weather)=>{
-    time.value=seconds;water(seconds,enemies,weather)
-    const {storm,flare,rage}=weather
+  commit(scene)
+  commit(causeway,coastBatches)
+
+  const passTime={value:0},front=new THREE.Vector4(0,0,0,0)
+  const passUniforms={grain:{value:noise},t:passTime,front:{value:front}}
+  let animatePass:ReturnType<typeof passWeather>|undefined
+  function buildPass(){
+    autumnPass=true
+    const peaks=assets.texture('son-mon-dusk')
+    peaks.colorSpace=THREE.SRGBColorSpace
+    peaks.wrapS=THREE.MirroredRepeatWrapping
+    const dome=new THREE.Mesh(new THREE.SphereGeometry(460,48,28),new THREE.ShaderMaterial({
+      uniforms:{peaks:{value:peaks},...passUniforms},side:THREE.BackSide,depthWrite:false,
+      vertexShader:`varying vec3 dir;
+        void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader:`uniform sampler2D peaks,grain;uniform float t;uniform vec4 front;varying vec3 dir;
+        void main(){
+          vec3 d=normalize(dir);
+          float h=asin(clamp(d.y,-1.,1.));
+          vec2 uv=vec2(.468+atan(d.x,-d.z)/2.19,.6+h*1.13);
+          vec3 c=texture2D(peaks,uv).rgb;
+          c=mix(c,vec3(.019,.016,.038),smoothstep(.87,1.,uv.y));
+          c=mix(c,vec3(.045,.033,.061),smoothstep(.0,.45,-uv.y));
+          ${siegeSky}
+          gl_FragColor=vec4(c,0.);
+          #include <colorspace_fragment>
+        }`
+    }))
+    dome.position.y=7
+    dome.renderOrder=-100
+    pass.add(dome)
+    // Charcoal ash, exposed stone and glowing seams along the gorge.
+    const earth=new THREE.MeshLambertMaterial({color:0x686575})
+    earth.onBeforeCompile=s=>{
+      s.uniforms.grain={value:noise}
+      s.vertexShader='varying vec2 field;\n'+s.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nfield=position.xz;')
+      s.fragmentShader='varying vec2 field;uniform sampler2D grain;\n'+s.fragmentShader.replace(
+        '#include <color_fragment>',`#include <color_fragment>
+        vec2 p=field;
+        float dirt=texture2D(grain,p*.019).r;
+        float sand=texture2D(grain,p*.19).r;
+        float t=texture2D(grain,p*vec2(.33,.125)).r;
+        float wind=texture2D(grain,p*.0024).r;
+        float ridges=texture2D(grain,p*.007+vec2(wind*.018)).r;
+        float ledge=smoothstep(.43,.465,ridges)*.23;
+        diffuseColor.rgb*=.14+.38*dirt+.24*sand+.21*t+ledge+.12*wind;
+        float bank=smoothstep(8.,26.,abs(p.x)+wind*8.+p.y*.17);
+        diffuseColor.rgb*=mix(vec3(.94,.98,1.),vec3(.33,.39,.55),bank);
+        float vein=abs(ridges+.032*sand+.062*dirt-.52);
+        float lava=(1.-smoothstep(.01,.038,vein))*smoothstep(.45,.66,wind);
+        totalEmissiveRadiance+=vec3(1.3,.131,.009)*lava*(.03+bank)*(1.-.89*smoothstep(24.,112.,-p.y));
+        diffuseColor.rgb+=vec3(.063,.034,.027)*smoothstep(53.,127.,-p.y);
+        `)
+    }
+    const plain=new THREE.PlaneGeometry(340,340,1,170).rotateX(-Math.PI/2)
+    const points=plain.attributes.position
+    for(let i=0;i<points.count;i++)points.setY(i,fieldHeight(-points.getZ(i)))
+    plain.computeVertexNormals()
+    const field=new THREE.Mesh(plain,earth)
+    field.receiveShadow=true
+    pass.add(field)
+    // Broken basalt fins frame the horde. The low centre stays open so
+    // the back ranks and the glowing saddle of the mountains read clearly.
+    const spire=new THREE.CylinderGeometry(.094,.56,1,7,6).toNonIndexed()
+    const pos=spire.attributes.position
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),z=pos.getZ(i),y=pos.getY(i),u=y+.5
+      const seam=.96+.23*Math.sin(19*u+2*x)-.1*Math.cos(z*10-y)
+      pos.setXYZ(i,x*seam+.19*u*u,y+.09*Math.sin(x*9-z*13),z*seam-.13*u)
+    }
+    spire.computeVertexNormals()
+    const basalt=[0x242438,0x34354a,0x453f52,0x282a3c,0x52475b]
+    function cluster(x:number,z:number,h:number,w:number){
+      const y=fieldHeight(-z)
+      for(let i=0;i<6;i++){
+        const a=i*2.4,r=i===0?0:w*(.22+.19*rand())
+        const px=x+r*Math.cos(a),pz=z+r*Math.sin(a)
+        const height=h*(i===0?1:.35+.62*rand())
+        const width=w*(i===0?.94:.29+.42*rand())
+        add(spire,basalt[Math.floor(rand()*basalt.length)],px,y+height*.31,pz,width,height*1.45,width*.8,rand()*6,(rand()-.5)*.35)
+        add(stone,0x302e40,px,y,pz,width*1.3,width*.67,width,i)
+      }
+    }
+    for(const side of [-1,1]){
+      for(let j=0;j<12;j++){
+        const z=10-j*13,x=side*(21+Math.max(0,-z)*.63+rand()*6)
+        cluster(x,z,10+rand()*19,11+rand()*8)
+      }
+      for(let j=0;j<10;j++){
+        const x=side*(11+13*j),z=-166-rand()*10
+        cluster(x,z,4+Math.pow(j/9,.87)*(14+rand()*28),14+rand()*10)
+      }
+      for(let i=0;i<10;i++){
+        const z=-12-i*9,x=side*(13+i*5.63)
+        for(let n=0;n<8;n++){
+          const r=rand(),s=.32+1.89*r*r
+          add(stone,0x443b4b,x+side*(rand()*6+.5),fieldHeight(-z),z+rand()*6,s*1.45,s,s*.93,n)
+        }
+        if(i%3===0)cluster(x+side*4,z,4+i*.73,6.8)
+      }
+      for(let j=0;j<26;j++){
+        const x=side*(5+3.83*j),z=-166+rand()*4,r=.6+rand()*2.2
+        add(stone,0x2f2d42,x,fieldHeight(-z),z,r*4,r*1.55,r*3,j)
+      }
+      for(let j=0;j<7;j++){
+        const z=-48-j*14,x=side*(14-z*.56+rand()*6)
+        add(crag,0x2e2c43,x,fieldHeight(-z)+1,z,14,16+rand()*8,16,rand()*6)
+      }
+    }
+    // Ground fog is a separate translucent layer behind the playable area.
+    const mistBank=new THREE.Mesh(new THREE.PlaneGeometry(325,38),new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,uniforms:passUniforms,
+      vertexShader:`varying vec2 coord;
+        void main(){coord=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader:`uniform sampler2D grain;uniform float t;uniform vec4 front;varying vec2 coord;
+        void main(){
+          vec2 p=coord*vec2(.09,.035)+vec2(t*.0008,0.);
+          float n=texture2D(grain,p).r*.65+texture2D(grain,p*2.8).r*.35;
+          float band=1.-smoothstep(.06,.43,abs(coord.y-.32+n*.14));
+          vec3 tint=mix(vec3(.14,.13,.21),vec3(.59,.26,.16),pow(1.-abs(coord.x-.5)*2.,4.));
+          tint=mix(tint,vec3(.23,.039,.32)*(.54+n),front.y);
+          tint=mix(tint,vec3(.49,.041,.074)*(.41+n),front.z);
+          gl_FragColor=vec4(tint,band*(.38+.5*n));
+          #include <colorspace_fragment>
+        }`
+    }))
+    mistBank.position.set(0,19,-137)
+    pass.add(mistBank)
+    for(let j=0;j<550;j++){
+      const x=70*rand()-35,z=-1-71*rand(),r=.035+rand()**4*.15
+      add(stone,j%2?0x584655:0x373548,x,1,z,r*1.6,r*.58,r,j)
+    }
+    commit(pass)
+  }
+  const passMist=new THREE.Color(0x80738b)
+  const forest=new THREE.Group()
+  const heavens=new THREE.Group()
+  const abyss=new THREE.Group()
+  scene.add(forest,heavens,abyss)
+  let animateAbyss:ReturnType<typeof buildAbyss>|undefined
+  let animateHeaven:ReturnType<typeof buildHeaven>|undefined
+  let animateGrove:ReturnType<typeof buildGrove>|undefined
+  const ready=new Set<Campaign>()
+  async function build(campaign:Campaign){
+    switch(campaign){
+      case 'coast':{
+        const [{bay},{beachWorld}]=await Promise.all([import('./bay'),import('./beachWorld')])
+        water??=bay(causeway,noise,assets.texture('long-bay'),assets.texture('storm'))
+        tide??=beachWorld(beach,noise,assets.texture('long-bay'),assets.texture('storm'))
+        break
+      }
+      case 'mountain':
+        if(!pass.children.length)buildPass()
+        break
+      case 'grove':{
+        const {buildGrove}=await import('./groveWorld')
+        animateGrove??=buildGrove(forest,noise,assets.texture('u-minh-coc'),climate.front)
+        break
+      }
+      case 'heaven':{
+        const {buildHeaven}=await import('./heavenWorld')
+        animateHeaven??=buildHeaven(heavens,assets.texture('thien-tien-dai'),noise,climate.front)
+        break
+      }
+      case 'abyss':{
+        const {buildAbyss}=await import('./abyssWorld')
+        animateAbyss??=buildAbyss(abyss,assets.texture('ma-vuc'),noise,climate.front)
+        break
+      }
+    }
+  }
+  async function prepare(campaign:Campaign){
+    if(ready.has(campaign))return
+    await Promise.all([assets.prepare(campaign),build(campaign)])
+    ready.add(campaign)
+  }
+  function animate(seconds:number,enemies:Enemy[],weather:Weather,campaign:Campaign,toxic=false,reduced=false,game?:Game){
+    time.value=seconds
+    const coastalWeather=climate.update(seconds,reduced,weather,game)
+    coast.visible=campaign==='coast'
+    pass.visible=campaign==='mountain'
+    forest.visible=campaign==='grove'
+    heavens.visible=campaign==='heaven'
+    abyss.visible=campaign==='abyss'
+    if(!pass.visible)animatePass?.(seconds,reduced)
+    if(abyss.visible){
+      animateAbyss!(seconds,enemies,reduced)
+      fog.color.setHex(0xbd6976)
+      fog.density=.0058
+      sun.color.setHex(0xe7dcff);sun.intensity=2.29
+      rim.color.setHex(0xff6622);rim.intensity=4.84
+      ambient.intensity=.99
+      scene.environmentIntensity=.43
+      climate.tint(fog,sun,rim)
+      return
+    }
+    if(heavens.visible){
+      animateHeaven!(seconds,reduced)
+      fog.color.setHex(0xffdded)
+      fog.density=.0047
+      sun.color.setHex(0xffe1ca);sun.intensity=2.11
+      rim.color.setHex(0xffcf68);rim.intensity=3.77
+      ambient.intensity=1.18
+      scene.environmentIntensity=.57
+      climate.tint(fog,sun,rim)
+      return
+    }
+    if(forest.visible){
+      animateGrove!(seconds,enemies,toxic,reduced)
+      fog.color.setHex(0x3dd1c0)
+      fog.density=.008
+      sun.color.setHex(0xc5ceff);sun.intensity=2.25
+      rim.color.setHex(0x55ffd5);rim.intensity=3.3
+      ambient.intensity=.84
+      scene.environmentIntensity=.42
+      climate.tint(fog,sun,rim)
+      return
+    }
+    if(pass.visible){
+      fog.color.copy(passMist)
+      fog.density=.0041
+      sun.color.setHex(0xc2cbff);sun.intensity=1.93
+      rim.color.setHex(0xff7337);rim.intensity=4.75
+      ambient.intensity=.84
+      scene.environmentIntensity=.4
+      if(game?.unified)animatePass??=passWeather(pass,noise,passTime,front,fog,sun,rim)
+      if(animatePass)animatePass(seconds,reduced,game)
+      else passTime.value=seconds
+      return
+    }
+    const {storm,flare,rage}=coastalWeather
+    beach.visible=!!game?.unified
+    causeway.visible=!beach.visible
+    if(beach.visible){
+      tide!(reduced?0:seconds,enemies,coastalWeather)
+      fog.color.setHex(0xbacadd).lerp(mist,storm)
+      fog.density=.0068-.002*storm
+      sun.color.setHex(0xffdfb8).lerp(cold,storm)
+      sun.intensity=3.05-storm*.91+flare
+      rim.color.setHex(0xbbe0f7).lerp(flame,rage)
+      rim.intensity=1.78+storm*.9
+      ambient.intensity=1.14-storm*.26
+      scene.environmentIntensity=.49-.05*storm
+      return
+    }
+    water!(seconds,enemies,coastalWeather)
     fog.color.lerpColors(day,mist,storm)
     fog.density=.0075-.0028*storm
     sun.color.lerpColors(warm,cold,storm)
@@ -304,5 +569,6 @@ export function world(scene: THREE.Scene) {
     ambient.intensity=.86-.21*storm
     scene.environmentIntensity=.52-.08*storm
   }
+  return {animate,prepare,ready}
 }
 

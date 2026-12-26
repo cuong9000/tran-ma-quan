@@ -32,7 +32,7 @@ function jian(){
 
 const unit=(x:number)=>Math.max(0,Math.min(x,1))
 function anchor(out:T.Vector3,e:Enemy){
- return out.set(e.x,e.y+(e.def.isBoss?7:e.def.lane==='sea'?2.4:1.45),e.z)
+ return out.set(e.x,e.y+(e.launch?0:e.id==='bull_demon'?5.7:e.id==='catapult'?3:e.def.behavior==='siege_ram'?(e.def.isBoss?3.8:2.4):e.def.isBoss?7:e.def.lane==='sea'?2.4:1.45),e.z)
 }
 
 export function createSalvo(scene:T.Object3D){
@@ -94,7 +94,7 @@ export function createSalvo(scene:T.Object3D){
    for(let j=0;j<meteors.length;j++){
     const t=meteors[j],angle=j*2.4,r=11*Math.sqrt(j/12)
     anchor(t,targets[0])
-    if(j)t.y=targets[0].def.lane==='sea'?.32:1.16
+    if(j&&targets[0].def.lane!=='sky')t.y=targets[0].def.lane==='sea'?.32:1.16
     t.x+=Math.sin(angle)*r
     t.z=Math.min(-5,t.z+Math.cos(angle)*r)
    }

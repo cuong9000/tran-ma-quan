@@ -4,8 +4,12 @@
  background:
   linear-gradient(180deg,#030d1ce8 0%,#020d21a1 20%,#04132322 54%,#020c1ada 87%,#030a13 100%),
   radial-gradient(ellipse at 50% 50%,#030e1aca 7%,#030e1a55 70%,#020a18aa),
-  #07172a url('/reward.webp') center / cover
+  #07172a var(--reward-backdrop,url('/reward.webp')) center / cover
 }
+.pass-rewards.reward-scene[data-region=mountain]{--reward-backdrop:url('/son-mon.webp')}
+.pass-rewards.reward-scene[data-region=grove]{--reward-backdrop:url('/u-minh-coc.webp')}
+.pass-rewards.reward-scene[data-region=heaven]{--reward-backdrop:url('/thien-tien-dai.webp')}
+.pass-rewards.reward-scene[data-region=abyss]{--reward-backdrop:url('/ma-vuc.webp')}
 .forge-scene{
  background:
   linear-gradient(180deg,#010b1be0 0%,#00112d60 24%,#00071615 55%,#030c1eaa 85%,#030b17 100%),

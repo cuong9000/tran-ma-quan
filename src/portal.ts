@@ -4,8 +4,11 @@ import {gateScene} from './gate'
 import {arsenal} from './arsenal'
 import {icon} from './treasure'
 import type {CampaignRecord} from './save'
+import {campaignNames,mapCampaigns,type Campaign} from './campaigns'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {maxTier} from './progression'
+import {finalWave} from './pass'
+import {clockText,readBest} from './honours'
 import './portal.css'
 
 const glyphs={
@@ -21,21 +24,22 @@ export const hallLink=(key:keyof typeof glyphs,title:string)=>`<button type="but
  <svg viewBox="0 0 48 48" fill="#aa63231f" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[key]}</svg>${title}</button>`
 const title=`<h1><img src="${import.meta.env.BASE_URL}title.webp" alt="Trấn Ma Quan" width="2172" height="724"><span>Immortal Siege</span></h1>`
 const regions=[
- ['Sơn Môn','Đường núi','Bộ binh, kỵ binh và xe công thành chờ sau lớp sương trên đèo.'],
- ['Hải Long Quan','Cửa biển','Giữ vững sơn đạo và hải cảng. Đối đầu Hải Long Vương ở đợt cuối.'],
+ ['Sơn Môn','Khe núi âm u','Chặn Ma Trảo, kỵ binh cưỡi sói và Ngưu Ma tràn xuống từ khe núi.'],
+ ['Hải Long Quan','Bãi biển','Đánh chìm thuyền vận binh của Hải Long Vương. Chặn quân đổ bộ vượt bãi cát tiến vào thành.'],
  ['U Minh Cốc','Rừng độc','Quỷ dữ phục kích giữa rừng cổ thụ. Sương độc phủ kín lối vào thung lũng.'],
  ['Thiên Tiên Đài','Thiên giới','Đàn yêu thú lượn trên những đền đài nổi, giữa các trận kiếm trên không.'],
  ['Ma Vực','Thành trì ma quân','Đạo quân tinh nhuệ canh giữ thành lũy cuối cùng bên kia phong ấn.']
 ]
 const cta=(a:string,label:string)=>`<button type="button" class="gate-action" data-a="${a}">${label}</button>`
 const play=(s?:CampaignRecord)=>s?cta('continue','Tiếp tục'):cta('start','Xuất trận')
-const progress=(s:CampaignRecord)=>(s.version===2&&s.intermission?'Sau đợt ':'Đợt ')+s.wave+' / 10'
+const progress=(s:CampaignRecord)=>(s.version===2&&s.unified?'':'Bản cũ · ')+
+ (s.version===2&&s.intermission?'Sau đợt ':'Đợt ')+s.wave+' / '+finalWave
 const back=`<button type="button" data-a="home" class="go-back">${icon('back')}Trang chủ</button>`
 
-function home(s:CampaignRecord|undefined,warning:string){
+function home(s:CampaignRecord|undefined,warning:string,active:Campaign){
  return `<div class="home-menu">
  ${title}
- ${s?`<div class="saved-at">Hải Long Quan　·　${progress(s)}</div>`:''}
+ ${s||active!=='coast'?`<div class="saved-at">${campaignNames[active]}${s?' · '+progress(s):''}</div>`:''}
  ${play(s)}
  <nav aria-label="Trấn Ma Quan">
  ${hallLink('map','Bản đồ thế giới')}${hallLink('arsenal','Kho vũ khí')}${hallLink('settings','Thiết lập')}${s?hallLink('new','Chơi mới'):''}
@@ -50,20 +54,26 @@ function home(s:CampaignRecord|undefined,warning:string){
  </button>${warning?`<p role="alert" id="note">${warning}</p>`:''}`
 }
 function worldMap(index:number,s?:CampaignRecord){
- const active=index===1
+ const active=mapCampaigns[index]
+ const best=active&&readBest(active)
  const [name,terrain,summary]=regions[index]
  const completed=s?s.wave-1+Number(s.version===2&&s.intermission):0
  return `<div class="map-head">${back}<h2>Bản đồ thế giới</h2></div>
  <div class="map-layout">
  <div id="relief" role="group" aria-label="Các vùng">
- ${regions.map(([label],i)=>`<button data-a="region-${i}" type="button" aria-pressed="${i===index}" aria-label="${label}${i===1?'':' · Chưa mở'}" class="map-pin ${i===1?'open':''}"><span class="landmark"></span>${i===1?'<i></i>':icon('lock')}${label}</button>`).join('')}
+ ${regions.map(([label],i)=>`<button data-a="region-${i}" type="button" aria-pressed="${i===index}" aria-label="${label}${mapCampaigns[i]?'':' · Chưa mở'}" class="map-pin ${mapCampaigns[i]?'open':''}"><span class="landmark"></span>${mapCampaigns[i]?'<i></i>':icon('lock')}${label}</button>`).join('')}
  </div>
  <div class="map-info" aria-live="polite">
  <span class="land-kind">${terrain}</span><h3>${name}</h3>
  <p>${summary}</p>
- ${active?`<div class="itinerary">${s?progress(s):'10 đợt thủ thành'}
- <div class="stages" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<completed?'won':i===completed?'here':''}"></i>`).join('')}</div></div>
- ${play(s)}`:`<div class="sealed">${icon('lock')}Chưa mở</div><button type="button" data-a="region-1" class="to-port">${icon('back')}Hải Long Quan</button>`}
+ ${best?`<div class="map-best">
+  <strong>Kỷ lục</strong>
+  <span role="img" aria-label="${best.stars} trên 3 sao">${'★'.repeat(best.stars)}<b>${'☆'.repeat(3-best.stars)}</b></span>
+  ${best.seconds===null?'':`<div>Thời gian <time>${clockText(best.seconds)}</time> · Bắn trúng ${best.accuracy}</div>`}
+ </div>`:''}
+ ${active?`<div class="itinerary">${s?`${progress(s)}
+ <div class="stages" aria-hidden="true">${Array.from({length:finalWave},(_,i)=>`<i class="${i<completed?'won':i===completed?'here':''}"></i>`).join('')}</div>`:finalWave+' đợt liên tiếp'}</div>
+ ${s?`<div class="map-play">${play(s)}<button type="button" data-a="raid">Xuất trận</button></div>`:play()}`:`<div class="sealed">${icon('lock')}Chưa mở</div><button type="button" data-a="region-1" class="to-port">${icon('back')}Hải Long Quan</button>`}
  </div></div>`
 }
 
@@ -111,7 +121,8 @@ export class Portal{
   }
  }
 
- show(root:HTMLElement,s:CampaignRecord|undefined,warning:string,still:boolean){
+ show(root:HTMLElement,s:CampaignRecord|undefined,warning:string,still:boolean,active:Campaign,slots:Partial<Record<Campaign,CampaignRecord>>){
+  const name=campaignNames[active]
   const section=root.querySelector('section')!
   const focus=document.activeElement
   const keep=focus instanceof HTMLButtonElement&&focus.matches(':focus-visible')?focus.dataset.a:undefined
@@ -120,18 +131,22 @@ export class Portal{
   root.className='portal '+this.page+(still?' still':'')
   if(this.page==='new'&&s){
    root.className='portal overlay'
+   const message=s.version===2&&s.unified?
+    'Trận mới bắt đầu từ đợt 1. Mốc lưu hiện tại được giữ cho đến khi bạn vượt qua đợt 3.':
+    `Trận mới gồm ${finalWave} đợt liên tiếp. Bản lưu cũ được giữ riêng.`
    section.innerHTML=`<div class="hall-modal"><h2>Chơi mới?</h2>
-    <p>Bạn đang ở Hải Long Quan · ${progress(s)}. Khi vào trận đầu tiên, lượt mới sẽ thay thế tiến độ này.</p>
+    <p>${name} · ${progress(s)}. ${message}</p>
     ${cta('start','Chơi mới')}<button data-a="home" type="button">Quay lại</button></div>`
   }else if(this.page==='arsenal'){
    root.className='workshop forging armory'+(still?' still':'')
    section.innerHTML=arsenal(this.weapon,this.tier,this.equipped,s)+(this.temporary?'<div id="note">Chỉ áp dụng cho phiên này</div>':'')
   }else if(this.page==='map'){
    this.atlas??=createAtlas(this.environment)
-   section.innerHTML=worldMap(this.region,s)
+   const selected=mapCampaigns[this.region]
+   section.innerHTML=worldMap(this.region,selected?slots[selected]:undefined)
    this.panel=section.querySelector('#relief')
    this.pins=Array.from(section.querySelectorAll('.map-pin'))
-  }else section.innerHTML=home(s,warning)
+  }else section.innerHTML=home(s,warning,active)
   if(keep){
    const next=section.querySelector<HTMLElement>('[data-a="'+keep+'"]:enabled')??
     section.querySelector<HTMLElement>('[aria-pressed=true], [data-a=home], input, .gate-action')

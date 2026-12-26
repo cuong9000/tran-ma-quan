@@ -1,6 +1,6 @@
 import type {Game} from './game'
 import {icon} from './treasure'
-import stage from '../tran-ma-quan-spec/specs/waves-hai-long-quan.json'
+import {accuracy,clockText,grade} from './honours'
 import './outcome.css'
 
 // One coat of arms for the pass. A lost battle splits the same shield along its fault line.
@@ -70,26 +70,70 @@ function crest(won:boolean){
  </svg>`
 }
 
-export function outcome(game:Game,canRetry:boolean):string {
+// The three stars show the total. Criteria below explain how to earn the
+// remaining ones, even when accuracy, but not wall health, won the bonus.
+function honours(game:Game){
+ const score=grade(game)
+ const wall=game.hp*2>=game.maxHp
+ const precise=game.run.shots>0&&game.run.hits*100>=game.run.shots*60
+ return `<div class="result-stars" role="img" aria-label="${score} trên 3 sao">
+  ${[1,2,3].map(i=>`<span class="honour-star${i<=score?' earned':''}" aria-hidden="true"></span>`).join('')}
+ </div>
+ <div class="star-guide">
+  <span class="met">1 sao khi thắng</span>
+  <span class="${wall?'met':''}">+1 máu thành ≥ 50%</span>
+  <span class="${precise?'met':''}">+1 bắn trúng ≥ 60%</span>
+ </div>`
+}
+
+function statistics(game:Game){
+ const {seconds,shots,hits,weakHits,fromWave}=game.run
+ return `${fromWave>1?`<div class="measured-from">Thống kê từ đợt ${fromWave}</div>`:''}
+ <dl class="combat-stats">
+  <div><dt>Thời gian</dt><dd>${clockText(seconds)}</dd></div>
+  <div><dt>Bắn trúng</dt><dd>${accuracy(game.run)}${shots?`<small>${hits}/${shots}</small>`:''}</dd></div>
+  <div><dt>Trúng điểm yếu</dt><dd>${weakHits}</dd></div>
+ </dl>`
+}
+
+export function outcome(game:Game,canRetry:boolean,personalBest=false):string {
  const won=game.state==='victory'
- const retry=!won&&canRetry
- const tip=won?'Hải Long Vương đã bị đánh bại.':stage.waves[game.wave-1].isBossWave?
+ const retry=(!game.assault||game.unified)&&!won&&canRetry
+ const progress=game.assault&&!game.unified?'Liên chiến':`Đợt ${game.wave}/${game.stage.waves.length}`
+ const tip=game.unified?
+  !won?`Đợt này đã hạ ${game.waveKills}/${game.waveTarget} địch. Tổng cộng đã hạ ${game.kills} địch.`:
+  game.bossSlain?`${game.bossName} đã gục ngã. Tổng cộng đã hạ ${game.kills} địch!`:
+  `Đã hạ ${game.kills} địch qua ${game.wave} đợt. ${game.regionName} đứng vững!`:
+  game.assault?
+  !won?`Đã hạ ${game.kills}/${game.quota} địch. `+(game.mountain?'Đóng băng khi quái leo thành. Dùng pháo diệt hộ vệ xe đá.':'Hãy dồn hỏa lực vào quân áp sát thành.'):
+  game.bossSlain?`${game.bossName} đã gục ngã. Quân địch tháo chạy!`:
+  `Đã hạ đủ ${game.quota} địch. Thành vẫn đứng vững!`:
+  game.abyss?(won?'Ma Đế đã gục ngã. Phong ấn Ma Vực đã được khôi phục!':'Phá Ma Ấn tím trước khi đánh trùm. Dùng nỏ bắn liên tiếp vào lõi vàng.') :
+  game.heaven?(won?'Thiên Hỏa Phượng đã gục ngã. Thiên Tiên Đài bình yên trở lại!':'Bắn lõi vàng giữa kiếm trận. Dùng nỏ hoặc đóng băng để chặn phi kiếm.') :
+  game.grove?(won?'Mộc Yêu Vương đã gục ngã. Sương độc tan khỏi U Minh Cốc!':'Canh vòng tím để chặn phục kích. Bắn lõi vàng để ngắt sương độc.') :
+  game.mountain?(won?'Thiết Giáp Vương đã gục ngã. Sơn Môn đứng vững!':'Dùng pháo dẹp hàng đầu, bắn vỡ đá lửa và nhắm vào lõi vàng.') :
+  won?'Hải Long Vương đã bị đánh bại.':game.stage.waves[game.wave-1].isBossWave?
   'Bắn vào lõi vàng khi Hải Long Vương gọi sóng.':'Dùng Băng Phong Trận để chặn quân địch.'
- const restart='Chơi lại từ đầu'
+ const restart=game.assault&&!game.unified?'Chơi lại':'Chơi lại từ đầu'
+ const resume=game.unified?'Tiếp tục từ mốc lưu':'Thử lại đợt này'
+ const ranked=game.unified&&won
  return `<div class="result-banner">
-  ${crest(won)}
-  <div class="result-wave">Hải Long Quan <i></i> Đợt ${game.wave}/${stage.waves.length}</div>
+  ${ranked?`<div class="result-medal">${crest(true)}${personalBest?'<strong class="new-best">Kỷ lục mới</strong>':''}</div>`:crest(won)}
+  <div class="result-wave">${game.regionName} <i></i> ${progress}</div>
   <h2>${won?'Đại thắng':'Thất thủ'}</h2>
+  ${ranked?honours(game):''}
   <p>${tip}</p>
  </div>
  <div class="result-summary">
-  <dl>
-   <div><dt>Máu thành</dt><dd><span aria-hidden="true"></span>${game.hp}</dd></div>
+  <dl class="spoils">
+   <div><dt>Máu thành${ranked?' · '+Math.floor(game.hp*100/game.maxHp)+'%':''}</dt><dd><span aria-hidden="true"></span>${game.hp}</dd></div>
    <div><dt>Kim Nguyên</dt><dd>${icon('coin')}${game.gold}</dd></div>
    <div><dt>Linh Thạch</dt><dd>${icon('gem')}${game.gems}</dd></div>
   </dl>
-  <button class="result-action" data-a="${retry?'continue':'restart'}">${retry?'Thử lại đợt này':restart}</button>
+  ${game.unified?statistics(game):''}
+  <button class="result-action" data-a="${retry?'continue':'restart'}">${retry?resume:restart}</button>
   <div class="result-links">
+   ${ranked?'<button data-a="world">Bản đồ thế giới</button>':''}
    ${retry?`<button data-a="restart">${restart}</button>`:''}
    <button data-a="menu">Về trang chủ</button>
   </div>

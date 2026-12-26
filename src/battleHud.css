@@ -8,6 +8,8 @@
  font-variant-numeric:tabular-nums;box-shadow:inset 0 0 6vw #020e2338
 }
 #hud.wounded{box-shadow:inset 0 0 clamp(32px,7vw,110px) #ac110bb0}
+#hud.poisoned{box-shadow:inset 0 0 clamp(48px,9vw,140px) #9de32c99}
+#hud.poisoned #alert{color:#deff9d}
 #hud header,#hud footer{
  display:flex;position:absolute;align-items:start;justify-content:space-between;
  left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right))
@@ -60,6 +62,25 @@
 }
 #wave strong{text-transform:uppercase}
 #wave span{font:600 .74em system-ui;border-left:1px solid #b59354;margin-left:.65em;padding-left:.65em;color:#fff4da}
+#hud.assault #wave{white-space:nowrap;font-variant-numeric:tabular-nums}
+#hud.assault #wave strong{text-transform:none}
+#bossBar.mini b:before,#bossBar.mini b:after{display:none}
+#hud.assault #wave span{margin-left:.44em;padding-left:.44em;color:#abf7e9}
+#hud.assault:not(.duel) #wave strong{font-size:.9em;letter-spacing:-.02em}
+#wave i{
+ position:absolute;left:25%;width:50%;bottom:36%;height:clamp(3px,.23em,6px);border-radius:8px;
+ background:linear-gradient(90deg,#48c5c7,#bbfff1) left/var(--fill) 100% no-repeat,#03121e;box-shadow:0 0 0 1px #8e733d
+}
+#hud.unified:not(.duel) #wave{padding-bottom:1.03em}
+#hud.unified #wave span{font-size:max(.74em,11px)}
+#hud header [data-a=choices]{
+ --tile:linear-gradient(#165458,#092733 58%,#042130);pointer-events:auto;
+ position:absolute;top:calc(100% + 5px);right:0;display:flex;align-items:center;gap:.35em;
+ padding:.5em .8em;font:700 clamp(14px,1.2vw,21px)/1 system-ui
+}
+#hud [data-a=choices] svg{width:1.55em;color:#b1fff1}
+#hud [data-a=choices] b{color:#082939;background:#a5f5e3;padding:.2em .35em;border-radius:4px;text-shadow:none}
+#hud [data-a=choices] kbd{position:static;padding:1px 2px}
 #money{
  margin-left:auto;display:flex;align-items:center;font:bold clamp(17px,1.47vw,26px) var(--serif);
  height:clamp(44px,3.85vw,73px);gap:.3em;padding:0 .87em
@@ -73,20 +94,64 @@
  padding:4px 20px 4px 12px;font-size:15px
 }
 #hud.duel #wave strong{text-transform:none}
+#hud.final-wave:not(.duel) #wave{
+ height:auto;width:max-content;max-width:100%;padding:.5em 1em .8em;
+ background:linear-gradient(90deg,transparent,#05172bf5 8% 92%,transparent)
+}
+#hud.unified.duel #wave{padding-bottom:.8em}
+#hud.final-wave #wave i,#hud.unified.duel #wave i{left:8%;width:84%;bottom:.25em}
+#hud .marker.enemy-hp{
+ width:clamp(26px,4.1vw,65px);height:clamp(5px,.65vw,9px);border-radius:5px;
+ background:linear-gradient(90deg,var(--bar) var(--hp),#311c1c var(--hp));
+ box-shadow:inset 0 1px #ffffff80,0 1px 3px #140d09; border:2px solid #23151a;
+}
+#hud .marker.enemy-hp.nearest::before{
+ content:"";position:absolute;left:50%;bottom:calc(100% + 9px);
+ width:clamp(10px,1.3vw,19px);aspect-ratio:1;transform:translateX(-50%) rotate(45deg);
+ border:solid #ffda53;border-width:0 5px 5px 0;filter:drop-shadow(2px 2px 1px #852800);
+}
 #alert,#target{width:max-content;max-width:88vw;line-height:1.3}
 #alert:not(:empty),#target:not(:empty){
  background:linear-gradient(90deg,transparent,#081526eb 15% 85%,transparent);padding:6px 30px;
  color:#fff0c4;border-image:linear-gradient(90deg,transparent,#e2ad60,transparent) 1;border-block:1px solid
 }
 #alert{top:max(13.5%,calc(57px + 3vw))}
+#hud.fleet #alert{top:59%}
 #hud.duel #alert{top:max(16%,112px)}
 #target{top:39%;font-size:13px}
+#target.storm:not(:empty){
+ color:#ebfcff;background:linear-gradient(90deg,transparent,#211249f5 13% 87%,transparent);
+ border-image:linear-gradient(90deg,transparent,#9f7dff,#99f6ff,#9f7dff,transparent) 1
+}
+#target.fire-zone:not(:empty){
+ color:#fff0c3;background:linear-gradient(90deg,transparent,#42100af5 13% 87%,transparent);
+ border-image:linear-gradient(90deg,transparent,#ef5d1c,#ffd380,#ef5d1c,transparent) 1
+}
+#target.rain:not(:empty){
+ color:#fff4be;background:linear-gradient(90deg,transparent,#032632f5 12% 88%,transparent);
+ border-image:linear-gradient(90deg,transparent,#25e7d2,#ffca61,#25e7d2,transparent) 1
+}
+#hud #target.air{top:65%}
+/* Leave the dragon's head clear when aiming at the chest from the ramparts. */
+#hud.beach.final-wave #target{top:65%}
+#hud #target.storm{top:63.5%}
+#hud #target.frost:not(:empty){
+ top:63.5%;color:#edffff;background:linear-gradient(90deg,transparent,#062e50f5 13% 87%,transparent);
+ border-image:linear-gradient(90deg,transparent,#18bcff,#bdffff,#18bcff,transparent) 1
+}
 #cross{
  top:50%;height:23px;width:23px;transform:translate(-50%,-50%) rotate(45deg);color:#fff;
  background:radial-gradient(circle,currentColor 0 2px,transparent 2.5px);filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #082130)
 }
 #cross:before,#cross:after{content:"";position:absolute;inset:0 31% 31% 0;border:solid currentColor;border-width:2px 0 0 2px}
 #cross:after{inset:31% 0 0 31%;rotate:180deg}
+#cross svg{display:none}
+#cross.dragon{color:#91fff1}
+#cross.dragon svg{display:block;position:absolute;left:50%;top:50%;width:84px;transform:translate(-50%,-50%) rotate(-45deg)}
+#cross.aligned{color:#ffda80}
+#cross.aligned svg{color:#45ffe5;filter:drop-shadow(0 0 3px #078f88)}
+#cross.rapid{color:#93fff1}
+#cross.rapid:before,#cross.rapid:after{filter:drop-shadow(-4px -4px 0 #ffca60)}
 #cross.weak{color:#ffed6e;filter:drop-shadow(0 0 4px #c42800)}
 #left,#right{top:47%;left:5%;color:#ffe591;font-weight:800;white-space:nowrap}
 #right{left:95%}
@@ -102,6 +167,13 @@
 #hud :is(#left,#right):not(:empty):before{
  content:"";width:1.6em;height:1.4em;background:currentColor;
  clip-path:polygon(50% 6%,72% 12%,86% 28%,92% 47%,100% 55%,60% 47%,58% 73%,50% 84%,42% 73%,40% 47%,0 55%,8% 47%,14% 28%,28% 12%,50% 6%,48% 0,52% 0,50% 6%,50% 100%,18% 93%,8% 66%,30% 62%,28% 84%,50% 100%,72% 84%,70% 62%,92% 66%,82% 93%,50% 100%)
+}
+#hud :is(#left,#right).sky:not(:empty):before{
+ clip-path:polygon(0 8%,36% 27%,50% 12%,64% 27%,100% 8%,80% 55%,57% 61%,50% 96%,43% 61%,20% 55%)
+}
+#hud .marker.air{
+ font:bold 14px/18px system-ui;min-width:20px;text-align:center;
+ border:1px solid currentColor;border-radius:50%;background:#120b22d9
 }
 #hud :is(#left,#right).sea:not(:empty):before{
  clip-path:polygon(48% 2%,48% 66%,5% 66%,25% 43%,32% 21%,7% 58%,44% 58%,44% 2%,94% 29%,55% 29%,55% 66%,87% 66%,100% 54%,88% 84%,75% 96%,19% 96%,0 66%,48% 66%)
@@ -222,11 +294,21 @@
 }
 @media(max-width:650px) and (orientation:portrait){
  #wave{top:calc(100% + 1px);width:188px;height:43px}
+ #hud.assault:not(.duel) #wave{font-size:14px}
  #alert{top:calc(var(--top) + 103px)}
  #hud.duel #bossBar{top:calc(var(--top) + 51px);width:80vw}
  #hud.duel #wave{top:calc(100% + 80px);left:50%;transform:translateX(-50%);padding:3px 24px;background:linear-gradient(90deg,transparent,#05172be0 17% 83%,transparent)}
  #hud.duel #bossBar .phase{font-size:clamp(11px,3vw,12px);white-space:nowrap;padding-inline:10px}
  #hud.duel #alert{top:calc(var(--top) + 164px);font-size:11px}
+ #hud.unified header:has([data-a=choices]:not([hidden])) #wave{left:0;transform:none}
+ #hud.unified.duel #wave,#hud.final-wave:not(.duel) #wave{padding-inline:10px;font-size:12px}
+ #hud.unified.duel [data-a=choices]{top:calc(100% + 74px)}
+ #hud header [data-a=choices]{padding-inline:10px}
+ #hud.unified:has([data-a=choices]:not([hidden])) #alert{top:calc(var(--top) + 118px)}
+ #hud.unified.duel:has([data-a=choices]:not([hidden])) #alert{top:calc(var(--top) + 180px)}
+}
+@media(max-width:400px){
+ #hud [data-a=choices] svg{display:none}
 }
 @media(max-width:350px){
  #hud .casts{gap:7px}
@@ -253,6 +335,11 @@
  #hud #bossBar strong{font-size:11px}
  #hud #money{font-size:10px}
  #wave{width:180px;height:42px;font-size:13px}
+ #hud.final-wave #wave{flex-direction:column;padding:3px 10px 9px;width:145px;gap:2px}
+ #hud.final-wave #wave span{border:0;padding:0;margin:0;font-size:10px}
+ #hud header [data-a=choices]{padding-inline:8px}
+ #hud [data-a=choices] svg{display:none}
+ #hud.unified:has([data-a=choices]:not([hidden])) #alert{max-width:calc(100% - 220px);padding-inline:10px}
 }
 @media(min-width:1001px) and (min-height:531px){
  #hud aside{bottom:calc(var(--bottom) + clamp(122px,8vw + 22px,164px))}
@@ -268,8 +355,26 @@
 #hud .casts .charged{filter:drop-shadow(0 0 6px #ff9b09);outline:2px solid #fff599}
 #hud .casts .charged em{background:#fffaa8;color:#4a2303;text-shadow:none;border-color:#ffbe18}
 #hud .loadout{position:relative}
+#hud .weapon-signals{
+ display:grid;justify-items:start;gap:4px;position:absolute;bottom:calc(100% + 6px);width:100%
+}
+#repeater{
+ --edge:#46e2d9;--tint:#a8fff0;--base:#064040;
+ display:grid;align-items:center;grid-template-columns:4em 1fr 2.4em;gap:.45em;width:100%;
+ padding:.28em .8em;color:var(--tint);font:bold clamp(12px,1.1vw,19px)/1.2 system-ui;
+ background:linear-gradient(105deg,var(--base),#051829fa 37% 78%,#041628e6);
+ clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,5px 50%);
+ border-block:1px solid var(--edge);white-space:nowrap;font-variant-numeric:tabular-nums
+}
+#repeater strong{text-align:left}
+#repeater b{color:#fff9d9;text-align:right}
+#repeater i{
+ height:.8em;background:linear-gradient(#f8ffff,var(--edge) 60%,var(--base)) left/var(--fill) 100% no-repeat,#466674;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' preserveAspectRatio='none'%3E%3Cpath d='M1 0H14L19 6L14 12H1L5 6Z'/%3E%3C/svg%3E") left/ calc(100% / var(--steps)) 100% repeat-x
+}
+#repeater.rapid{--edge:#ffb231;--tint:#ffea96;--base:#803304}
 #combo{
- display:flex;align-items:center;position:absolute;bottom:calc(100% + 7px);gap:.35em;
+ display:flex;align-items:center;position:relative;gap:.35em;
  background:linear-gradient(105deg,#03132df5,#3a1c0deb 82%,transparent);
  font:bold clamp(15px,1.5vw,26px)/1.2 var(--serif);padding:.3em 1.3em .42em .52em;
  border-left:3px solid #ffc04b;white-space:nowrap;animation:chain-in .18s ease-out
@@ -277,6 +382,12 @@
 #combo strong{color:#fff3a7}
 #combo b{color:#ffcf62}
 #combo svg{font-size:1.12em}
+#combo b:empty,#combo b:empty+svg{display:none}
+#hit .mana-return{
+ display:block;font:800 clamp(11px,1vw,15px)/1.35 system-ui;color:#99fff0;
+ text-shadow:0 1px 2px #002336,0 0 4px #052039;padding:1px 5px;
+ background:linear-gradient(90deg,transparent,#012d38d9 12% 88%,transparent)
+}
 #combo i{position:absolute;left:0;bottom:0;height:3px;width:var(--left);background:linear-gradient(90deg,#f76009,#ffdd65,#fff7c5)}
 @keyframes chain-in{from{opacity:.4;transform:translateX(-6px)}}
 #hud #hit.critical{

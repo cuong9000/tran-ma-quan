@@ -43,6 +43,12 @@ const drawings = {
   </g>
   <path d="M4 28h32M9 42h24" stroke="#fff4b6" stroke-width="1.7"/>
   <path d="M20 26l2-5 1 4 6-2-4 3z" fill="#ffe87f"/>`,
+ citadel: `
+  <path d="M4 39h40v5H4zm3-3V18h34v18h-9V26H16v10z" stroke="#632b10" stroke-width="2"/>
+  <path d="M3 21Q17 18 24 6q7 12 21 15l-5 4H8z" stroke="#371b10" stroke-width="2"/>
+  <path d="M5 19Q19 17 24 6q5 11 19 13l-5 2H10z" fill="url(#jade)"/>
+  <path d="M14 36V24h20v12h-5v-5a5 5 0 0 0-10 0v5z" fill="url(#bronze)"/>
+  <path d="M24 1l4 6-4 6-4-6zM2 35h44v4H2z"/>`,
  repair: `
   <path d="M4 21h30l-2 4H6zM8 23h22l2 17 3 4H3l3-4z" stroke="#331c0c" stroke-width="2"/>
   <path d="M9 27h20l1 12H8z" fill="#783f1d"/>

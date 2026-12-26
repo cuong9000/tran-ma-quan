@@ -128,3 +128,77 @@ main.battle-screen.defeat{
  .result-summary dl{padding:.3em 0}
  .result-links{margin-top:0}
 }
+
+/* Match the cut gold rim of the seal. Empty stars keep their silver edge
+   even against a bright sky at the end of the flyover. */
+.result-medal{position:relative;display:grid;place-items:center;width:100%;margin-bottom:4px}
+.result-medal .result-crest{width:min(80%,39dvh,450px)}
+.new-best{
+ position:absolute;bottom:2%;padding:.33em 2em;min-width:9em;isolation:isolate;
+ font:bold clamp(12px,1.9dvh,20px)/1.15 var(--display);text-transform:uppercase;
+ color:#fff6bd;letter-spacing:.09em;filter:drop-shadow(0 2px 4px #061221)
+}
+.new-best:before,.new-best:after{
+ content:"";position:absolute;z-index:-2;inset:0;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);
+ background:linear-gradient(#fffdb1,#de9d38 37%,#914b15 56%,#ffcf66)
+}
+.new-best:after{inset:1.5px 4px;z-index:-1;background:linear-gradient(90deg,#072936,#147666,#072936)}
+.result-stars{display:flex;align-items:center;justify-content:center;gap:.26em;font-size:clamp(27px,4.8dvh,58px);margin:.14em 0}
+.result-stars:before,.result-stars:after{content:"";width:1.8em;height:2px;background:linear-gradient(90deg,transparent,#dfb75a)}
+.result-stars:after{transform:scaleX(-1)}
+.honour-star{
+ --shape:polygon(50% 0,64% 33%,100% 38%,74% 63%,80% 100%,50% 82%,20% 100%,26% 63%,0 38%,36% 33%);
+ position:relative;width:1em;height:.96em;filter:drop-shadow(0 2px 2px #010715)
+}
+.honour-star:nth-child(2){font-size:1.2em}
+.honour-star:before,.honour-star:after{content:"";position:absolute;inset:0;clip-path:var(--shape);background:#adbdc9}
+.honour-star:after{inset:.11em;background:#203951}
+.honour-star.earned{filter:drop-shadow(0 2px 1px #671d00) drop-shadow(0 0 7px #ffb23887)}
+.honour-star.earned:before{background:linear-gradient(#fffecc,#f6be43 57%,#ffde7a)}
+.honour-star.earned:after{
+ background:conic-gradient(from 0deg at 50% 55%,#fff6ac 36deg,#ffcc4b 36deg 72deg,#db7d16 72deg 108deg,#ffb628 108deg 144deg,#e58c19 144deg 180deg,#ffd558 180deg 216deg,#f49c1c 216deg 252deg,#ffce48 252deg 288deg,#fff4a0 288deg 324deg,#f4b528 324deg)
+}
+.star-guide{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.18em 1em;
+ margin:.12em 0 .26em;font:600 clamp(11px,1.64dvh,17px)/1.32 system-ui;
+ color:#d7dfe6;font-variant-numeric:tabular-nums
+}
+.star-guide .met{color:#ffdb88}
+.result-summary:has(.combat-stats) .spoils{margin-bottom:0}
+.result-summary .combat-stats{
+ margin-top:0;background:var(--rule) center bottom/100% 1px no-repeat,linear-gradient(90deg,transparent,#070b1c9e 18% 82%,transparent)
+}
+.combat-stats dd{color:#b3fff4;flex-wrap:wrap;row-gap:0}
+.combat-stats small{font:600 max(.62em,11px)/1.25 system-ui;color:#bed7e4;letter-spacing:0}
+.measured-from{font-size:max(11px,.82em);color:#f2dfb2;padding:.3em .5em 0}
+.victory .result-links [data-a=world]{color:#abfff1}
+@media(max-width:480px){
+ .star-guide{max-width:100%;column-gap:.8em}
+ .star-guide span:first-child{flex-basis:100%}
+ .result-summary:has(.combat-stats) dt{font-size:clamp(11px,3vw,13px)}
+ .combat-stats small{flex-basis:100%}
+ .result-summary dd{align-content:flex-start}
+}
+@media(max-height:750px){
+ .result-summary:has(.combat-stats) dl{padding-block:.52em}
+ .result-summary:has(.combat-stats) .result-links{margin-top:.15em}
+}
+@media(max-height:650px) and (min-width:601px){
+ .result-medal .result-crest{width:min(76%,43dvh)}
+ .result-banner:has(.result-stars) h2{font-size:clamp(36px,11dvh,64px)}
+ .star-guide{font-size:11px}
+ .star-guide span:first-child{flex-basis:100%}
+ .result-summary:has(.combat-stats) dt{font-size:clamp(11px,1.44vw,14px)}
+ .combat-stats small{flex-basis:100%}
+}
+@media(max-height:540px) and (max-width:600px){
+ .result-medal .result-crest{width:27dvh}
+ .result-medal:has(.new-best) .result-crest{visibility:hidden}
+ .result-medal:has(.new-best){height:24px}
+ .result-banner:has(.result-stars) h2{font-size:36px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .battle-screen:not(.still) .honour-star.earned{animation:resultReveal .36s .08s cubic-bezier(.16,.85,.2,1.14) both}
+ .battle-screen:not(.still) .honour-star:nth-child(2){animation-delay:.18s}
+ .battle-screen:not(.still) .honour-star:nth-child(3){animation-delay:.28s}
+}

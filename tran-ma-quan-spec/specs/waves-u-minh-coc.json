@@ -1,0 +1,19 @@
+{
+  "stageId": "u_minh_coc_01",
+  "stageName": "U Minh Cốc",
+  "version": "1.0.0",
+  "fortressMaxHp": 1000,
+  "intermissionSeconds": 12,
+  "waves": [
+    {"wave":1,"groups":[{"enemyId":"thorn_imp","count":8,"lane":"land","interval":1.25}]},
+    {"wave":2,"groups":[{"enemyId":"thorn_imp","count":8,"lane":"land","interval":1.25},{"enemyId":"shade","count":2,"lane":"land","interval":5.5}]},
+    {"wave":3,"groups":[{"enemyId":"venom_bloom","count":2,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":9,"lane":"land","interval":0.94}]},
+    {"wave":4,"groups":[{"enemyId":"venom_bloom","count":2,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":10,"lane":"land","interval":0.94},{"enemyId":"shade","count":3,"lane":"land","interval":5.5}]},
+    {"wave":5,"groups":[{"enemyId":"venom_bloom","count":3,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":12,"lane":"land","interval":0.94},{"enemyId":"shade","count":4,"lane":"land","interval":3.4}],"isMiniBoss":true},
+    {"wave":6,"groups":[{"enemyId":"venom_bloom","count":2,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":10,"lane":"land","interval":0.94},{"enemyId":"shade","count":3,"lane":"land","interval":3.4},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":5}]},
+    {"wave":7,"groups":[{"enemyId":"venom_bloom","count":3,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":14,"lane":"land","interval":0.8},{"enemyId":"shade","count":6,"lane":"land","interval":3.4}]},
+    {"wave":8,"groups":[{"enemyId":"venom_bloom","count":3,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":12,"lane":"land","interval":0.8},{"enemyId":"shade","count":5,"lane":"land","interval":3.4},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":5}]},
+    {"wave":9,"groups":[{"enemyId":"venom_bloom","count":4,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":16,"lane":"land","interval":0.8},{"enemyId":"shade","count":6,"lane":"land","interval":3.4},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":5}]},
+    {"wave":10,"groups":[{"enemyId":"grove_lord","count":1,"lane":"land","interval":0},{"enemyId":"venom_bloom","count":2,"lane":"land","interval":5.3},{"enemyId":"thorn_imp","count":10,"lane":"land","interval":0.8},{"enemyId":"shade","count":2,"lane":"land","interval":3.4}],"isBossWave":true}
+  ]
+}

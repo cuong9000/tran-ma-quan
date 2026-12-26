@@ -5,9 +5,9 @@ import {blessingDeck} from './blessingDeck'
 
 // Reuse the combat WebGL context. Only the five small thumbnails need readback.
 // Cache those once per weapon. The rotating model goes straight to the screen.
-export function showcase(renderer:T.WebGLRenderer,forge:ReturnType<typeof createForge>,workshop:Workshop,environment:T.Texture){
+export function showcase(renderer:T.WebGLRenderer,forge:ReturnType<typeof createForge>,workshop:Workshop,environment:T.Texture,cards:T.Texture){
  let ui:{weapon:number,tier:number,forged?:boolean}=workshop
- const deck=blessingDeck(environment)
+ const deck=blessingDeck(environment,cards)
  const images=new Map<number,string>()
  const w=216,h=108
  const bytes=new Uint8Array(w*h*4)

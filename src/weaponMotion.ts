@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type {Game} from './game'
+import {boltGoal} from './repeater'
 import {bowTip,nock} from './models'
 
 const smooth=T.MathUtils.smoothstep
@@ -41,6 +42,8 @@ function stringRig(model:T.Group, repeating:boolean){
 
 export function weaponMotion(guns:T.Group[]){
  const cross=stringRig(guns[0],true),long=stringRig(guns[2],false)
+ const inlay=guns[0].getObjectByName('jade') as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>
+ const jade=inlay.material.emissive.clone(),active=new T.Color(0xff961e)
  const glow=guns[1].getObjectByName('energy') as T.Mesh<T.BufferGeometry,T.MeshBasicMaterial>
  const cannonColor=glow.material.clone()
  glow.material=cannonColor
@@ -49,11 +52,25 @@ export function weaponMotion(guns:T.Group[]){
   const i=g.weapon,weapon=guns[i],spec=g.stats(i)
   const loading=g.reloadLeft>0
   const reload=loading?1-g.reloadLeft/spec.reloadSeconds:1
-  const t=g.fireWait>0?(1/spec.fireRatePerSecond-g.fireWait)*(i===0?spec.fireRatePerSecond/5:1)+.013:5
+  const t=g.fireWait>0?(i===0?(1-g.fireWait/g.fireInterval)*.2:g.fireInterval-g.fireWait)+.013:5
+  if(i===0){
+   inlay.material.emissive.copy(jade)
+   if(g.rapidLeft)inlay.material.emissive.lerp(active,.86)
+   else if(g.boltCharge)inlay.material.emissive.multiplyScalar(1+2*g.boltCharge/boltGoal)
+  }
   const kick=reduced?0:Math.sin(Math.min(1,t/(i===1?.39:.18))*Math.PI)*Math.exp(-t*(i===1?6:12))
   const lean=reduced?0:smooth(reload,0,.24)*(1-smooth(reload,.65,1))
   const rise=i===1?.105:.049
   weapon.position.set(lean*.055,resting[i]-.067*lean,rise*kick)
+  if(g.campaign!=='coast'||g.unified){
+   weapon.position.z-=i===0?.38:.24
+   weapon.position.y-=i===0?.18:.06
+   if(g.beach)weapon.position.y-=i===0?.055:.032
+   if((g.grove||g.heaven||g.abyss)&&i===2){
+    weapon.position.x-=.28
+    weapon.position.y-=.12
+   }
+  }
   weapon.rotation.set(kick*(i===1?.087:.042)-lean*.035,lean*.067,lean*(i===2?-.27:.23))
   if(i===1){
    const power=reduced?1:loading?smooth(reload,.2,1):smooth(t,.05,1.15)

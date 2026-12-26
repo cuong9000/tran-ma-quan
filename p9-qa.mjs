@@ -16,6 +16,7 @@ try{
   for(const k of ['f','g']){
    await p.goto('http://127.0.0.1:5196/')
    await press(k==='g'?'continue':'start')
+   if(k==='f')await press('classic')
    await press('next')
    await p.waitForSelector('#hud:visible')
    await p.waitForTimeout(2850)

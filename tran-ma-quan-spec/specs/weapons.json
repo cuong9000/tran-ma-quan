@@ -41,7 +41,7 @@
       "range": 150,
       "projectileType": "raycast",
       "armorPenetration": 0.5,
-      "recommendedTargets": ["elite", "boss_weakpoint", "distant_target"]
+      "recommendedTargets": ["elite", "boss_weakpoint", "distant_target", "blood_hawk", "storm_hawk"]
     }
   ]
 }

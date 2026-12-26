@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {carve} from './beastCarving'
 
 type V = [number,number,number]
 type Ring = [number,number,number,number,number] // centre, horizontal radius, depth
@@ -72,7 +73,7 @@ function warhorse(f:Kit,glow:Kit){
   f.oval([.19,1.73,1.7],[.195,.124,.22],flank,.37)
   for(let i=0;i<8;i++){
     const x=.04+i*.009,y=2.36-i*.067,z=1.03-i*.106
-    f.rod([x,y,z],[x+.14*Math.sin(i),y+.22,z-.34],.125,hair,.003)
+    carve(f,[x,y,z],[x+.13*Math.sin(i),y+.36,z-.11],[x+.18*Math.sin(i),y+.12,z-.51],.138,hair,flank,.69)
   }
   for(let i=-2;i<=2;i++)
     f.rod([i*.046,1.67,-1.06],[i*.109-.19,.46+i*.094,-1.79],.103,hair,.01)
@@ -115,6 +116,103 @@ function warhorse(f:Kit,glow:Kit){
   f.oval([.124,2.224,1.688],[.038,.074,.025],garnet)
 }
 
+type Mount='horse'|'wolf'|'hellbeast'
+
+// The saddle and rider use the same seat height as the cavalry. A broad
+// chest and a forward-set neck leave the beast's face clear of the lance.
+function packBeast(f:Kit,glow:Kit,demon:boolean){
+  const pelt=demon?0x382438:0x526882
+  const dark=demon?0x1c1527:0x253248
+  const ruff=demon?0x703041:0xb4c4cc
+  const tips=demon?0xff7d23:0xe3e7df
+  const fire=demon?0xff4208:0x28faff
+  f.oval([0,1.27,-.18],[.53,.52,1.18],dark,.05,0,14)
+  f.oval([0,1.28,-.79],[.54,.48,.68],pelt)
+  f.oval([0,1.44,.66],[.68,.72,.7],pelt,-.2,0,14)
+  f.oval([0,1.71,.99],[.61,.61,.65],ruff,.07)
+  f.oval([0,1.69,-.14],[.52,.19,.63],reins)
+  f.oval([0,1.39,-.26],[.56,.44,.59],garnet)
+  f.oval([0,1.76,1.47],[.57,.52,.56],pelt,.09,0,14)
+  // Open jaw and tapered muzzle. The nose sits forward of the fangs.
+  f.oval([0,1.42,1.82],[.37,.257,.36],0x1a0b1d,.27)
+  f.oval([0,1.21,1.86],[.32,.101,.354],ruff,.23)
+  f.oval([0,1.301,1.97],[.22,.047,.194],0x952937,.21)
+  f.oval([0,1.726,1.91],[.314,.245,.423],ruff,.146)
+  f.oval([0,1.776,2.216],[.212,.141,.149],0x14121d,.02)
+  f.oval([0,1.855,2.288],[.113,.031,.044],edge)
+  carve(f,[0,2.28,1.54],[0,2.27,1.86],[0,1.909,2.141],.24,dark,pelt,.62,.86)
+  carve(f,[0,2.305,1.62],[0,2.232,1.942],[0,1.977,2.118],.087,brass,light,.69,.37)
+  glow.oval([0,2.192,1.951],[.042,.079,.036],fire,.57)
+  for(const s of [-1,1]){
+    // Angled cheekbone, dark socket, iris and an incandescent inner pupil.
+    f.oval([s*.302,1.895,1.873],[.243,.154,.121],dark,.1,s*.45)
+    glow.oval([s*.294,1.89,1.975],[.136,.056,.051],fire,.08,s*.432)
+    glow.oval([s*.268,1.9,2.01],[.037,.051,.019],0xfffedc)
+    carve(f,[s*.123,1.943,2.013],[s*.411,2.129,1.965],[s*.719,2.172,1.524],.132,pelt,dark,.72,.58)
+    carve(f,[s*.106,1.981,2.031],[s*.402,2.216,1.932],[s*.784,2.195,1.574],.051,brass,light,.87,.58)
+    carve(f,[s*.21,1.807,1.99],[s*.471,1.787,1.966],[s*.63,1.968,1.654],.078,dark,ruff,.53,.39)
+    f.oval([s*.206,1.593,2.016],[.186,.147,.231],ruff,.2)
+    carve(f,[s*.259,1.573,2.153],[s*.244,1.324,2.249],[s*.155,1.172,2.167],.094,0xd79f6e,steel,.98,1)
+    f.oval([s*.106,1.787,2.328],[.047,.031,.015],0x070611,.065,s*.35)
+    for(let j=0;j<3;j++){
+      const x=.191+.037*j,y=1.706-j*.034
+      f.oval([s*x,y,2.196],[.017,.016,.019],dark)
+      if(!demon)f.line(ruff,.005,[s*x,y,2.197],[s*.41,y-.017,2.235],[s*(.646+j*.057),y-.008*j,2.137])
+    }
+    for(let i=0;i<3;i++){
+      f.rod([s*(.049+i*.057),1.535,2.16],[s*(.05+i*.058),1.422,2.18],.044,steel,.006,4)
+      f.rod([s*(.065+i*.048),1.251,2.171],[s*(.066+i*.052),1.348,2.2],.034,steel,.004,4)
+    }
+    // Guard hairs or volcanic plates sweep away from the face.
+    for(let j=0;j<11;j++){
+      const x=.34+.136*Math.sin(j*.36),y=2.08-j*.087,z=1.72-j*.055
+      const end:V=[s*(x+.468+.065*(j%2)),y+.106-.063*j,z-.448]
+      carve(f,[s*x,y,z-.215],[s*(x+.447),y-.087,z-.246],end,.202,j%2?pelt:dark,j%3?ruff:pelt,.65,.74,4)
+      carve(f,[s*(x-.04),y,z+.063],[s*(x+.242),y-.178,z+.045],
+        [s*(x+.31),end[1]-.096,z-.087],.124,j%3?ruff:pelt,j%3?tips:ruff,.51,.82,4)
+      if(j%2===0)carve(f,[s*(x+.113),y-.084,z-.036],[s*(x+.373),y-.089,z+.017],
+        [s*(x+.46),end[1]-.079,z-.174],.043,pelt,tips,.69,.36,4,4)
+    }
+    if(demon){
+      // Massive ridged horns, extra tusks and a second pair of eyes.
+      const horn:V[]=[[s*.37,2.044,1.49],[s*.78,2.18,1.43],[s*1.049,2.43,1.5],[s*1.113,2.709,1.68],[s*.98,2.932,1.916]]
+      const radius=[.286,.22,.161,.091,.003]
+      for(let i=0;i<4;i++){
+        f.rod(horn[i],horn[i+1],radius[i],i>1?0xc24f24:dark,radius[i+1],9)
+        const stop=new T.Vector3(...horn[i]).lerp(new T.Vector3(...horn[i+1]),.16).toArray()
+        glow.rod(horn[i],stop,radius[i]*1.04,fire,radius[i]*1.01,9)
+      }
+      carve(f,[s*.33,1.324,1.89],[s*.662,1.585,2.267],[s*.53,1.943,2.22],.133,brass,steel,.82,.93,9,8)
+      f.line(gold,.019,[s*.394,2.032,1.76],[s*.724,2.179,1.659],[s*1.032,2.467,1.662],[s*1.147,2.686,1.74])
+      glow.oval([s*.204,2.073,1.905],[.101,.044,.046],0xff9e29,0,s*.38)
+      for(let j=0;j<4;j++){
+        const z=1.13-j*.218
+        f.rod([s*.52,1.88,z],[s*(1.25-j*.078),2.07+j*.083,z-.32],.199,iron,.008,5)
+        glow.rod([s*.69,1.961,z],[s*.835,2.013,z-.081],.145,fire,.092,5)
+      }
+    }else{
+      // Upright triangular ears with pale rims and dark inset fur.
+      f.loft(ruff,[[s*.387,2.036,1.473,.232,.187],[s*.526,2.316,1.487,.164,.109],[s*.676,2.713,1.47,.007,.007]],6)
+      f.loft(dark,[[s*.429,2.122,1.584,.145,.105],[s*.526,2.312,1.566,.103,.079],[s*.642,2.605,1.498,.006,.008]],6)
+      for(let j=0;j<4;j++){
+        const x=s*(.359+.072*j),y=2.143+.067*j
+        carve(f,[x,y,1.636],[x-s*.044,y+.077,1.66],[x+s*.046,y+.172,1.582],.048,pelt,ruff,.43,.72,4,4)
+      }
+      for(let j=0;j<4;j++){
+        f.rod([s*.27,1.26-j*.093,1.223],[s*(.52-.11*j),.812-j*.074,1.14],.164,ruff,.002,5)
+      }
+    }
+    f.line(reins,.041,[s*.47,1.48,1.65],[s*.66,1.61,1.11],[s*.48,1.853,.732],[.29,2.29,.48])
+    f.oval([s*.5,1.505,1.659],[.093,.099,.04],gold)
+    f.line(gold,.038,[0,1.006,1.36],[s*.45,1.144,1.242],[s*.678,1.58,.804])
+    f.line(iron,.098,[0,1.086,1.312],[s*.46,1.238,1.184],[s*.669,1.631,.724])
+  }
+  f.oval([0,1.02,1.372],[.15,.165,.071],gold)
+  glow.oval([0,1.02,1.426],[.084,.104,.046],fire)
+  for(let j=-2;j<=2;j++)carve(f,[0,1.36,-1.063],[.72+j*.11,1.15+j*.13,-2.28],
+    [.823+j*.073,2.13-.14*Math.abs(j),-2.74],.31,pelt,ruff,.82,.4,8)
+}
+
 // Ribbed silk coattails flare away from the horse, beneath the lance.
 function coattail(f:Kit,s:number){
   const g=new T.PlaneGeometry(1,1,9,15),pos=g.attributes.position
@@ -135,7 +233,7 @@ function coattail(f:Kit,s:number){
   f.line(shadow,.024,...curve(6))
 }
 
-function general(f:Kit,glow:Kit){
+function general(f:Kit,glow:Kit,seat:Kit=f){
   // Weight forward in the stirrups. Face and spear offset from the horse's head.
   f.loft(iron,[[0,1.79,-.12,.36,.28],[0,2.17,.01,.25,.19],[-.045,2.53,.13,.4,.267],[-.057,2.67,.18,.333,.19],[-.06,2.73,.2,.14,.13]])
   for(let i=0;i<5;i++){
@@ -167,8 +265,10 @@ function general(f:Kit,glow:Kit){
       f.line(j===2?light:gold,.019,[x-s*w*.84,y,.279],[x,y+.002,.382],[x+s*w*.857,y+.023,.264],[x+s*w,y+.044,.14],[x+s*w*.71,y+.024,-.044])
       for(let k=-1;k<2;k++)f.oval([x+k*.113,y+.053,.384-.022*Math.abs(k)],[.018,.018,.019],gold)
     }
-    f.rod([s*.462-.042,2.706,.117],[s*.667,2.883,.044],.09,gold,.003)
-    f.rod([s*.591-.042,2.614,.166],[s*.791,2.753,.128],.078,brass,.003)
+    for(let j=0;j<3;j++){
+      const x=s*(.432+j*.052)-.041,y=2.702-.069*j
+      carve(f,[x,y,.114],[x+s*.245,y+.016,.15],[x+s*(.242+.028*j),y+.27-j*.041,.036],.087,j%2?iron:brass,light,.68,.8)
+    }
     f.line(light,.017,[s*.336-.042,2.784,.157],[s*.477-.042,2.73,.263],[s*.596-.042,2.699,.229])
     const elbow:V=s<0?[-.736,2.215,.137]:[.583,2.245,.16]
     const grip:V=s<0?[-.912,1.978,.586]:[.277,2.241,.533]
@@ -177,13 +277,13 @@ function general(f:Kit,glow:Kit){
     f.rod(grip,new T.Vector3(...grip).lerp(new T.Vector3(...elbow),.16).toArray(),.104,gold)
     f.oval(grip,[.109,.121,.131],raven)
     // Thigh, greave, stirrup and boot.
-    f.rod([s*.226,1.967,-.183],[s*.543,1.621,.362],.189,iron,.143)
-    f.rod([s*.557,1.619,.373],[s*.597,1.072,.084],.136,plate,.097)
-    f.oval([s*.559,1.663,.391],[.163,.186,.116],gold)
-    f.oval([s*.559,1.671,.422],[.147,.157,.123],iron)
-    f.oval([s*.601,1.058,.182],[.132,.114,.213],raven,-.19)
-    f.line(gold,.023,[s*.506,1.258,.197],[s*.595,.972,.224],[s*.763,1.036,.201],[s*.62,1.383,.245])
-    coattail(f,s)
+    seat.rod([s*.226,1.967,-.183],[s*.543,1.621,.362],.189,iron,.143)
+    seat.rod([s*.557,1.619,.373],[s*.597,1.072,.084],.136,plate,.097)
+    seat.oval([s*.559,1.663,.391],[.163,.186,.116],gold)
+    seat.oval([s*.559,1.671,.422],[.147,.157,.123],iron)
+    seat.oval([s*.601,1.058,.182],[.132,.114,.213],raven,-.19)
+    seat.line(gold,.023,[s*.506,1.258,.197],[s*.595,.972,.224],[s*.763,1.036,.201],[s*.62,1.383,.245])
+    coattail(seat,s)
   }
   f.oval([-.054,2.464,.442],[.091,.113,.05],gold)
   glow.oval([-.054,2.465,.484],[.044,.065,.024],ember)
@@ -218,42 +318,72 @@ function general(f:Kit,glow:Kit){
 }
 
 const thigh=.664,shin=.697,hoof=.113
-function limb(front:boolean){
+function limb(front:boolean,mount:Mount){
   const f=new Kit()
-  f.oval([0,-.112,-.048],[.216,.327,.289],front?flank:bay)
-  f.rod([0,0,0],[0,-thigh,0],.167,flank,.092)
+  const beast=mount!=='horse'
+  const fur=mount==='wolf'?0x506681:0x462839
+  f.oval([0,-.112,-.048],[.216,.327,.289],beast?fur:front?flank:bay)
+  f.rod([0,0,0],[0,-thigh,0],.167,beast?fur:flank,.092)
   f.oval([0,-thigh,0],[.115,.118,.11],iron)
   f.rod([0,-.373,0],[0,-.581,0],.138,iron,.113)
   f.rod([0,-.464,0],[0,-.492,0],.144,gold,.138)
   const upper=f.mesh('upper')
   const g=new Kit()
-  g.rod([0,0,0],[0,-.536,0],.087,flank,.057)
+  g.rod([0,0,0],[0,-.536,0],beast?.128:.087,beast?fur:flank,beast?.103:.057)
   g.rod([0,-.066,0],[0,-.183,0],.1,plate,.096)
   g.rod([0,-.148,0],[0,-.17,0],.106,gold)
   g.oval([0,-.523,0],[.086,.1,.078],hair)
-  g.rod([0,-.49,0],[0,-shin,.037],.067,bay,.089)
-  g.rod([0,-shin+.048,.027],[0,-shin-hoof,.034],.112,hair,.145,8)
-  g.rod([0,-shin-.045,.028],[0,-shin-.083,.032],.145,brass,.151,8)
+  if(beast){
+    g.rod([0,-.465,0],[0,-shin+.047,.068],.116,fur,.153)
+    g.oval([0,-shin,.093],[.196,.122,.247],fur)
+    for(const x of [-.126,0,.126]){
+      g.oval([x,-shin,.231],[.083,.113,.116],fur)
+      carve(g,[x,-shin+.017,.274],[x,-shin+.026,.453],[x,-shin-.09,.447],.064,brass,steel,.84,.98,4,5)
+    }
+  }else{
+    g.rod([0,-.49,0],[0,-shin,.037],.067,bay,.089)
+    g.rod([0,-shin+.048,.027],[0,-shin-hoof,.034],.112,hair,.145,8)
+    g.rod([0,-shin-.045,.028],[0,-shin-.083,.032],.145,brass,.151,8)
+  }
   const lower=g.mesh('lower')
   lower.position.y=-thigh
   upper.add(lower)
   return upper
 }
 
-let prototype:T.Group|undefined
-export function rider():T.Group{
+const prototypes=new Map<Mount,T.Group>()
+export function rider(mount:Mount='horse'):T.Group{
+  let prototype=prototypes.get(mount)
   if(!prototype){
     const f=new Kit(),glow=new Kit()
-    warhorse(f,glow);general(f,glow)
+    let torso:T.Group|undefined
+    if(mount==='horse'){
+      warhorse(f,glow)
+      // Hips and stirrups stay in the saddle as the torso balances uphill.
+      const upper=new Kit(),lit=new Kit()
+      general(upper,lit,f)
+      torso=new T.Group()
+      torso.name='balance'
+      torso.position.set(0,1.91,-.11)
+      for(const mesh of [upper.mesh('rider'),lit.mesh('visor',eyes)]){
+        mesh.position.copy(torso.position).negate()
+        torso.add(mesh)
+      }
+    }else{
+      packBeast(f,glow,mount==='hellbeast')
+      general(f,glow)
+    }
     prototype=new T.Group()
-    const body=f.mesh('steed')
+    prototypes.set(mount,prototype)
+    const body=f.mesh(mount==='horse'?'steed':mount)
     body.add(glow.mesh('embers',eyes))
+    if(torso)body.add(torso)
     prototype.add(body)
     for(const front of [true,false]){
-      const leg=limb(front)
+      const leg=limb(front,mount)
       for(const s of [-1,1]){
         const joint=leg.clone()
-        joint.position.set(s*.279,1.311,front?.576:-.699)
+        joint.position.set(s*(mount==='horse'?.279:.379),1.311,front?.576:-.699)
         prototype.add(joint)
       }
     }
@@ -263,22 +393,58 @@ export function rider():T.Group{
   return model
 }
 
+// The full joint hierarchy is only needed after disembarking. Bake one
+// walking step from that same rig, shared by all mounted deck passengers.
+let deckGeometry:T.BufferGeometry|undefined
+export function deckRider(){
+  if(!deckGeometry){
+    const rig=rider()
+    function sample(t:number){
+      gait(rig,t/1.54,t>0)
+      rig.updateMatrixWorld()
+      const parts:T.BufferGeometry[]=[]
+      rig.traverse(node=>{
+        if(node instanceof T.Mesh)parts.push(node.geometry.clone().applyMatrix4(node.matrixWorld))
+      })
+      const shape=mergeGeometries(parts)
+      for(const part of parts)part.dispose()
+      return shape
+    }
+    const base=sample(0)
+    base.morphAttributes.position=[]
+    base.morphAttributes.normal=[]
+    for(let i=1;i<6;i++){
+      const step=sample(i/6)
+      base.morphAttributes.position.push(step.attributes.position)
+      base.morphAttributes.normal.push(step.attributes.normal)
+      step.dispose()
+    }
+    deckGeometry=base
+  }
+  return new T.Mesh(deckGeometry,surface)
+}
+
 // Two-link IK. Each hoof plants during the rearward stroke then folds up and
 // extends into the next stride. The leading and trailing pairs land in sequence.
 const order=[0,.135,.478,.613]
-export function gait(group:T.Group,age:number,moving:boolean):void{
-  const phase=age*1.54+Math.max(0,age-8.25)*.66
+export function gait(group:T.Group,age:number,moving:boolean,jumpVelocity?:number):void{
   const body=group.children[0]
-  const bob=moving?.054*Math.sin(phase*Math.PI*2):.019*Math.sin(age*3.2)
+  const beast=body.name!=='steed'
+  const phase=beast?age*(body.name==='wolf'?2.07:1.74):age*1.54+Math.max(0,age-8.25)*.66
+  const bob=moving?(beast?.104:.054)*Math.sin(phase*Math.PI*2):.019*Math.sin(age*3.2)
   body.position.y=bob
-  body.rotation.x=moving?.037*Math.sin(phase*Math.PI*2-.735):.023*Math.sin(age*2.7)
+  body.rotation.x=moving?(beast?.073:.037)*Math.sin(phase*Math.PI*2-.735):.023*Math.sin(age*2.7)
+  // Fold the forelegs at takeoff and reach for the water as the mount drops.
+  const flying=jumpVelocity!==undefined
+  const extend=flying?T.MathUtils.smoothstep(-jumpVelocity,1,8):0
+  if(flying)body.rotation.x=-.1+.24*extend
   for(let i=0;i<4;i++){
     const leg=group.children[i+1]
-    const u=(phase+order[i])%1,front=i<2
+    const u=(phase+order[i]-(beast&&i%2?.071:0))%1,front=i<2
     const plant=.31
     const step=Math.max(0,(u-plant)/(1-plant))
-    const reach=moving?(u<plant?.419-.838*u/plant:-.419*Math.cos(step*Math.PI)):0
-    const lift=moving?Math.sin(step*Math.PI)*(front?.395:.305):0
+    const reach=flying?(front?.14+.33*extend:-.4):moving?(u<plant?.419-.838*u/plant:-.419*Math.cos(step*Math.PI)):0
+    const lift=flying?(front?.54-.42*extend:.29):moving?Math.sin(step*Math.PI)*(front?.395:.305):0
     const y=leg.position.y=1.311+bob
     // The hoof rolls onto its edge at landing. Correct the IK target by the
     // changing sole height so the toe never disappears under the causeway.

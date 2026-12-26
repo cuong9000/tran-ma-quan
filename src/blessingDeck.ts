@@ -160,7 +160,7 @@ function build(w:number,h:number,horizontal:boolean,atlas:T.Texture){
  }}
 }
 
-export function blessingDeck(environment:T.Texture){
+export function blessingDeck(environment:T.Texture,atlas:T.Texture){
  const scene=new T.Scene()
  const camera=new T.OrthographicCamera(0,1,1,0,1,2000)
  camera.position.z=800
@@ -171,7 +171,6 @@ export function blessingDeck(environment:T.Texture){
  const rim=new T.DirectionalLight(0xc4eeff,.84)
  rim.position.set(2,-3,1)
  scene.add(key,rim,new T.HemisphereLight(0xfff6eb,0x8eaac9,.72))
- const atlas=new T.TextureLoader().load(import.meta.env.BASE_URL+'cards.webp')
  atlas.colorSpace=T.SRGBColorSpace
  atlas.anisotropy=4
  let set:ReturnType<typeof build>|undefined,layout=''

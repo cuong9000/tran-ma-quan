@@ -27,7 +27,7 @@ test -d assets
 # Keep the hosting configuration and old hashed assets for open browser tabs.
 while IFS= read -r -d '' file; do
   [[ -f $file && ! -L $file ]]
-  [[ $file =~ ^(assets/)?[a-zA-Z0-9_-]+\.(css|js|webp|wav|png|svg)$ || $file == index.html || $file == game2-version.txt ]]
+  [[ $file =~ ^(assets/)?[a-zA-Z0-9_-]+\.(css|js|webp|wav|png|svg)$ || $file == index.html || $file == game2-version.txt || $file == pixelfx-LICENSE.txt ]]
 done < <(find . -mindepth 1 ! -type d -printf '%P\0')
 test ! -L "$web/assets"
 install -d -m 755 "$web/assets"

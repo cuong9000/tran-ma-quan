@@ -4,7 +4,9 @@ import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {fortress} from '../tran-ma-quan-spec/specs/battlefield-hai-long-quan.json'
 import balance from './balance.json'
 import {icon} from './treasure'
+import {branches,training,trainingValue,type Branch} from './training'
 import './workshop.css'
+import './training.css'
 
 export const roman=['','I','II','III','IV','V']
 const trim=(v:number)=>Number(v.toFixed(2)).toLocaleString('vi-VN')
@@ -25,15 +27,57 @@ export function collected(game:Game){
   `<span title="${cards[id].description(n)}">${art(id)}${cards[id].name} ${roman[n]}</span>`:'').join('')+'</div>'
 }
 
+const tracks = {
+ walls:  ['Tường thành','citadel','Máu tối đa','Mỗi bậc tăng cả máu hiện tại và máu tối đa của thành.'],
+ repair: ['Tu bổ','repair','Máu mỗi lần sửa',`Mỗi lần sửa vẫn tốn ${fortress.repairCost} Kim Nguyên. Máu hồi không vượt quá giới hạn của thành.`],
+ mana:   ['Linh lực','gem','Linh lực tối đa','Nhận ngay phần linh lực tăng thêm. Thẻ Linh Tuyền vẫn tăng tốc độ hồi.'],
+ power:  ['Pháp lực','attack','Sát thương kỹ năng','Tăng sát thương của Lôi, Hỏa và Kiếm, kể cả các lần đốt cháy của Thiên Hỏa.'],
+ haste:  ['Hồi chiêu','reload','Giảm thời gian hồi','Áp dụng cho cả bốn kỹ năng. Các chiêu đang hồi giữ nguyên phần trăm tiến độ.']
+} as const
+
+function trainingPanel(game:Game,key:Branch,bought:boolean){
+ const choices=branches.map((id,i)=>{
+  const [name,symbol]=tracks[id],level=game.training[id]
+  const marks=training[id].cost.map((_,n)=>`<i class="${n<level?'lit':''}"></i>`).join('')
+  return button('branch-'+id,`${icon(symbol)}<span>${name}</span><span class="marks">${marks}</span>`,
+   'branch',`${pressed(key===id)} aria-label="${name}, bậc ${level}" aria-keyshortcuts="${i+1}"`)
+ }).join('')
+ const [name,symbol,label,description]=tracks[key]
+ const rank=game.training[key],price=training[key].cost[rank],max=price===undefined
+ const stat=(n:number)=>{
+  const value=trainingValue(key,n)
+  return key==='haste'?(100-value)+'%':key==='power'?value+'%':trim(value)
+ }
+ const message=max?'Đã đạt bậc tối đa':price>game.gold?'Thiếu '+trim(price-game.gold)+' Kim Nguyên':''
+ return `${heading('Thành & Phép')}
+  <div class="training-body">
+   <div class="branches" role="group" aria-label="Chọn nâng cấp">${choices}</div>
+   <div class="training-info">
+    <div class="insignia">${icon(symbol)}</div>
+    <h3>${name} · ${rank?'Bậc '+roman[rank]:'Cơ bản'}</h3>
+    <div class="training-stat">${label}<b>${stat(rank)}${max?'':` → <strong>${stat(rank+1)}</strong>`}</b></div>
+    <p>${description}</p>
+    <div role="status">${bought&&!max?'Đã nâng lên bậc '+roman[rank]+(message?' · ':''):''}${message}</div>
+    ${max?button('cards','Trở lại','seal'):button('train-'+key,`Nâng bậc ${coin(price)}`,'seal',game.gold<price?'disabled':'')}
+   </div>
+  </div>
+  <div class="guidance">Nâng cấp có hiệu lực đến hết chiến dịch</div>`
+}
+
 export class Workshop {
- forging=false
+ page:'rewards'|'forging'|'training'='rewards'
+ get forging(){return this.page==='forging'}
+ branch:Branch='walls'
+ bought=false
  weapon=0
  tier=1
  chosen=-1
  forged=false
 
  reset(game:Game){
-  this.forging=this.forged=false
+  this.page='rewards'
+  this.branch='walls'
+  this.forged=this.bought=false
   this.weapon=game.weapon
   this.tier=Math.min(maxTier,game.tiers[this.weapon]+1)
   this.chosen=game.picked<0?game.offers[1]:game.picked
@@ -42,11 +86,25 @@ export class Workshop {
  handle(a:string,game:Game,save:()=>void){
   const [kind,value]=a.split('-')
   const id=Number(value)
-  this.forged=false
-  if(kind==='forge')this.forging=true
-  if(kind==='cards')this.forging=false
+  this.forged=this.bought=false
+  if(game.cardBreak&&kind!=='select'&&kind!=='claim')return
+  if(kind==='forge')this.page='forging'
+  if(kind==='cards')this.page='rewards'
+  if(kind==='training')this.page='training'
+  if(this.page==='training'){
+   const key=branches.find(k=>k===value)
+   if(kind==='branch'&&key)this.branch=key
+   if(kind==='train'&&key===this.branch&&game.train(key)){
+    this.bought=true
+    save()
+   }
+   return
+  }
   if(kind==='select'&&game.picked<0&&game.offers.includes(id))this.chosen=id
-  if(kind==='claim'&&!this.forging&&game.pickCard(this.chosen))save()
+  if(kind==='claim'&&!this.forging&&game.pickCard(this.chosen)){
+   if(game.pendingCards)this.chosen=game.offers[1]
+   save()
+  }
   if(kind==='weapon'&&weapons[id]){
    this.weapon=id
    this.tier=Math.min(maxTier,game.tiers[id]+1)
@@ -60,10 +118,11 @@ export class Workshop {
 
 
  html(game:Game,earned:number,warning:string){
-  const back=this.forging?button('cards',icon('back')+'Trở lại','return'):button('menu',icon('back')+'Trang chủ','return')
+  const back=game.cardBreak?button('next',icon('back')+'Trở lại trận','return'):
+   this.page!=='rewards'?button('cards',icon('back')+'Trở lại','return'):button('menu',icon('back')+'Trang chủ','return')
   return `<div class="work-top">${back}
    <div class="purse">${coin(game.gold)}${gem(game.gems)}</div></div>
-   ${this.forging?this.forge(game):this.reward(game,earned)}
+   ${this.page==='training'?trainingPanel(game,this.branch,this.bought):this.forging?this.forge(game):this.reward(game,earned)}
    <div id="note" role="status">${warning}</div>`
  }
 
@@ -84,19 +143,23 @@ export class Workshop {
   }).join('')
   const service=(a:'repair'|'upgrade',label:string,summary:string,price:number,disabled:boolean)=>
    button(a,icon(a)+`<span>${label}<small>${summary}</small></span>`+coin(price),'service',disabled?'disabled':'')
-  const full=game.hp>=fortress.maxHp
+  const full=game.hp>=game.maxHp
+  const next=game.cardBreak?'Tiếp tục chiến đấu':'Vào đợt '+(game.wave+1)
+  const later=game.unified?(game.cardBreak?'Để sau':'Giữ thẻ · '+next):'Bỏ qua thẻ'
+  const entry=game.cardBreak?'Đợt '+game.wave+' · Tạm dừng':`Đợt ${game.wave} hoàn thành <i></i> +${earned} Kim Nguyên`
   return `<div class="reward-title">
-   <div class="milestone">Đợt ${game.wave} hoàn thành <i></i> +${earned} Kim Nguyên</div>
+   <div class="milestone">${entry}</div>
    ${heading(claimed?'Đã nhận '+cards[game.picked].name:'Chọn nâng cấp')}
-   <div class="guidance">${claimed?'Hiệu lực đến hết chiến dịch':'Chọn 1 trong 3 thẻ miễn phí'}</div></div>
+   <div class="guidance">${claimed?'Hiệu lực đến hết chiến dịch':game.unified?'Chọn 1 trong 3 thẻ · Còn '+game.pendingCards+' lượt':'Chọn 1 trong 3 thẻ miễn phí'}</div></div>
    <div class="deck ${claimed?'claimed':''}">${choice}</div>
-   <div class="decision">${claimed?button('next','Vào đợt '+(game.wave+1),'seal'):button('claim','Xác nhận','seal')}
-    ${claimed?'':button('next','Bỏ qua thẻ'+icon('back'),'skip')}</div>
-   <div class="camp">
+   <div class="decision">${claimed?button('next',next,'seal'):button('claim','Xác nhận','seal')}
+    ${claimed?'':button('next',later+icon('back'),'skip')}</div>
+   ${game.cardBreak?'':`<div class="camp">
    ${button('forge',icon('forge')+'<span>Tiến hóa vũ khí</span>'+icon('back'),'forge-link')}
-   ${service('repair','Sửa thành',full?'Thành đã đầy máu':game.hp+' / '+fortress.maxHp+'  +'+fortress.repairAmount,fortress.repairCost,full||game.gold<fortress.repairCost)}
+   ${button('training',icon('citadel')+'<span>Thành & Phép</span>'+icon('back'),'forge-link')}
+   ${service('repair','Sửa thành',full?'Thành đã đầy máu':game.hp+'/'+game.maxHp+' +'+Math.min(game.repairAmount,game.maxHp-game.hp),fortress.repairCost,full||game.gold<fortress.repairCost)}
    ${service('upgrade','Tăng sát thương','Cấp '+game.level+' · +'+balance.damagePerLevel*100+'% cơ bản',game.upgradeCost,game.gold<game.upgradeCost)}
-   </div>`
+   </div>`}`
  }
 
  private forge(game:Game){

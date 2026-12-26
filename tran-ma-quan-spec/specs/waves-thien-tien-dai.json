@@ -1,0 +1,19 @@
+{
+  "stageId": "thien_tien_dai_01",
+  "stageName": "Thiên Tiên Đài",
+  "version": "1.0.0",
+  "fortressMaxHp": 1000,
+  "intermissionSeconds": 12,
+  "waves": [
+    {"wave":1,"groups":[{"enemyId":"cloud_fox","count":6,"lane":"sky","interval":2.15}]},
+    {"wave":2,"groups":[{"enemyId":"cloud_fox","count":6,"lane":"sky","interval":2.15},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":5.3}]},
+    {"wave":3,"groups":[{"enemyId":"sword_circle","count":1,"lane":"sky","interval":5.6},{"enemyId":"cloud_fox","count":6,"lane":"sky","interval":2.15}]},
+    {"wave":4,"groups":[{"enemyId":"sword_circle","count":2,"lane":"sky","interval":5.6},{"enemyId":"cloud_fox","count":6,"lane":"sky","interval":2.15},{"enemyId":"blood_hawk","count":2,"lane":"sky","interval":5.3}]},
+    {"wave":5,"groups":[{"enemyId":"sword_circle","count":2,"lane":"sky","interval":5.6},{"enemyId":"cloud_fox","count":7,"lane":"sky","interval":1.85},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":6.8}],"isMiniBoss":true},
+    {"wave":6,"groups":[{"enemyId":"sword_circle","count":2,"lane":"sky","interval":5.6},{"enemyId":"cloud_fox","count":8,"lane":"sky","interval":1.85},{"enemyId":"blood_hawk","count":3,"lane":"sky","interval":5.3}]},
+    {"wave":7,"groups":[{"enemyId":"sword_circle","count":3,"lane":"sky","interval":5.6},{"enemyId":"cloud_fox","count":9,"lane":"sky","interval":1.85},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":6.8}]},
+    {"wave":8,"groups":[{"enemyId":"sword_circle","count":3,"lane":"sky","interval":5.6},{"enemyId":"cloud_fox","count":7,"lane":"sky","interval":1.85},{"enemyId":"blood_hawk","count":3,"lane":"sky","interval":5.3},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":6.8}]},
+    {"wave":9,"groups":[{"enemyId":"sword_circle","count":4,"lane":"sky","interval":5.6},{"enemyId":"cloud_fox","count":9,"lane":"sky","interval":1.85},{"enemyId":"blood_hawk","count":3,"lane":"sky","interval":5.3},{"enemyId":"storm_hawk","count":2,"lane":"sky","interval":6.8}]},
+    {"wave":10,"groups":[{"enemyId":"sky_phoenix","count":1,"lane":"sky","interval":0},{"enemyId":"sword_circle","count":2,"lane":"sky","interval":11},{"enemyId":"cloud_fox","count":5,"lane":"sky","interval":1.85},{"enemyId":"storm_hawk","count":1,"lane":"sky","interval":6.8}],"isBossWave":true}
+  ]
+}

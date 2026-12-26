@@ -1,7 +1,7 @@
 // Durations in seconds. The tail belongs to the event, even after the weapon changes.
 const lengths={
  tap:.18,back:.19,draw:.43,load:.48,ready:.24,hit:.18,critical:.55,
- ice:.89,thunder:1.56,march:.96,danger:1,forge:.84,loot:.46,win:1,loss:.94,bow:.45,bolt:.23
+ ice:.89,thunder:1.56,march:.96,danger:1,screech:.93,ratchet:1.15,forge:.84,loot:.46,win:1,loss:.94,bow:.45,bolt:.23
 }
 export type FoleyId=keyof typeof lengths
 const banks=new WeakMap<BaseAudioContext,Map<FoleyId,AudioBuffer>>()
@@ -126,6 +126,24 @@ export function makeFoley(ctx:BaseAudioContext,id:FoleyId):AudioBuffer{
     mode(t+.011,436+random()*181,.071,.49*force)
     wash(t+.02,630,1370,.14,.23*force)
    }
+   break
+  case 'ratchet':
+   // Tension in the winch followed by the iron latch engaging.
+   wash(0,85,610,.83,.31,.14)
+   for(let i=0;i<6;i++){
+    const at=i*.148-i*i*.006
+    knock(at,86+i*5,.62)
+    metal(at+.019,348+i*9,.18,.26)
+   }
+   knock(.79,65,1)
+   metal(.8,216,.34,.51)
+   break
+  case 'screech':
+   // A rasping downward call followed by the rush of two wing beats.
+   wash(0,1100,4400,.6,.23,.06)
+   mode(.025,990,.62,.42,1390,.033)
+   mode(.056,1660,.5,.17,2100,.045)
+   for(const t of [.18,.49])wash(t,160,1100,.42,.55,.11)
    break
   case 'danger':
    // Two pressure surges below a breaking wave.

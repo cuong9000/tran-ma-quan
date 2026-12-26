@@ -90,7 +90,11 @@ test('combat effects remain bounded under simultaneous casts, freeze, expire and
     expect(mesh.count).toBeLessThanOrEqual(mesh.instanceMatrix.count)
     data.push(Array.from(mesh.instanceMatrix.array))
    }
-   if(g instanceof T.InstancedBufferGeometry)expect(g.instanceCount).toBeLessThanOrEqual(g.getAttribute('anchor').count)
+   if(g instanceof T.InstancedBufferGeometry){
+    const streams=Object.values(g.attributes).filter(a=>a instanceof T.InstancedBufferAttribute)
+    expect(streams.length).toBeGreaterThan(0)
+    for(const attr of streams)expect(g.instanceCount).toBeLessThanOrEqual(attr.count*attr.meshPerAttribute)
+   }
    for(const arr of data)expect(arr.every(Number.isFinite)).toBe(true)
    return data
   })

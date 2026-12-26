@@ -2,17 +2,21 @@ import type {Game} from './game'
 import {icon} from './treasure'
 import {hallLink} from './portal'
 import {collected} from './workshop'
+import {finalWave} from './pass'
 import './pause.css'
 
 export function pausePanel(game:Game){
  return `<div class="hall-modal truce">
   <div class="truce-summary">
    <div class="truce-seal"></div>
-   <div class="land-kind">Hải Long Quan</div>
+   <div class="land-kind">${game.regionName}</div>
    <h2>Tạm dừng</h2>
-   <div class="truce-wave">Đợt ${game.wave}/10 <i></i> Còn ${game.remaining} địch</div>
+   <div class="truce-wave">${game.unified?
+    `Đợt ${game.wave}/${finalWave} <i></i> Hạ ${game.waveKills}/${game.waveTarget}${game.wave===finalWave?' hoặc hạ trùm':''}`:game.assault?
+    `Liên chiến <i></i> Đã hạ ${game.kills}/${game.quota}`:
+    `Đợt ${game.wave}/10 <i></i> Còn ${game.remaining} địch`}</div>
    <div class="truce-stats">
-    <span aria-label="Độ bền thành"><i></i>${Math.ceil(game.hp/10)}%</span>
+    <span aria-label="Độ bền thành"><i></i>${game.healthPercent}%</span>
     <span aria-label="Kim Nguyên">${icon('coin')}${game.gold}</span>
     <span aria-label="Linh Thạch">${icon('gem')}${game.gems}</span>
    </div>

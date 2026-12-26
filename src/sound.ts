@@ -10,7 +10,7 @@ type Song=Voice & {name:Track}
 const samples=new Set<Cue>(['gate','sea','blast','boss'])
 const level:Record<Cue,number>={
  tap:.25,back:.23,draw:.39,load:.35,ready:.28,hit:.32,critical:.72,bolt:.52,bow:.68,
- ice:.79,thunder:.76,march:.55,danger:.83,forge:.67,loot:.42,win:.78,loss:.73,
+ ice:.79,thunder:.76,march:.55,danger:.83,screech:.54,ratchet:.78,forge:.67,loot:.42,win:.78,loss:.73,
  gate:.61,sea:1.12,blast:.87,boss:.85
 }
 const gap:Partial<Record<Cue,number>>={tap:.05,gate:.38,march:2.8,sea:2.8,hit:.07,danger:1.2}
