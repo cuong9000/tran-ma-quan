@@ -1,0 +1,47 @@
+{
+  "mode": "desktop",
+  "state": "coast",
+  "zone": "coast",
+  "wave": 1,
+  "seconds": 9,
+  "age": 13,
+  "metrics": {
+    "deviation": 57.597483786459584,
+    "colorEntropyBits": 7.4623669880093075
+  },
+  "renderBudget": {
+    "calls": 139,
+    "triangles": 354502,
+    "textures": 18,
+    "geometries": 86,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 23,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "runId": "before-1798354136291",
+  "requestedState": "coast",
+  "appliedState": "coast",
+  "screenshotPath": "artifacts/p29/before/desktop-coast.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 57.597483786459584,
+      "colorEntropyBits": 7.4623669880093075
+    }
+  }
+}

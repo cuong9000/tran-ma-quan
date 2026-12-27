@@ -1,3 +1,5 @@
+P29 · Mã `b80f579` cập nhật địa hình, cảnh vật, ánh sáng và hiệu ứng vũ khí ở năm vùng. [Trang so sánh](p29/index.html) · [Kết quả kiểm tra](p29/README.md) · [Video](p29/motion/weapons.webm). Đạt 500 kiểm thử, 10 lượt kiểm tra chiến dịch và 3 lượt ngắm bắn ở Hải Long Quan. Bắt đầu từ P25, chưa triển khai P26, bỏ qua P27 và P28. Cần đánh giá bộ nhớ và tốc độ trên điện thoại thật. Chưa phát hành công khai.
+
 P25.1–P25.7 · Chỉ huy cung thủ và tháp, gọi Tứ Linh và Kiếm Tiên, đổi hệ phòng tuyến bằng Ma Hồn trong năm chiến dịch. Mã `212d341` đạt 483 kiểm thử. [Hướng dẫn P25](p25/README.md) · [Bảng chỉ huy](p25/qa/mobile-command.png) · [Video Kiếm Tiên](p25/qa/guardians.webm). Đã thử hai cách thắng ở cả năm vùng bằng Chrome, gồm cảm ứng giả lập. Chưa thử trên điện thoại thật hoặc phát hành công khai.
 
 P24.1–P24.7 · Thêm chu kỳ ngày đêm và thời tiết ở năm vùng, cung thủ, lệnh xây dựng sau đợt 3/6/9, phá cổng, xâm nhập và cự trảo ba hướng. Cảnh thắng dài 8 giây và cảnh thất thủ dài 6 giây, có thể bỏ qua sau 3 giây. [Cách chơi và kết quả](p24/README.md). Bỏ qua P23 theo yêu cầu. Đã kiểm tra trong Chrome, chưa thử trên điện thoại thật hoặc phát hành công khai.

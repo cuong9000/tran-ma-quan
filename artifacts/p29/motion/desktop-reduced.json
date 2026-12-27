@@ -1,0 +1,50 @@
+{
+  "mode": "desktop",
+  "state": "reduced",
+  "phase": "combat",
+  "weapon": 0,
+  "shots": 4,
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.30534604751968464,
+      "y": 0.775217951780778,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 3535,
+    "calls": 70,
+    "triangles": 323541,
+    "points": 0,
+    "lines": 0,
+    "geometries": 88,
+    "textures": 28
+  },
+  "depth": 1,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p29/motion/desktop-reduced.png",
+  "requestedState": "reduced",
+  "appliedState": "reduced",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.05272780418139,
+      "colorEntropyBits": 7.509181125904433
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

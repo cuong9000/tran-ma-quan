@@ -1,0 +1,67 @@
+{
+  "mode": "desktop",
+  "state": "night",
+  "zone": "abyss",
+  "wave": 10,
+  "seconds": 71,
+  "age": 7.5,
+  "metrics": {
+    "deviation": 68.36678611529994,
+    "colorEntropyBits": 7.557071701041423
+  },
+  "renderBudget": {
+    "calls": 185,
+    "triangles": 421507,
+    "textures": 37,
+    "geometries": 220,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 99,
+  "climate": {
+    "phase": "night",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 1,
+    "amber": 0,
+    "flash": 0,
+    "t": 71
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.8152592965498456,
+      "y": 0.862939422564797,
+      "z": 1.7777777777777777,
+      "w": 0.45999999999999996
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 13.49,
+      "w": 0.05
+    }
+  },
+  "delta": {
+    "calls": 3,
+    "triangles": 4800
+  },
+  "runId": "after-1798354917148",
+  "requestedState": "night",
+  "appliedState": "night",
+  "screenshotPath": "artifacts/p29/after/desktop-night.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.36678611529994,
+      "colorEntropyBits": 7.557071701041423
+    }
+  }
+}

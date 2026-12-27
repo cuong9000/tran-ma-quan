@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P29 · Ánh sáng chiến trường
+
+[Chơi trên máy](http://127.0.0.1:5190/) · [So sánh trước và sau](http://127.0.0.1:5190/artifacts/p29/index.html) · [Video nỏ, pháo và cung](artifacts/p29/motion/weapons.webm) · [Hướng dẫn và kiểm tra](artifacts/p29/README.md)
+
+Năm chiến trường có công trình mới ở hai bên lối tiến quân, mặt đất và ánh sáng theo vùng, chuyển động theo gió và hiệu ứng riêng cho từng vũ khí. Chọn chất lượng cao trên máy tính để xem tia sáng theo độ sâu. Giữ nguyên luật chơi và mốc lưu của P25.
+
 ## P25 · Chỉ huy và triệu hồi
 
 [Chơi chiến dịch](http://127.0.0.1:5190/) · [Cách chơi và kiểm thử](artifacts/p25/README.md) · [Thanh Long](artifacts/p25/qa/desktop-dragon.png) · [Video Kiếm Tiên](artifacts/p25/qa/guardians.webm)

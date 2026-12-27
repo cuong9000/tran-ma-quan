@@ -1,0 +1,473 @@
+{
+  "runId": "motion-1798354912846",
+  "results": [
+    {
+      "mode": "desktop",
+      "state": "idle",
+      "phase": "combat",
+      "weapon": 0,
+      "shots": 0,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 69,
+        "calls": 54,
+        "triangles": 255874,
+        "points": 0,
+        "lines": 0,
+        "geometries": 68,
+        "textures": 14
+      },
+      "depth": 1
+    },
+    {
+      "mode": "desktop",
+      "state": "repeater",
+      "phase": "combat",
+      "weapon": 0,
+      "shots": 1,
+      "cinema": {
+        "bursts": 1,
+        "light": 0.07282592592592592,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.72406,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 322,
+        "calls": 69,
+        "triangles": 259941,
+        "points": 0,
+        "lines": 0,
+        "geometries": 73,
+        "textures": 28
+      },
+      "depth": 1
+    },
+    {
+      "mode": "desktop",
+      "state": "cannon",
+      "phase": "combat",
+      "weapon": 1,
+      "shots": 2,
+      "cinema": {
+        "bursts": 1,
+        "light": 0.4618944000000001,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.8737799999999993,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 1138,
+        "calls": 66,
+        "triangles": 264299,
+        "points": 0,
+        "lines": 0,
+        "geometries": 80,
+        "textures": 28
+      },
+      "depth": 1
+    },
+    {
+      "mode": "desktop",
+      "state": "smoke",
+      "phase": "combat",
+      "weapon": 1,
+      "shots": 2,
+      "cinema": {
+        "bursts": 1,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.9212799999999994,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 1852,
+        "calls": 66,
+        "triangles": 265483,
+        "points": 2400,
+        "lines": 0,
+        "geometries": 81,
+        "textures": 28
+      },
+      "depth": 1
+    },
+    {
+      "mode": "desktop",
+      "state": "bow",
+      "phase": "combat",
+      "weapon": 2,
+      "shots": 3,
+      "cinema": {
+        "bursts": 1,
+        "light": 0.11494320987654319,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 2.1944999999999983,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 2668,
+        "calls": 71,
+        "triangles": 307321,
+        "points": 2400,
+        "lines": 0,
+        "geometries": 88,
+        "textures": 28
+      },
+      "depth": 1
+    },
+    {
+      "mode": "desktop",
+      "state": "cool",
+      "phase": "combat",
+      "weapon": 2,
+      "shots": 3,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 2.422499999999997,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 3360,
+        "calls": 56,
+        "triangles": 314110,
+        "points": 2400,
+        "lines": 0,
+        "geometries": 88,
+        "textures": 28
+      },
+      "depth": 1
+    },
+    {
+      "mode": "desktop",
+      "state": "reduced",
+      "phase": "combat",
+      "weapon": 0,
+      "shots": 4,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 3535,
+        "calls": 70,
+        "triangles": 323541,
+        "points": 0,
+        "lines": 0,
+        "geometries": 88,
+        "textures": 28
+      },
+      "depth": 1
+    },
+    {
+      "mode": "mobile",
+      "state": "idle",
+      "phase": "combat",
+      "weapon": 0,
+      "shots": 0,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 61,
+        "calls": 41,
+        "triangles": 152338,
+        "points": 0,
+        "lines": 0,
+        "geometries": 67,
+        "textures": 8
+      },
+      "depth": 0
+    },
+    {
+      "mode": "mobile",
+      "state": "repeater",
+      "phase": "combat",
+      "weapon": 0,
+      "shots": 1,
+      "cinema": {
+        "bursts": 1,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.72406,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 129,
+        "calls": 48,
+        "triangles": 152008,
+        "points": 0,
+        "lines": 0,
+        "geometries": 72,
+        "textures": 11
+      },
+      "depth": 0
+    },
+    {
+      "mode": "mobile",
+      "state": "cannon",
+      "phase": "combat",
+      "weapon": 1,
+      "shots": 2,
+      "cinema": {
+        "bursts": 1,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.8737799999999993,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 197,
+        "calls": 40,
+        "triangles": 135868,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 11
+      },
+      "depth": 0
+    },
+    {
+      "mode": "mobile",
+      "state": "smoke",
+      "phase": "combat",
+      "weapon": 1,
+      "shots": 2,
+      "cinema": {
+        "bursts": 1,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.9212799999999994,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 235,
+        "calls": 40,
+        "triangles": 135730,
+        "points": 800,
+        "lines": 0,
+        "geometries": 80,
+        "textures": 11
+      },
+      "depth": 0
+    },
+    {
+      "mode": "mobile",
+      "state": "bow",
+      "phase": "combat",
+      "weapon": 2,
+      "shots": 3,
+      "cinema": {
+        "bursts": 1,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 2.1944999999999983,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 303,
+        "calls": 50,
+        "triangles": 146670,
+        "points": 800,
+        "lines": 0,
+        "geometries": 87,
+        "textures": 11
+      },
+      "depth": 0
+    },
+    {
+      "mode": "mobile",
+      "state": "cool",
+      "phase": "combat",
+      "weapon": 2,
+      "shots": 3,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 2.422499999999997,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 343,
+        "calls": 43,
+        "triangles": 145334,
+        "points": 800,
+        "lines": 0,
+        "geometries": 87,
+        "textures": 11
+      },
+      "depth": 0
+    },
+    {
+      "mode": "mobile",
+      "state": "reduced",
+      "phase": "combat",
+      "weapon": 0,
+      "shots": 4,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+          "w": 0.05
+        }
+      },
+      "renderer": {
+        "frame": 405,
+        "calls": 49,
+        "triangles": 155526,
+        "points": 0,
+        "lines": 0,
+        "geometries": 87,
+        "textures": 11
+      },
+      "depth": 0
+    }
+  ],
+  "errors": [],
+  "playback": {
+    "frames": 126,
+    "seconds": 6.5635,
+    "shots": 5
+  }
+}

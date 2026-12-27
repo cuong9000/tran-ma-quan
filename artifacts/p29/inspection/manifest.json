@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "runId": "cinema-1798354877432",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "p29-mountain",
+      "report": "artifacts/p29/inspection/desktop-p29-mountain.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p29-coast",
+      "report": "artifacts/p29/inspection/desktop-p29-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p29-mountain",
+      "report": "artifacts/p29/inspection/mobile-p29-mountain.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p29-coast",
+      "report": "artifacts/p29/inspection/mobile-p29-coast.json"
+    }
+  ]
+}

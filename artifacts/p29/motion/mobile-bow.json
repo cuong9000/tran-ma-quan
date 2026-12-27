@@ -1,0 +1,50 @@
+{
+  "mode": "mobile",
+  "state": "bow",
+  "phase": "combat",
+  "weapon": 2,
+  "shots": 3,
+  "cinema": {
+    "bursts": 1,
+    "light": 0,
+    "sun": {
+      "x": 0.3400946993842592,
+      "y": 0.775217951780778,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 2.1944999999999983,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 303,
+    "calls": 50,
+    "triangles": 146670,
+    "points": 800,
+    "lines": 0,
+    "geometries": 87,
+    "textures": 11
+  },
+  "depth": 0,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p29/motion/mobile-bow.png",
+  "requestedState": "bow",
+  "appliedState": "bow",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 60.99574809144848,
+      "colorEntropyBits": 7.48477544717025
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,50 @@
+{
+  "mode": "desktop",
+  "state": "smoke",
+  "phase": "combat",
+  "weapon": 1,
+  "shots": 2,
+  "cinema": {
+    "bursts": 1,
+    "light": 0,
+    "sun": {
+      "x": 0.30534604751968464,
+      "y": 0.775217951780778,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.9212799999999994,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 1852,
+    "calls": 66,
+    "triangles": 265483,
+    "points": 2400,
+    "lines": 0,
+    "geometries": 81,
+    "textures": 28
+  },
+  "depth": 1,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p29/motion/desktop-smoke.png",
+  "requestedState": "smoke",
+  "appliedState": "smoke",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 59.90145263319013,
+      "colorEntropyBits": 7.4782058460696135
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

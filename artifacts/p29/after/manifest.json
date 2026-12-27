@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "runId": "after-1798354917148",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "mountain",
+      "report": "artifacts/p29/after/desktop-mountain.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast",
+      "report": "artifacts/p29/after/desktop-coast.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove",
+      "report": "artifacts/p29/after/desktop-grove.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven",
+      "report": "artifacts/p29/after/desktop-heaven.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss",
+      "report": "artifacts/p29/after/desktop-abyss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "mist",
+      "report": "artifacts/p29/after/desktop-mist.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dusk",
+      "report": "artifacts/p29/after/desktop-dusk.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "night",
+      "report": "artifacts/p29/after/desktop-night.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain",
+      "report": "artifacts/p29/after/mobile-mountain.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast",
+      "report": "artifacts/p29/after/mobile-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove",
+      "report": "artifacts/p29/after/mobile-grove.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven",
+      "report": "artifacts/p29/after/mobile-heaven.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss",
+      "report": "artifacts/p29/after/mobile-abyss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mist",
+      "report": "artifacts/p29/after/mobile-mist.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dusk",
+      "report": "artifacts/p29/after/mobile-dusk.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "night",
+      "report": "artifacts/p29/after/mobile-night.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p29/after/qa.json"
+  ]
+}

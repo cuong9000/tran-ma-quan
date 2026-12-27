@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trấn Ma Quan · So sánh đồ họa P29</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f1cc87;--line:#9c875746;--teal:#81e2d7}
+body{margin:0;color:#fff4dc;background:radial-gradient(ellipse at 58% -20%,#172c3b,transparent 60%),#090e17;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1240px,94%);margin:auto;padding:28px 0 54px}
+header,nav,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+h1,h2{font-family:"Times New Roman",serif;margin:0;line-height:1.25;font-weight:500}
+h1{font-size:clamp(30px,4vw,46px)} h2{font-size:26px;color:var(--gold)}
+small{display:flex;gap:12px;align-items:center;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:650;margin-bottom:7px}
+small:before{content:"";border:1px solid var(--gold);height:10px;width:10px;transform:rotate(45deg);background:#94825e}
+nav{gap:7px;justify-content:flex-start}
+button,a{font:inherit;color:#cfdbea;cursor:pointer;background:#101a27;border:1px solid #8591a246;padding:10px 16px;border-radius:4px;text-decoration:none}
+a:hover,button:hover{border-color:var(--gold);color:white}
+button[aria-pressed=true],header a{color:var(--gold);border-color:#ddad5e9e;background:linear-gradient(#443925ad,#261f19ad)}
+.tools{padding:20px 0 14px}
+#devices{display:flex}
+#devices button{border-radius:0}
+#devices button[aria-pressed=true]{border-color:#80d4c994;background:#0c3235;color:var(--teal)}
+figure{margin:0;position:relative;isolation:isolate;border:1px solid #ae966a8c;background:#080b10;--pos:40%;aspect-ratio:16/9;overflow:hidden}
+figure img{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;box-shadow:0 0 12px #000;background:#fff6d7}
+#divider:after{content:"‹  ›";position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;color:#ffebbc;font:24px/36px system-ui;text-align:center;white-space:pre;border-radius:50%;background:#0b172bea;border:2px solid var(--gold)}
+input{position:absolute;top:0;left:-9px;width:calc(100% + 18px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:2px solid var(--teal);outline-offset:3px}
+footer{gap:10px;color:#adbed1;margin:10px 0 30px;font-size:14px}
+footer b{color:var(--gold);font-weight:500}
+p{color:#c1d0df;margin:6px 0}
+section{display:grid;grid-template-columns:3fr 2fr;gap:28px;margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);background:black}
+section p{margin-bottom:16px}
+@media(max-width:790px){.tools,header{gap:10px}button,a{padding:10px 12px;font-size:14px}section{grid-template-columns:auto}footer{font-size:12px}main{padding:18px 0}footer span{order:3;width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>Trấn Ma Quan · P29</small><h1>Ánh sáng chiến trường</h1></div><a href="http://127.0.0.1:5190/">Vào game ↗</a></header>
+<div class="tools"><nav aria-label="Chọn chiến trường" id="places"></nav><div id="devices"><button aria-pressed="true">Máy tính</button><button aria-pressed="false">Cảm ứng</button></div></div>
+<figure>
+<img id="fresh" alt=""><img id="old" alt="">
+<div id="divider"></div>
+<input id="split" type="range" min="0" max="100" value="40" aria-label="Tỷ lệ ảnh bản trước ở bên trái">
+</figure>
+<footer><b>← Trước · P25</b><span>Kéo vạch để so sánh hai bản cùng góc máy</span><b>P29 · Sau →</b></footer>
+<h2 id="place"></h2>
+<p aria-live="polite" id="detail"></p>
+<section><video preload="metadata" src="motion/weapons.webm" controls playsinline poster="motion/desktop-cannon.png"></video><div><h2>Ba vũ khí, năm phát bắn</h2><p>Vệt ngọc của nỏ, luồng lửa xanh và khói tản hai bên nòng pháo, cánh tên vàng của cung. Đoạn phim ghi trực tiếp trong trận Sơn Môn.</p><p>Hình ảnh cảm ứng được chụp ở cấu hình thấp trên Chrome giả lập.</p></div></section>
+</main>
+<script>
+const shots=[
+ ['mountain','Sơn Môn','Ánh mặt trời xuyên qua rặng núi, hắt xuống đường đá viền đồng giữa hai trụ rồng.'],
+ ['coast','Hải Long Quan','Hải đăng hai bên cầu tàu, đàn chim biển, vệt bánh xe và phản quang trên cát ướt.'],
+ ['grove','U Minh Cốc','Miếu đèn ở bìa rừng, bướm phát sáng và vệt trăng trên suối.'],
+ ['heaven','Thiên Tiên Đài','Đài sen ngọc lơ lửng, cánh hoa bay qua mây và nền trời đậm hơn sau đội quân trắng.'],
+ ['abyss','Ma Vực','Trụ đá và dây xích hai bên đường dung nham, viền đỏ trên đá dưới bóng nhật thực.'],
+ ['mist','Sương núi','Sơn Môn · Đợt 4. Sương che đỉnh núi, lõi của địch leo thành vẫn hiện rõ.'],
+ ['dusk','Bình minh','Hải Long Quan · Đợt 4. Mặt trời lên sau trận mưa, ánh vàng phản chiếu trên sóng.'],
+ ['night','Ma Đế','Ma Vực · Đợt 10. Trụ đá hai bên khung hình, trùm và cự trảo ở phía trước.']
+]
+let mode='desktop',index=0
+const get=id=>document.getElementById(id)
+const frame=document.querySelector('figure')
+const buttons=shots.map((s,i)=>{
+ const b=document.createElement('button')
+ b.textContent=s[1]
+ b.onclick=()=>{index=i;show()}
+ get('places').append(b)
+ return b
+})
+const devices=[...get('devices').children]
+devices.forEach((b,i)=>b.onclick=()=>{mode=i?'mobile':'desktop';show()})
+function show(){
+ const [id,title,info]=shots[index]
+ get('place').textContent=title
+ get('detail').textContent=info
+ frame.style.aspectRatio=mode==='desktop'?'16/9':'844/390'
+ get('old').src='before/'+mode+'-'+id+'.png'
+ get('old').alt=title+' · P25'
+ get('fresh').src='after/'+mode+'-'+id+'.png'
+ get('fresh').alt=title+' · P29'
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ devices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(mode==='mobile'))))
+}
+get('split').oninput=e=>frame.style.setProperty('--pos',e.target.value+'%')
+show()
+</script>
+</body>
+</html>

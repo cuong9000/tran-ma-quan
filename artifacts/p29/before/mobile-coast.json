@@ -1,0 +1,47 @@
+{
+  "mode": "mobile",
+  "state": "coast",
+  "zone": "coast",
+  "wave": 1,
+  "seconds": 9,
+  "age": 13,
+  "metrics": {
+    "deviation": 59.72307573939257,
+    "colorEntropyBits": 7.524730123695917
+  },
+  "renderBudget": {
+    "calls": 77,
+    "triangles": 186450,
+    "textures": 12,
+    "geometries": 83,
+    "depth": 0
+  },
+  "phase": "combat",
+  "troops": 23,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "runId": "before-1798354136291",
+  "requestedState": "coast",
+  "appliedState": "coast",
+  "screenshotPath": "artifacts/p29/before/mobile-coast.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 59.72307573939257,
+      "colorEntropyBits": 7.524730123695917
+    }
+  }
+}

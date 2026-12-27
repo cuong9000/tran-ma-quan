@@ -1,0 +1,50 @@
+{
+  "mode": "mobile",
+  "state": "reduced",
+  "phase": "combat",
+  "weapon": 0,
+  "shots": 4,
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.3400946993842592,
+      "y": 0.775217951780778,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 405,
+    "calls": 49,
+    "triangles": 155526,
+    "points": 0,
+    "lines": 0,
+    "geometries": 87,
+    "textures": 11
+  },
+  "depth": 0,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p29/motion/mobile-reduced.png",
+  "requestedState": "reduced",
+  "appliedState": "reduced",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.71163027320404,
+      "colorEntropyBits": 7.492913759771909
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

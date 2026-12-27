@@ -1,0 +1,67 @@
+{
+  "mode": "desktop",
+  "state": "mountain",
+  "zone": "mountain",
+  "wave": 1,
+  "seconds": 9,
+  "age": 16,
+  "metrics": {
+    "deviation": 58.04896783845834,
+    "colorEntropyBits": 7.405965203077358
+  },
+  "renderBudget": {
+    "calls": 54,
+    "triangles": 280996,
+    "textures": 14,
+    "geometries": 68,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 484,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.30534604751968464,
+      "y": 0.775217951780778,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.71,
+      "w": 0.05
+    }
+  },
+  "delta": {
+    "calls": 4,
+    "triangles": 6492
+  },
+  "runId": "after-1798354917148",
+  "requestedState": "mountain",
+  "appliedState": "mountain",
+  "screenshotPath": "artifacts/p29/after/desktop-mountain.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 58.04896783845834,
+      "colorEntropyBits": 7.405965203077358
+    }
+  }
+}

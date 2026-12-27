@@ -1,0 +1,50 @@
+{
+  "mode": "desktop",
+  "state": "bow",
+  "phase": "combat",
+  "weapon": 2,
+  "shots": 3,
+  "cinema": {
+    "bursts": 1,
+    "light": 0.11494320987654319,
+    "sun": {
+      "x": 0.30534604751968464,
+      "y": 0.775217951780778,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 2.1944999999999983,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 2668,
+    "calls": 71,
+    "triangles": 307321,
+    "points": 2400,
+    "lines": 0,
+    "geometries": 88,
+    "textures": 28
+  },
+  "depth": 1,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p29/motion/desktop-bow.png",
+  "requestedState": "bow",
+  "appliedState": "bow",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 61.209019845431094,
+      "colorEntropyBits": 7.527089799375972
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

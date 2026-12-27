@@ -1,0 +1,806 @@
+{
+  "runId": "after-1798354917148",
+  "results": [
+    {
+      "mode": "desktop",
+      "state": "mountain",
+      "zone": "mountain",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 58.04896783845834,
+        "colorEntropyBits": 7.405965203077358
+      },
+      "renderBudget": {
+        "calls": 54,
+        "triangles": 280996,
+        "textures": 14,
+        "geometries": 68,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 484,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 6492
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "coast",
+      "zone": "coast",
+      "wave": 1,
+      "seconds": 9,
+      "age": 13,
+      "metrics": {
+        "deviation": 59.601595777810005,
+        "colorEntropyBits": 7.579162826790707
+      },
+      "renderBudget": {
+        "calls": 143,
+        "triangles": 363838,
+        "textures": 18,
+        "geometries": 90,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 23,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.755548187020725,
+          "y": 0.9939100996214603,
+          "z": 1.7777777777777777,
+          "w": 0.7615349679747964
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 9336
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "grove",
+      "zone": "grove",
+      "wave": 1,
+      "seconds": 9,
+      "age": 15,
+      "metrics": {
+        "deviation": 57.683129140955224,
+        "colorEntropyBits": 7.6704029799002456
+      },
+      "renderBudget": {
+        "calls": 53,
+        "triangles": 388676,
+        "textures": 19,
+        "geometries": 105,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 86,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7315095692478168,
+          "y": 0.8068326664819311,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 5676
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven",
+      "zone": "heaven",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 81.37287686559944,
+        "colorEntropyBits": 7.787501391256228
+      },
+      "renderBudget": {
+        "calls": 73,
+        "triangles": 252407,
+        "textures": 33,
+        "geometries": 122,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 33,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.2818058681749782,
+          "y": 0.334058329483762,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 5944
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss",
+      "zone": "abyss",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 65.49273044169085,
+        "colorEntropyBits": 7.343926404748345
+      },
+      "renderBudget": {
+        "calls": 55,
+        "triangles": 235732,
+        "textures": 34,
+        "geometries": 136,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 98,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.8152592965498456,
+          "y": 0.862939422564797,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 5472
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "mist",
+      "zone": "mountain",
+      "wave": 4,
+      "seconds": 37,
+      "age": 5,
+      "metrics": {
+        "deviation": 64.03341031741282,
+        "colorEntropyBits": 7.586496898715268
+      },
+      "renderBudget": {
+        "calls": 105,
+        "triangles": 417081,
+        "textures": 35,
+        "geometries": 163,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 484,
+      "climate": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 1,
+        "flash": 0,
+        "t": 37
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 7.03,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 3,
+        "triangles": 5556
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "dusk",
+      "zone": "coast",
+      "wave": 4,
+      "seconds": 94,
+      "age": 13,
+      "metrics": {
+        "deviation": 59.955486169275545,
+        "colorEntropyBits": 7.549020675447537
+      },
+      "renderBudget": {
+        "calls": 136,
+        "triangles": 440497,
+        "textures": 37,
+        "geometries": 176,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 52,
+      "climate": {
+        "phase": "dawn",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0.21600000000000008,
+        "amber": 1,
+        "flash": 0,
+        "t": 94
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.755548187020725,
+          "y": 0.9939100996214603,
+          "z": 1.7777777777777777,
+          "w": 0.672709529310216
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 17.86,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 9336
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "night",
+      "zone": "abyss",
+      "wave": 10,
+      "seconds": 71,
+      "age": 7.5,
+      "metrics": {
+        "deviation": 68.36678611529994,
+        "colorEntropyBits": 7.557071701041423
+      },
+      "renderBudget": {
+        "calls": 185,
+        "triangles": 421507,
+        "textures": 37,
+        "geometries": 220,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 99,
+      "climate": {
+        "phase": "night",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 71
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.8152592965498456,
+          "y": 0.862939422564797,
+          "z": 1.7777777777777777,
+          "w": 0.45999999999999996
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 13.49,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 3,
+        "triangles": 4800
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain",
+      "zone": "mountain",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 58.10248873011586,
+        "colorEntropyBits": 7.360847835720051
+      },
+      "renderBudget": {
+        "calls": 41,
+        "triangles": 152422,
+        "textures": 8,
+        "geometries": 67,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 284,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 5036
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "coast",
+      "zone": "coast",
+      "wave": 1,
+      "seconds": 9,
+      "age": 13,
+      "metrics": {
+        "deviation": 59.09576167842467,
+        "colorEntropyBits": 7.5435351344858645
+      },
+      "renderBudget": {
+        "calls": 81,
+        "triangles": 192086,
+        "textures": 12,
+        "geometries": 87,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 23,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7099290003961722,
+          "y": 0.9939100996214603,
+          "z": 2.164102564102564,
+          "w": 0.7615349679747964
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 5636
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "grove",
+      "zone": "grove",
+      "wave": 1,
+      "seconds": 9,
+      "age": 15,
+      "metrics": {
+        "deviation": 58.819732751727656,
+        "colorEntropyBits": 7.588813110036426
+      },
+      "renderBudget": {
+        "calls": 44,
+        "triangles": 282986,
+        "textures": 13,
+        "geometries": 102,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 86,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.6901816366648732,
+          "y": 0.8068326664819311,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 4858
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven",
+      "zone": "heaven",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 75.0691050402208,
+        "colorEntropyBits": 7.711876898712944
+      },
+      "renderBudget": {
+        "calls": 51,
+        "triangles": 193952,
+        "textures": 16,
+        "geometries": 119,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 33,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3207567953412143,
+          "y": 0.334058329483762,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 5232
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss",
+      "zone": "abyss",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 65.14527108363664,
+        "colorEntropyBits": 7.375174247601535
+      },
+      "renderBudget": {
+        "calls": 43,
+        "triangles": 168784,
+        "textures": 17,
+        "geometries": 133,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 98,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7589807807360501,
+          "y": 0.862939422564797,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 3442
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "mist",
+      "zone": "mountain",
+      "wave": 4,
+      "seconds": 37,
+      "age": 5,
+      "metrics": {
+        "deviation": 61.23890614230047,
+        "colorEntropyBits": 7.521616926183924
+      },
+      "renderBudget": {
+        "calls": 68,
+        "triangles": 235682,
+        "textures": 18,
+        "geometries": 160,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 284,
+      "climate": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 1,
+        "flash": 0,
+        "t": 37
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 7.03,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 3,
+        "triangles": 4604
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "dusk",
+      "zone": "coast",
+      "wave": 4,
+      "seconds": 94,
+      "age": 13,
+      "metrics": {
+        "deviation": 58.981181073831785,
+        "colorEntropyBits": 7.498082375735976
+      },
+      "renderBudget": {
+        "calls": 90,
+        "triangles": 260728,
+        "textures": 20,
+        "geometries": 173,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 52,
+      "climate": {
+        "phase": "dawn",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0.21600000000000008,
+        "amber": 1,
+        "flash": 0,
+        "t": 94
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7099290003961722,
+          "y": 0.9939100996214603,
+          "z": 2.164102564102564,
+          "w": 0.672709529310216
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 17.86,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 4,
+        "triangles": 5636
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "night",
+      "zone": "abyss",
+      "wave": 10,
+      "seconds": 71,
+      "age": 7.5,
+      "metrics": {
+        "deviation": 68.91653683490347,
+        "colorEntropyBits": 7.578579665132565
+      },
+      "renderBudget": {
+        "calls": 104,
+        "triangles": 255790,
+        "textures": 20,
+        "geometries": 215,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 99,
+      "climate": {
+        "phase": "night",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 71
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7589807807360501,
+          "y": 0.862939422564797,
+          "z": 2.164102564102564,
+          "w": 0.45999999999999996
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 13.49,
+          "w": 0.05
+        }
+      },
+      "delta": {
+        "calls": 3,
+        "triangles": 3136
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,67 @@
+{
+  "mode": "desktop",
+  "state": "mist",
+  "zone": "mountain",
+  "wave": 4,
+  "seconds": 37,
+  "age": 5,
+  "metrics": {
+    "deviation": 64.03341031741282,
+    "colorEntropyBits": 7.586496898715268
+  },
+  "renderBudget": {
+    "calls": 105,
+    "triangles": 417081,
+    "textures": 35,
+    "geometries": 163,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 484,
+  "climate": {
+    "phase": "sunset",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 0,
+    "amber": 1,
+    "flash": 0,
+    "t": 37
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.30534604751968464,
+      "y": 0.775217951780778,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 7.03,
+      "w": 0.05
+    }
+  },
+  "delta": {
+    "calls": 3,
+    "triangles": 5556
+  },
+  "runId": "after-1798354917148",
+  "requestedState": "mist",
+  "appliedState": "mist",
+  "screenshotPath": "artifacts/p29/after/desktop-mist.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 64.03341031741282,
+      "colorEntropyBits": 7.586496898715268
+    }
+  }
+}

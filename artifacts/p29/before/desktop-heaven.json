@@ -1,0 +1,47 @@
+{
+  "mode": "desktop",
+  "state": "heaven",
+  "zone": "heaven",
+  "wave": 1,
+  "seconds": 9,
+  "age": 16,
+  "metrics": {
+    "deviation": 77.31857482273632,
+    "colorEntropyBits": 7.694829850282986
+  },
+  "renderBudget": {
+    "calls": 69,
+    "triangles": 246463,
+    "textures": 33,
+    "geometries": 118,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 33,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "runId": "before-1798354136291",
+  "requestedState": "heaven",
+  "appliedState": "heaven",
+  "screenshotPath": "artifacts/p29/before/desktop-heaven.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 77.31857482273632,
+      "colorEntropyBits": 7.694829850282986
+    }
+  }
+}

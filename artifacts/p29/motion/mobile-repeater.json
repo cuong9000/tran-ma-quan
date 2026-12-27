@@ -1,0 +1,50 @@
+{
+  "mode": "mobile",
+  "state": "repeater",
+  "phase": "combat",
+  "weapon": 0,
+  "shots": 1,
+  "cinema": {
+    "bursts": 1,
+    "light": 0,
+    "sun": {
+      "x": 0.3400946993842592,
+      "y": 0.775217951780778,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.72406,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 129,
+    "calls": 48,
+    "triangles": 152008,
+    "points": 0,
+    "lines": 0,
+    "geometries": 72,
+    "textures": 11
+  },
+  "depth": 0,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p29/motion/mobile-repeater.png",
+  "requestedState": "repeater",
+  "appliedState": "repeater",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 59.278649912119285,
+      "colorEntropyBits": 7.38014751416631
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

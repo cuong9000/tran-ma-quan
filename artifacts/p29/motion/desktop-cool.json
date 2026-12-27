@@ -1,0 +1,50 @@
+{
+  "mode": "desktop",
+  "state": "cool",
+  "phase": "combat",
+  "weapon": 2,
+  "shots": 3,
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.30534604751968464,
+      "y": 0.775217951780778,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 2.422499999999997,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 3360,
+    "calls": 56,
+    "triangles": 314110,
+    "points": 2400,
+    "lines": 0,
+    "geometries": 88,
+    "textures": 28
+  },
+  "depth": 1,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p29/motion/desktop-cool.png",
+  "requestedState": "cool",
+  "appliedState": "cool",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 61.74826148156099,
+      "colorEntropyBits": 7.535125881106069
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

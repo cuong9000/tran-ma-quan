@@ -1,0 +1,47 @@
+{
+  "mode": "desktop",
+  "state": "abyss",
+  "zone": "abyss",
+  "wave": 1,
+  "seconds": 9,
+  "age": 16,
+  "metrics": {
+    "deviation": 64.76057590284545,
+    "colorEntropyBits": 7.412186524890785
+  },
+  "renderBudget": {
+    "calls": 51,
+    "triangles": 230260,
+    "textures": 34,
+    "geometries": 132,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 98,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "runId": "before-1798354136291",
+  "requestedState": "abyss",
+  "appliedState": "abyss",
+  "screenshotPath": "artifacts/p29/before/desktop-abyss.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 64.76057590284545,
+      "colorEntropyBits": 7.412186524890785
+    }
+  }
+}

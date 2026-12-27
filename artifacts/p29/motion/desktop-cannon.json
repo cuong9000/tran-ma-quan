@@ -1,0 +1,50 @@
+{
+  "mode": "desktop",
+  "state": "cannon",
+  "phase": "combat",
+  "weapon": 1,
+  "shots": 2,
+  "cinema": {
+    "bursts": 1,
+    "light": 0.4618944000000001,
+    "sun": {
+      "x": 0.30534604751968464,
+      "y": 0.775217951780778,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.8737799999999993,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 1138,
+    "calls": 66,
+    "triangles": 264299,
+    "points": 0,
+    "lines": 0,
+    "geometries": 80,
+    "textures": 28
+  },
+  "depth": 1,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p29/motion/desktop-cannon.png",
+  "requestedState": "cannon",
+  "appliedState": "cannon",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.271439772748444,
+      "colorEntropyBits": 7.588374096172629
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

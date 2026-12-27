@@ -1,0 +1,50 @@
+{
+  "mode": "mobile",
+  "state": "cool",
+  "phase": "combat",
+  "weapon": 2,
+  "shots": 3,
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.3400946993842592,
+      "y": 0.775217951780778,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 2.422499999999997,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 343,
+    "calls": 43,
+    "triangles": 145334,
+    "points": 800,
+    "lines": 0,
+    "geometries": 87,
+    "textures": 11
+  },
+  "depth": 0,
+  "runId": "motion-1798354912846",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p29/motion/mobile-cool.png",
+  "requestedState": "cool",
+  "appliedState": "cool",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 63.197904086810375,
+      "colorEntropyBits": 7.517465518903919
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

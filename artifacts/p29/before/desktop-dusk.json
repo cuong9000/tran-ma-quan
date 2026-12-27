@@ -1,0 +1,47 @@
+{
+  "mode": "desktop",
+  "state": "dusk",
+  "zone": "coast",
+  "wave": 4,
+  "seconds": 94,
+  "age": 13,
+  "metrics": {
+    "deviation": 57.530505514483366,
+    "colorEntropyBits": 7.490554024212543
+  },
+  "renderBudget": {
+    "calls": 132,
+    "triangles": 431161,
+    "textures": 37,
+    "geometries": 172,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 52,
+  "climate": {
+    "phase": "dawn",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0.21600000000000008,
+    "amber": 1,
+    "flash": 0,
+    "t": 94
+  },
+  "runId": "before-1798354136291",
+  "requestedState": "dusk",
+  "appliedState": "dusk",
+  "screenshotPath": "artifacts/p29/before/desktop-dusk.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 57.530505514483366,
+      "colorEntropyBits": 7.490554024212543
+    }
+  }
+}

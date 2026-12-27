@@ -1,0 +1,431 @@
+{
+  "url": "http://127.0.0.1:5190/",
+  "mode": "mobile",
+  "state": "p29-coast",
+  "requestedState": "p29-coast",
+  "appliedState": "p29-coast",
+  "runId": "cinema-1798354877432",
+  "seed": null,
+  "screenshotPath": "artifacts\\p29\\inspection\\mobile-p29-coast.png",
+  "gpu": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 390
+    },
+    "drawingBuffer": {
+      "width": 548,
+      "height": 253
+    },
+    "alphaPixels": 4115,
+    "variance": 255,
+    "colorBuckets": 494,
+    "metrics": {
+      "colorBuckets": 769,
+      "colorEntropyBits": 7.52,
+      "edgeDensity": 0.593,
+      "luminance": {
+        "mean": 114.1,
+        "p5": 19.8,
+        "p95": 198.9,
+        "contrast": 179.1
+      },
+      "dominantColorShare": 0.051,
+      "nonBackgroundShare": 0.949
+    },
+    "renderBudget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 81,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 192086,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 57,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 12,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 60,
+        "calls": 81,
+        "triangles": 192086,
+        "points": 0,
+        "lines": 0,
+        "geometries": 57,
+        "textures": 12
+      },
+      "simTime": 0,
+      "fortress": 1000,
+      "phase": "combat",
+      "run": {
+        "fromWave": 1,
+        "seconds": 9,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "stars": 0,
+      "personalBest": false,
+      "unified": true,
+      "wave": 1,
+      "waveKills": 0,
+      "waveTarget": 10,
+      "pendingCards": 0,
+      "cardBreak": false,
+      "gold": 0,
+      "gems": 0,
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tiers": [
+        1,
+        1,
+        1
+      ],
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "muster": 0,
+      "mini": false,
+      "bossSlain": false,
+      "assault": true,
+      "kills": 0,
+      "quota": 200,
+      "troops": 23,
+      "tour": 0,
+      "region": "coast",
+      "landing": {
+        "shells": [],
+        "escorts": [
+          {
+            "side": -1,
+            "attack": 1.5,
+            "warning": false
+          },
+          {
+            "side": 1,
+            "attack": 4.5,
+            "warning": false
+          }
+        ],
+        "volleyParts": 0,
+        "ships": [
+          {
+            "uid": 1,
+            "x": 0,
+            "z": -45,
+            "hp": 260,
+            "ramp": 1,
+            "phase": "unload",
+            "remaining": 4,
+            "aboard": [
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry"
+            ]
+          },
+          {
+            "uid": 2,
+            "x": -11,
+            "z": -45,
+            "hp": 260,
+            "ramp": 1,
+            "phase": "unload",
+            "remaining": 6,
+            "aboard": [
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry"
+            ]
+          },
+          {
+            "uid": 3,
+            "x": 11,
+            "z": -45,
+            "hp": 260,
+            "ramp": 1,
+            "phase": "unload",
+            "remaining": 6,
+            "aboard": [
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry"
+            ]
+          },
+          {
+            "uid": 4,
+            "x": -22,
+            "z": -45,
+            "hp": 260,
+            "ramp": 1,
+            "phase": "unload",
+            "remaining": 6,
+            "aboard": [
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry"
+            ]
+          },
+          {
+            "uid": 5,
+            "x": 22,
+            "z": -45,
+            "hp": 260,
+            "ramp": 1,
+            "phase": "unload",
+            "remaining": 6,
+            "aboard": [
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry",
+              "infantry"
+            ]
+          }
+        ],
+        "soldiers": [
+          {
+            "id": "infantry",
+            "x": -1.6275358956544452,
+            "y": -0.15138139016046068,
+            "z": -35.29755477280395,
+            "uid": 12,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 1.5975737273721007,
+            "y": -0.15827268600527303,
+            "z": -35.35662302290234,
+            "uid": 13,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -11.65,
+            "y": -0.3499999999999602,
+            "z": -37.00000000000004,
+            "uid": 14,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -10.35,
+            "y": -0.3499999999999602,
+            "z": -37.00000000000004,
+            "uid": 15,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 10.35,
+            "y": 0.11666666666669984,
+            "z": -37.500000000000036,
+            "uid": 16,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 11.65,
+            "y": 0.11666666666669984,
+            "z": -37.500000000000036,
+            "uid": 17,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -0.65,
+            "y": 1.0500000000000198,
+            "z": -38.50000000000002,
+            "uid": 18,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 0.65,
+            "y": 1.0500000000000198,
+            "z": -38.50000000000002,
+            "uid": 19,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -22.65,
+            "y": 1.5166666666666802,
+            "z": -39.000000000000014,
+            "uid": 20,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -21.35,
+            "y": 1.5166666666666802,
+            "z": -39.000000000000014,
+            "uid": 21,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 21.35,
+            "y": 2.45,
+            "z": -40,
+            "uid": 22,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 22.65,
+            "y": 2.45,
+            "z": -40,
+            "uid": 23,
+            "jumping": false
+          }
+        ],
+        "driftwood": 0,
+        "intercepted": 0,
+        "yaw": 0,
+        "pitch": -28,
+        "ready": true
+      },
+      "pressure": 0,
+      "scars": 0,
+      "reserves": 4,
+      "relics": 0,
+      "fortressStage": 0,
+      "masonry": 36,
+      "wallChips": 0,
+      "bursts": 0,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "gateBroken": false,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7099290003961722,
+          "y": 0.9939100996214603,
+          "z": 2.164102564102564,
+          "w": 0.7615349679747964
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "command": {
+        "souls": 0,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "crest": 0,
+      "reaction": {
+        "hits": 0,
+        "label": "",
+        "until": 0,
+        "count": 0
+      },
+      "airborne": 0,
+      "squads": [],
+      "coverage": 0,
+      "inFlight": 0,
+      "zoom": false,
+      "weapon": 0,
+      "ammo": 30,
+      "aligned": 0,
+      "boltCharge": 0,
+      "rapidLeft": 0,
+      "mana": 100,
+      "reload": 0,
+      "blades": 0,
+      "rainTrails": 0,
+      "swordCooldown": 0,
+      "fireCooldown": 0,
+      "stormCooldown": 0,
+      "stormSegments": 0,
+      "frostCooldown": 0,
+      "iceShells": 0,
+      "snowflakes": 0,
+      "iceFragments": 0,
+      "fireVisible": false,
+      "fallingRock": false,
+      "embers": 0,
+      "living": 23,
+      "jumping": 0,
+      "spiritBatches": 0,
+      "depth": 0,
+      "activeEffects": 0
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

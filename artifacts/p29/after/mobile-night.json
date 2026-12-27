@@ -1,0 +1,67 @@
+{
+  "mode": "mobile",
+  "state": "night",
+  "zone": "abyss",
+  "wave": 10,
+  "seconds": 71,
+  "age": 7.5,
+  "metrics": {
+    "deviation": 68.91653683490347,
+    "colorEntropyBits": 7.578579665132565
+  },
+  "renderBudget": {
+    "calls": 104,
+    "triangles": 255790,
+    "textures": 20,
+    "geometries": 215,
+    "depth": 0
+  },
+  "phase": "combat",
+  "troops": 99,
+  "climate": {
+    "phase": "night",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 1,
+    "amber": 0,
+    "flash": 0,
+    "t": 71
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.7589807807360501,
+      "y": 0.862939422564797,
+      "z": 2.164102564102564,
+      "w": 0.45999999999999996
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 13.49,
+      "w": 0.05
+    }
+  },
+  "delta": {
+    "calls": 3,
+    "triangles": 3136
+  },
+  "runId": "after-1798354917148",
+  "requestedState": "night",
+  "appliedState": "night",
+  "screenshotPath": "artifacts/p29/after/mobile-night.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.91653683490347,
+      "colorEntropyBits": 7.578579665132565
+    }
+  }
+}

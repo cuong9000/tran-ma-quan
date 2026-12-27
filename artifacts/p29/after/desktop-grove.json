@@ -1,0 +1,67 @@
+{
+  "mode": "desktop",
+  "state": "grove",
+  "zone": "grove",
+  "wave": 1,
+  "seconds": 9,
+  "age": 15,
+  "metrics": {
+    "deviation": 57.683129140955224,
+    "colorEntropyBits": 7.6704029799002456
+  },
+  "renderBudget": {
+    "calls": 53,
+    "triangles": 388676,
+    "textures": 19,
+    "geometries": 105,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 86,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.7315095692478168,
+      "y": 0.8068326664819311,
+      "z": 1.7777777777777777,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.71,
+      "w": 0.05
+    }
+  },
+  "delta": {
+    "calls": 4,
+    "triangles": 5676
+  },
+  "runId": "after-1798354917148",
+  "requestedState": "grove",
+  "appliedState": "grove",
+  "screenshotPath": "artifacts/p29/after/desktop-grove.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 57.683129140955224,
+      "colorEntropyBits": 7.6704029799002456
+    }
+  }
+}

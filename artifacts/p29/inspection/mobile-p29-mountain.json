@@ -1,0 +1,233 @@
+{
+  "url": "http://127.0.0.1:5190/",
+  "mode": "mobile",
+  "state": "p29-mountain",
+  "requestedState": "p29-mountain",
+  "appliedState": "p29-mountain",
+  "runId": "cinema-1798354877432",
+  "seed": null,
+  "screenshotPath": "artifacts\\p29\\inspection\\mobile-p29-mountain.png",
+  "gpu": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 390
+    },
+    "drawingBuffer": {
+      "width": 548,
+      "height": 253
+    },
+    "alphaPixels": 4115,
+    "variance": 255,
+    "colorBuckets": 519,
+    "metrics": {
+      "colorBuckets": 822,
+      "colorEntropyBits": 7.48,
+      "edgeDensity": 0.571,
+      "luminance": {
+        "mean": 79.5,
+        "p5": 18.1,
+        "p95": 166.1,
+        "contrast": 148.1
+      },
+      "dominantColorShare": 0.044,
+      "nonBackgroundShare": 0.956
+    },
+    "renderBudget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 41,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 152422,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 61,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 9,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 60,
+        "calls": 41,
+        "triangles": 152422,
+        "points": 0,
+        "lines": 0,
+        "geometries": 61,
+        "textures": 9
+      },
+      "simTime": 0,
+      "fortress": 1000,
+      "phase": "combat",
+      "run": {
+        "fromWave": 1,
+        "seconds": 9,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "stars": 0,
+      "personalBest": false,
+      "unified": true,
+      "wave": 1,
+      "waveKills": 0,
+      "waveTarget": 30,
+      "pendingCards": 0,
+      "cardBreak": false,
+      "gold": 0,
+      "gems": 0,
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tiers": [
+        1,
+        1,
+        1
+      ],
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "muster": 0,
+      "mini": false,
+      "bossSlain": false,
+      "assault": true,
+      "kills": 0,
+      "quota": 790,
+      "troops": 284,
+      "tour": 0,
+      "region": "mountain",
+      "capacity": 300,
+      "pressure": 0,
+      "scars": 0,
+      "reserves": 0,
+      "relics": 0,
+      "fortressStage": 0,
+      "masonry": 36,
+      "wallChips": 0,
+      "bursts": 0,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "gateBroken": false,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "command": {
+        "souls": 0,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "crest": 0,
+      "reaction": {
+        "hits": 0,
+        "label": "",
+        "until": 0,
+        "count": 0
+      },
+      "airborne": 0,
+      "squads": [
+        "blade",
+        "blade",
+        "guard",
+        "guard"
+      ],
+      "coverage": 0,
+      "inFlight": 0,
+      "zoom": false,
+      "weapon": 0,
+      "ammo": 30,
+      "aligned": 0,
+      "boltCharge": 0,
+      "rapidLeft": 0,
+      "mana": 100,
+      "reload": 0,
+      "blades": 0,
+      "rainTrails": 0,
+      "swordCooldown": 0,
+      "fireCooldown": 0,
+      "stormCooldown": 0,
+      "stormSegments": 0,
+      "frostCooldown": 0,
+      "iceShells": 0,
+      "snowflakes": 0,
+      "iceFragments": 0,
+      "fireVisible": false,
+      "fallingRock": false,
+      "embers": 0,
+      "living": 284,
+      "jumping": 0,
+      "spiritBatches": 0,
+      "depth": 0,
+      "activeEffects": 0
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

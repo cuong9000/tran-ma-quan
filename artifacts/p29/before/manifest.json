@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "runId": "before-1798354136291",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "mountain",
+      "report": "artifacts/p29/before/desktop-mountain.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast",
+      "report": "artifacts/p29/before/desktop-coast.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove",
+      "report": "artifacts/p29/before/desktop-grove.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven",
+      "report": "artifacts/p29/before/desktop-heaven.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss",
+      "report": "artifacts/p29/before/desktop-abyss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "mist",
+      "report": "artifacts/p29/before/desktop-mist.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dusk",
+      "report": "artifacts/p29/before/desktop-dusk.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "night",
+      "report": "artifacts/p29/before/desktop-night.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain",
+      "report": "artifacts/p29/before/mobile-mountain.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast",
+      "report": "artifacts/p29/before/mobile-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove",
+      "report": "artifacts/p29/before/mobile-grove.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven",
+      "report": "artifacts/p29/before/mobile-heaven.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss",
+      "report": "artifacts/p29/before/mobile-abyss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mist",
+      "report": "artifacts/p29/before/mobile-mist.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dusk",
+      "report": "artifacts/p29/before/mobile-dusk.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "night",
+      "report": "artifacts/p29/before/mobile-night.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p29/before/qa.json"
+  ]
+}

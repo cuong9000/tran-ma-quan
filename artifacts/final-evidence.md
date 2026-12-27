@@ -1,5 +1,41 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P29 · Ánh sáng chiến trường
+
+Mã `b80f579` · [Trang đối chiếu 16 cặp ảnh](p29/index.html) · [Thiết kế, hiệu ứng và lệnh kiểm thử](p29/README.md) · [Video vũ khí](p29/motion/weapons.webm) · [Hậu chiến](p29/mountain/victory.webm)
+
+**Mục tiêu.** Tạo chiều sâu cho từng vùng và giữ khoảng trống quanh tâm ngắm khi nỏ, pháo và cung khai hỏa. Không đổi dữ liệu quân, sát thương, thời điểm trúng hay mốc trại. Công trình nằm ngoài truy vấn va chạm. Đã điều chỉnh đài sen lên trên vũ khí và giảm sáng ở tâm nhật thực sau khi xem ảnh.
+
+**Tài nguyên.** `src/fieldRelics.ts` dựng mô hình bằng Three.js, `src/wind.ts` tạo các cánh gập chuyển động, `src/cinematic.ts` và `src/post.ts` xử lý ánh sáng và ghép cảnh, `src/weaponLight.ts` tạo hình vệt bắn và khói. Shader bề mặt nằm trong `src/world.ts` và bốn tệp dựng vùng. Dùng lại ảnh nền, nhiễu và âm thanh trong dự án. Không có tác vụ sinh tài nguyên ngoài.
+
+**Đo đạc.** [Trước](p29/before/qa.json) và [sau](p29/after/qa.json) dùng tám cảnh mỗi cấu hình. Mỗi cặp khớp số quân và đợt. Công trình dùng ba nhóm vẽ, thêm một nhóm cho chuyển động gió khi trời quang. Cảnh mẫu tăng 3–4 lệnh vẽ và tối đa 9.336 tam giác trên máy tính hoặc 5.636 trên cấu hình thấp. Giữ một bộ công trình cho vùng đang chơi, giải phóng hình học khi thay vùng. Dùng lại chất liệu bề mặt, kim loại và đèn. Bóng đổ chất lượng cao dùng một nguồn sáng 2.048². Mức thấp bỏ bóng bản đồ, HDR và nguồn sáng điểm. Trần tỉ lệ điểm ảnh là 1,65 ở mức cao và 0,65 ở mức thấp.
+
+| Ảnh mẫu P29 | Lệnh vẽ | Tam giác | Hình học tối đa | Kết cấu tối đa |
+| --- | ---: | ---: | ---: | ---: |
+| Máy tính | 53–185 | 235.732–440.497 | 220 | 37 |
+| Cảm ứng giả lập | 41–104 | 152.422–282.986 | 215 | 20 |
+
+Ở cảnh [Ma Vực ban đêm](p29/after/mobile-night.json), khi đã đi qua cả năm vùng, số đối tượng hình học lưu trên GPU tăng từ [211](p29/before/mobile-night.json) lên 215, cao hơn mốc tham khảo 200 trên thiết bị di động. Chưa đo dung lượng hay tốc độ trên điện thoại thật. Thống kê trong bảng chỉ áp dụng cho tám cặp cảnh của từng cấu hình.
+
+**Kiểm tra độc lập.** Công cụ đo canvas của `threejs-qa-release` chạy trên Chrome với GPU NVIDIA Quadro 2000. Cả bốn mẫu đều đạt ngưỡng của công cụ. Entropy màu lần lượt là 7,48 và 7,48 bit ở [Sơn Môn](p29/inspection/desktop-p29-mountain.json) và [Hải Long Quan](p29/inspection/desktop-p29-coast.json) trên máy tính, 7,48 và 7,52 bit ở [Sơn Môn](p29/inspection/mobile-p29-mountain.json) và [Hải Long Quan](p29/inspection/mobile-p29-coast.json) giả lập cảm ứng. Bộ chụp riêng bổ sung trường hợp ban đêm, sương, bình minh, bắn, giảm hiệu ứng và xem lại đoạn phim. Trong [14 trạng thái vũ khí](p29/motion/qa.json), số lệnh vẽ máy tính là 54 lúc nghỉ và tối đa 71 khi bắn, cảm ứng là 41 và 50.
+
+**Đánh giá trực quan.** Thang 0–3, dựa trên ảnh trận thật và video đã xem, dùng tiêu chí trong `threejs-aaa-graphics-builder`. Điểm là nhận định thủ công.
+
+| Hạng mục | Trước → sau | Căn cứ |
+| --- | --- | --- |
+| Mỹ thuật | 2 → 2,5 | Mỗi vùng có kiến trúc, tông phản quang và vật thể trong gió riêng. |
+| Vũ khí | 2 → 2,5 | Ba hình dáng giữ nguyên, mỗi kiểu khai hỏa có vệt và nhịp tắt riêng. |
+| Địch | 2 → 2 | Mô hình và chỉ báo cũ, nền trời đậm hơn sau quân bay. |
+| Tương tác | 2 → 2 | Còn thấy lõi, tâm ngắm, chỉ báo sát thương và chọn lệnh khi bắn. |
+| Bối cảnh | 2 → 2,5 | Trụ rồng, hải đăng và đài sen làm rõ khoảng cách hai bên. |
+| Vật liệu | 2 → 2,5 | Bờ cát có vệt lún, đá có khe, rêu và mép bắt sáng. |
+| Ánh sáng | 2 → 2,5 | Có che tia theo chiều sâu và hắt màu cục bộ ở mức cao. |
+| Chuyển động | 2 → 2,5 | Khói pháo tách về hai bên và tan sau tia lửa, vệt cung và nỏ không trùng hình. |
+| Giao diện | 2 → 2 | Giữ giao diện gốc và các nút cảm ứng, lớp màu không phủ chữ. |
+| Bằng chứng hiệu năng | 2 → 2,5 | Có cặp ảnh cùng trạng thái, số đo GPU, còn thiếu thiết bị thật. |
+
+**Kết quả.** 500 kiểm thử, 57 tệp. Đã thử [Sơn Môn](p29/mountain/qa.json) và [bốn vùng còn lại](p29/regions/qa.json) bằng tăng tốc sát thương, thêm [ba lượt ngắm bắn tự động](p29/landing/qa.json) ở Hải Long Quan. [Bản dựng Chrome](p29/production/results.json) đã kiểm tra ở hai cấu hình. Chưa phát hành công khai.
+
 ## P25 · Chỉ huy và triệu hồi
 
 Mã `212d341` · [Thiết kế](p25/design.md) · [Hướng dẫn và lệnh kiểm thử](p25/README.md) · [Chỉ huy](p25/qa/mobile-command.png) · [Tháp và trận pháp](p25/qa/mobile-arts.png)
