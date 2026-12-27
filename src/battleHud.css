@@ -139,6 +139,10 @@
  top:63.5%;color:#edffff;background:linear-gradient(90deg,transparent,#062e50f5 13% 87%,transparent);
  border-image:linear-gradient(90deg,transparent,#18bcff,#bdffff,#18bcff,transparent) 1
 }
+#hud #target.resonance:not(:empty){
+ color:#fff4c4;background:linear-gradient(90deg,transparent,#29133df5 13% 87%,transparent);
+ border-image:linear-gradient(90deg,transparent,#eb94ff,#fff5b0,#eb94ff,transparent) 1
+}
 #cross{
  top:50%;height:23px;width:23px;transform:translate(-50%,-50%) rotate(45deg);color:#fff;
  background:radial-gradient(circle,currentColor 0 2px,transparent 2.5px);filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #082130)

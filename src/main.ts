@@ -57,6 +57,10 @@ import {PiercingLine,arrowLimit} from './pierce'
 import {cannonFx} from './cannonFx'
 import {showRecovery} from './contextRecovery'
 import {relics} from './relics'
+import {warbandModels} from './warbandModels'
+import {regalia} from './regalia'
+import {fortressFx} from './fortressFx'
+import {campaigns} from './pass'
 
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),hud=$('#hud'),canvas=document.querySelector('canvas')!
@@ -614,6 +618,28 @@ function recycle(m:T.Group){
 const departures=new Departures(recycle)
 const fall=new DragonFall(recycle)
 const remains=relics(scene)
+const escorts=warbandModels(scene,models)
+const heraldry=regalia(scene)
+const walls=fortressFx(scene,camera,post)
+let reactionAt=-1,reactionBursts=0
+game.onRitual=(e,action)=>{
+ sound.play(action==='begin'?'danger':action==='break'?'critical':'blast',panOf(e,yaw))
+ if(prefs.reduced||stillMotion.matches)return
+ walls.impact(e,'boss',action==='begin'?.56:1)
+ if(action!=='begin'){
+  roll.kick(action==='break'?.34:.76)
+  post.pulse(projected.set(e.x,e.y+aimHeight(e),e.z),1.1,.045)
+ }
+}
+game.onReaction=(e,element)=>{
+ if(!visible(e))return
+ if(Math.abs(time-reactionAt)>.14){
+  reactionAt=time;reactionBursts=0
+  sound.play('critical',panOf(e,yaw),1.28)
+  if(!prefs.reduced&&!stillMotion.matches)roll.kick(.32)
+ }
+ if(!prefs.reduced&&!stillMotion.matches&&reactionBursts++<4)walls.impact(e,element,.87)
+}
 game.onFallen=e=>{
  if(prefs.reduced||stillMotion.matches||e.reserve||e.id==='light_warship'||e.id==='transport_ship')return
  remains.hit(e,game.campaign,time)
@@ -654,12 +680,17 @@ game.onStormHit=(enemy,first)=>{
  projected.set(enemy.x,enemy.y+aimHeight(enemy),enemy.z+1)
  spirits.hit(enemy,projected,false,game.campaign)
  if(first){
+  if(game.unified)walls.impact(enemy,'storm',.75)
   roll.kick(.48)
   post.pulse(projected,.84,.042)
  }
 }
+let impactSource:typeof game.meteor,fireBursts=0
 game.onSpellHit=(enemy,amount,first,rainWave)=>{
  const rain=rainWave!==undefined
+ if(impactSource!==game.meteor){impactSource=game.meteor;fireBursts=0}
+ if(game.unified&&first&&!prefs.reduced&&!stillMotion.matches&&(rain||fireBursts++<3))
+  walls.impact(enemy,rain?'swords':'fire',.65)
  if(game.assault&&!rain){
   // Play one impact at the field centre, even if its original target moved.
   if(!prefs.reduced){
@@ -732,7 +763,7 @@ const shots=Array.from({length:4},()=>{
  ball.visible=false;scene.add(ball)
  return {ball,dir:new T.Vector3(),position:new T.Vector3(),left:0,fuse:undefined as Fuse|undefined}
 })
-function sync(forceClear=false){
+function sync(forceClear=false,elapsed=0){
  lightSpirits(game.campaign)
  targets.length=0
  units.clear()
@@ -773,7 +804,7 @@ function sync(forceClear=false){
   const kind=foot?'marine-'+e.id:e.landing?'carrier':creature(e)
   if(kind==='crawler'){
    if(e.climb||e.leap||e.z< -82)continue
-   footprint.position.set(e.x,e.y+.055,e.z)
+   footprint.position.set(e.x,e.y-(e.toss?.lift??0)+.055,e.z)
    footprint.rotation.y=Math.atan2(-e.x,-e.z)
    footprint.scale.set(1.35,1,1.65)
    footprint.updateMatrix()
@@ -797,6 +828,13 @@ function sync(forceClear=false){
   m.visible=!e.hidden
   if(e.hidden)continue
   pose(m,e,prefs.reduced||!!e.beach&&stillMotion.matches)
+  if(e.def.isBoss){
+   const base=m.userData.restScale??=m.scale.clone()
+   const a=e.awakening
+   const form=a?a.phase-1+(prefs.reduced||stillMotion.matches?1:T.MathUtils.smoothstep(a.age,0,.72)):0
+   m.scale.set(base.x*(1+.071*form),base.y*(1+.05*form),base.z*(1+.05*form))
+  }
+  if(e.toss&&!prefs.reduced&&!stillMotion.matches)m.rotation.x-=e.toss.lift*.19
   const age=time-m.userData.stagger
   // Keep the drawn bow aligned with its shot even if a hit lands mid-draw.
   if(!clear&&m.userData.stagger&&age>=0&&age<.24&&!e.frozen&&!aimingFromShore(e)){
@@ -810,7 +848,7 @@ function sync(forceClear=false){
   const land=e.def.lane==='land',radius=e.def.behavior==='abyss_slam'?4.2:e.id==='dread_rider'?1.75:
    e.def.behavior==='poison'?(e.def.isBoss?4.2:2):e.id==='bull_demon'?4.5:e.id==='catapult'?3.8:e.def.behavior==='siege_ram'?(e.def.isBoss?3.8:2.5):land?(e.id==='cavalry'?1.45:.82):(e.def.isBoss?6:2.7)
   if(e.beach&&e.z< -37)continue
-  footprint.position.set(e.x,(land?Math.max(0,e.y):0)+.055,e.z)
+  footprint.position.set(e.x,(land?Math.max(0,e.y-(e.toss?.lift??0)):0)+.055,e.z)
   footprint.rotation.y=e.beach?-.96:Math.atan2(-e.x,-e.z)
   footprint.scale.set(radius,1,radius*(land?1.35:1.85))
   if(e.beach&&e.z> -34){
@@ -827,6 +865,10 @@ function sync(forceClear=false){
   if(contact.count<maxTroops)contact.setMatrixAt(contact.count++,footprint.matrix)
   footprint.rotation.x=0
  }
+ const reduced=prefs.reduced||stillMotion.matches,low=prefs.quality===0
+ escorts.update(game,forceClear,reduced,low)
+ heraldry.update(forceClear?undefined:game.enemies.find(e=>e.awakening),game.campaign,reduced,low)
+ walls.update(game,elapsed,forceClear,reduced,low)
  contact.instanceMatrix.needsUpdate=true
 }
 const arrow=new PiercingLine()
@@ -894,6 +936,7 @@ function explodeShell(at:Blast,hit?:ReturnType<typeof trace>){
  const critical=!!hit?.weak
  if(!prefs.reduced){
   if(!stillMotion.matches)cannon.burst(at,game.mountain,game.beach)
+  if(game.unified&&hit&&!stillMotion.matches)walls.impact(hit.enemy,'cannon',1)
   if(hit)hitEffects(hit,1,critical)
   if(!hit||at.lane==='sea'||!hit.enemy.hp)effects.burst(burstPoint,at.lane==='sea')
  }
@@ -1126,6 +1169,7 @@ function combat(dt:number){
   (game.musterLeft&&!i)||distant?'Ngoài tầm nỏ · Đổi sang pháo hoặc cung':''
  const tactical=!target?.hp?'':target.landing?
   cargoLabel(target.landing)+' · '+target.hp+'/'+target.maxHp:
+  target.warband?target.def.name+(target.warband.protected?' · Giáp trận':'')+' · '+target.hp+'/'+target.maxHp:
   target.reserve?target.def.name+' · Tiếp viện · '+target.hp+'/'+target.maxHp:
   target.tactic==='captain'?'Hạ Kỵ Tướng để làm chậm quân địch':
   target.guards?'Hạ Thiết Vệ ×'+target.guards+' để phá giáp xe':target.guardFor?'Thiết Vệ · '+target.hp+'/'+target.maxHp:''
@@ -1148,7 +1192,10 @@ function combat(dt:number){
   (frost.broken?' · Vỡ '+frost.broken:''):''
  const intercepted=game.intercepted
  const stopped=intercepted?'Đã chặn '+intercepted+' lính đổ bộ':''
- write('#target',stopped||stormTip||tally||fireTip||frozenTip||bowPreview||order||preview||tactical||hint||detail)
+ const chain=game.unified?game.elements.text(game.run.seconds,target??boss):''
+ const resonance=!!chain&&game.elements.until>game.run.seconds
+ $('#target').classList.toggle('resonance',resonance&&!stopped)
+ write('#target',stopped||(resonance?chain:'')||stormTip||tally||fireTip||chain||frozenTip||bowPreview||order||preview||tactical||hint||detail)
  const notice=fall.snapshot||boss&&(boss.critical||boss.age<2||boss.phase===2)?'':game.message
  drawThreat('#left',left,vertical||'◀');drawThreat('#right',right,'▶')
  const warning=stone?.id==='naval_shell'?(stone.frozen?'Hỏa Châu bị đóng băng':
@@ -1161,7 +1208,7 @@ function combat(dt:number){
  const swords=blade?(blade.frozen?'Phi kiếm đóng băng':'Bắn hạ phi kiếm')+' ×'+bladeCount+' · '+Math.ceil(blade.attack-1e-9)+' s':
   circle?'Phá kiếm trận · Bắn lõi vàng · '+Math.ceil(circle.attack-1e-9)+' s':''
  const wards=wardCount?'Phá Ma Ấn trên không ×'+wardCount+' để gỡ giáp':''
- write('#alert',muster||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
+ write('#alert',muster||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||game.warband.warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
  drawHud(game,zoom,prefs.reduced)
 }
 function beginVictory(){
@@ -1198,6 +1245,33 @@ function beginVictory(){
 let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  setPausedForScreenshot(value:boolean){captureFrozen=value},
+ async p22Scene({zone,form,integrity}:{zone:Campaign,form:number,integrity:number}){
+  if(!captureFrozen||!isCampaign(zone))return
+  if(tour.active){tour.reset();post.root.visible=true}
+  await prepare(zone)
+  zoom=firing=tap=settings=false
+  game.startPass(zone)
+  game.wave=form?10:4
+  game.kills=campaigns[zone].totals[game.wave-1]
+  show();stepFrame(0)
+  game.next(troopLimit())
+  game.update(form?9:zone==='coast'?16:12)
+  const boss=game.enemies.find(e=>e.def.isBoss)
+  if(boss&&form>1){
+   boss.hp=Math.round(boss.maxHp*(form===2?.64:.32))
+   game.update(.94)
+  }
+  game.hp=Math.round(game.maxHp*integrity)
+  const focus=boss??game.enemies.find(e=>e.warband?.role==='chief')
+  yaw=0;pitch=game.beach?-10:game.heaven?7:-5
+  if(focus){
+   const v=new T.Vector3(focus.x,focus.y+aimHeight(focus),focus.z).sub(camera.position).normalize()
+   pitch=T.MathUtils.radToDeg(Math.asin(v.y))
+   yaw=T.MathUtils.radToDeg(Math.atan2(-v.x,-v.z))
+  }
+  show();stepFrame(0)
+  return zone
+ },
  // Exercise real damage, card offers, camps and victory in an isolated browser
  // profile. Only accelerate attacks, never assign a wave or a kill count.
  passObjective(goal:'wave'|'boss'|'defeat'){
@@ -1716,7 +1790,7 @@ function stepFrame(dt:number){
  if(game.hp<hp){
   if(!prefs.reduced)hud.animate([{boxShadow:'inset 0 0 100px #c32'},{boxShadow:'none'}],400)
  }
- sync()
+ sync(false,elapsed)
  if(clear){coverage=0;burstInfo=arrowInfo=undefined;arrow.reset(0)}
  cannon.update(elapsed,!active&&!frozen)
  aura.update(dragon,dragon&&models.get(dragon.uid),sinking,prefs.reduced)
@@ -1778,6 +1852,9 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   capacity:game.invasion?.capacity,pressure:game.pressure,gate:game.invasion?.gate,scars:game.scars.length,
   reserves:game.enemies.filter(e=>e.reserve).length,
   relics:remains.count,
+  fortressStage:walls.stage,masonry:walls.masonry,wallChips:walls.chips,bursts:walls.bursts,
+  ritual:game.enemies.find(e=>e.awakening)?.awakening,crest:heraldry.count,reaction:game.elements,
+  airborne:game.enemies.filter(e=>e.toss).length,squads:game.enemies.flatMap(e=>e.warband?[e.warband.role]:[]),
   coverage,burstInfo,inFlight:shots.filter(s=>s.left>0).length,
   zoom,weapon:game.weapon,ammo:game.ammo,aligned:arrow.hits.length,arrowInfo,
   boltCharge:game.boltCharge,rapidLeft:game.rapidLeft,mana:game.mana,reload:game.reloadLeft,
@@ -1798,6 +1875,9 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  reserves.dispose()
  units.dispose()
  remains.dispose()
+ walls.dispose()
+ heraldry.dispose()
+ escorts.dispose()
  volleys.dispose()
  cannon.dispose()
  sound.dispose()

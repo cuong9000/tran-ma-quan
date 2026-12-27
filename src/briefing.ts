@@ -103,7 +103,7 @@ export function briefing(game:Game,zoomHint='Phóng to'):string{
      game.assault?`<h3 class="assault-goal">Hạ <b>${game.quota} địch</b> hoặc <b>hạ trùm</b></h3>`:
      `<h3 class="${wave.groups.length>4?'many-enemies':''}">${scouts}</h3>`}
    </div>
-   <div class="orders">${game.unified?`Địch tập kết ${balance.siege.musterSeconds} giây. ${opening[game.campaign]} Tích thẻ mỗi đợt. Tu luyện và tự lưu sau đợt 3, 6, 9.`:
+   <div class="orders">${game.unified?`Địch tập kết ${balance.siege.musterSeconds} giây. ${opening[game.campaign]} Ghép hai phép trong 4 giây trên cùng mục tiêu. Tự lưu sau đợt 3, 6, 9.`:
     game.assault?`${tactic} ${game.bossName} xuất hiện khi hạ ${game.bossAt} địch.`:orders(wave,game.mountain)}</div>
    <div class="compare cast">${spells}</div>
    <div class="mouse-help">

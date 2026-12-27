@@ -8,7 +8,7 @@ export default defineConfig({
    groups:[
     {name:'after-battle',test:/[/\\](afterFlight|aftermath|ruinSmoke|victoryTour)\.ts$/},
     {name:'three-addons',test:/[/\\]three[/\\]examples[/\\]jsm[/\\]/},
-    {name:'battle-detail',test:/[/\\](p21ModelRelief|p21SpellFx|spiritSurface|relics)\.ts$/},
+    {name:'battle-detail',test:/[/\\](p21ModelRelief|p21SpellFx|spiritSurface|relics|regalia|warbandModels|fortressFx|convergence|warband)\.ts$/},
     {name:'three-core',test:/[/\\]three[/\\]build[/\\]three\.core\.js$/},
     {name:'three-webgl',test:/[/\\]three[/\\]build[/\\]three\.module\.js$/},
    ]

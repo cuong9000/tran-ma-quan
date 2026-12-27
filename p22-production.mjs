@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict'
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {chromium} from 'playwright'
+import {preview} from 'vite'
+
+// Exercise the dist entry point, menu and real inputs with no debug shortcuts.
+const dir='artifacts/p22/production'
+mkdirSync(dir,{recursive:true})
+const server=await preview({preview:{host:'127.0.0.1',port:4190,strictPort:true}})
+const result={profiles:[],errors:[]}
+let browser
+try{
+ browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+ for(const mobile of [false,true]){
+  const mode=mobile?'mobile':'desktop'
+  const viewport=mobile?{width:844,height:390}:{width:1280,height:720}
+  const p=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:mobile?'reduce':'no-preference'})
+  p.on('pageerror',e=>result.errors.push(e.message))
+  p.on('response',r=>{if(r.status()>=400)result.errors.push(r.url())})
+  p.on('console',m=>{if(m.type()==='error')result.errors.push(m.text())})
+  const use=id=>p.locator('[data-a="'+id+'"]:visible').first()[mobile?'tap':'click']()
+  await p.goto('http://127.0.0.1:4190/')
+  for(const action of ['map','region-1','start','next'])await use(action)
+  await p.locator('#hud.unified:visible').waitFor()
+  const details=await p.evaluate(()=>({
+   region:document.querySelector('canvas').dataset.region,
+   debug:!!(window.__THREE_GAME_TEST_HOOKS__||window.__THREE_GAME_DIAGNOSTICS__),
+   reduced:matchMedia('(prefers-reduced-motion: reduce)').matches
+  }))
+  assert.deepEqual(details,{region:'coast',debug:false,reduced:mobile})
+  for(const key of ['q','e'])await (mobile?use(key):p.keyboard.press(key))
+  await p.waitForFunction(()=>document.querySelector('#target').textContent.includes('Băng Lôi'),undefined,{timeout:15000})
+  const reaction=await p.locator('#target').innerText()
+  await p.screenshot({path:dir+'/'+mode+'.png'})
+  result.profiles.push({mode,viewport,...details,reaction})
+  console.log(mode,details,reaction)
+  await p.close()
+ }
+ assert.deepEqual(result.errors,[])
+}finally{
+ writeFileSync(dir+'/results.json',JSON.stringify(result,null,2)+'\n')
+ await browser?.close()
+ await server.close()
+}

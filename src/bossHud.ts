@@ -1,5 +1,6 @@
 import type {Enemy} from './game'
 import balance from './balance.json'
+import {ritualName} from './ascension'
 
 // A mini-boss retains its normal attack cycle. A hawk's diving phase is
 // unrelated to the final boss's health-triggered rage.
@@ -58,8 +59,13 @@ export function bossHud(hud:HTMLElement){
   const title=boss.miniBoss?miniOrder(boss):[siege?'I · Công thành':'I · Thức tỉnh','II · Viện binh','III · Cuồng nộ'][boss.phase]
   const timer=(Math.ceil(attack*10)/10).toFixed(1).replace('.',',')+' s'
   const reduction=boss.def.isBoss?balance.abyss.bossReduction:balance.abyss.shieldReduction
-  bar.dataset.mode=dying?'dead':frozen?'ice':critical?'danger':!boss.miniBoss&&boss.phase===2?'rage':'calm'
-  const message=dying?'Đã hạ '+boss.def.name:frozen?'Đóng băng · '+Math.ceil(frozen)+' s':
+  const a=boss.awakening
+  const ritual=a&&a.left>0?(a.phase===2?'III':'II')+' · '+ritualName(boss)+' · '+(Math.ceil(a.left*10-1e-8)/10).toFixed(1).replace('.',',')+' s · Bắn ×'+a.hits:''
+  const broken=a&&a.flash>0&&a.broken?'Đã phá '+ritualName(boss):''
+  bar.dataset.mode=dying?'dead':frozen?'ice':critical||ritual?'danger':!boss.miniBoss&&boss.phase===2?'rage':'calm'
+  const message=dying?'Đã hạ '+boss.def.name:frozen?
+   (broken?broken+' · Băng ':a&&a.left>0?'Bắn ×'+a.hits+' · Băng ':'Đóng băng · ')+Math.ceil(frozen)+' s':
+   ritual?ritual:broken?broken:
    boss.seals?'Phá Ma Ấn ×'+boss.seals+' · '+(critical?'Phá thành sau '+timer:'Giảm '+Math.round(reduction*100)+'% sát thương'):
    critical?warning(boss,timer):title
   if(phase.textContent!==message)phase.textContent=message

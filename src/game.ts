@@ -1,5 +1,8 @@
 ﻿import {campaignNames,creature,fieldHeight,fieldX,infantryX,mountainNames,stages,type Campaign} from './campaigns'
 import {approach,Formation} from './formation'
+import {Warband,type Warrior} from './warband'
+import {Convergence,imprint,launch,stepArc,type Element,type Mark,type LaunchArc} from './convergence'
+import {awaken,counter,unleash,type Awakening} from './ascension'
 import {Assault,countsForVictory,fronts,marchTime,runIn,type Arrival} from './assault'
 import {campAfter,campaigns,crawlerPeriod,finalWave,passGold} from './pass'
 import {newRun} from './honours'
@@ -35,6 +38,10 @@ export type Scar={x:number,y:number,z:number,angle:number,kind:'body'|'crater',u
 export const frostDuration=skills[0].durationSeconds!
 export type FrostArray={age:number,locked:number,broken:number}
 export interface Enemy {
+  warband?:Warrior
+  mark?:Mark
+  toss?:LaunchArc
+  awakening?:Awakening
   landing?:Landing
   beach?:boolean
   plunge?:{velocity:number,landed?:number,x:number,z:number}
@@ -196,6 +203,10 @@ export class Game {
   onThreat?: (kind:'warning'|'strike'|'launch', enemy:Enemy) => void
   onSink?: (ship:Enemy) => void
   onFallen?: (enemy:Enemy) => void
+  onReaction?: (e:Enemy,element:Element)=>void
+  onRitual?: (e:Enemy,action:'begin'|'release'|'break')=>void
+  warband=new Warband()
+  elements=new Convergence()
   onEffect?: (kind:'split'|'chain'|'burn', source:Enemy, target:Enemy, damage:number, weapon:number) => void
   mana = this.maxMana
   weapon = 0
@@ -274,6 +285,7 @@ export class Game {
   }
 
   start(campaign:Campaign=this.campaign,assault=false) {
+    const {onReaction,onRitual}=this
     const {uid, onEffect, onThreat,onSalvo,onSpellHit,onStormHit,onShatter,onSink,onFallen} = this
     Object.assign(this, new Game())
     this.campaign=campaign
@@ -287,6 +299,8 @@ export class Game {
     this.onShatter=onShatter
     this.onSink=onSink
     this.onFallen=onFallen
+    this.onReaction=onReaction
+    this.onRitual=onRitual
     this.state = 'preparation'
   }
 
@@ -506,6 +520,7 @@ export class Game {
       if(!power)continue
       const armor=other.def.armor*(1-w.armorPenetration)
       const amount=this.damage(other,Math.round(w.damage*power*(1-armor)))
+      if(this.unified&&other.hp&&amount)launch(other,power)
       if(amount){result.total+=amount;result.hits++}
     }
     result.kills=this.kills-before
@@ -515,6 +530,10 @@ export class Game {
 
   private strike(e: Enemy, i: number, weak: boolean) {
     if (!weapons[i] || this.state !== 'combat' || e.hidden || !this.enemies.includes(e)) return 0
+    if(this.unified){
+      this.warband.dodge(this,e)
+      if(counter(e,weak&&e.weak?2:1))this.onRitual?.(e,'break')
+    }
     const w = this.stats(i)
     const armor = e.def.armor * (1 - w.armorPenetration)
     if(weak&&e.weak&&e.def.behavior==='poison'){
@@ -528,6 +547,7 @@ export class Game {
     if(weak&&e.def.behavior==='abyss_slam'&&breakSlam(e))this.notify('Đã ngắt đòn phá thành!')
     if(i===1&&!e.launch)this.scar('crater',e.x,e.z,e.uid)
     const actual = this.damage(e, Math.round(w.damage * (1 - armor) * (weak ? balance.weakMultiplier : 1)))
+    if(i===1&&this.unified&&e.hp>0&&actual)launch(e,1)
     this.ultimate=Math.min(100,this.ultimate+Math.ceil(actual/8)+(weak?5:0))
     if(this.mountain&&!this.assault&&i===1&&e.id!=='firestone'){
       for(let n=this.enemies.length-1;n>=0&&this.state==='combat';n--){
@@ -628,6 +648,17 @@ export class Game {
     return actual
   }
 
+  private contact(e:Enemy,element:Element,power:number){
+    if(!this.unified||e.launch||e.hidden||e.hp<=0)return power
+    const now=this.run.seconds
+    const reaction=imprint(e,element,now)
+    if(!reaction)return power
+    this.elements.note(reaction,now)
+    if(counter(e,4))this.onRitual?.(e,'break')
+    this.onReaction?.(e,element)
+    return Math.round(power*reaction.multiplier)
+  }
+
   skill(i: number, visible?: (e: Enemy) => boolean, aim?: (e:Enemy)=>number) {
     const skill = skills[i]
     if (this.state !== 'combat' || !Number.isInteger(i) || !skill || this.cooldowns[i]) return false
@@ -659,7 +690,17 @@ export class Game {
       this.onSalvo?.(i,chosen)
     }else if (i === 0) {
       if(this.assault)this.frost={age:0,locked:targets.length,broken:0}
-      for (const e of targets) e.frozen = frostDuration
+      for (const e of targets){
+        if(this.state!=='combat')break
+        e.frozen=frostDuration
+        // Ice has no base damage. When used as a finisher, shatter the
+        // stored element rather than giving the whole field free damage.
+        if(this.unified&&!e.launch){
+          const damage=this.contact(e,'frost',40)
+          if(damage>40)this.damage(e,this.spellDamage(damage))
+        }
+      }
+      this.advancePass()
     } else if(this.assault){
       this.storm=new ThunderChain(targets,aim)
     } else {
@@ -682,7 +723,7 @@ export class Game {
     }
     storm.follow(this.enemies)
     const before=this.kills
-    storm.total+=this.damage(e,this.spellDamage(balance.lightningDamage))
+    storm.total+=this.damage(e,this.contact(e,'storm',this.spellDamage(balance.lightningDamage)))
     storm.kills+=this.kills-before
     storm.hits++
     this.onStormHit?.(e,storm.hits===1)
@@ -701,7 +742,8 @@ export class Game {
       const e=this.enemies.find(t=>t.uid===rain.ids[j])
       if(!e||e.hidden||e.hp<=0)continue
       const before=this.kills
-      const amount=this.damage(e,power)
+      const amount=this.damage(e,this.contact(e,'swords',power))
+      if(this.unified&&amount&&e.hp>0)launch(e,.66)
       rain.total+=amount
       rain.hits++
       rain.kills+=this.kills-before
@@ -721,7 +763,8 @@ export class Game {
     // Snapshot before retire() removes killed targets from the live list.
     for(const e of this.enemies.filter(e=>field.covers(e))){
       const before=this.kills
-      const amount=this.damage(e,power)
+      const amount=this.damage(e,field.pulse<=1?this.contact(e,'fire',power):power)
+      if(this.unified&&field.pulse<=1&&amount&&e.hp>0)launch(e,field.pulse?.57:1)
       field.record(e.uid,amount,this.kills-before)
       this.onSpellHit?.(e,amount,field.pulse===0)
       if(this.state!=='combat')return
@@ -769,6 +812,7 @@ export class Game {
     const def = definitions.get(id)!
     const e = this.pool.pop() ?? {} as Enemy
     e.uid = ++this.uid
+    e.warband=e.mark=e.toss=e.awakening=undefined
     e.id = id
     e.def = def
     e.tactic=e.leap=e.climb=e.evade=e.rallied=undefined
@@ -977,7 +1021,7 @@ export class Game {
       this.onEffect?.('burn', e, e, amount, burn.weapon)
       if (e.hp === 0) return
     }
-    if (frozen||holding||e.arrival) return
+    if (frozen||holding||e.arrival||e.toss) return
     if(e.def.behavior==='abyss_slam'||e.id==='abyss_ward'){
       if(advanceAbyss(e,dt,ready,id=>this.spawn(id))){
         this.hp-=e.def.fortressDamage
@@ -1097,10 +1141,22 @@ export class Game {
       this.advanceSalvos(dt)
       if(this.state!=='combat')return
       if(this.mountain&&!this.invasion)this.army.advance(this.enemies)
+      const moving=this.unified&&!holding&&dt>0
+      if(moving)this.warband.beforeMove(this)
       for (let i=this.enemies.length-1; i>=0; i--) {
-        const enemy=this.enemies[i],warned=enemy.critical
+        const enemy=this.enemies[i],warned=enemy.critical,iced=enemy.frozen>0
+        if(enemy.toss)enemy.y-=enemy.toss.lift
         this.advance(enemy,dt,holding)
         if(this.state!=='combat')return
+        if(enemy.toss&&enemy.hp>0)stepArc(enemy,iced?0:dt)
+        if(moving&&!iced&&enemy.def.isBoss&&enemy.id===fronts[this.campaign].boss){
+          const action=awaken(enemy,dt)
+          if(action==='release'){
+            this.hp-=unleash(this.campaign,enemy,id=>this.spawn(id,undefined,enemy))
+            enemy.lastSurge=enemy.age
+          }
+          if(action)this.onRitual?.(enemy,action)
+        }
         if(!warned&&enemy.critical&&enemy.hp>0&&!enemy.hidden)this.onThreat?.('warning',enemy)
         if (this.hp <= 0) {
           this.hp = 0
@@ -1109,6 +1165,7 @@ export class Game {
           return
         }
       }
+      if(moving)this.warband.update(this,dt)
       if(this.frost&&(this.frost.age+=dt)>=frostDuration-1e-9)this.frost=undefined
       this.advancePass()
     } while (seconds > 1e-9)
