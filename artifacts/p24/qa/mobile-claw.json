@@ -1,0 +1,62 @@
+{
+  "mode": "mobile",
+  "state": "claw",
+  "zone": "heaven",
+  "phase": "combat",
+  "wave": 10,
+  "sky": {
+    "phase": "sunset",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 0.008916323731138546,
+    "amber": 0.98876953125,
+    "flash": 0,
+    "t": 38
+  },
+  "threat": {
+    "kind": "claw",
+    "side": -1,
+    "hp": 81,
+    "maxHp": 108,
+    "x": -5.897986589306277,
+    "y": 9.37861150073289,
+    "z": -15.016611733475582,
+    "radius": 1.68,
+    "age": 2.033333333333336,
+    "duration": 3.6,
+    "frozen": 0
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 280,
+    "calls": 80,
+    "triangles": 250175,
+    "points": 195,
+    "lines": 0,
+    "geometries": 189,
+    "textures": 22
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-claw.png",
+  "requestedState": "claw",
+  "appliedState": "claw",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 71.13246340840303,
+      "colorEntropyBits": 7.490351518710668
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

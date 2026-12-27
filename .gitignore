@@ -111,3 +111,11 @@ dist/
 !/artifacts/p20/
 !/artifacts/p21/
 !/artifacts/p22/
+!/artifacts/p24/
+# Keep the dedicated P24 captures. Campaign regression runs regenerate
+# their own full sets of intermediate frames on the local machine.
+/artifacts/p24/mountain/*
+!/artifacts/p24/mountain/qa.json
+!/artifacts/p24/mountain/victory.webm
+/artifacts/p24/regions/*
+!/artifacts/p24/regions/qa.json

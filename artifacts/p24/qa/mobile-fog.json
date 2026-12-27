@@ -1,0 +1,62 @@
+{
+  "mode": "mobile",
+  "state": "fog",
+  "zone": "grove",
+  "phase": "combat",
+  "wave": 7,
+  "sky": {
+    "phase": "day",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 18
+  },
+  "threat": {
+    "kind": "intruder",
+    "side": 1,
+    "hp": 54,
+    "maxHp": 54,
+    "x": 2.4265432853966113,
+    "y": 4.139282828450159,
+    "z": -9.673867543682604,
+    "radius": 1.05,
+    "age": 0.4333333333333333,
+    "duration": 4,
+    "frozen": 0
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 12,
+    "orders": 0,
+    "shots": 1
+  },
+  "renderer": {
+    "frame": 236,
+    "calls": 59,
+    "triangles": 295870,
+    "points": 520,
+    "lines": 0,
+    "geometries": 160,
+    "textures": 21
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-fog.png",
+  "requestedState": "fog",
+  "appliedState": "fog",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.30489500772911,
+      "colorEntropyBits": 7.474605936789885
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

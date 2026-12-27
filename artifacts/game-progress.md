@@ -1,3 +1,5 @@
+P24.1–P24.7 · Thêm chu kỳ ngày đêm và thời tiết ở năm vùng, cung thủ, lệnh xây dựng sau đợt 3/6/9, phá cổng, xâm nhập và cự trảo ba hướng. Cảnh thắng dài 8 giây và cảnh thất thủ dài 6 giây, có thể bỏ qua sau 3 giây. [Cách chơi và kết quả](p24/README.md). Bỏ qua P23 theo yêu cầu. Đã kiểm tra trong Chrome, chưa thử trên điện thoại thật hoặc phát hành công khai.
+
 P22.7 · Cân bằng 10 đợt của năm vùng, thưởng phá Ma Ấn và giảm chi phí vẽ quân. Mã e28350e đạt 423 kiểm thử. Đã chạy 40 trận mô phỏng và 10 lượt kiểm tra chiến dịch trong trình duyệt. [So sánh trước và sau](p22/tuning/README.md). Đã thử trên Chrome với chuột và cảm ứng giả lập. Chưa đo trên điện thoại thật hoặc phát hành công khai.
 
 P22.1–P22.6 · Năm vùng có quân đánh cánh, hộ vệ và tướng cầm cờ. Trùm đổi dạng ở 66% và 33% máu. Có thể bắn ngắt đòn hoặc ghép hai phép trong 4 giây. Thêm tường vỡ theo máu, lửa, mảnh văng và hất tung. Mã 9acc539 đạt 419 kiểm thử. Đã chơi thử Hải Long Quan 3 lượt tự động, kiểm tra 18 cảnh và bản dựng 48 tệp. [Hướng dẫn P22](p22/README.md). Chưa thử trên điện thoại thật, chưa phát hành công khai.

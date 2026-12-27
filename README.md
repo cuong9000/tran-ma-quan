@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P24 · Phòng tuyến biến động
+
+[Chơi chiến dịch](http://127.0.0.1:5190/) · [Cách xây dựng và phòng thủ](artifacts/p24/README.md) · [Xem cự trảo](artifacts/p24/qa/siege.webm) · [Cảnh chiến thắng](artifacts/p24/mountain/victory.webm)
+
+Ngày đêm và thời tiết thay đổi theo thời gian chiến đấu. Cung thủ tự canh hai bên thành. Sau đợt **3, 6, 9**, mở **Xây dựng** để dùng lệnh dựng Tháp Linh Tiễn hoặc Trận Hộ Thành. Từ đợt 4, bắn lõi đỏ để chặn địch leo thành và phá cổng. Bấm **Q** hoặc chạm **Băng** nếu cần thêm thời gian. Đợt cuối có cự trảo từ hai bên và trên cao. Sau 3 giây có thể nhấp hoặc chạm để bỏ qua cảnh kết trận.
+
 ## P22.7 · Nhịp chiến đấu và hiệu năng năm vùng
 
 [Chơi chiến dịch](http://127.0.0.1:5190/) · [Thử Thiên Tiên Đài](http://127.0.0.1:5190/?pass=thien-tien-dai) · [Bảng đo trước và sau](artifacts/p22/tuning/README.md)

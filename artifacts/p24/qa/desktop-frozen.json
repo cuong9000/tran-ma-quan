@@ -1,0 +1,62 @@
+{
+  "mode": "desktop",
+  "state": "frozen",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 4,
+  "sky": {
+    "phase": "sunset",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 0,
+    "amber": 0.9912577499999999,
+    "flash": 0,
+    "t": 36.12
+  },
+  "threat": {
+    "kind": "climber",
+    "side": -1,
+    "hp": 27,
+    "maxHp": 54,
+    "x": -4.1235908270532855,
+    "y": 4.196259247981692,
+    "z": -10.551094518518518,
+    "radius": 1.12,
+    "age": 1.5333333333333348,
+    "duration": 5,
+    "frozen": 3.8800000000000003
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 0,
+    "shield": 0,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 5035,
+    "calls": 105,
+    "triangles": 403529,
+    "points": 112,
+    "lines": 0,
+    "geometries": 259,
+    "textures": 43
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p24/qa/desktop-frozen.png",
+  "requestedState": "frozen",
+  "appliedState": "frozen",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.93674533429879,
+      "colorEntropyBits": 7.563594937237212
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

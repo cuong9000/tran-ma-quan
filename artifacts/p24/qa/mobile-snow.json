@@ -1,0 +1,62 @@
+{
+  "mode": "mobile",
+  "state": "snow",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 4,
+  "sky": {
+    "phase": "day",
+    "condition": "snow",
+    "intensity": 1,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 18
+  },
+  "threat": {
+    "kind": "climber",
+    "side": -1,
+    "hp": 27,
+    "maxHp": 54,
+    "x": -3.833109900388909,
+    "y": 4.8612335648973675,
+    "z": -10.27674785185185,
+    "radius": 1.12,
+    "age": 2.033333333333336,
+    "duration": 5,
+    "frozen": 0
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 0,
+    "shield": 0,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 108,
+    "calls": 65,
+    "triangles": 228276,
+    "points": 912,
+    "lines": 0,
+    "geometries": 105,
+    "textures": 13
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-snow.png",
+  "requestedState": "snow",
+  "appliedState": "snow",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 58.105642733660936,
+      "colorEntropyBits": 7.323193259828258
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

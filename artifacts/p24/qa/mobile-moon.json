@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "moon",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 1,
+  "sky": {
+    "phase": "night",
+    "condition": "storm",
+    "intensity": 1,
+    "night": 1,
+    "amber": 0,
+    "flash": 0,
+    "t": 70
+  },
+  "defence": {
+    "tower": 0,
+    "ward": 0,
+    "shield": 0,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 150,
+    "calls": 39,
+    "triangles": 149058,
+    "points": 800,
+    "lines": 0,
+    "geometries": 106,
+    "textures": 13
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-moon.png",
+  "requestedState": "moon",
+  "appliedState": "moon",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 49.21422509989147,
+      "colorEntropyBits": 7.053901241888525
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,259 @@
+{
+  "runId": "intercept-1798338490772",
+  "errors": [],
+  "plays": [
+    {
+      "mode": "desktop",
+      "delay": 0.5,
+      "firstKillBy": 5.759999999999981,
+      "waves": [
+        {
+          "wave": 1,
+          "kills": 1,
+          "hp": 1000,
+          "seconds": 6
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "hp": 1000,
+          "seconds": 16
+        },
+        {
+          "wave": 3,
+          "kills": 22,
+          "hp": 1000,
+          "seconds": 20
+        },
+        {
+          "wave": 4,
+          "kills": 37,
+          "hp": 1150,
+          "seconds": 31
+        },
+        {
+          "wave": 5,
+          "kills": 53,
+          "hp": 1068,
+          "seconds": 38
+        },
+        {
+          "wave": 6,
+          "kills": 71,
+          "hp": 920,
+          "seconds": 47
+        },
+        {
+          "wave": 7,
+          "kills": 92,
+          "hp": 1300,
+          "seconds": 60
+        },
+        {
+          "wave": 8,
+          "kills": 112,
+          "hp": 1227,
+          "seconds": 65
+        },
+        {
+          "wave": 9,
+          "kills": 139,
+          "hp": 909,
+          "seconds": 80
+        },
+        {
+          "wave": 10,
+          "kills": 164,
+          "hp": 1450,
+          "seconds": 92
+        }
+      ],
+      "camps": [
+        3,
+        6,
+        9
+      ],
+      "steps": 216,
+      "maxDrought": 6.999999999999602,
+      "phase": "victory",
+      "run": {
+        "fromWave": 1,
+        "seconds": 112.69333333332949,
+        "shots": 61,
+        "hits": 60,
+        "weakHits": 2
+      },
+      "kills": 184,
+      "hp": 850,
+      "bossSlain": true,
+      "stars": 3
+    },
+    {
+      "mode": "mobile",
+      "delay": 0.5,
+      "missEvery": 5,
+      "firstKillBy": 5.759999999999981,
+      "waves": [
+        {
+          "wave": 1,
+          "kills": 1,
+          "hp": 1000,
+          "seconds": 6
+        },
+        {
+          "wave": 2,
+          "kills": 14,
+          "hp": 1000,
+          "seconds": 16
+        },
+        {
+          "wave": 3,
+          "kills": 24,
+          "hp": 996,
+          "seconds": 23
+        },
+        {
+          "wave": 4,
+          "kills": 39,
+          "hp": 1150,
+          "seconds": 37
+        },
+        {
+          "wave": 5,
+          "kills": 52,
+          "hp": 1102,
+          "seconds": 40
+        },
+        {
+          "wave": 6,
+          "kills": 73,
+          "hp": 814,
+          "seconds": 55
+        },
+        {
+          "wave": 7,
+          "kills": 94,
+          "hp": 1300,
+          "seconds": 62
+        },
+        {
+          "wave": 8,
+          "kills": 117,
+          "hp": 1122,
+          "seconds": 70
+        },
+        {
+          "wave": 9,
+          "kills": 138,
+          "hp": 888,
+          "seconds": 82
+        },
+        {
+          "wave": 10,
+          "kills": 164,
+          "hp": 1450,
+          "seconds": 100
+        }
+      ],
+      "camps": [
+        3,
+        6,
+        9
+      ],
+      "steps": 228,
+      "maxDrought": 6.499999999999976,
+      "phase": "victory",
+      "run": {
+        "fromWave": 1,
+        "seconds": 118.62666666666249,
+        "shots": 63,
+        "hits": 50,
+        "weakHits": 3
+      },
+      "kills": 182,
+      "hp": 878,
+      "bossSlain": true,
+      "stars": 3
+    },
+    {
+      "mode": "mobile",
+      "delay": 4,
+      "firstKillBy": 5.759999999999981,
+      "waves": [
+        {
+          "wave": 1,
+          "kills": 1,
+          "hp": 1000,
+          "seconds": 6
+        },
+        {
+          "wave": 2,
+          "kills": 12,
+          "hp": 952,
+          "seconds": 26
+        },
+        {
+          "wave": 3,
+          "kills": 25,
+          "hp": 840,
+          "seconds": 38
+        },
+        {
+          "wave": 4,
+          "kills": 40,
+          "hp": 1150,
+          "seconds": 46
+        },
+        {
+          "wave": 5,
+          "kills": 55,
+          "hp": 994,
+          "seconds": 54
+        },
+        {
+          "wave": 6,
+          "kills": 72,
+          "hp": 660,
+          "seconds": 66
+        },
+        {
+          "wave": 7,
+          "kills": 96,
+          "hp": 1124,
+          "seconds": 74
+        },
+        {
+          "wave": 8,
+          "kills": 112,
+          "hp": 748,
+          "seconds": 86
+        },
+        {
+          "wave": 9,
+          "kills": 137,
+          "hp": 352,
+          "seconds": 102
+        }
+      ],
+      "camps": [
+        3,
+        6
+      ],
+      "steps": 30,
+      "maxDrought": 7.999999999999971,
+      "phase": "defeat",
+      "run": {
+        "fromWave": 1,
+        "seconds": 115.75999999999598,
+        "shots": 33,
+        "hits": 33,
+        "weakHits": 0
+      },
+      "kills": 150,
+      "hp": 0,
+      "bossSlain": false,
+      "stars": 0,
+      "retry": true
+    }
+  ]
+}

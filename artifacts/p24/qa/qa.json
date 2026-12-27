@@ -1,0 +1,1074 @@
+{
+  "runId": "defence-1798338846577",
+  "results": [
+    {
+      "mode": "desktop",
+      "state": "camp",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 60,
+        "calls": 18,
+        "triangles": 5388,
+        "points": 0,
+        "lines": 0,
+        "geometries": 21,
+        "textures": 7
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "construction",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 99,
+        "calls": 0,
+        "triangles": 0,
+        "points": 0,
+        "lines": 0,
+        "geometries": 21,
+        "textures": 7
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "snow",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 4,
+      "sky": {
+        "phase": "day",
+        "condition": "snow",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 18
+      },
+      "threat": {
+        "kind": "climber",
+        "side": -1,
+        "hp": 27,
+        "maxHp": 54,
+        "x": -3.833109900388909,
+        "y": 4.8612335648973675,
+        "z": -10.27674785185185,
+        "radius": 1.12,
+        "age": 2.033333333333336,
+        "duration": 5,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 379,
+        "calls": 102,
+        "triangles": 406883,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 106,
+        "textures": 30
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "moon",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 1,
+      "sky": {
+        "phase": "night",
+        "condition": "storm",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 70
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 1105,
+        "calls": 47,
+        "triangles": 250956,
+        "points": 2400,
+        "lines": 0,
+        "geometries": 107,
+        "textures": 30
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "rain",
+      "zone": "coast",
+      "phase": "combat",
+      "wave": 7,
+      "sky": {
+        "phase": "day",
+        "condition": "rain",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 18
+      },
+      "threat": {
+        "kind": "ram",
+        "side": 1,
+        "hp": 63,
+        "maxHp": 90,
+        "x": 4.709834163237312,
+        "y": 2.9979831447187926,
+        "z": -21.408337105624145,
+        "radius": 1.24,
+        "age": 3.0333333333333323,
+        "duration": 6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 1333,
+        "calls": 187,
+        "triangles": 431875,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 142,
+        "textures": 37
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "fog",
+      "zone": "grove",
+      "phase": "combat",
+      "wave": 7,
+      "sky": {
+        "phase": "day",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 18
+      },
+      "threat": {
+        "kind": "intruder",
+        "side": 1,
+        "hp": 54,
+        "maxHp": 54,
+        "x": 2.4265432853966113,
+        "y": 4.139282828450159,
+        "z": -9.673867543682604,
+        "radius": 1.05,
+        "age": 0.4333333333333333,
+        "duration": 4,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 12,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 2093,
+        "calls": 84,
+        "triangles": 411764,
+        "points": 520,
+        "lines": 0,
+        "geometries": 163,
+        "textures": 38
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "claw",
+      "zone": "heaven",
+      "phase": "combat",
+      "wave": 10,
+      "sky": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0.008916323731138546,
+        "amber": 0.98876953125,
+        "flash": 0,
+        "t": 38
+      },
+      "threat": {
+        "kind": "claw",
+        "side": -1,
+        "hp": 81,
+        "maxHp": 108,
+        "x": -5.897986589306277,
+        "y": 9.37861150073289,
+        "z": -15.016611733475582,
+        "radius": 1.68,
+        "age": 2.033333333333336,
+        "duration": 3.6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 2349,
+        "calls": 125,
+        "triangles": 357835,
+        "points": 195,
+        "lines": 0,
+        "geometries": 192,
+        "textures": 39
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "night",
+      "zone": "abyss",
+      "phase": "combat",
+      "wave": 10,
+      "sky": {
+        "phase": "night",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 64
+      },
+      "threat": {
+        "kind": "claw",
+        "side": 1,
+        "hp": 81,
+        "maxHp": 108,
+        "x": 6.432499999999995,
+        "y": 6.689999999999999,
+        "z": -15.499999999999995,
+        "radius": 1.68,
+        "age": 1.8000000000000023,
+        "duration": 3.6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 12,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 3080,
+        "calls": 180,
+        "triangles": 416455,
+        "points": 620,
+        "lines": 0,
+        "geometries": 243,
+        "textures": 40
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "storm",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 10,
+      "sky": {
+        "phase": "night",
+        "condition": "storm",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 1,
+        "t": 64
+      },
+      "threat": {
+        "kind": "claw",
+        "side": 0,
+        "hp": 90,
+        "maxHp": 108,
+        "x": 0,
+        "y": 9.41858995593803,
+        "z": -16.578595742518925,
+        "radius": 1.68,
+        "age": 1.2666666666666673,
+        "duration": 3.6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 3607,
+        "calls": 166,
+        "triangles": 740561,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 251,
+        "textures": 40
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "dawn",
+      "zone": "coast",
+      "phase": "combat",
+      "wave": 4,
+      "sky": {
+        "phase": "dawn",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0.21600000000000008,
+        "amber": 1,
+        "flash": 0,
+        "t": 94
+      },
+      "threat": {
+        "kind": "climber",
+        "side": -1,
+        "hp": 54,
+        "maxHp": 54,
+        "x": -4.61260424340192,
+        "y": 10.28052441020576,
+        "z": -10.993481481481481,
+        "radius": 1.12,
+        "age": 0.16666666666666666,
+        "duration": 5,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 4219,
+        "calls": 132,
+        "triangles": 431215,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 255,
+        "textures": 42
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "frozen",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 4,
+      "sky": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0.9912577499999999,
+        "flash": 0,
+        "t": 36.12
+      },
+      "threat": {
+        "kind": "climber",
+        "side": -1,
+        "hp": 27,
+        "maxHp": 54,
+        "x": -4.1235908270532855,
+        "y": 4.196259247981692,
+        "z": -10.551094518518518,
+        "radius": 1.12,
+        "age": 1.5333333333333348,
+        "duration": 5,
+        "frozen": 3.8800000000000003
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 5035,
+        "calls": 105,
+        "triangles": 403529,
+        "points": 112,
+        "lines": 0,
+        "geometries": 259,
+        "textures": 43
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "defeat",
+      "zone": "mountain",
+      "phase": "defeat",
+      "wave": 4,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 5698,
+        "calls": 97,
+        "triangles": 492349,
+        "points": 224,
+        "lines": 0,
+        "geometries": 270,
+        "textures": 44
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "result",
+      "zone": "mountain",
+      "phase": "defeat",
+      "wave": 4,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 7840,
+        "calls": 93,
+        "triangles": 490869,
+        "points": 112,
+        "lines": 0,
+        "geometries": 262,
+        "textures": 43
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "camp",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 58,
+        "calls": 18,
+        "triangles": 5388,
+        "points": 0,
+        "lines": 0,
+        "geometries": 21,
+        "textures": 7
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "construction",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 86,
+        "calls": 0,
+        "triangles": 0,
+        "points": 0,
+        "lines": 0,
+        "geometries": 21,
+        "textures": 7
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "snow",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 4,
+      "sky": {
+        "phase": "day",
+        "condition": "snow",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 18
+      },
+      "threat": {
+        "kind": "climber",
+        "side": -1,
+        "hp": 27,
+        "maxHp": 54,
+        "x": -3.833109900388909,
+        "y": 4.8612335648973675,
+        "z": -10.27674785185185,
+        "radius": 1.12,
+        "age": 2.033333333333336,
+        "duration": 5,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 108,
+        "calls": 65,
+        "triangles": 228276,
+        "points": 912,
+        "lines": 0,
+        "geometries": 105,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "moon",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 1,
+      "sky": {
+        "phase": "night",
+        "condition": "storm",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 70
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 150,
+        "calls": 39,
+        "triangles": 149058,
+        "points": 800,
+        "lines": 0,
+        "geometries": 106,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "rain",
+      "zone": "coast",
+      "phase": "combat",
+      "wave": 7,
+      "sky": {
+        "phase": "day",
+        "condition": "rain",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 18
+      },
+      "threat": {
+        "kind": "ram",
+        "side": 1,
+        "hp": 63,
+        "maxHp": 90,
+        "x": 4.709834163237312,
+        "y": 2.9979831447187926,
+        "z": -21.408337105624145,
+        "radius": 1.24,
+        "age": 3.0333333333333323,
+        "duration": 6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 192,
+        "calls": 97,
+        "triangles": 238690,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 139,
+        "textures": 20
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "fog",
+      "zone": "grove",
+      "phase": "combat",
+      "wave": 7,
+      "sky": {
+        "phase": "day",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 18
+      },
+      "threat": {
+        "kind": "intruder",
+        "side": 1,
+        "hp": 54,
+        "maxHp": 54,
+        "x": 2.4265432853966113,
+        "y": 4.139282828450159,
+        "z": -9.673867543682604,
+        "radius": 1.05,
+        "age": 0.4333333333333333,
+        "duration": 4,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 12,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 236,
+        "calls": 59,
+        "triangles": 295870,
+        "points": 520,
+        "lines": 0,
+        "geometries": 160,
+        "textures": 21
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "claw",
+      "zone": "heaven",
+      "phase": "combat",
+      "wave": 10,
+      "sky": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0.008916323731138546,
+        "amber": 0.98876953125,
+        "flash": 0,
+        "t": 38
+      },
+      "threat": {
+        "kind": "claw",
+        "side": -1,
+        "hp": 81,
+        "maxHp": 108,
+        "x": -5.897986589306277,
+        "y": 9.37861150073289,
+        "z": -15.016611733475582,
+        "radius": 1.68,
+        "age": 2.033333333333336,
+        "duration": 3.6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 280,
+        "calls": 80,
+        "triangles": 250175,
+        "points": 195,
+        "lines": 0,
+        "geometries": 189,
+        "textures": 22
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "night",
+      "zone": "abyss",
+      "phase": "combat",
+      "wave": 10,
+      "sky": {
+        "phase": "night",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 64
+      },
+      "threat": {
+        "kind": "claw",
+        "side": 1,
+        "hp": 81,
+        "maxHp": 108,
+        "x": 6.432499999999995,
+        "y": 6.689999999999999,
+        "z": -15.499999999999995,
+        "radius": 1.68,
+        "age": 1.8000000000000023,
+        "duration": 3.6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 12,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 320,
+        "calls": 100,
+        "triangles": 258794,
+        "points": 620,
+        "lines": 0,
+        "geometries": 239,
+        "textures": 23
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "storm",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 10,
+      "sky": {
+        "phase": "night",
+        "condition": "storm",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 1,
+        "t": 64
+      },
+      "threat": {
+        "kind": "claw",
+        "side": 0,
+        "hp": 90,
+        "maxHp": 108,
+        "x": 0,
+        "y": 9.41858995593803,
+        "z": -16.578595742518925,
+        "radius": 1.68,
+        "age": 1.2666666666666673,
+        "duration": 3.6,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 358,
+        "calls": 98,
+        "triangles": 334172,
+        "points": 912,
+        "lines": 0,
+        "geometries": 247,
+        "textures": 23
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "dawn",
+      "zone": "coast",
+      "phase": "combat",
+      "wave": 4,
+      "sky": {
+        "phase": "dawn",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0.21600000000000008,
+        "amber": 1,
+        "flash": 0,
+        "t": 94
+      },
+      "threat": {
+        "kind": "climber",
+        "side": -1,
+        "hp": 54,
+        "maxHp": 54,
+        "x": -4.61260424340192,
+        "y": 10.28052441020576,
+        "z": -10.993481481481481,
+        "radius": 1.12,
+        "age": 0.16666666666666666,
+        "duration": 5,
+        "frozen": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 400,
+        "calls": 86,
+        "triangles": 255066,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 251,
+        "textures": 25
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "frozen",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 4,
+      "sky": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 0.9912577499999999,
+        "flash": 0,
+        "t": 36.12
+      },
+      "threat": {
+        "kind": "climber",
+        "side": -1,
+        "hp": 27,
+        "maxHp": 54,
+        "x": -4.1235908270532855,
+        "y": 4.196259247981692,
+        "z": -10.551094518518518,
+        "radius": 1.12,
+        "age": 1.5333333333333348,
+        "duration": 5,
+        "frozen": 3.8800000000000003
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 460,
+        "calls": 68,
+        "triangles": 229764,
+        "points": 112,
+        "lines": 0,
+        "geometries": 255,
+        "textures": 26
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "defeat",
+      "zone": "mountain",
+      "phase": "defeat",
+      "wave": 4,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 2
+      },
+      "renderer": {
+        "frame": 520,
+        "calls": 59,
+        "triangles": 213010,
+        "points": 152,
+        "lines": 0,
+        "geometries": 266,
+        "textures": 27
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "result",
+      "zone": "mountain",
+      "phase": "defeat",
+      "wave": 4,
+      "sky": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 0
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 2
+      },
+      "renderer": {
+        "frame": 866,
+        "calls": 55,
+        "triangles": 212004,
+        "points": 112,
+        "lines": 0,
+        "geometries": 258,
+        "textures": 26
+      }
+    }
+  ],
+  "errors": [],
+  "desktop": {
+    "construction": {
+      "tower": 1,
+      "ward": 1,
+      "shield": 24,
+      "orders": 0,
+      "shots": 0
+    },
+    "manualHit": 1,
+    "skipChecked": true
+  },
+  "video": {
+    "frames": 89,
+    "seconds": 3.493199,
+    "width": 1280,
+    "height": 720
+  },
+  "mobile": {
+    "construction": {
+      "tower": 1,
+      "ward": 1,
+      "shield": 24,
+      "orders": 0,
+      "shots": 0
+    },
+    "manualHit": 1,
+    "skipChecked": true
+  }
+}

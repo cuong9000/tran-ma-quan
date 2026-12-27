@@ -1,0 +1,32 @@
+{
+  "runId": "intercept-1798338490772",
+  "mode": "mobile",
+  "state": "retry",
+  "requestedState": "retry",
+  "appliedState": "retry",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/landing/slow-retry.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.057637029734906,
+      "deviation": 50.27647441339924
+    }
+  },
+  "phase": "combat",
+  "wave": 1,
+  "run": {
+    "fromWave": 1,
+    "seconds": 0.9999999999999999,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "fortress": 1000,
+  "target": "Ngắm thuyền vận binh để chặn đổ bộ"
+}

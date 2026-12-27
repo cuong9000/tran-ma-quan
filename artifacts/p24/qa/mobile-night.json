@@ -1,0 +1,62 @@
+{
+  "mode": "mobile",
+  "state": "night",
+  "zone": "abyss",
+  "phase": "combat",
+  "wave": 10,
+  "sky": {
+    "phase": "night",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 1,
+    "amber": 0,
+    "flash": 0,
+    "t": 64
+  },
+  "threat": {
+    "kind": "claw",
+    "side": 1,
+    "hp": 81,
+    "maxHp": 108,
+    "x": 6.432499999999995,
+    "y": 6.689999999999999,
+    "z": -15.499999999999995,
+    "radius": 1.68,
+    "age": 1.8000000000000023,
+    "duration": 3.6,
+    "frozen": 0
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 12,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 320,
+    "calls": 100,
+    "triangles": 258794,
+    "points": 620,
+    "lines": 0,
+    "geometries": 239,
+    "textures": 23
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-night.png",
+  "requestedState": "night",
+  "appliedState": "night",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.88167634768094,
+      "colorEntropyBits": 7.515077072952408
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

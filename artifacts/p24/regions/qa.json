@@ -1,0 +1,353 @@
+{
+  "errors": [],
+  "runs": [
+    {
+      "mode": "desktop",
+      "id": "coast",
+      "via": "boss",
+      "kills": 165,
+      "unlock": 3.0607000000029805,
+      "skipped": false,
+      "legacyRetained": true
+    },
+    {
+      "mode": "desktop",
+      "id": "grove",
+      "via": "boss",
+      "kills": 208,
+      "unlock": 3.0571000000089406,
+      "skipped": false,
+      "legacyRetained": true
+    },
+    {
+      "mode": "desktop",
+      "id": "heaven",
+      "via": "boss",
+      "kills": 150,
+      "unlock": 3.056399999991059,
+      "skipped": false,
+      "legacyRetained": true
+    },
+    {
+      "mode": "desktop",
+      "id": "abyss",
+      "via": "boss",
+      "kills": 192,
+      "unlock": 3.0591000000089403,
+      "skipped": false,
+      "legacyRetained": true
+    },
+    {
+      "mode": "mobile",
+      "id": "coast",
+      "via": "quota",
+      "kills": 200,
+      "unlock": 3.05629999999702,
+      "skipped": true,
+      "legacyRetained": true
+    },
+    {
+      "mode": "mobile",
+      "id": "grove",
+      "via": "quota",
+      "kills": 244,
+      "unlock": 3.066500000000002,
+      "skipped": true,
+      "legacyRetained": true
+    },
+    {
+      "mode": "mobile",
+      "id": "heaven",
+      "via": "quota",
+      "kills": 176,
+      "unlock": 3.0614000000059614,
+      "skipped": true,
+      "legacyRetained": true
+    },
+    {
+      "mode": "mobile",
+      "id": "abyss",
+      "via": "quota",
+      "kills": 224,
+      "unlock": 3.066500000000001,
+      "skipped": true,
+      "legacyRetained": true
+    }
+  ],
+  "shots": [
+    {
+      "name": "desktop-coast-open",
+      "phase": "combat",
+      "wave": 1,
+      "troops": 11,
+      "calls": 132,
+      "triangles": 341174
+    },
+    {
+      "name": "desktop-grove-open",
+      "phase": "combat",
+      "wave": 1,
+      "troops": 83,
+      "calls": 48,
+      "triangles": 312082
+    },
+    {
+      "name": "desktop-heaven-open",
+      "phase": "combat",
+      "wave": 1,
+      "troops": 32,
+      "calls": 51,
+      "triangles": 231732
+    },
+    {
+      "name": "desktop-abyss-open",
+      "phase": "combat",
+      "wave": 1,
+      "troops": 95,
+      "calls": 50,
+      "triangles": 201566
+    },
+    {
+      "name": "desktop-coast-mini",
+      "phase": "combat",
+      "wave": 5,
+      "troops": 33,
+      "calls": 180,
+      "triangles": 575099
+    },
+    {
+      "name": "desktop-coast-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 13,
+      "calls": 170,
+      "triangles": 454681
+    },
+    {
+      "name": "desktop-coast-tour",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 26,
+      "triangles": 95330
+    },
+    {
+      "name": "desktop-coast-landmark",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 23,
+      "triangles": 93702
+    },
+    {
+      "name": "desktop-grove-mini",
+      "phase": "combat",
+      "wave": 5,
+      "troops": 83,
+      "calls": 104,
+      "triangles": 398905
+    },
+    {
+      "name": "desktop-grove-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 44,
+      "calls": 110,
+      "triangles": 360375
+    },
+    {
+      "name": "desktop-grove-tour",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 27,
+      "triangles": 180212
+    },
+    {
+      "name": "desktop-grove-landmark",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 24,
+      "triangles": 178584
+    },
+    {
+      "name": "desktop-heaven-mini",
+      "phase": "combat",
+      "wave": 5,
+      "troops": 36,
+      "calls": 126,
+      "triangles": 316741
+    },
+    {
+      "name": "desktop-heaven-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 29,
+      "calls": 152,
+      "triangles": 363341
+    },
+    {
+      "name": "desktop-heaven-tour",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 30,
+      "triangles": 111438
+    },
+    {
+      "name": "desktop-heaven-landmark",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 27,
+      "triangles": 92508
+    },
+    {
+      "name": "desktop-abyss-mini",
+      "phase": "combat",
+      "wave": 5,
+      "troops": 93,
+      "calls": 154,
+      "triangles": 301137
+    },
+    {
+      "name": "desktop-abyss-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 76,
+      "calls": 227,
+      "triangles": 422817
+    },
+    {
+      "name": "desktop-abyss-tour",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 21,
+      "triangles": 145776
+    },
+    {
+      "name": "desktop-abyss-landmark",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 20,
+      "triangles": 145216
+    },
+    {
+      "name": "mobile-coast-camp",
+      "phase": "intermission",
+      "wave": 3,
+      "troops": 4,
+      "calls": 18,
+      "triangles": 5388
+    },
+    {
+      "name": "mobile-grove-camp",
+      "phase": "intermission",
+      "wave": 3,
+      "troops": 37,
+      "calls": 18,
+      "triangles": 5388
+    },
+    {
+      "name": "mobile-heaven-camp",
+      "phase": "intermission",
+      "wave": 3,
+      "troops": 4,
+      "calls": 18,
+      "triangles": 5388
+    },
+    {
+      "name": "mobile-abyss-camp",
+      "phase": "intermission",
+      "wave": 3,
+      "troops": 55,
+      "calls": 18,
+      "triangles": 5388
+    },
+    {
+      "name": "mobile-coast-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 13,
+      "calls": 112,
+      "triangles": 321480
+    },
+    {
+      "name": "mobile-coast-result",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 9,
+      "triangles": 69658
+    },
+    {
+      "name": "mobile-grove-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 44,
+      "calls": 67,
+      "triangles": 258750
+    },
+    {
+      "name": "mobile-grove-result",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 13,
+      "triangles": 109386
+    },
+    {
+      "name": "mobile-heaven-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 29,
+      "calls": 91,
+      "triangles": 244765
+    },
+    {
+      "name": "mobile-heaven-result",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 19,
+      "triangles": 80590
+    },
+    {
+      "name": "mobile-abyss-boss",
+      "phase": "combat",
+      "wave": 10,
+      "troops": 76,
+      "calls": 128,
+      "triangles": 258996
+    },
+    {
+      "name": "mobile-abyss-result",
+      "phase": "victory",
+      "wave": 10,
+      "troops": 0,
+      "calls": 9,
+      "triangles": 34634
+    }
+  ],
+  "movies": [
+    {
+      "id": "coast",
+      "bytes": 1985892
+    },
+    {
+      "id": "grove",
+      "bytes": 2226012
+    },
+    {
+      "id": "heaven",
+      "bytes": 1975840
+    },
+    {
+      "id": "abyss",
+      "bytes": 2374432
+    }
+  ]
+}

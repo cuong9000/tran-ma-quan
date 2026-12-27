@@ -1,0 +1,62 @@
+{
+  "mode": "mobile",
+  "state": "storm",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 10,
+  "sky": {
+    "phase": "night",
+    "condition": "storm",
+    "intensity": 1,
+    "night": 1,
+    "amber": 0,
+    "flash": 1,
+    "t": 64
+  },
+  "threat": {
+    "kind": "claw",
+    "side": 0,
+    "hp": 90,
+    "maxHp": 108,
+    "x": 0,
+    "y": 9.41858995593803,
+    "z": -16.578595742518925,
+    "radius": 1.68,
+    "age": 1.2666666666666673,
+    "duration": 3.6,
+    "frozen": 0
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 0,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 358,
+    "calls": 98,
+    "triangles": 334172,
+    "points": 912,
+    "lines": 0,
+    "geometries": 247,
+    "textures": 23
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-storm.png",
+  "requestedState": "storm",
+  "appliedState": "storm",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.97312325771904,
+      "colorEntropyBits": 7.666622817101597
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

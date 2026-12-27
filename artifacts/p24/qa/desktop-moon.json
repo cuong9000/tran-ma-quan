@@ -1,0 +1,49 @@
+{
+  "mode": "desktop",
+  "state": "moon",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 1,
+  "sky": {
+    "phase": "night",
+    "condition": "storm",
+    "intensity": 1,
+    "night": 1,
+    "amber": 0,
+    "flash": 0,
+    "t": 70
+  },
+  "defence": {
+    "tower": 0,
+    "ward": 0,
+    "shield": 0,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 1105,
+    "calls": 47,
+    "triangles": 250956,
+    "points": 2400,
+    "lines": 0,
+    "geometries": 107,
+    "textures": 30
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p24/qa/desktop-moon.png",
+  "requestedState": "moon",
+  "appliedState": "moon",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 48.531600748053634,
+      "colorEntropyBits": 7.050111449092583
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

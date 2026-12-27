@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "construction",
+  "zone": "mountain",
+  "phase": "intermission",
+  "wave": 6,
+  "sky": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 0
+  },
+  "defence": {
+    "tower": 0,
+    "ward": 0,
+    "shield": 0,
+    "orders": 2,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 86,
+    "calls": 0,
+    "triangles": 0,
+    "points": 0,
+    "lines": 0,
+    "geometries": 21,
+    "textures": 7
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-construction.png",
+  "requestedState": "construction",
+  "appliedState": "construction",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 47.830818086469804,
+      "colorEntropyBits": 5.9340175463294145
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

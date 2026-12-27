@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "runId": "defence-1798338846577",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "camp",
+      "report": "artifacts/p24/qa/desktop-camp.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "construction",
+      "report": "artifacts/p24/qa/desktop-construction.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "snow",
+      "report": "artifacts/p24/qa/desktop-snow.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "moon",
+      "report": "artifacts/p24/qa/desktop-moon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "rain",
+      "report": "artifacts/p24/qa/desktop-rain.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "fog",
+      "report": "artifacts/p24/qa/desktop-fog.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "claw",
+      "report": "artifacts/p24/qa/desktop-claw.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "night",
+      "report": "artifacts/p24/qa/desktop-night.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "storm",
+      "report": "artifacts/p24/qa/desktop-storm.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dawn",
+      "report": "artifacts/p24/qa/desktop-dawn.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "frozen",
+      "report": "artifacts/p24/qa/desktop-frozen.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "defeat",
+      "report": "artifacts/p24/qa/desktop-defeat.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "result",
+      "report": "artifacts/p24/qa/desktop-result.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "camp",
+      "report": "artifacts/p24/qa/mobile-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "construction",
+      "report": "artifacts/p24/qa/mobile-construction.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "snow",
+      "report": "artifacts/p24/qa/mobile-snow.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "moon",
+      "report": "artifacts/p24/qa/mobile-moon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rain",
+      "report": "artifacts/p24/qa/mobile-rain.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "fog",
+      "report": "artifacts/p24/qa/mobile-fog.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "claw",
+      "report": "artifacts/p24/qa/mobile-claw.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "night",
+      "report": "artifacts/p24/qa/mobile-night.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "storm",
+      "report": "artifacts/p24/qa/mobile-storm.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dawn",
+      "report": "artifacts/p24/qa/mobile-dawn.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "frozen",
+      "report": "artifacts/p24/qa/mobile-frozen.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "defeat",
+      "report": "artifacts/p24/qa/mobile-defeat.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "result",
+      "report": "artifacts/p24/qa/mobile-result.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p24/qa/qa.json",
+    "artifacts/p24/qa/siege.webm"
+  ]
+}

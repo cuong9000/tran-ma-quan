@@ -1,0 +1,32 @@
+{
+  "runId": "intercept-1798338490772",
+  "mode": "mobile",
+  "state": "boss",
+  "requestedState": "boss",
+  "appliedState": "boss",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/landing/mobile-boss.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.045276203833055,
+      "deviation": 51.24034506522076
+    }
+  },
+  "phase": "combat",
+  "wave": 10,
+  "run": {
+    "fromWave": 1,
+    "seconds": 104.09333333332998,
+    "shots": 54,
+    "hits": 43,
+    "weakHits": 0
+  },
+  "fortress": 1343,
+  "target": "Đã chặn 8 lính đổ bộ"
+}

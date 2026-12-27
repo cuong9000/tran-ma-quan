@@ -1,5 +1,21 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P24 · Phòng tuyến biến động
+
+Mã `fc4475f` · [Sơn Môn ban đêm](p24/qa/desktop-moon.png) · [Phá cổng trên bãi biển](p24/qa/desktop-rain.png) · [Bắn lõi đóng băng](p24/qa/mobile-frozen.png)
+
+[Thiết kế](p24/design.md) · [Hướng dẫn và cách chạy kiểm thử](p24/README.md) · [Màn xây dựng](p24/qa/mobile-construction.png) · [Video cự trảo](p24/qa/siege.webm) · [Chiến thắng](p24/mountain/victory.webm) · [Thất thủ](p24/qa/desktop-defeat.png)
+
+| Hạng mục | Kết quả kiểm tra |
+| --- | --- |
+| Mô phỏng | 451 bài đạt trong 51 tệp. Bước chiến đấu tối đa 1/30 giây. Giữ mốc trại, dữ liệu trước P24 và cả hai điều kiện thắng. |
+| Chiến dịch | [Hai lượt Sơn Môn](p24/mountain/qa.json) có kiểm tra khôi phục Trận Hộ Thành. [Tám lượt ở bốn vùng còn lại](p24/regions/qa.json). Dùng tăng tốc sát thương để kiểm tra chuyển đợt và kết quả. |
+| Thao tác | [Hải Long Quan](p24/landing/qa.json) thắng 2 lượt qua thao tác chơi, 1 lượt thất thủ và khởi động lại. [Kiểm tra P24](p24/qa/qa.json) gồm 26 ảnh ở hai kích thước, kiểm tra ngắm, đóng băng, bắn lõi, tiêu lệnh và bỏ qua phim. |
+| Đồ họa | Mô hình dựng bằng mã trong `src/defenceFx.ts` với 6 nhóm vẽ dùng chung. Hiệu ứng trời trong `src/dayWeather.ts` dùng tối đa 2.400 hạt, giảm xuống 800 ở chất lượng thấp. Dùng lại cảnh, chất liệu và hiệu ứng âm thanh trong dự án. |
+| Phát hành | [Chrome chạy bản dựng](p24/production/results.json) vào trận từ trang chủ bằng chuột và cảm ứng giả lập, ghép Băng Lôi, không có công cụ thử nghiệm trong bản dựng. Đã kiểm tra 49 tệp cục bộ. |
+
+Đã sửa các lỗi phát hiện khi chơi thử gồm nền thẻ che bảng xây dựng, giáp che lõi cự trảo và thứ tự nạp dữ liệu sửa thành trong bản dựng. Chưa đo tốc độ khung hình trên điện thoại thật. Không chạy GitHub Actions hoặc triển khai lên máy chủ công khai.
+
 ## P22.7 · Cân bằng và hiệu năng
 
 [Báo cáo P22.7](p22/tuning/README.md) · [Ảnh trùm Sơn Môn](p22/tuning/boss-after/desktop-mountain.png) · [Cảnh chiến thắng Ma Vực](p22/tuning/regions/abyss.webm)

@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "result",
+  "zone": "mountain",
+  "phase": "defeat",
+  "wave": 4,
+  "sky": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 0
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 0,
+    "shield": 0,
+    "orders": 0,
+    "shots": 2
+  },
+  "renderer": {
+    "frame": 866,
+    "calls": 55,
+    "triangles": 212004,
+    "points": 112,
+    "lines": 0,
+    "geometries": 258,
+    "textures": 26
+  },
+  "runId": "defence-1798338846577",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p24/qa/mobile-result.png",
+  "requestedState": "result",
+  "appliedState": "result",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 50.03442787341204,
+      "colorEntropyBits": 5.572735531750368
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
