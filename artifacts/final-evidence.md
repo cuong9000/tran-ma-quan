@@ -1,5 +1,28 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P22.1–P22.6 · Đánh cánh, phá chiêu và phòng thủ
+
+[Hướng dẫn](p22/README.md) · [Thiết kế](p22/design.md) · [Phim Phượng Vũ](p22/qa/ritual.webm) · [Số liệu 18 cảnh](p22/qa/qa.json) · [Lượt chơi Hải Long Quan](p22/landing/qa.json) · [Bản dựng](p22/production/results.json)
+
+Mã 9acc539 dùng hình học Three.js trong [warbandModels.ts](../src/warbandModels.ts), [regalia.ts](../src/regalia.ts), [fortressFx.ts](../src/fortressFx.ts) cùng hiệu ứng PixelFX sẵn có. Tối đa chín thành viên đội đánh cánh dùng ba nhóm vẽ và năm trùm dùng chung một nhóm vẽ cho lớp giáp biến hình. Không tải thêm tài sản ngoài. Mô phỏng chia bước tối đa 1/30 giây, hất tung theo parabol và dừng đếm ngược tuyệt kỹ khi đóng băng.
+
+| Cảnh đợt 10 | Lượt vẽ máy tính / cảm ứng giả lập | Tam giác máy tính / cảm ứng giả lập |
+| --- | ---: | ---: |
+| [Sơn Môn](p22/qa/desktop-king.png) | 240 / 136 | 742.441 / 325.432 |
+| [Hải Long Quan](p22/qa/desktop-dragon.png) | 193 / 101 | 567.843 / 314.644 |
+| [U Minh Cốc](p22/qa/desktop-forest.png) | 113 / 68 | 465.849 / 321.396 |
+| [Thiên Tiên Đài](p22/qa/desktop-phoenix.png) | 156 / 90 | 426.113 / 279.095 |
+| [Ma Vực](p22/qa/desktop-emperor.png) | 173 / 96 | 361.999 / 232.078 |
+
+Đo từng khung hình của cảnh dựng sẵn trên Chrome. Các ảnh trên dùng trạng thái trùm, độ bền thành và đội hình khác đợt kiểm tra P21. Chưa đo FPS trên điện thoại thật.
+
+| Hạng mục | Kết quả |
+| --- | --- |
+| Mô phỏng và hồi quy | 419/419 trong 49 tệp. Cả năm vùng vượt 10 đợt trong mô phỏng có nâng cấp, trại 3/6/9 và tải lại mốc lưu. |
+| Giao diện và đồ họa | 18/18 cảnh ở 1280 × 720 và 844 × 390. [Băng Lôi](p22/qa/mobile-counter.png) ngắt Song Long Châu. [Thiên Hỏa](p22/qa/mobile-impact.png) hất tung một mục tiêu còn sống. |
+| Chơi bằng nút điều khiển | Hai lượt thắng Hải Long Quan khi hạ trùm, một lượt thua đợt 9 và chơi lại thành công. Dùng đồng hồ tăng tốc và trình duyệt tự động. |
+| Bản dựng | TypeScript và Vite đạt. Xác minh 48 tệp, không có công cụ gỡ lỗi trong bản web. Hai cấu hình đều vào trận và thi triển Băng Lôi. |
+
 ## P21 · Mô hình, phép thuật, tử trận và cân bằng
 
 [Báo cáo](p21/README.md) · [Thiết kế](p21/design.md) · [Ảnh năm trùm](p21/battles.jpg) · [Bốn phép](p21/spells.jpg) · [Video Thiên Hỏa](p21/motion/phoenix.webm) · [Số liệu từng vùng](p21/report.json)

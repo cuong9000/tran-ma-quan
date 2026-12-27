@@ -1,0 +1,60 @@
+{
+  "mode": "desktop",
+  "state": "king",
+  "zone": "mountain",
+  "form": 2,
+  "integrity": 0.49,
+  "stage": 2,
+  "blocks": 40,
+  "banner": "II · Thiên Thạch · 2,7 s · Bắn ×3",
+  "squads": [
+    "chief",
+    "blade",
+    "blade",
+    "guard",
+    "guard",
+    "blade",
+    "guard",
+    "blade",
+    "guard"
+  ],
+  "crest": 32,
+  "ritual": {
+    "phase": 1,
+    "age": 0.9066666666666667,
+    "left": 2.6933333333333365,
+    "hits": 3,
+    "broken": false,
+    "flash": 0
+  },
+  "reactions": 0,
+  "bursts": 1,
+  "airborne": 0,
+  "renderer": {
+    "frame": 1876,
+    "calls": 240,
+    "triangles": 742441,
+    "points": 112,
+    "lines": 0,
+    "geometries": 163,
+    "textures": 34
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p22/qa/desktop-king.png",
+  "requestedState": "king",
+  "appliedState": "king",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.37485246621817,
+      "colorEntropyBits": 7.52018234195566
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

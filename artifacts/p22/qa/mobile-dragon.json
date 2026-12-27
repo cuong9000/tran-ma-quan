@@ -1,0 +1,60 @@
+{
+  "mode": "mobile",
+  "state": "dragon",
+  "zone": "coast",
+  "form": 3,
+  "integrity": 0.24,
+  "stage": 3,
+  "blocks": 26,
+  "banner": "III · Song Long Châu · 2,1 s · Bắn ×4",
+  "squads": [
+    "chief",
+    "blade",
+    "blade",
+    "guard",
+    "guard",
+    "blade",
+    "blade",
+    "guard",
+    "guard"
+  ],
+  "crest": 30,
+  "ritual": {
+    "phase": 2,
+    "age": 0.9066666666666667,
+    "left": 2.0933333333333364,
+    "hits": 4,
+    "broken": false,
+    "flash": 0
+  },
+  "reactions": 0,
+  "bursts": 1,
+  "airborne": 0,
+  "renderer": {
+    "frame": 219,
+    "calls": 101,
+    "triangles": 314644,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 184,
+    "textures": 19
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p22/qa/mobile-dragon.png",
+  "requestedState": "dragon",
+  "appliedState": "dragon",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 55.387175894741944,
+      "colorEntropyBits": 7.2346455628285185
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

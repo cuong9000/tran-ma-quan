@@ -1,0 +1,60 @@
+{
+  "mode": "desktop",
+  "state": "forest",
+  "zone": "grove",
+  "form": 2,
+  "integrity": 0.73,
+  "stage": 1,
+  "blocks": 46,
+  "banner": "II · Đoạt Sinh · 2,7 s · Bắn ×3",
+  "squads": [
+    "chief",
+    "blade",
+    "blade",
+    "guard",
+    "guard",
+    "blade",
+    "blade",
+    "guard",
+    "guard"
+  ],
+  "crest": 32,
+  "ritual": {
+    "phase": 1,
+    "age": 0.9066666666666667,
+    "left": 2.6933333333333365,
+    "hits": 3,
+    "broken": false,
+    "flash": 0
+  },
+  "reactions": 0,
+  "bursts": 1,
+  "airborne": 0,
+  "renderer": {
+    "frame": 3304,
+    "calls": 113,
+    "triangles": 465849,
+    "points": 520,
+    "lines": 0,
+    "geometries": 196,
+    "textures": 36
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p22/qa/desktop-forest.png",
+  "requestedState": "forest",
+  "appliedState": "forest",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 72.64720210824947,
+      "colorEntropyBits": 7.552931200771127
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

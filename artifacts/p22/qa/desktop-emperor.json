@@ -1,0 +1,60 @@
+{
+  "mode": "desktop",
+  "state": "emperor",
+  "zone": "abyss",
+  "form": 3,
+  "integrity": 0.24,
+  "stage": 3,
+  "blocks": 34,
+  "banner": "III · Ma Đế Trấn Hồn · 2,1 s · Bắn ×4",
+  "squads": [
+    "chief",
+    "blade",
+    "blade",
+    "guard",
+    "guard",
+    "blade",
+    "guard",
+    "blade",
+    "guard"
+  ],
+  "crest": 48,
+  "ritual": {
+    "phase": 2,
+    "age": 0.9066666666666667,
+    "left": 2.0933333333333364,
+    "hits": 4,
+    "broken": false,
+    "flash": 0
+  },
+  "reactions": 0,
+  "bursts": 1,
+  "airborne": 0,
+  "renderer": {
+    "frame": 4902,
+    "calls": 173,
+    "triangles": 361999,
+    "points": 620,
+    "lines": 0,
+    "geometries": 267,
+    "textures": 38
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p22/qa/desktop-emperor.png",
+  "requestedState": "emperor",
+  "appliedState": "emperor",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 73.87034346207423,
+      "colorEntropyBits": 7.606868168863002
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

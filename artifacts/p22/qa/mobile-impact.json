@@ -1,0 +1,46 @@
+{
+  "mode": "mobile",
+  "state": "impact",
+  "zone": "grove",
+  "form": 0,
+  "integrity": 0.24,
+  "stage": 3,
+  "blocks": 26,
+  "banner": "",
+  "squads": [
+    "chief",
+    "blade",
+    "guard"
+  ],
+  "crest": 0,
+  "reactions": 0,
+  "bursts": 3,
+  "airborne": 1,
+  "renderer": {
+    "frame": 513,
+    "calls": 61,
+    "triangles": 307258,
+    "points": 520,
+    "lines": 0,
+    "geometries": 276,
+    "textures": 23
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p22/qa/mobile-impact.png",
+  "requestedState": "impact",
+  "appliedState": "impact",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 87.11405148381752,
+      "colorEntropyBits": 7.825456774953636
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

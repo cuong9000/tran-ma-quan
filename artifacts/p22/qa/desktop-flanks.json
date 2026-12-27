@@ -1,0 +1,50 @@
+{
+  "mode": "desktop",
+  "state": "flanks",
+  "zone": "grove",
+  "form": 0,
+  "integrity": 1,
+  "stage": 0,
+  "blocks": 46,
+  "banner": "",
+  "squads": [
+    "chief",
+    "guard",
+    "blade",
+    "blade",
+    "guard",
+    "blade",
+    "blade"
+  ],
+  "crest": 0,
+  "reactions": 0,
+  "bursts": 0,
+  "airborne": 0,
+  "renderer": {
+    "frame": 142,
+    "calls": 95,
+    "triangles": 417045,
+    "points": 520,
+    "lines": 0,
+    "geometries": 66,
+    "textures": 27
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p22/qa/desktop-flanks.png",
+  "requestedState": "flanks",
+  "appliedState": "flanks",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.632362783753585,
+      "colorEntropyBits": 7.58942056613887
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

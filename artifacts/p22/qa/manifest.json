@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "runId": "siege-1798335185884",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "flanks",
+      "report": "artifacts/p22/qa/desktop-flanks.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "landing",
+      "report": "artifacts/p22/qa/desktop-landing.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "king",
+      "report": "artifacts/p22/qa/desktop-king.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon",
+      "report": "artifacts/p22/qa/desktop-dragon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "forest",
+      "report": "artifacts/p22/qa/desktop-forest.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix",
+      "report": "artifacts/p22/qa/desktop-phoenix.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "emperor",
+      "report": "artifacts/p22/qa/desktop-emperor.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "counter",
+      "report": "artifacts/p22/qa/desktop-counter.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "impact",
+      "report": "artifacts/p22/qa/desktop-impact.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "flanks",
+      "report": "artifacts/p22/qa/mobile-flanks.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "landing",
+      "report": "artifacts/p22/qa/mobile-landing.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "king",
+      "report": "artifacts/p22/qa/mobile-king.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "report": "artifacts/p22/qa/mobile-dragon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "forest",
+      "report": "artifacts/p22/qa/mobile-forest.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "report": "artifacts/p22/qa/mobile-phoenix.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "emperor",
+      "report": "artifacts/p22/qa/mobile-emperor.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "counter",
+      "report": "artifacts/p22/qa/mobile-counter.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "impact",
+      "report": "artifacts/p22/qa/mobile-impact.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p22/qa/qa.json",
+    "artifacts/p22/qa/ritual.webm"
+  ]
+}

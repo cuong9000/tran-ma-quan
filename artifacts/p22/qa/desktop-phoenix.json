@@ -1,0 +1,59 @@
+{
+  "mode": "desktop",
+  "state": "phoenix",
+  "zone": "heaven",
+  "form": 3,
+  "integrity": 0.49,
+  "stage": 2,
+  "blocks": 40,
+  "banner": "III · Phượng Vũ · 2,1 s · Bắn ×4",
+  "squads": [
+    "chief",
+    "blade",
+    "guard",
+    "blade",
+    "guard",
+    "blade",
+    "guard",
+    "blade"
+  ],
+  "crest": 48,
+  "ritual": {
+    "phase": 2,
+    "age": 0.9066666666666667,
+    "left": 2.0933333333333364,
+    "hits": 4,
+    "broken": false,
+    "flash": 0
+  },
+  "reactions": 0,
+  "bursts": 1,
+  "airborne": 0,
+  "renderer": {
+    "frame": 4120,
+    "calls": 156,
+    "triangles": 426113,
+    "points": 195,
+    "lines": 0,
+    "geometries": 227,
+    "textures": 37
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p22/qa/desktop-phoenix.png",
+  "requestedState": "phoenix",
+  "appliedState": "phoenix",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 73.96776789626614,
+      "colorEntropyBits": 7.735907125927042
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

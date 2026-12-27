@@ -1,0 +1,60 @@
+{
+  "mode": "desktop",
+  "state": "counter",
+  "zone": "coast",
+  "form": 2,
+  "integrity": 0.49,
+  "stage": 2,
+  "blocks": 40,
+  "banner": "Đã phá Song Long Châu · Băng 4 s",
+  "squads": [
+    "chief",
+    "blade",
+    "blade",
+    "guard",
+    "blade",
+    "guard",
+    "blade",
+    "guard",
+    "guard"
+  ],
+  "crest": 32,
+  "ritual": {
+    "phase": 1,
+    "age": 0.9066666666666667,
+    "left": 0,
+    "hits": 0,
+    "broken": true,
+    "flash": 1.12
+  },
+  "reactions": 2,
+  "bursts": 5,
+  "airborne": 0,
+  "renderer": {
+    "frame": 5769,
+    "calls": 199,
+    "triangles": 570161,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 275,
+    "textures": 39
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p22/qa/desktop-counter.png",
+  "requestedState": "counter",
+  "appliedState": "counter",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 54.22731356336474,
+      "colorEntropyBits": 7.591303508586861
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

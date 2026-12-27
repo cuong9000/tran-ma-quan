@@ -1,0 +1,50 @@
+{
+  "mode": "mobile",
+  "state": "landing",
+  "zone": "coast",
+  "form": 0,
+  "integrity": 0.73,
+  "stage": 1,
+  "blocks": 36,
+  "banner": "",
+  "squads": [
+    "chief",
+    "blade",
+    "guard",
+    "guard",
+    "blade",
+    "blade",
+    "blade"
+  ],
+  "crest": 0,
+  "reactions": 0,
+  "bursts": 0,
+  "airborne": 0,
+  "renderer": {
+    "frame": 123,
+    "calls": 50,
+    "triangles": 218732,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 91,
+    "textures": 15
+  },
+  "phase": "combat",
+  "runId": "siege-1798335185884",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p22/qa/mobile-landing.png",
+  "requestedState": "landing",
+  "appliedState": "landing",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 58.31379709913589,
+      "colorEntropyBits": 7.342669555451721
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

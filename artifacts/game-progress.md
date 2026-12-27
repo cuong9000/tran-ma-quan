@@ -1,3 +1,5 @@
+P22.1–P22.6 · Năm vùng có quân đánh cánh, hộ vệ và tướng cầm cờ. Trùm đổi dạng ở 66% và 33% máu. Có thể bắn ngắt đòn hoặc ghép hai phép trong 4 giây. Thêm tường vỡ theo máu, lửa, mảnh văng và hất tung. Mã 9acc539 đạt 419 kiểm thử. Đã chơi thử Hải Long Quan 3 lượt tự động, kiểm tra 18 cảnh và bản dựng 48 tệp. [Hướng dẫn P22](p22/README.md). Chưa thử trên điện thoại thật, chưa phát hành công khai.
+
 P21.1–P21.6 · Cập nhật năm trùm, lớp giáp, bốn phép, chuyển động tử trận và dấu vết trên chiến trường. Gom quân thành nhóm vẽ, chỉnh thưởng theo vùng và đo lại trại 3/6/9. Mã c7845da đạt 395 kiểm thử. Bản web có 48 tệp và mã phiên bản trong ZIP. [Báo cáo P21](p21/README.md). Chưa có điện thoại kết nối để kiểm tra Android và iOS thật. Chưa phát hành công khai.
 
 P20.1–P20.4 · Giảm 98 lượt vẽ ở cảnh Ma Đế trên máy tính. Sửa ngắt bắn khi thả ngón ngắm và kẹt thao tác sau khi xoay màn hình. Khi mất WebGL, chỉ dẫn về mốc lưu gần nhất. Đã qua 371 kiểm thử và 10 lượt thử hai cách thắng trên năm vùng. Bản dựng từ Git khớp 47 tệp của bản web. Xem [báo cáo P20](p20/README.md). Chưa đo trên điện thoại thật và chưa phát hành công khai.

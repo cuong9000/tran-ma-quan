@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P22 · Phá trận và ngắt tuyệt kỹ
+
+[Chơi chiến dịch](http://127.0.0.1:5190/) · [Thử Hải Long Quan](http://127.0.0.1:5190/?pass=hai-long-quan) · [Xem Phượng Vũ](artifacts/p22/qa/ritual.webm) · [Hướng dẫn và kết quả P22](artifacts/p22/README.md)
+
+Trong chiến dịch 10 đợt, hạ tướng cầm cờ để cắt giáp hai cánh. Khi trùm còn 66% hoặc 33% máu, bắn ngắt chiêu hoặc ghép hai phép trên cùng mục tiêu trong 4 giây. Thử **Q rồi E** trên bàn phím hoặc **Băng rồi Lôi** trên màn hình cảm ứng. Tường thành nứt, cháy và sụp theo máu còn lại. Tu bổ ở trại sẽ phục hồi tường.
+
 ## P21 · Quân địch, pháp thuật và chiến lợi phẩm
 
 [Chơi chiến dịch](http://127.0.0.1:5190/) · [Thử U Minh Cốc](http://127.0.0.1:5190/?pass=u-minh-coc) · [Xem Thiên Hỏa](artifacts/p21/motion/phoenix.webm) · [Báo cáo P21](artifacts/p21/README.md)
