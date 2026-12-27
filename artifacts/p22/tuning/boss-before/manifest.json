@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "runId": "boss-1798336345559",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "mountain",
+      "report": "artifacts/p22/tuning/boss-before/desktop-mountain.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast",
+      "report": "artifacts/p22/tuning/boss-before/desktop-coast.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove",
+      "report": "artifacts/p22/tuning/boss-before/desktop-grove.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven",
+      "report": "artifacts/p22/tuning/boss-before/desktop-heaven.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss",
+      "report": "artifacts/p22/tuning/boss-before/desktop-abyss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain",
+      "report": "artifacts/p22/tuning/boss-before/mobile-mountain.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast",
+      "report": "artifacts/p22/tuning/boss-before/mobile-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove",
+      "report": "artifacts/p22/tuning/boss-before/mobile-grove.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven",
+      "report": "artifacts/p22/tuning/boss-before/mobile-heaven.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss",
+      "report": "artifacts/p22/tuning/boss-before/mobile-abyss.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p22/tuning/boss-before/results.json"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "runId": "boss-1798336383395",
+  "mode": "mobile",
+  "state": "coast",
+  "requestedState": "coast",
+  "appliedState": "coast",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "applied": "coast",
+  "zone": "coast",
+  "phase": "combat",
+  "form": 2,
+  "boss": "hai_long_vuong",
+  "troops": 46,
+  "renderer": {
+    "frame": 132,
+    "calls": 98,
+    "triangles": 306174,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 153,
+    "textures": 19
+  },
+  "groups": {
+    "gilt": {
+      "tris": 16836,
+      "hidden": 0,
+      "calls": 3
+    },
+    "lacquer": {
+      "tris": 240,
+      "hidden": 0,
+      "calls": 1
+    },
+    "steel": {
+      "tris": 1452,
+      "hidden": 0,
+      "calls": 1
+    },
+    "grips": {
+      "tris": 2792,
+      "hidden": 0,
+      "calls": 1
+    },
+    "jade": {
+      "tris": 992,
+      "hidden": 0,
+      "calls": 2
+    },
+    "energy": {
+      "tris": 1468,
+      "hidden": 0,
+      "calls": 2
+    },
+    "static": {
+      "tris": 69800,
+      "hidden": 8346,
+      "calls": 11
+    },
+    "fortress": {
+      "tris": 476,
+      "hidden": 0,
+      "calls": 2
+    },
+    "spindrift": {
+      "tris": 2,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-blade": {
+      "tris": 1056,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-guard": {
+      "tris": 2176,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-chief": {
+      "tris": 408,
+      "hidden": 0,
+      "calls": 1
+    },
+    "ascendant-crest": {
+      "tris": 1200,
+      "hidden": 0,
+      "calls": 1
+    },
+    "blood_hawk": {
+      "tris": 13980,
+      "hidden": 0,
+      "calls": 9
+    },
+    "reserve-light_warship": {
+      "tris": 4308,
+      "hidden": 0,
+      "calls": 2
+    },
+    "hai_long_vuong": {
+      "tris": 45420,
+      "hidden": 0,
+      "calls": 16
+    },
+    "carrier-low": {
+      "tris": 22936,
+      "hidden": 0,
+      "calls": 20
+    },
+    "marine-infantry": {
+      "tris": 26592,
+      "hidden": 0,
+      "calls": 2
+    },
+    "light_warship-low": {
+      "tris": 13392,
+      "hidden": 0,
+      "calls": 6
+    },
+    "cavalry": {
+      "tris": 44712,
+      "hidden": 0,
+      "calls": 5
+    },
+    "marine-archer": {
+      "tris": 4512,
+      "hidden": 0,
+      "calls": 1
+    }
+  },
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.235052402713336,
+      "deviation": 54.77264873549357
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshotPath": "artifacts/p22/tuning/boss-after/mobile-coast.png",
+  "meanPixelError": 0.0188,
+  "previous": {
+    "frame": 120,
+    "calls": 101,
+    "triangles": 314714,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 156,
+    "textures": 19
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "runId": "regions-1798336367072",
+  "mode": "desktop",
+  "state": "coast-open",
+  "requestedState": "coast-open",
+  "appliedState": "coast-open",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p22/tuning/regions/desktop-coast-open.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 46.346290453229045,
+      "colorEntropyBits": 7.201022725494113
+    }
+  },
+  "renderer": {
+    "frame": 142,
+    "calls": 126,
+    "triangles": 339706,
+    "points": 0,
+    "lines": 0,
+    "geometries": 79,
+    "textures": 21
+  },
+  "simTime": 10.999999999999972,
+  "fortress": 1000,
+  "phase": "combat",
+  "run": {
+    "fromWave": 1,
+    "seconds": 10.999999999999972,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "stars": 0,
+  "personalBest": false,
+  "unified": true,
+  "wave": 1,
+  "waveKills": 0,
+  "waveTarget": 10,
+  "pendingCards": 0,
+  "cardBreak": false,
+  "gold": 0,
+  "gems": 0,
+  "ranks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tiers": [
+    1,
+    1,
+    1
+  ],
+  "training": {
+    "walls": 0,
+    "repair": 0,
+    "mana": 0,
+    "power": 0,
+    "haste": 0
+  },
+  "muster": 0,
+  "mini": false,
+  "bossSlain": false,
+  "assault": true,
+  "kills": 0,
+  "quota": 200,
+  "troops": 11,
+  "tour": 0,
+  "region": "coast",
+  "landing": {
+    "shells": [],
+    "escorts": [
+      {
+        "side": -1,
+        "attack": 1.5,
+        "warning": false
+      },
+      {
+        "side": 1,
+        "attack": 4.5,
+        "warning": false
+      }
+    ],
+    "volleyParts": 0,
+    "ships": [
+      {
+        "uid": 1,
+        "x": 0,
+        "z": -49.00000000000011,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 2,
+        "x": -11,
+        "z": -53.00000000000019,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 3,
+        "x": 11,
+        "z": -54.00000000000021,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 4,
+        "x": -22,
+        "z": -57.00000000000028,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      },
+      {
+        "uid": 5,
+        "x": 22,
+        "z": -59.00000000000032,
+        "hp": 260,
+        "ramp": 0,
+        "phase": "approach",
+        "remaining": 8,
+        "aboard": [
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry",
+          "infantry"
+        ]
+      }
+    ],
+    "soldiers": [],
+    "driftwood": 0,
+    "intercepted": 0,
+    "yaw": 0,
+    "pitch": -31.5,
+    "ready": true
+  },
+  "pressure": 0,
+  "scars": 0,
+  "reserves": 4,
+  "relics": 0,
+  "fortressStage": 0,
+  "masonry": 46,
+  "wallChips": 0,
+  "bursts": 0,
+  "crest": 0,
+  "reaction": {
+    "hits": 0,
+    "label": "",
+    "until": 0,
+    "count": 0
+  },
+  "airborne": 0,
+  "squads": [],
+  "coverage": 0,
+  "inFlight": 0,
+  "zoom": false,
+  "weapon": 0,
+  "ammo": 30,
+  "aligned": 0,
+  "boltCharge": 0,
+  "rapidLeft": 0,
+  "mana": 100,
+  "reload": 0,
+  "blades": 0,
+  "rainTrails": 0,
+  "swordCooldown": 0,
+  "fireCooldown": 0,
+  "stormCooldown": 0,
+  "stormSegments": 0,
+  "frostCooldown": 0,
+  "iceShells": 0,
+  "snowflakes": 0,
+  "iceFragments": 0,
+  "fireVisible": false,
+  "fallingRock": false,
+  "embers": 0,
+  "living": 11,
+  "jumping": 0,
+  "spiritBatches": 0,
+  "depth": 1,
+  "activeEffects": 0,
+  "pageErrors": [],
+  "consoleErrors": []
+}

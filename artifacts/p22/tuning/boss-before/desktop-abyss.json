@@ -1,0 +1,158 @@
+{
+  "runId": "boss-1798336345559",
+  "mode": "desktop",
+  "state": "abyss",
+  "requestedState": "abyss",
+  "appliedState": "abyss",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "applied": "abyss",
+  "zone": "abyss",
+  "phase": "combat",
+  "form": 2,
+  "boss": "demon_emperor",
+  "troops": 101,
+  "renderer": {
+    "frame": 3318,
+    "calls": 173,
+    "triangles": 433193,
+    "points": 620,
+    "lines": 0,
+    "geometries": 250,
+    "textures": 37
+  },
+  "groups": {
+    "gilt": {
+      "tris": 16836,
+      "hidden": 0,
+      "calls": 3
+    },
+    "lacquer": {
+      "tris": 240,
+      "hidden": 0,
+      "calls": 1
+    },
+    "steel": {
+      "tris": 1452,
+      "hidden": 0,
+      "calls": 1
+    },
+    "grips": {
+      "tris": 2792,
+      "hidden": 0,
+      "calls": 1
+    },
+    "jade": {
+      "tris": 992,
+      "hidden": 0,
+      "calls": 2
+    },
+    "energy": {
+      "tris": 4404,
+      "hidden": 0,
+      "calls": 3
+    },
+    "static": {
+      "tris": 5174,
+      "hidden": 1200,
+      "calls": 11
+    },
+    "fortress": {
+      "tris": 704,
+      "hidden": 0,
+      "calls": 2
+    },
+    "body": {
+      "tris": 26828,
+      "hidden": 0,
+      "calls": 1
+    },
+    "spindrift": {
+      "tris": 2,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-blade": {
+      "tris": 1056,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-guard": {
+      "tris": 1088,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-chief": {
+      "tris": 408,
+      "hidden": 0,
+      "calls": 1
+    },
+    "ascendant-crest": {
+      "tris": 1920,
+      "hidden": 0,
+      "calls": 1
+    },
+    "blood_hawk": {
+      "tris": 42936,
+      "hidden": 0,
+      "calls": 9
+    },
+    "reserve-light_warship": {
+      "tris": 0,
+      "hidden": 0,
+      "calls": 0
+    },
+    "reserve-thorn_imp": {
+      "tris": 0,
+      "hidden": 0,
+      "calls": 0
+    },
+    "reserve-cloud_fox": {
+      "tris": 0,
+      "hidden": 0,
+      "calls": 0
+    },
+    "reserve-dread_guard": {
+      "tris": 39984,
+      "hidden": 0,
+      "calls": 2
+    },
+    "demon_emperor": {
+      "tris": 13024,
+      "hidden": 0,
+      "calls": 21
+    },
+    "abyss_ward": {
+      "tris": 5200,
+      "hidden": 0,
+      "calls": 8
+    },
+    "dread_guard": {
+      "tris": 31584,
+      "hidden": 0,
+      "calls": 7
+    },
+    "dread_rider": {
+      "tris": 53778,
+      "hidden": 545,
+      "calls": 6
+    },
+    "bull_demon": {
+      "tris": 16916,
+      "hidden": 0,
+      "calls": 8
+    }
+  },
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.616906184179243,
+      "deviation": 76.61743198959714
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshotPath": "artifacts/p22/tuning/boss-before/desktop-abyss.png"
+}

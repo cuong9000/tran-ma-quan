@@ -1,0 +1,34 @@
+{
+  "runId": "before-1798335440073",
+  "state": "grove",
+  "requestedState": "grove",
+  "appliedState": "grove",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p22/tuning/profile-before/mobile.png",
+  "mode": "mobile",
+  "size": [
+    548,
+    253
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "frames": 252,
+  "fps": 60,
+  "meanMs": 16.67,
+  "p95Ms": 16.8,
+  "calls": 27,
+  "triangles": 265846,
+  "textures": 15,
+  "buffers": 427,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.597153265582165,
+      "deviation": 57.166473283392506
+    }
+  }
+}

@@ -1,0 +1,1437 @@
+{
+  "runId": "boss-1798336345559",
+  "errors": [],
+  "rows": [
+    {
+      "runId": "boss-1798336345559",
+      "mode": "desktop",
+      "state": "mountain",
+      "requestedState": "mountain",
+      "appliedState": "mountain",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "applied": "mountain",
+      "zone": "mountain",
+      "phase": "combat",
+      "form": 2,
+      "boss": "mountain_king",
+      "troops": 490,
+      "renderer": {
+        "frame": 122,
+        "calls": 240,
+        "triangles": 735503,
+        "points": 112,
+        "lines": 0,
+        "geometries": 96,
+        "textures": 27
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 2188,
+          "hidden": 0,
+          "calls": 3
+        },
+        "static": {
+          "tris": 276866,
+          "hidden": 31328,
+          "calls": 31
+        },
+        "fortress": {
+          "tris": 704,
+          "hidden": 0,
+          "calls": 2
+        },
+        "spindrift": {
+          "tris": 2,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 2176,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1920,
+          "hidden": 0,
+          "calls": 1
+        },
+        "body": {
+          "tris": 1944,
+          "hidden": 0,
+          "calls": 1
+        },
+        "mountain_king": {
+          "tris": 11740,
+          "hidden": 0,
+          "calls": 6
+        },
+        "bull_demon": {
+          "tris": 33832,
+          "hidden": 0,
+          "calls": 16
+        },
+        "blood_hawk": {
+          "tris": 41496,
+          "hidden": 34416,
+          "calls": 8
+        },
+        "catapult": {
+          "tris": 16552,
+          "hidden": 0,
+          "calls": 10
+        },
+        "hellbeast": {
+          "tris": 17926,
+          "hidden": 0,
+          "calls": 10
+        },
+        "wolf": {
+          "tris": 51870,
+          "hidden": 0,
+          "calls": 30
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.556749369507088,
+          "deviation": 69.09275606994537
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/desktop-mountain.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "desktop",
+      "state": "coast",
+      "requestedState": "coast",
+      "appliedState": "coast",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "applied": "coast",
+      "zone": "coast",
+      "phase": "combat",
+      "form": 2,
+      "boss": "hai_long_vuong",
+      "troops": 46,
+      "renderer": {
+        "frame": 785,
+        "calls": 193,
+        "triangles": 567919,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 149,
+        "textures": 34
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 1468,
+          "hidden": 0,
+          "calls": 2
+        },
+        "static": {
+          "tris": 69800,
+          "hidden": 11540,
+          "calls": 11
+        },
+        "fortress": {
+          "tris": 704,
+          "hidden": 0,
+          "calls": 2
+        },
+        "spindrift": {
+          "tris": 2,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 2176,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1920,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 14552,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 4308,
+          "hidden": 0,
+          "calls": 2
+        },
+        "hai_long_vuong": {
+          "tris": 45420,
+          "hidden": 0,
+          "calls": 16
+        },
+        "carrier": {
+          "tris": 43816,
+          "hidden": 0,
+          "calls": 24
+        },
+        "marine-infantry": {
+          "tris": 27968,
+          "hidden": 0,
+          "calls": 2
+        },
+        "light_warship": {
+          "tris": 27496,
+          "hidden": 0,
+          "calls": 8
+        },
+        "cavalry": {
+          "tris": 51144,
+          "hidden": 5832,
+          "calls": 8
+        },
+        "marine-archer": {
+          "tris": 4672,
+          "hidden": 0,
+          "calls": 1
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.243774072558153,
+          "deviation": 54.513301494308315
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/desktop-coast.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "desktop",
+      "state": "grove",
+      "requestedState": "grove",
+      "appliedState": "grove",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "applied": "grove",
+      "zone": "grove",
+      "phase": "combat",
+      "form": 2,
+      "boss": "grove_lord",
+      "troops": 87,
+      "renderer": {
+        "frame": 1652,
+        "calls": 114,
+        "triangles": 442729,
+        "points": 520,
+        "lines": 0,
+        "geometries": 178,
+        "textures": 35
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 1468,
+          "hidden": 0,
+          "calls": 2
+        },
+        "static": {
+          "tris": 109870,
+          "hidden": 1200,
+          "calls": 17
+        },
+        "fortress": {
+          "tris": 704,
+          "hidden": 0,
+          "calls": 2
+        },
+        "warband-blade": {
+          "tris": 528,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 544,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1920,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 42936,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-thorn_imp": {
+          "tris": 39192,
+          "hidden": 0,
+          "calls": 2
+        },
+        "grove_lord": {
+          "tris": 21554,
+          "hidden": 0,
+          "calls": 5
+        },
+        "venom_bloom": {
+          "tris": 15904,
+          "hidden": 0,
+          "calls": 6
+        },
+        "shade": {
+          "tris": 19230,
+          "hidden": 0,
+          "calls": 4
+        },
+        "thorn_imp": {
+          "tris": 32050,
+          "hidden": 0,
+          "calls": 4
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.581276558456011,
+          "deviation": 74.93221130819542
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/desktop-grove.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "desktop",
+      "state": "heaven",
+      "requestedState": "heaven",
+      "appliedState": "heaven",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "applied": "heaven",
+      "zone": "heaven",
+      "phase": "combat",
+      "form": 2,
+      "boss": "sky_phoenix",
+      "troops": 37,
+      "renderer": {
+        "frame": 2587,
+        "calls": 158,
+        "triangles": 426835,
+        "points": 195,
+        "lines": 0,
+        "geometries": 210,
+        "textures": 36
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 5308,
+          "hidden": 0,
+          "calls": 6
+        },
+        "static": {
+          "tris": 4942,
+          "hidden": 1400,
+          "calls": 12
+        },
+        "fortress": {
+          "tris": 704,
+          "hidden": 0,
+          "calls": 2
+        },
+        "body": {
+          "tris": 71872,
+          "hidden": 0,
+          "calls": 4
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 1632,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1920,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 29104,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-thorn_imp": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-cloud_fox": {
+          "tris": 24768,
+          "hidden": 0,
+          "calls": 2
+        },
+        "sky_phoenix": {
+          "tris": 28941,
+          "hidden": 0,
+          "calls": 9
+        },
+        "sword_circle": {
+          "tris": 13044,
+          "hidden": 0,
+          "calls": 19
+        },
+        "cloud_fox": {
+          "tris": 59408,
+          "hidden": 0,
+          "calls": 4
+        },
+        "storm_hawk": {
+          "tris": 14288,
+          "hidden": 0,
+          "calls": 8
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.7468406140687875,
+          "deviation": 74.21414701376325
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/desktop-heaven.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "desktop",
+      "state": "abyss",
+      "requestedState": "abyss",
+      "appliedState": "abyss",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "applied": "abyss",
+      "zone": "abyss",
+      "phase": "combat",
+      "form": 2,
+      "boss": "demon_emperor",
+      "troops": 101,
+      "renderer": {
+        "frame": 3318,
+        "calls": 173,
+        "triangles": 433193,
+        "points": 620,
+        "lines": 0,
+        "geometries": 250,
+        "textures": 37
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 4404,
+          "hidden": 0,
+          "calls": 3
+        },
+        "static": {
+          "tris": 5174,
+          "hidden": 1200,
+          "calls": 11
+        },
+        "fortress": {
+          "tris": 704,
+          "hidden": 0,
+          "calls": 2
+        },
+        "body": {
+          "tris": 26828,
+          "hidden": 0,
+          "calls": 1
+        },
+        "spindrift": {
+          "tris": 2,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 1088,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1920,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 42936,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-thorn_imp": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-cloud_fox": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-dread_guard": {
+          "tris": 39984,
+          "hidden": 0,
+          "calls": 2
+        },
+        "demon_emperor": {
+          "tris": 13024,
+          "hidden": 0,
+          "calls": 21
+        },
+        "abyss_ward": {
+          "tris": 5200,
+          "hidden": 0,
+          "calls": 8
+        },
+        "dread_guard": {
+          "tris": 31584,
+          "hidden": 0,
+          "calls": 7
+        },
+        "dread_rider": {
+          "tris": 53778,
+          "hidden": 545,
+          "calls": 6
+        },
+        "bull_demon": {
+          "tris": 16916,
+          "hidden": 0,
+          "calls": 8
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.616906184179243,
+          "deviation": 76.61743198959714
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/desktop-abyss.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "mobile",
+      "state": "mountain",
+      "requestedState": "mountain",
+      "appliedState": "mountain",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "applied": "mountain",
+      "zone": "mountain",
+      "phase": "combat",
+      "form": 2,
+      "boss": "mountain_king",
+      "troops": 290,
+      "renderer": {
+        "frame": 64,
+        "calls": 131,
+        "triangles": 323804,
+        "points": 112,
+        "lines": 0,
+        "geometries": 105,
+        "textures": 12
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 2188,
+          "hidden": 0,
+          "calls": 3
+        },
+        "static": {
+          "tris": 114524,
+          "hidden": 16394,
+          "calls": 23
+        },
+        "fortress": {
+          "tris": 476,
+          "hidden": 0,
+          "calls": 2
+        },
+        "spindrift": {
+          "tris": 2,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 2176,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1200,
+          "hidden": 0,
+          "calls": 1
+        },
+        "body": {
+          "tris": 1944,
+          "hidden": 0,
+          "calls": 1
+        },
+        "mountain_king": {
+          "tris": 11740,
+          "hidden": 0,
+          "calls": 6
+        },
+        "bull_demon": {
+          "tris": 33832,
+          "hidden": 0,
+          "calls": 16
+        },
+        "blood_hawk": {
+          "tris": 41496,
+          "hidden": 34416,
+          "calls": 8
+        },
+        "catapult": {
+          "tris": 16552,
+          "hidden": 0,
+          "calls": 10
+        },
+        "hellbeast": {
+          "tris": 17926,
+          "hidden": 0,
+          "calls": 10
+        },
+        "wolf": {
+          "tris": 51870,
+          "hidden": 0,
+          "calls": 30
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.49872992609744,
+          "deviation": 68.27810773862184
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/mobile-mountain.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "mobile",
+      "state": "coast",
+      "requestedState": "coast",
+      "appliedState": "coast",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "applied": "coast",
+      "zone": "coast",
+      "phase": "combat",
+      "form": 2,
+      "boss": "hai_long_vuong",
+      "troops": 46,
+      "renderer": {
+        "frame": 120,
+        "calls": 101,
+        "triangles": 314714,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 156,
+        "textures": 19
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 1468,
+          "hidden": 0,
+          "calls": 2
+        },
+        "static": {
+          "tris": 69800,
+          "hidden": 8346,
+          "calls": 11
+        },
+        "fortress": {
+          "tris": 476,
+          "hidden": 0,
+          "calls": 2
+        },
+        "spindrift": {
+          "tris": 2,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 2176,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1200,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 14552,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 4308,
+          "hidden": 0,
+          "calls": 2
+        },
+        "hai_long_vuong": {
+          "tris": 45420,
+          "hidden": 0,
+          "calls": 16
+        },
+        "carrier-low": {
+          "tris": 22936,
+          "hidden": 0,
+          "calls": 20
+        },
+        "marine-infantry": {
+          "tris": 27968,
+          "hidden": 0,
+          "calls": 2
+        },
+        "light_warship-low": {
+          "tris": 13392,
+          "hidden": 0,
+          "calls": 6
+        },
+        "cavalry": {
+          "tris": 51144,
+          "hidden": 6432,
+          "calls": 8
+        },
+        "marine-archer": {
+          "tris": 4672,
+          "hidden": 0,
+          "calls": 1
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.2351765563944355,
+          "deviation": 54.77614471838318
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/mobile-coast.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "mobile",
+      "state": "grove",
+      "requestedState": "grove",
+      "appliedState": "grove",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "applied": "grove",
+      "zone": "grove",
+      "phase": "combat",
+      "form": 2,
+      "boss": "grove_lord",
+      "troops": 87,
+      "renderer": {
+        "frame": 170,
+        "calls": 68,
+        "triangles": 308462,
+        "points": 520,
+        "lines": 0,
+        "geometries": 185,
+        "textures": 20
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 1468,
+          "hidden": 0,
+          "calls": 2
+        },
+        "static": {
+          "tris": 109870,
+          "hidden": 1080,
+          "calls": 17
+        },
+        "fortress": {
+          "tris": 476,
+          "hidden": 0,
+          "calls": 2
+        },
+        "warband-blade": {
+          "tris": 528,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 544,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1200,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 42936,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-thorn_imp": {
+          "tris": 39192,
+          "hidden": 0,
+          "calls": 2
+        },
+        "grove_lord": {
+          "tris": 21554,
+          "hidden": 0,
+          "calls": 5
+        },
+        "venom_bloom": {
+          "tris": 15904,
+          "hidden": 0,
+          "calls": 6
+        },
+        "shade": {
+          "tris": 19230,
+          "hidden": 0,
+          "calls": 4
+        },
+        "thorn_imp": {
+          "tris": 32050,
+          "hidden": 0,
+          "calls": 4
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.468169955187477,
+          "deviation": 75.56576845621055
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/mobile-grove.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "mobile",
+      "state": "heaven",
+      "requestedState": "heaven",
+      "appliedState": "heaven",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "applied": "heaven",
+      "zone": "heaven",
+      "phase": "combat",
+      "form": 2,
+      "boss": "sky_phoenix",
+      "troops": 37,
+      "renderer": {
+        "frame": 214,
+        "calls": 91,
+        "triangles": 279457,
+        "points": 195,
+        "lines": 0,
+        "geometries": 217,
+        "textures": 21
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 5308,
+          "hidden": 0,
+          "calls": 6
+        },
+        "static": {
+          "tris": 4942,
+          "hidden": 1320,
+          "calls": 12
+        },
+        "fortress": {
+          "tris": 476,
+          "hidden": 0,
+          "calls": 2
+        },
+        "body": {
+          "tris": 71872,
+          "hidden": 0,
+          "calls": 4
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 1632,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1200,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 29104,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-thorn_imp": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-cloud_fox": {
+          "tris": 24768,
+          "hidden": 0,
+          "calls": 2
+        },
+        "sky_phoenix": {
+          "tris": 28941,
+          "hidden": 0,
+          "calls": 9
+        },
+        "sword_circle": {
+          "tris": 13044,
+          "hidden": 0,
+          "calls": 19
+        },
+        "cloud_fox": {
+          "tris": 59408,
+          "hidden": 0,
+          "calls": 4
+        },
+        "storm_hawk": {
+          "tris": 14288,
+          "hidden": 0,
+          "calls": 8
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.6748913473275024,
+          "deviation": 74.17252427891617
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/mobile-heaven.png"
+    },
+    {
+      "runId": "boss-1798336345559",
+      "mode": "mobile",
+      "state": "abyss",
+      "requestedState": "abyss",
+      "appliedState": "abyss",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "applied": "abyss",
+      "zone": "abyss",
+      "phase": "combat",
+      "form": 2,
+      "boss": "demon_emperor",
+      "troops": 101,
+      "renderer": {
+        "frame": 258,
+        "calls": 96,
+        "triangles": 267162,
+        "points": 620,
+        "lines": 0,
+        "geometries": 257,
+        "textures": 22
+      },
+      "groups": {
+        "gilt": {
+          "tris": 16836,
+          "hidden": 0,
+          "calls": 3
+        },
+        "lacquer": {
+          "tris": 240,
+          "hidden": 0,
+          "calls": 1
+        },
+        "steel": {
+          "tris": 1452,
+          "hidden": 0,
+          "calls": 1
+        },
+        "grips": {
+          "tris": 2792,
+          "hidden": 0,
+          "calls": 1
+        },
+        "jade": {
+          "tris": 992,
+          "hidden": 0,
+          "calls": 2
+        },
+        "energy": {
+          "tris": 4404,
+          "hidden": 0,
+          "calls": 3
+        },
+        "static": {
+          "tris": 5174,
+          "hidden": 1152,
+          "calls": 11
+        },
+        "fortress": {
+          "tris": 476,
+          "hidden": 0,
+          "calls": 2
+        },
+        "body": {
+          "tris": 26828,
+          "hidden": 0,
+          "calls": 1
+        },
+        "spindrift": {
+          "tris": 2,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-blade": {
+          "tris": 1056,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-guard": {
+          "tris": 1088,
+          "hidden": 0,
+          "calls": 1
+        },
+        "warband-chief": {
+          "tris": 408,
+          "hidden": 0,
+          "calls": 1
+        },
+        "ascendant-crest": {
+          "tris": 1200,
+          "hidden": 0,
+          "calls": 1
+        },
+        "blood_hawk": {
+          "tris": 42936,
+          "hidden": 0,
+          "calls": 9
+        },
+        "reserve-light_warship": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-thorn_imp": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-cloud_fox": {
+          "tris": 0,
+          "hidden": 0,
+          "calls": 0
+        },
+        "reserve-dread_guard": {
+          "tris": 39984,
+          "hidden": 0,
+          "calls": 2
+        },
+        "demon_emperor": {
+          "tris": 13024,
+          "hidden": 0,
+          "calls": 21
+        },
+        "abyss_ward": {
+          "tris": 5200,
+          "hidden": 0,
+          "calls": 8
+        },
+        "dread_guard": {
+          "tris": 31584,
+          "hidden": 0,
+          "calls": 7
+        },
+        "dread_rider": {
+          "tris": 53778,
+          "hidden": 545,
+          "calls": 6
+        },
+        "bull_demon": {
+          "tris": 16916,
+          "hidden": 0,
+          "calls": 8
+        }
+      },
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.5506065046356525,
+          "deviation": 74.00742820996585
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "screenshotPath": "artifacts/p22/tuning/boss-before/mobile-abyss.png"
+    }
+  ],
+  "revision": "9dab2c8"
+}

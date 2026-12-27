@@ -1,0 +1,143 @@
+{
+  "runId": "boss-1798336345559",
+  "mode": "desktop",
+  "state": "heaven",
+  "requestedState": "heaven",
+  "appliedState": "heaven",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "applied": "heaven",
+  "zone": "heaven",
+  "phase": "combat",
+  "form": 2,
+  "boss": "sky_phoenix",
+  "troops": 37,
+  "renderer": {
+    "frame": 2587,
+    "calls": 158,
+    "triangles": 426835,
+    "points": 195,
+    "lines": 0,
+    "geometries": 210,
+    "textures": 36
+  },
+  "groups": {
+    "gilt": {
+      "tris": 16836,
+      "hidden": 0,
+      "calls": 3
+    },
+    "lacquer": {
+      "tris": 240,
+      "hidden": 0,
+      "calls": 1
+    },
+    "steel": {
+      "tris": 1452,
+      "hidden": 0,
+      "calls": 1
+    },
+    "grips": {
+      "tris": 2792,
+      "hidden": 0,
+      "calls": 1
+    },
+    "jade": {
+      "tris": 992,
+      "hidden": 0,
+      "calls": 2
+    },
+    "energy": {
+      "tris": 5308,
+      "hidden": 0,
+      "calls": 6
+    },
+    "static": {
+      "tris": 4942,
+      "hidden": 1400,
+      "calls": 12
+    },
+    "fortress": {
+      "tris": 704,
+      "hidden": 0,
+      "calls": 2
+    },
+    "body": {
+      "tris": 71872,
+      "hidden": 0,
+      "calls": 4
+    },
+    "warband-blade": {
+      "tris": 1056,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-guard": {
+      "tris": 1632,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-chief": {
+      "tris": 408,
+      "hidden": 0,
+      "calls": 1
+    },
+    "ascendant-crest": {
+      "tris": 1920,
+      "hidden": 0,
+      "calls": 1
+    },
+    "blood_hawk": {
+      "tris": 29104,
+      "hidden": 0,
+      "calls": 9
+    },
+    "reserve-light_warship": {
+      "tris": 0,
+      "hidden": 0,
+      "calls": 0
+    },
+    "reserve-thorn_imp": {
+      "tris": 0,
+      "hidden": 0,
+      "calls": 0
+    },
+    "reserve-cloud_fox": {
+      "tris": 24768,
+      "hidden": 0,
+      "calls": 2
+    },
+    "sky_phoenix": {
+      "tris": 28941,
+      "hidden": 0,
+      "calls": 9
+    },
+    "sword_circle": {
+      "tris": 13044,
+      "hidden": 0,
+      "calls": 19
+    },
+    "cloud_fox": {
+      "tris": 59408,
+      "hidden": 0,
+      "calls": 4
+    },
+    "storm_hawk": {
+      "tris": 14288,
+      "hidden": 0,
+      "calls": 8
+    }
+  },
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.7468406140687875,
+      "deviation": 74.21414701376325
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshotPath": "artifacts/p22/tuning/boss-before/desktop-heaven.png"
+}

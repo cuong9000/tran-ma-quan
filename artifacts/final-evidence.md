@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P22.7 · Cân bằng và hiệu năng
+
+[Báo cáo P22.7](p22/tuning/README.md) · [Ảnh trùm Sơn Môn](p22/tuning/boss-after/desktop-mountain.png) · [Cảnh chiến thắng Ma Vực](p22/tuning/regions/abyss.webm)
+
+Mã e28350e đạt 423/423 kiểm thử trong 50 tệp và kiểm tra bản dựng 48 tệp. Đã xác minh 80 ảnh trong sáu danh sách, 40 trận mô phỏng trước và sau, hai cách thắng ở cả năm vùng cùng thao tác Băng Lôi trên bản web. Đo cùng đội hình 490 đơn vị ở Sơn Môn cho kết quả 240 → 156 lượt vẽ trên máy tính. Đợt 1 U Minh Cốc giữ 60 FPS trên máy đo ở cả hai cấu hình Chrome. Chưa thử trên thiết bị di động thật.
+
 ## P22.1–P22.6 · Đánh cánh, phá chiêu và phòng thủ
 
 [Hướng dẫn](p22/README.md) · [Thiết kế](p22/design.md) · [Phim Phượng Vũ](p22/qa/ritual.webm) · [Số liệu 18 cảnh](p22/qa/qa.json) · [Lượt chơi Hải Long Quan](p22/landing/qa.json) · [Bản dựng](p22/production/results.json)

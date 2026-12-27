@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "runId": "pass-1798336253914",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "gather",
+      "report": "artifacts/p22/tuning/mountain/desktop-gather.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "march",
+      "report": "artifacts/p22/tuning/mountain/desktop-march.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cards",
+      "report": "artifacts/p22/tuning/mountain/desktop-cards.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "camp",
+      "report": "artifacts/p22/tuning/mountain/desktop-camp.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "siege",
+      "report": "artifacts/p22/tuning/mountain/desktop-siege.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "bull",
+      "report": "artifacts/p22/tuning/mountain/desktop-bull.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "rift",
+      "report": "artifacts/p22/tuning/mountain/desktop-rift.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "king",
+      "report": "artifacts/p22/tuning/mountain/desktop-king.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tour",
+      "report": "artifacts/p22/tuning/mountain/desktop-tour.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "victory",
+      "report": "artifacts/p22/tuning/mountain/desktop-victory.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "briefing",
+      "report": "artifacts/p22/tuning/mountain/desktop-briefing.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "defeat",
+      "report": "artifacts/p22/tuning/mountain/desktop-defeat.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "landmark",
+      "report": "artifacts/p22/tuning/mountain/desktop-landmark.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "gather",
+      "report": "artifacts/p22/tuning/mountain/mobile-gather.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "march",
+      "report": "artifacts/p22/tuning/mountain/mobile-march.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cards",
+      "report": "artifacts/p22/tuning/mountain/mobile-cards.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "camp",
+      "report": "artifacts/p22/tuning/mountain/mobile-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "siege",
+      "report": "artifacts/p22/tuning/mountain/mobile-siege.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "bull",
+      "report": "artifacts/p22/tuning/mountain/mobile-bull.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rift",
+      "report": "artifacts/p22/tuning/mountain/mobile-rift.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "king",
+      "report": "artifacts/p22/tuning/mountain/mobile-king.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tour",
+      "report": "artifacts/p22/tuning/mountain/mobile-tour.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "victory",
+      "report": "artifacts/p22/tuning/mountain/mobile-victory.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait",
+      "report": "artifacts/p22/tuning/mountain/mobile-portrait.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p22/tuning/mountain/qa.json",
+    "artifacts/p22/tuning/mountain/victory.webm"
+  ]
+}

@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P22.7 · Nhịp chiến đấu và hiệu năng năm vùng
+
+[Chơi chiến dịch](http://127.0.0.1:5190/) · [Thử Thiên Tiên Đài](http://127.0.0.1:5190/?pass=thien-tien-dai) · [Bảng đo trước và sau](artifacts/p22/tuning/README.md)
+
+Từ đợt 7 ở Sơn Môn và Hải Long Quan, bạn có thêm thời gian chặn quân nặng và thuyền tiếp viện. Ở Thiên Tiên Đài, Vân Hồ xuất hiện dày hơn và dễ hạ hơn. U Minh Cốc và Ma Vực có đội hộ tống cả trên không lẫn mặt đất. Phá hết Ma Ấn để tăng 25% sát thương lên Ma Đế cho tới khi ấn xuất hiện lại.
+
 ## P22 · Phá trận và ngắt tuyệt kỹ
 
 [Chơi chiến dịch](http://127.0.0.1:5190/) · [Thử Hải Long Quan](http://127.0.0.1:5190/?pass=hai-long-quan) · [Xem Phượng Vũ](artifacts/p22/qa/ritual.webm) · [Hướng dẫn và kết quả P22](artifacts/p22/README.md)

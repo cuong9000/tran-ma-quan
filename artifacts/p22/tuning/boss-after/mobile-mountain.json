@@ -1,0 +1,148 @@
+{
+  "runId": "boss-1798336383395",
+  "mode": "mobile",
+  "state": "mountain",
+  "requestedState": "mountain",
+  "appliedState": "mountain",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "applied": "mountain",
+  "zone": "mountain",
+  "phase": "combat",
+  "form": 2,
+  "boss": "mountain_king",
+  "troops": 290,
+  "renderer": {
+    "frame": 64,
+    "calls": 83,
+    "triangles": 288980,
+    "points": 112,
+    "lines": 0,
+    "geometries": 102,
+    "textures": 12
+  },
+  "groups": {
+    "gilt": {
+      "tris": 16836,
+      "hidden": 0,
+      "calls": 3
+    },
+    "lacquer": {
+      "tris": 240,
+      "hidden": 0,
+      "calls": 1
+    },
+    "steel": {
+      "tris": 1452,
+      "hidden": 0,
+      "calls": 1
+    },
+    "grips": {
+      "tris": 2792,
+      "hidden": 0,
+      "calls": 1
+    },
+    "jade": {
+      "tris": 992,
+      "hidden": 0,
+      "calls": 2
+    },
+    "energy": {
+      "tris": 2188,
+      "hidden": 0,
+      "calls": 3
+    },
+    "static": {
+      "tris": 114524,
+      "hidden": 16394,
+      "calls": 23
+    },
+    "fortress": {
+      "tris": 476,
+      "hidden": 0,
+      "calls": 2
+    },
+    "spindrift": {
+      "tris": 2,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-blade": {
+      "tris": 1056,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-guard": {
+      "tris": 2176,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-chief": {
+      "tris": 408,
+      "hidden": 0,
+      "calls": 1
+    },
+    "ascendant-crest": {
+      "tris": 1200,
+      "hidden": 0,
+      "calls": 1
+    },
+    "body": {
+      "tris": 1944,
+      "hidden": 0,
+      "calls": 1
+    },
+    "mountain_king": {
+      "tris": 11740,
+      "hidden": 0,
+      "calls": 6
+    },
+    "bull_demon": {
+      "tris": 33832,
+      "hidden": 0,
+      "calls": 8
+    },
+    "catapult": {
+      "tris": 16552,
+      "hidden": 0,
+      "calls": 4
+    },
+    "hellbeast": {
+      "tris": 17926,
+      "hidden": 0,
+      "calls": 6
+    },
+    "wolf": {
+      "tris": 51870,
+      "hidden": 0,
+      "calls": 6
+    },
+    "blood_hawk": {
+      "tris": 6672,
+      "hidden": 0,
+      "calls": 2
+    }
+  },
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.4987427220039535,
+      "deviation": 68.2775224817165
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshotPath": "artifacts/p22/tuning/boss-after/mobile-mountain.png",
+  "meanPixelError": 0.0034,
+  "previous": {
+    "frame": 64,
+    "calls": 131,
+    "triangles": 323804,
+    "points": 112,
+    "lines": 0,
+    "geometries": 105,
+    "textures": 12
+  }
+}

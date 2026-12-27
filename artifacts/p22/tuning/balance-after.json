@@ -1,0 +1,1372 @@
+[
+  {
+    "zone": "mountain",
+    "missEvery": 5,
+    "shots": 83,
+    "hits": 67,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 146.3,
+    "peak": 290,
+    "waves": [
+      0,
+      13.9,
+      26.6,
+      37.4,
+      43.9,
+      58.1,
+      72.4,
+      82.9,
+      102,
+      125
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 927,
+        "hp": 1077,
+        "gold": 290
+      },
+      {
+        "wave": 6,
+        "arrival": 812,
+        "hp": 1262,
+        "gold": 485
+      },
+      {
+        "wave": 9,
+        "arrival": 568,
+        "hp": 1450,
+        "gold": 331
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        135.7
+      ],
+      [
+        "break",
+        1,
+        138.3
+      ],
+      [
+        "begin",
+        2,
+        141.1
+      ],
+      [
+        "release",
+        2,
+        144.1
+      ]
+    ],
+    "bossSeconds": 21.3,
+    "damage": 373,
+    "hp": 1077,
+    "kills": 745,
+    "longestKillGap": 5.1,
+    "boss": true,
+    "reactions": 0
+  },
+  {
+    "zone": "mountain",
+    "missEvery": 4,
+    "shots": 91,
+    "hits": 69,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 161.1,
+    "peak": 292,
+    "waves": [
+      0,
+      13.9,
+      28.5,
+      39.3,
+      44.2,
+      63.2,
+      75,
+      86.3,
+      108.8,
+      137
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 916,
+        "hp": 1150,
+        "gold": 198
+      },
+      {
+        "wave": 6,
+        "arrival": 871,
+        "hp": 1300,
+        "gold": 369
+      },
+      {
+        "wave": 9,
+        "arrival": 429,
+        "hp": 1450,
+        "gold": 90
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        146.4
+      ],
+      [
+        "release",
+        1,
+        150
+      ],
+      [
+        "begin",
+        2,
+        154.4
+      ],
+      [
+        "release",
+        2,
+        157.4
+      ]
+    ],
+    "bossSeconds": 24.1,
+    "damage": 462,
+    "hp": 988,
+    "kills": 742,
+    "longestKillGap": 4.2,
+    "boss": true,
+    "reactions": 0
+  },
+  {
+    "zone": "mountain",
+    "missEvery": 3,
+    "shots": 92,
+    "hits": 62,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 166,
+    "peak": 293,
+    "waves": [
+      0,
+      14.3,
+      31.7,
+      42.7,
+      47.6,
+      65,
+      77.1,
+      96.1,
+      113.5,
+      140.6
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 899,
+        "hp": 1150,
+        "gold": 194
+      },
+      {
+        "wave": 6,
+        "arrival": 883,
+        "hp": 1300,
+        "gold": 365
+      },
+      {
+        "wave": 9,
+        "arrival": 435,
+        "hp": 1450,
+        "gold": 104
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        151.3
+      ],
+      [
+        "release",
+        1,
+        154.9
+      ],
+      [
+        "begin",
+        2,
+        160.6
+      ],
+      [
+        "release",
+        2,
+        163.6
+      ]
+    ],
+    "bossSeconds": 25.4,
+    "damage": 523,
+    "hp": 927,
+    "kills": 753,
+    "longestKillGap": 5.1,
+    "boss": true,
+    "reactions": 0
+  },
+  {
+    "zone": "mountain",
+    "missEvery": 2,
+    "shots": 119,
+    "hits": 60,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 209.4,
+    "peak": 293,
+    "waves": [
+      0,
+      14.3,
+      35.5,
+      44.4,
+      60.4,
+      76.2,
+      95.2,
+      112.8,
+      141,
+      173.4
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 896,
+        "hp": 1150,
+        "gold": 215
+      },
+      {
+        "wave": 6,
+        "arrival": 708,
+        "hp": 1300,
+        "gold": 242
+      },
+      {
+        "wave": 9,
+        "arrival": 118,
+        "hp": 1168,
+        "gold": 24
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        186.7
+      ],
+      [
+        "release",
+        1,
+        190.3
+      ],
+      [
+        "begin",
+        2,
+        200.1
+      ],
+      [
+        "release",
+        2,
+        203.1
+      ]
+    ],
+    "bossSeconds": 36,
+    "damage": 736,
+    "hp": 432,
+    "kills": 742,
+    "longestKillGap": 5.1,
+    "boss": true,
+    "reactions": 0
+  },
+  {
+    "zone": "coast",
+    "missEvery": 5,
+    "shots": 57,
+    "hits": 46,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 103.5,
+    "peak": 58,
+    "waves": [
+      0,
+      20.9,
+      26.6,
+      33.6,
+      40.1,
+      43.2,
+      57.5,
+      65.7,
+      76.4,
+      86.1
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 882,
+        "hp": 1150,
+        "gold": 181
+      },
+      {
+        "wave": 6,
+        "arrival": 814,
+        "hp": 1264,
+        "gold": 403
+      },
+      {
+        "wave": 9,
+        "arrival": 793,
+        "hp": 1393,
+        "gold": 509
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        94.2
+      ],
+      [
+        "break",
+        1,
+        96.8
+      ],
+      [
+        "begin",
+        2,
+        98.1
+      ],
+      [
+        "release",
+        2,
+        101.1
+      ]
+    ],
+    "bossSeconds": 17.4,
+    "damage": 404,
+    "hp": 989,
+    "kills": 185,
+    "longestKillGap": 5.4,
+    "boss": true,
+    "reactions": 5
+  },
+  {
+    "zone": "coast",
+    "missEvery": 4,
+    "shots": 61,
+    "hits": 46,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 110,
+    "peak": 60,
+    "waves": [
+      0,
+      20.9,
+      28.5,
+      35.5,
+      42,
+      45.1,
+      56.2,
+      64.4,
+      75.1,
+      90
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 848,
+        "hp": 1148,
+        "gold": 211
+      },
+      {
+        "wave": 6,
+        "arrival": 908,
+        "hp": 1300,
+        "gold": 405
+      },
+      {
+        "wave": 9,
+        "arrival": 738,
+        "hp": 1450,
+        "gold": 385
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        98.1
+      ],
+      [
+        "break",
+        1,
+        100.7
+      ],
+      [
+        "begin",
+        2,
+        103.3
+      ],
+      [
+        "release",
+        2,
+        106.3
+      ]
+    ],
+    "bossSeconds": 20,
+    "damage": 568,
+    "hp": 882,
+    "kills": 187,
+    "longestKillGap": 4.5,
+    "boss": true,
+    "reactions": 0
+  },
+  {
+    "zone": "coast",
+    "missEvery": 3,
+    "shots": 64,
+    "hits": 43,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 115.1,
+    "peak": 60,
+    "waves": [
+      0,
+      22.8,
+      28.5,
+      37.4,
+      42.7,
+      42.8,
+      53.2,
+      64,
+      74.7,
+      93.8
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 814,
+        "hp": 1114,
+        "gold": 196
+      },
+      {
+        "wave": 6,
+        "arrival": 992,
+        "hp": 1292,
+        "gold": 466
+      },
+      {
+        "wave": 9,
+        "arrival": 690,
+        "hp": 1440,
+        "gold": 475
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        101.9
+      ],
+      [
+        "release",
+        1,
+        105.5
+      ],
+      [
+        "begin",
+        2,
+        107.1
+      ],
+      [
+        "release",
+        2,
+        110.1
+      ]
+    ],
+    "bossSeconds": 21.3,
+    "damage": 499,
+    "hp": 941,
+    "kills": 189,
+    "longestKillGap": 5.1,
+    "boss": true,
+    "reactions": 0
+  },
+  {
+    "zone": "coast",
+    "missEvery": 2,
+    "shots": 67,
+    "hits": 34,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 123.3,
+    "peak": 60,
+    "waves": [
+      0,
+      26.6,
+      35.5,
+      42.7,
+      42.8,
+      45.1,
+      62.7,
+      70.9,
+      87.1,
+      103.3
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 756,
+        "hp": 1150,
+        "gold": 420
+      },
+      {
+        "wave": 6,
+        "arrival": 847,
+        "hp": 1297,
+        "gold": 239
+      },
+      {
+        "wave": 9,
+        "arrival": 267,
+        "hp": 1317,
+        "gold": 13
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        111.5
+      ],
+      [
+        "release",
+        1,
+        115.1
+      ]
+    ],
+    "bossSeconds": 20,
+    "damage": 586,
+    "hp": 731,
+    "kills": 200,
+    "longestKillGap": 5.1,
+    "boss": false,
+    "reactions": 4
+  },
+  {
+    "zone": "grove",
+    "missEvery": 5,
+    "shots": 88,
+    "hits": 71,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 157.8,
+    "peak": 89,
+    "waves": [
+      0,
+      13.7,
+      26.6,
+      38.4,
+      43.3,
+      68.6,
+      83.9,
+      101.5,
+      119,
+      136.5
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 954,
+        "hp": 1104,
+        "gold": 318
+      },
+      {
+        "wave": 6,
+        "arrival": 877,
+        "hp": 1300,
+        "gold": 418
+      },
+      {
+        "wave": 9,
+        "arrival": 1111,
+        "hp": 1411,
+        "gold": 799
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        144.6
+      ],
+      [
+        "release",
+        1,
+        148.2
+      ],
+      [
+        "begin",
+        2,
+        152.6
+      ],
+      [
+        "release",
+        2,
+        155.6
+      ]
+    ],
+    "bossSeconds": 21.3,
+    "damage": 180,
+    "hp": 1231,
+    "kills": 243,
+    "longestKillGap": 5.1,
+    "boss": true,
+    "reactions": 1
+  },
+  {
+    "zone": "grove",
+    "missEvery": 4,
+    "shots": 89,
+    "hits": 67,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 161.3,
+    "peak": 89,
+    "waves": [
+      0,
+      13.7,
+      26.6,
+      40.3,
+      44.6,
+      68.9,
+      85.8,
+      102.1,
+      123.5,
+      143.9
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 954,
+        "hp": 1104,
+        "gold": 347
+      },
+      {
+        "wave": 6,
+        "arrival": 842,
+        "hp": 1292,
+        "gold": 474
+      },
+      {
+        "wave": 9,
+        "arrival": 1066,
+        "hp": 1450,
+        "gold": 772
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        152
+      ],
+      [
+        "release",
+        1,
+        155.6
+      ]
+    ],
+    "bossSeconds": 17.4,
+    "damage": 174,
+    "hp": 1276,
+    "kills": 244,
+    "longestKillGap": 4.7,
+    "boss": false,
+    "reactions": 3
+  },
+  {
+    "zone": "grove",
+    "missEvery": 3,
+    "shots": 95,
+    "hits": 64,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 172.7,
+    "peak": 89,
+    "waves": [
+      0,
+      13.7,
+      28.5,
+      42.7,
+      52.3,
+      74.5,
+      89.2,
+      106.8,
+      129.8,
+      148.6
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 926,
+        "hp": 1076,
+        "gold": 311
+      },
+      {
+        "wave": 6,
+        "arrival": 850,
+        "hp": 1300,
+        "gold": 471
+      },
+      {
+        "wave": 9,
+        "arrival": 988,
+        "hp": 1438,
+        "gold": 724
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        158
+      ],
+      [
+        "release",
+        1,
+        161.6
+      ],
+      [
+        "begin",
+        2,
+        166
+      ],
+      [
+        "release",
+        2,
+        169
+      ]
+    ],
+    "bossSeconds": 24.1,
+    "damage": 314,
+    "hp": 1124,
+    "kills": 244,
+    "longestKillGap": 5.1,
+    "boss": true,
+    "reactions": 1
+  },
+  {
+    "zone": "grove",
+    "missEvery": 2,
+    "shots": 113,
+    "hits": 57,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 203.7,
+    "peak": 90,
+    "waves": [
+      0,
+      13.7,
+      31.7,
+      44.4,
+      58.6,
+      84.1,
+      104,
+      131,
+      149,
+      179.6
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 865,
+        "hp": 1150,
+        "gold": 218
+      },
+      {
+        "wave": 6,
+        "arrival": 735,
+        "hp": 1300,
+        "gold": 242
+      },
+      {
+        "wave": 9,
+        "arrival": 766,
+        "hp": 1450,
+        "gold": 219
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        190.3
+      ],
+      [
+        "release",
+        1,
+        193.9
+      ],
+      [
+        "begin",
+        2,
+        199.6
+      ],
+      [
+        "release",
+        2,
+        202.6
+      ]
+    ],
+    "bossSeconds": 24.1,
+    "damage": 298,
+    "hp": 1152,
+    "kills": 244,
+    "longestKillGap": 5.1,
+    "boss": false,
+    "reactions": 3
+  },
+  {
+    "zone": "heaven",
+    "missEvery": 5,
+    "shots": 108,
+    "hits": 87,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 196,
+    "peak": 45,
+    "waves": [
+      0,
+      13.9,
+      36.5,
+      44.4,
+      68.3,
+      81.9,
+      107.9,
+      126.5,
+      145.6,
+      171.9
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 856,
+        "hp": 1150,
+        "gold": 106
+      },
+      {
+        "wave": 6,
+        "arrival": 859,
+        "hp": 1300,
+        "gold": 299
+      },
+      {
+        "wave": 9,
+        "arrival": 1150,
+        "hp": 1450,
+        "gold": 793
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        181.3
+      ],
+      [
+        "release",
+        1,
+        184.9
+      ],
+      [
+        "begin",
+        2,
+        189.3
+      ],
+      [
+        "release",
+        2,
+        192.3
+      ]
+    ],
+    "bossSeconds": 24.1,
+    "damage": 189,
+    "hp": 1261,
+    "kills": 172,
+    "longestKillGap": 7.9,
+    "boss": true,
+    "reactions": 2
+  },
+  {
+    "zone": "heaven",
+    "missEvery": 4,
+    "shots": 109,
+    "hits": 82,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 198.3,
+    "peak": 38,
+    "waves": [
+      0,
+      13.9,
+      32.7,
+      44.4,
+      68.3,
+      84.1,
+      117.4,
+      128.2,
+      151.2,
+      174.2
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 910,
+        "hp": 1150,
+        "gold": 130
+      },
+      {
+        "wave": 6,
+        "arrival": 700,
+        "hp": 1300,
+        "gold": 179
+      },
+      {
+        "wave": 9,
+        "arrival": 1117,
+        "hp": 1417,
+        "gold": 631
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        184.9
+      ],
+      [
+        "break",
+        1,
+        187.5
+      ],
+      [
+        "begin",
+        2,
+        191.6
+      ],
+      [
+        "break",
+        2,
+        194.2
+      ]
+    ],
+    "bossSeconds": 24.1,
+    "damage": 133,
+    "hp": 1284,
+    "kills": 167,
+    "longestKillGap": 6.3,
+    "boss": true,
+    "reactions": 2
+  },
+  {
+    "zone": "heaven",
+    "missEvery": 3,
+    "shots": 119,
+    "hits": 80,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 214,
+    "peak": 42,
+    "waves": [
+      0,
+      15.8,
+      42.7,
+      44.4,
+      65.1,
+      88.9,
+      125.3,
+      138.7,
+      167.2,
+      187.3
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 802,
+        "hp": 1102,
+        "gold": 103
+      },
+      {
+        "wave": 6,
+        "arrival": 592,
+        "hp": 1300,
+        "gold": 81
+      },
+      {
+        "wave": 9,
+        "arrival": 1041,
+        "hp": 1450,
+        "gold": 451
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        198
+      ],
+      [
+        "release",
+        1,
+        201.6
+      ],
+      [
+        "begin",
+        2,
+        207.3
+      ],
+      [
+        "release",
+        2,
+        210.3
+      ]
+    ],
+    "bossSeconds": 26.7,
+    "damage": 273,
+    "hp": 1177,
+    "kills": 172,
+    "longestKillGap": 5.5,
+    "boss": true,
+    "reactions": 3
+  },
+  {
+    "zone": "heaven",
+    "missEvery": 2,
+    "shots": 150,
+    "hits": 75,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 270.2,
+    "peak": 42,
+    "waves": [
+      0,
+      17.7,
+      43.3,
+      46.2,
+      74.7,
+      91.2,
+      135.8,
+      172.2,
+      192.6,
+      234.4
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 814,
+        "hp": 1114,
+        "gold": 131
+      },
+      {
+        "wave": 6,
+        "arrival": 445,
+        "hp": 1195,
+        "gold": 51
+      },
+      {
+        "wave": 9,
+        "arrival": 490,
+        "hp": 1390,
+        "gold": 52
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        247.7
+      ],
+      [
+        "release",
+        1,
+        251.3
+      ],
+      [
+        "begin",
+        2,
+        261.1
+      ],
+      [
+        "release",
+        2,
+        264.1
+      ]
+    ],
+    "bossSeconds": 35.8,
+    "damage": 491,
+    "hp": 899,
+    "kills": 172,
+    "longestKillGap": 15.5,
+    "boss": true,
+    "reactions": 1
+  },
+  {
+    "zone": "abyss",
+    "missEvery": 5,
+    "shots": 97,
+    "hits": 78,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 174.7,
+    "peak": 98,
+    "waves": [
+      0,
+      14.3,
+      26.6,
+      36.9,
+      49.7,
+      71.9,
+      94,
+      111.6,
+      127.8,
+      154.7
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 939,
+        "hp": 1089,
+        "gold": 303
+      },
+      {
+        "wave": 6,
+        "arrival": 847,
+        "hp": 1297,
+        "gold": 499
+      },
+      {
+        "wave": 9,
+        "arrival": 883,
+        "hp": 1450,
+        "gold": 697
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        166.7
+      ],
+      [
+        "release",
+        1,
+        170.3
+      ]
+    ],
+    "bossSeconds": 20,
+    "damage": 255,
+    "hp": 1195,
+    "kills": 224,
+    "longestKillGap": 5.4,
+    "boss": false,
+    "reactions": 2
+  },
+  {
+    "zone": "abyss",
+    "missEvery": 4,
+    "shots": 101,
+    "hits": 76,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 181.7,
+    "peak": 98,
+    "waves": [
+      0,
+      14.3,
+      28.5,
+      44.4,
+      54,
+      76.2,
+      96.8,
+      114.4,
+      135.3,
+      161.7
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 889,
+        "hp": 1150,
+        "gold": 207
+      },
+      {
+        "wave": 6,
+        "arrival": 895,
+        "hp": 1300,
+        "gold": 405
+      },
+      {
+        "wave": 9,
+        "arrival": 937,
+        "hp": 1387,
+        "gold": 743
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        172.4
+      ],
+      [
+        "release",
+        1,
+        176
+      ]
+    ],
+    "bossSeconds": 20,
+    "damage": 263,
+    "hp": 1124,
+    "kills": 224,
+    "longestKillGap": 4.7,
+    "boss": false,
+    "reactions": 4
+  },
+  {
+    "zone": "abyss",
+    "missEvery": 3,
+    "shots": 113,
+    "hits": 76,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 204.1,
+    "peak": 99,
+    "waves": [
+      0,
+      14.3,
+      28.5,
+      45.7,
+      55.3,
+      80.7,
+      104.4,
+      125.9,
+      146.3,
+      180
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 886,
+        "hp": 1150,
+        "gold": 189
+      },
+      {
+        "wave": 6,
+        "arrival": 780,
+        "hp": 1230,
+        "gold": 385
+      },
+      {
+        "wave": 9,
+        "arrival": 622,
+        "hp": 1372,
+        "gold": 449
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        192
+      ],
+      [
+        "release",
+        1,
+        195.6
+      ]
+    ],
+    "bossSeconds": 24.1,
+    "damage": 302,
+    "hp": 1070,
+    "kills": 224,
+    "longestKillGap": 5.4,
+    "boss": false,
+    "reactions": 1
+  },
+  {
+    "zone": "abyss",
+    "missEvery": 2,
+    "shots": 132,
+    "hits": 66,
+    "wave": 10,
+    "state": "victory",
+    "seconds": 235.4,
+    "peak": 99,
+    "waves": [
+      0,
+      14.3,
+      31.7,
+      44.4,
+      60.4,
+      87.3,
+      111,
+      138,
+      167.8,
+      196
+    ],
+    "camps": [
+      {
+        "wave": 3,
+        "arrival": 833,
+        "hp": 1133,
+        "gold": 208
+      },
+      {
+        "wave": 6,
+        "arrival": 730,
+        "hp": 1300,
+        "gold": 254
+      },
+      {
+        "wave": 9,
+        "arrival": 465,
+        "hp": 1450,
+        "gold": 124
+      }
+    ],
+    "events": [
+      [
+        "begin",
+        1,
+        213.4
+      ],
+      [
+        "release",
+        1,
+        217
+      ],
+      [
+        "begin",
+        2,
+        229.4
+      ],
+      [
+        "release",
+        2,
+        232.4
+      ]
+    ],
+    "bossSeconds": 39.4,
+    "damage": 907,
+    "hp": 543,
+    "kills": 224,
+    "longestKillGap": 5.5,
+    "boss": false,
+    "reactions": 1
+  }
+]

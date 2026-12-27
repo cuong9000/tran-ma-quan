@@ -1,0 +1,143 @@
+{
+  "runId": "boss-1798336383395",
+  "mode": "mobile",
+  "state": "grove",
+  "requestedState": "grove",
+  "appliedState": "grove",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "applied": "grove",
+  "zone": "grove",
+  "phase": "combat",
+  "form": 2,
+  "boss": "grove_lord",
+  "troops": 87,
+  "renderer": {
+    "frame": 204,
+    "calls": 68,
+    "triangles": 303994,
+    "points": 520,
+    "lines": 0,
+    "geometries": 182,
+    "textures": 20
+  },
+  "groups": {
+    "gilt": {
+      "tris": 16836,
+      "hidden": 0,
+      "calls": 3
+    },
+    "lacquer": {
+      "tris": 240,
+      "hidden": 0,
+      "calls": 1
+    },
+    "steel": {
+      "tris": 1452,
+      "hidden": 0,
+      "calls": 1
+    },
+    "grips": {
+      "tris": 2792,
+      "hidden": 0,
+      "calls": 1
+    },
+    "jade": {
+      "tris": 992,
+      "hidden": 0,
+      "calls": 2
+    },
+    "energy": {
+      "tris": 1468,
+      "hidden": 0,
+      "calls": 2
+    },
+    "static": {
+      "tris": 109870,
+      "hidden": 1080,
+      "calls": 17
+    },
+    "fortress": {
+      "tris": 476,
+      "hidden": 0,
+      "calls": 2
+    },
+    "warband-blade": {
+      "tris": 528,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-guard": {
+      "tris": 544,
+      "hidden": 0,
+      "calls": 1
+    },
+    "warband-chief": {
+      "tris": 408,
+      "hidden": 0,
+      "calls": 1
+    },
+    "ascendant-crest": {
+      "tris": 1200,
+      "hidden": 0,
+      "calls": 1
+    },
+    "blood_hawk": {
+      "tris": 41220,
+      "hidden": 0,
+      "calls": 9
+    },
+    "reserve-light_warship": {
+      "tris": 0,
+      "hidden": 0,
+      "calls": 0
+    },
+    "reserve-thorn_imp": {
+      "tris": 39192,
+      "hidden": 0,
+      "calls": 2
+    },
+    "grove_lord": {
+      "tris": 21554,
+      "hidden": 0,
+      "calls": 5
+    },
+    "venom_bloom": {
+      "tris": 15904,
+      "hidden": 0,
+      "calls": 6
+    },
+    "shade": {
+      "tris": 18198,
+      "hidden": 0,
+      "calls": 4
+    },
+    "thorn_imp": {
+      "tris": 30330,
+      "hidden": 0,
+      "calls": 4
+    }
+  },
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.468303011381067,
+      "deviation": 75.56501669284532
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "screenshotPath": "artifacts/p22/tuning/boss-after/mobile-grove.png",
+  "meanPixelError": 0.038,
+  "previous": {
+    "frame": 170,
+    "calls": 68,
+    "triangles": 308462,
+    "points": 520,
+    "lines": 0,
+    "geometries": 185,
+    "textures": 20
+  }
+}

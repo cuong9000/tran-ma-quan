@@ -1,3 +1,5 @@
+P22.7 · Cân bằng 10 đợt của năm vùng, thưởng phá Ma Ấn và giảm chi phí vẽ quân. Mã e28350e đạt 423 kiểm thử. Đã chạy 40 trận mô phỏng và 10 lượt kiểm tra chiến dịch trong trình duyệt. [So sánh trước và sau](p22/tuning/README.md). Đã thử trên Chrome với chuột và cảm ứng giả lập. Chưa đo trên điện thoại thật hoặc phát hành công khai.
+
 P22.1–P22.6 · Năm vùng có quân đánh cánh, hộ vệ và tướng cầm cờ. Trùm đổi dạng ở 66% và 33% máu. Có thể bắn ngắt đòn hoặc ghép hai phép trong 4 giây. Thêm tường vỡ theo máu, lửa, mảnh văng và hất tung. Mã 9acc539 đạt 419 kiểm thử. Đã chơi thử Hải Long Quan 3 lượt tự động, kiểm tra 18 cảnh và bản dựng 48 tệp. [Hướng dẫn P22](p22/README.md). Chưa thử trên điện thoại thật, chưa phát hành công khai.
 
 P21.1–P21.6 · Cập nhật năm trùm, lớp giáp, bốn phép, chuyển động tử trận và dấu vết trên chiến trường. Gom quân thành nhóm vẽ, chỉnh thưởng theo vùng và đo lại trại 3/6/9. Mã c7845da đạt 395 kiểm thử. Bản web có 48 tệp và mã phiên bản trong ZIP. [Báo cáo P21](p21/README.md). Chưa có điện thoại kết nối để kiểm tra Android và iOS thật. Chưa phát hành công khai.
