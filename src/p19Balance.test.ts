@@ -13,11 +13,15 @@ function defend(id:Campaign){
  g.switchWeapon(1)
  let fired=0,lastWave=0,firstBoss=-1,peak=0,finalDamage=0
  const camps:number[]=[]
+ const income:number[]=[],health:number[]=[]
+ let purse=0
  const stats:number[]=[]
  const priority=(e:Enemy)=>e.z+(e.id==='abyss_ward'?220:e.def.isBoss?125:0)
  for(let tick=0;tick<4800;tick++){
   if(g.state==='intermission'){
    camps.push(g.wave)
+   income.push(g.gold-purse)
+   health.push(g.hp)
    while(g.pendingCards){
     const pick=g.offers.find(i=>i===1||i===4||i===0)??g.offers[0]
     expect(g.pickCard(pick)).toBe(true)
@@ -26,6 +30,7 @@ function defend(id:Campaign){
    g.train('walls')
    g.upgrade()
    while(g.hp+80<g.maxHp&&g.repair()){ /* pay for repairs with spare gold */ }
+   purse=g.gold
    const saved=snapshot(g,0)
    const copy=new Game()
    copy.start(id)
@@ -63,7 +68,7 @@ function defend(id:Campaign){
   if(g.fire(true)&&++fired%4)g.hit(target,1,target.weak)
  }
  expect(firstBoss).toBeGreaterThan(0)
- return {camps,state:g.state,boss:g.bossSlain,elapsed:Math.round(g.run.seconds),bossTime:Math.round(g.run.seconds-firstBoss),peak,kills:g.kills,hp:g.hp,finalDamage,stats}
+ return {camps,income,health,purse,state:g.state,boss:g.bossSlain,elapsed:Math.round(g.run.seconds),bossTime:Math.round(g.run.seconds-firstBoss),peak,kills:g.kills,hp:g.hp,finalDamage,stats}
 }
 
 // Isolate pressure by starting fresh without purchases or survivors.
@@ -88,6 +93,11 @@ test.each(Object.keys(campaigns) as Campaign[])('%s · ten waves, camp upgrades,
  console.log(JSON.stringify({id,start,end,marksman}))
  expect(marksman.state).toBe('victory')
  expect(marksman.camps).toEqual([3,6,9])
+ // This loadout can pay for repairs and still has a budget constraint.
+ expect(marksman.income[0]).toBeGreaterThanOrEqual(500)
+ expect(marksman.income[0]).toBeLessThanOrEqual(700)
+ expect(marksman.purse).toBeLessThan(1000)
+ expect(marksman.hp).toBeGreaterThan(0)
  expect(marksman.boss||marksman.kills>=campaigns[id].totals[finalWave]).toBe(true)
  expect(marksman.stats).toHaveLength(finalWave)
  expect(marksman.bossTime).toBeGreaterThan(10)

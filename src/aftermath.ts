@@ -357,8 +357,21 @@ function dress(group:T.Group,zone:Campaign,time:T.IUniform<number>,wrecks:Wreck[
    for(let i=0;i<5;i++)beam(i%2?oak:char,i*.49,.04,i*.15,.42,.22,1.2+rand()*2,rand()*.37,.12)
   }else{
    shade(1.58)
-   if(heavy)wheel(0,.49,0,1.28)
+   if(heavy&&zone==='mountain')wheel(0,.49,0,1.28)
    else sword()
+   // Buckled shields and remnants of the enemy's regional insignia.
+   if(heavy||!low&&Math.abs(x)%3<1.3){
+    const metal=zone==='grove'?0x308364:zone==='abyss'?0x571c33:zone==='coast'?0x22516b:iron
+    axle(metal,-.74,.22,.26,1.42,.15,1.42,.21,-.18,.12)
+    axle(bronze,-.74,.31,.26,1.17,.08,1.17,.21,-.18,.12)
+    axle(metal,-.73,.36,.26,1.02,.08,1.02,.21,-.18,.12)
+    spike(gilt,-.71,.53,.26,.39,.34,.39,.21,-.18,.12)
+    if(zone==='grove'){
+     for(let j=-2;j<=2;j++)spike(0x799754,.6,.35,-.41,.19,1.44,.39,.8,j*.43)
+    }else if(zone==='abyss'){
+     for(let j=0;j<4;j++)hoop(bronze,.42+j*.36,.21,-.66,.31,.2,.23,.32,0,j%2?1.5:.26)
+    }else if(heavy)standard(2.36,1.26)
+   }
    for(let i=0;i<5;i++)stoneChip(i===0?bronze:iron,rand()*2-1,.18,rand()*2-1,.52,.4,.8,rand()*6)
   }
   if(heavy||rand()<.14)burn(.36,.21,0,heavy?1.42:.67)

@@ -6,9 +6,10 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 
 const label=process.argv.includes('--baseline')?'before':'after'
-const abyss=process.argv.includes('--p20')
-const dir=abyss?'artifacts/p20/profile':'artifacts/p19/profile-'+label
-const state=abyss?'abyss':'shore'
+const grove=process.argv.includes('--p21')
+const abyss=!grove&&process.argv.includes('--p20')
+const dir=grove?'artifacts/p21/profile-'+label:abyss?'artifacts/p20/profile':'artifacts/p19/profile-'+label
+const state=grove?'grove':abyss?'abyss':'shore'
 const url='http://127.0.0.1:4196/'
 mkdirSync(dir,{recursive:true})
 const write=(file,data)=>writeFileSync(dir+'/'+file+'.json',JSON.stringify(data,null,2)+'\n')
@@ -82,7 +83,7 @@ try{
    await p.locator('#recovery-reload')[mobile?'tap':'click']()
   }
   const click=id=>p.locator('[data-a="'+id+'"]:visible').first()[mobile?'tap':'click']()
-  for(const id of ['map',abyss?'region-4':'region-1','start','2','next'])await click(id)
+  for(const id of ['map',grove?'region-2':abyss?'region-4':'region-1','start','2','next'])await click(id)
   await p.waitForFunction(()=>window.elapsed>=16400,null,{timeout:120000})
   const screenshotPath=dir+'/'+mode+'.png'
   const stats=await sharp(await p.screenshot({path:screenshotPath})).resize(240,135).png().toBuffer().then(b=>sharp(b).stats())
@@ -93,7 +94,7 @@ try{
    return {samples:window.samples,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',region:canvas.dataset.region,
     debug:!!(window.__THREE_GAME_TEST_HOOKS__||window.__THREE_GAME_DIAGNOSTICS__),size:[canvas.width,canvas.height]}
   })
-  assert.equal(region,abyss?'abyss':'coast')
+  assert.equal(region,grove?'grove':abyss?'abyss':'coast')
   assert.equal(debug,false)
   assert.ok(samples.length>=20)
   const avg=key=>samples.reduce((s,x)=>s+x[key],0)/samples.length

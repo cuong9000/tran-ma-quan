@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 
-const dir=process.argv.includes('--p20')?'artifacts/p20/landing':process.argv.includes('--p19')?'artifacts/p19/landing':'artifacts/beach-playtest'
+const dir=process.argv.includes('--p21')?'artifacts/p21/landing':process.argv.includes('--p20')?'artifacts/p20/landing':process.argv.includes('--p19')?'artifacts/p19/landing':'artifacts/beach-playtest'
 mkdirSync(dir,{recursive:true})
 const save=(name,value)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(value,null,2)+'\n')
 const url=new URL('?pass=hai-long-quan',process.env.TMQ_URL??'http://127.0.0.1:5190/').href

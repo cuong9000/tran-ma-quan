@@ -2,6 +2,7 @@ import * as T from 'three'
 import type {DepthUniforms} from './post'
 import {skills} from '../tran-ma-quan-spec/specs/skills.json'
 import {stormFx} from './stormFx'
+import {spellFolds} from './p21SpellFx'
 import type {ThunderChain} from './storm'
 import balance from './balance.json'
 
@@ -304,12 +305,25 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
     gl_FragColor=vec4(color,edge*v.x*smoothstep(.0,.24,clearance()));
   `)
   charms.renderOrder=7
+  const ribbons=spellFolds(root,'thunder',depth)
   const chain=stormFx(writeStrip,glint,(x,y,z,scale,tilt,alpha,hot)=>{
     if(alpha<.01)return
+    scale*=1.24
     dummy.position.set(x,y,z)
     dummy.rotation.set(0,Math.atan2(-x,-z),tilt,'YXZ')
     dummy.scale.setScalar(scale)
     append(charms,alpha,hot,0)
+    // Twin brocade tails share the scroll's transform at their stitched
+    // corners. The free ends trail the return stroke in the shader.
+    const cloth=ribbons.pose
+    for(let side=-1;side<=1;side+=2){
+      cloth.position.set(side*.39,-1.58,0).multiplyScalar(scale)
+       .applyQuaternion(dummy.quaternion).add(dummy.position)
+      cloth.quaternion.copy(dummy.quaternion)
+      cloth.rotateZ(Math.PI+.38*side-tilt*.91)
+      cloth.scale.set(.185*scale,(2.83+.49*side)*scale,.16*scale)
+      ribbons.add(alpha,hot,side*1.41+tilt*3)
+    }
   })
   const batches=[seal,shards,glints,charms]
   function cast(point:T.Vector3,ice:boolean,sea:boolean,boss:boolean){
@@ -323,6 +337,7 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
       c.age=Math.max(c.age,freeze-.44)
   }
   function update(dt:number,clear:boolean,storm?:ThunderChain,low=false){
+    ribbons.reset(storm?.age??0)
     if(clear)frostIndex=lightningIndex=0
     for(const b of batches)b.count=0
     vertices=0
@@ -345,6 +360,7 @@ export function createMagic(root:T.Group,depth:DepthUniforms){
     }
   }
   function dispose(){
+    ribbons.dispose()
     for(const b of batches){root.remove(b);b.geometry.dispose();b.material.dispose();b.dispose()}
     root.remove(arc);bolts.dispose();arc.material.dispose()
   }

@@ -3,6 +3,7 @@ import {frostDuration,type Enemy,type FrostArray} from './game'
 import {creature,maxTroops} from './campaigns'
 import type {DepthUniforms} from './post'
 import {iceMaterial,icePrism,frostSeal,snowMaterial} from './frostMaterials'
+import {spellFolds} from './p21SpellFx'
 
 const {cos,sin,PI}=Math
 const smooth=T.MathUtils.smoothstep
@@ -33,6 +34,7 @@ export function frostFx(root:T.Group,depth:DepthUniforms,atlas:T.Texture){
  const frustum=new T.Frustum(),bounds=new T.Sphere()
  const seal=frostSeal()
  root.add(seal)
+ const lotus=spellFolds(root,'lotus',depth)
  function batch(name:string,g:T.BufferGeometry,m:T.ShaderMaterial,capacity:number,order:number){
   const mesh=new T.InstancedMesh(g,m,capacity)
   mesh.name=name
@@ -97,6 +99,21 @@ export function frostFx(root:T.Group,depth:DepthUniforms,atlas:T.Texture){
   seal.material.uniforms.opacity.value=rise*life
   seal.material.uniforms.power.value=pulse
   seal.material.uniforms.phase.value=t*.49
+  // Unfold crystal petals around the outer edge. The back rank is a
+  // shorter, alternating crown so the centre of the seal stays readable.
+  const flower=lotus.mesh,petal=lotus.pose
+  flower.position.copy(anchor)
+  flower.quaternion.copy(seal.quaternion)
+  flower.scale.copy(seal.scale)
+  for(let i=0;i<(low?8:16);i++){
+   const row=i>>3,a=(i+row*.5)*PI/4
+   const open=smooth(t,.08+.08*row,.43+.13*row)*life
+   const span=(.49-.16*row)*open
+   petal.position.set(-.73*sin(a),.73*cos(a),-.045-.06*row)
+   petal.rotation.set((.84-.54*open+.08*cos(2.1*t+i))*(row?-1:1),0,a,'ZXY')
+   petal.scale.set(.169*open,span,.118*open)
+   lotus.add(.86*open,pulse,i*.78)
+  }
   const span=Math.tan(cam.fov*PI/360)
   const n=low?175:flakes
   // A wind gust bends the falling snow across the battle. Keep streaks
@@ -153,6 +170,7 @@ export function frostFx(root:T.Group,depth:DepthUniforms,atlas:T.Texture){
  }
 
  function update(dt:number,frost:FrostArray|undefined,army:Enemy[],cam:T.PerspectiveCamera,low:boolean,clear:boolean){
+  lotus.reset(frost?.age??0)
   for(const m of batches){m.visible=false;m.count=0}
   seal.visible=false;falling=0
   if(clear){
@@ -182,6 +200,7 @@ export function frostFx(root:T.Group,depth:DepthUniforms,atlas:T.Texture){
   }
  }
  function dispose(){
+  lotus.dispose()
   for(const m of batches){
    m.removeFromParent()
    m.material.dispose();m.geometry.dispose();m.dispose()

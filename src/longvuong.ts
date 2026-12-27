@@ -80,13 +80,13 @@ class Part{
    v.copy(center).addScaledVector(right,width*x).addScaledVector(up,length*y).addScaledVector(normal,width*z)
    this.vertex(v,hue,k)
   }
-  row(0,.71,0,c,.42)
-  row(-1,.21,-.08,c,.6)
-  row(-.86,-.31,.04,c)
-  row(0,-.78,.23,edge,1.24)
-  row(.86,-.31,.04,c)
-  row(1,.21,-.08,c,.6)
-  row(0,-.12,.39,c,1.36)
+  row(0,.71,0,c,.26)
+  row(-1,.21,-.08,c,.45)
+  row(-.86,-.31,.04,c,.84)
+  row(0,-.78,.23,edge,1.38)
+  row(.86,-.31,.04,c,.79)
+  row(1,.21,-.08,c,.4)
+  row(0,-.12,.39,c,1.49)
   for(let i=0;i<6;i++)this.indices.push(a+i,a+(i+1)%6,a+6)
  }
  finish(parent:T.Group,name:string,mat:T.Material=bodyMat,offset?:P){
@@ -220,6 +220,24 @@ function face(root:T.Group){
   mane.sweep([[s*.93,1.74,2.86,.084],[s*1.92,2.42,2.43,.27],[s*2.49,2.78,1.94,.25],[s*3.17,3.62,1.51,.01]],white)
   skull.oval([s*.69,1.35,5.16],[.432,.255,.285],ink,-s*.5)
   skull.sweep([[s*.31,1.46,5.37,.039],[s*.64,1.73,5.26,.129],[s*1.06,1.51,5.01,.13],[s*1.29,1.14,4.89,.012]],jade,6,8)
+  // Overlapping cheek scutes fan out from the jaw hinge. The three gold
+  // whisker cuffs stay fixed to the whisker root as the dragon inhales.
+  for(let j=0;j<5;j++){
+   const y=1.27-j*.256,x=1.61+j*.074
+   skull.sweep([[s*x,y,2.415,.356],[s*(x+.778),y-.31,2.369,.424],
+    [s*(x+1.65),y-.123,1.499,.234],[s*(x+2.163),y+.426,1.021,.004]],j%2?deep:scale,6,7,.56,jade)
+   horns.sweep([[s*x,y+.019,2.611,.045],[s*(x+.778),y-.086,2.62,.092],
+    [s*(x+1.65),y-.027,1.624,.056],[s*(x+2.163),y+.426,1.048,.004]],gold,4,7,1,leaf)
+  }
+  for(let i=0;i<3;i++){
+   const x=1.286+i*.237,y=.751-i*.027,z=4.912-i*.046
+   horns.sweep([[s*x,y,z,.185],[s*(x+.143),y-.021,z-.028,.171]],i===1?bronze:leaf,8,2)
+  }
+  for(let i=0;i<4;i++){
+   const z=4.194-i*.451
+   skull.sweep([[s*.039,1.907+i*.103,z,.084],[s*.576,1.986+i*.125,z-.184,.198],
+    [s*1.15,1.713+i*.14,z-.47,.019]],i%2?scale:teal,5,5,.75,jade)
+  }
   // Forked golden antlers, swept outward above the mane.
   horns.sweep([[s*1.21,2.17,.41,.68],[s*2.23,3.68,-.35,.53],[s*4.43,4.11,-1.37,.47],[s*5.94,4.85,-2.25,.32],[s*6.95,6.36,-2.59,.01]],gold,9,16,1,leaf)
   horns.sweep([[s*1.62,3.29,.15,.28],[s*1.3,4.22,-.21,.31],[s*1.85,5.71,.11,.005]],leaf)
@@ -255,6 +273,15 @@ function face(root:T.Group){
  }
  skull.sweep([[0,1.76,4.62,.02],[0,2,3.13,.18],[0,2.67,2.11,.31],[0,3.47,.86,.06]],teal)
  horns.sweep([[0,2.28,2.25,.06],[0,2.93,1.62,.38],[0,4.16,.63,.005]],gold,7,8,1,leaf)
+ // A river-pearl diadem above the brow, separate from the target on the breast.
+ for(const s of sides){
+  horns.sweep([[0,2.032,2.891,.09],[s*.72,2.69,2.443,.231],[s*1.087,3.433,1.713,.17],
+   [s*.84,4.04,1.39,.005]],bronze,7,9,.77,leaf)
+  horns.sweep([[0,2.25,2.948,.06],[s*.484,2.793,2.711,.119],[s*.416,3.417,2.056,.008]],leaf,5,7)
+ }
+ skull.oval([0,2.694,2.381],[.463,.667,.405],ink)
+ eyes.oval([0,2.664,2.576],[.341,.481,.297],0x04aece)
+ eyes.oval([-.077,2.819,2.826],[.146,.181,.072],white)
  for(let j=-3;j<=3;j++){
   const x=j*.38
   mane.sweep([[x,2.64,.47,.44],[x*.95,3.74,-.32,.39],[x*1.41+.38,4.21,-1.58,.26],[x*1.66+.31,5.17-.24*Math.abs(j),-2.39,.01]],pearl,7,9,1,white)
@@ -352,8 +379,10 @@ export function animateLongVuong(m:T.Group,e:Enemy,reduced:boolean,death=0){
  r.jaw.rotation.x=.28+.074*wave+.35*charge+.11*rage+.21*recoil-.26*fade
  r.throat.scale.setScalar((.45+.6*charge+.22*rage+.058*wave)*(1-fade))
  r.whiskers.rotation.z=.062*sin(t*2.17)
+ r.whiskers.rotation.y=reduced?0:.084*sin(t*1.82-.73)-.083*recoil
  r.mane.rotation.z=.048*sin(t*2.43)+.06*lift
- r.beard.rotation.x=.07*sin(t*2.31)+.13*lift
+ r.mane.rotation.x=.098*lift-.163*recoil
+ r.beard.rotation.x=.07*sin(t*2.31)+.13*lift-.086*recoil
  r.tail.rotation.z=.099*sin(t*1.62)-.084*lift+.33*fade
  r.tail.rotation.y=.14*sway
  r.port.rotation.z=.043*sway-.093*lift+.25*fade

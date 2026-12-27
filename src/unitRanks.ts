@@ -4,8 +4,9 @@ import type {Enemy} from './game'
 // Raycasts and death animations retain the articulated model. Draw the living
 // ranks as a batch per shared mesh rather than a call per soldier and limb.
 const uniforms=[0xe1d9d2,0xc2cfda,0xffe0bc,0xffffff]
+const shared=new Set(['dread_guard','dread_rider','thorn_imp','shade','cloud_fox','blood_hawk','storm_hawk'])
 export function usesRanks(e:Enemy){
- return !!e.beach||e.id==='dread_guard'||e.id==='dread_rider'
+ return !!e.beach||shared.has(e.id)
 }
 
 export function unitRanks(scene:T.Scene){
@@ -19,17 +20,19 @@ export function unitRanks(scene:T.Scene){
    for(const batch of right.values()){batch.count=0;batch.visible=false}
   },
   add(m:T.Group,e:Enemy){
-   // Keep instance transforms right-handed. Mirror the whole right file
-   // so face winding and the original raycast model still agree.
-   const flipped=m.scale.x<0,batches=flipped?right:parts
    if(e.beach)tint.setHex(e.frozen?0x94f1ff:e.id==='cavalry'?0xffffff:uniforms[e.uid%4])
    m.traverseVisible(node=>{
     if(!(node instanceof T.Mesh))return
+    // A horse is reflected at its root, a hawk at the wing joint. Three
+    // selects winding per draw, so each individual instance must be positive.
+    const flipped=node.matrixWorld.determinant()<0,batches=flipped?right:parts
     let batch=batches.get(node.geometry)
     if(!batch){
      // Both feet of up to 48 infantry share a single draw, as do the
      // left and right limbs of each mount.
-     batch=new T.InstancedMesh(node.geometry,node.material,e.beach?96:48)
+     // Include up to twelve falling figures in the same pass. Paired
+     // limbs can appear twice per unit and each wing has separate joints.
+     batch=new T.InstancedMesh(node.geometry,node.material,e.beach?128:96)
      if(flipped)batch.scale.x=-1
      batch.frustumCulled=false
      batch.castShadow=e.beach||node.castShadow

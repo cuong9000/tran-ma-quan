@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {rainTimes,rainEnd} from './swordRain'
 import type {Enemy} from './game'
+import {spellFolds} from './p21SpellFx'
 
 // The point is at the origin. +Y runs up the double edge to the pommel.
 // Faceted jade, a white cutting edge and swept brass guards keep the larger
@@ -65,6 +66,7 @@ export function swordRainFx(root:T.Object3D){
  }
  const blades=pool(blade(),maximum,false),light=pool(new T.OctahedronGeometry(1),maximum*6,true)
  const batches=[blades,light]
+ const silk=spellFolds(root,'tassel')
  function draw(mesh:typeof blades,color:number,k:number){
   if(mesh.count>=mesh.instanceMatrix.count)return
   transform.updateMatrix()
@@ -151,6 +153,7 @@ export function swordRainFx(root:T.Object3D){
   }
  }
  function update(age=rainEnd){
+  silk.reset(age)
   for(const m of batches)m.count=0
   if(age>=rainEnd)count=0
   for(let j=0;j<count;j++){
@@ -176,6 +179,16 @@ export function swordRainFx(root:T.Object3D){
    transform.rotateY(.26*Math.sin(s.angle+t*3))
    transform.scale.set(width,length,width)
    draw(blades,s.major?0xffffff:0x9affff,s.major?1:.91)
+   // The first rank has braided silk tied at the pommel. Wind pulls the
+   // two sides apart as the formation opens, then into the diving wake.
+   if(s.major&&t<.72){
+    const knot=silk.pose
+    knot.position.copy(p).addScaledVector(dir,length*1.017)
+    knot.quaternion.copy(transform.quaternion)
+    knot.rotateZ((j%2?1:-1)*(.68-.53*flying))
+    knot.scale.set(width*.075,length*(.61+.29*s.seed+.48*flying),width*.072)
+    silk.add(appear*(1-smooth((t-.22)/.5)),flying,s.angle)
+   }
    q.copy(p).addScaledVector(dir,length*.9)
    ray(p,q,width*.088,s.major?0x30e6ff:0x63ffec,.46+.24*flying)
    if(!t){
@@ -199,6 +212,7 @@ export function swordRainFx(root:T.Object3D){
   }
  }
  function dispose(){
+  silk.dispose()
   for(const m of batches){
    m.removeFromParent();m.dispose();m.geometry.dispose();m.material.dispose()
   }

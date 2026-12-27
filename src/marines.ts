@@ -51,7 +51,10 @@ function armour(f:Forge,archer:boolean,aim=false,pull=false){
  }
  f.rod([0,1.26,0],[0,1.37,0],.264,cloth,.189)
  f.box([0,1.484,.035],[.286,.31,.271],black)
- f.box([0,1.515,.179],[.206,.031,.04],0xe78137)
+ // The visor sits outside the helmet cylinder, clear of its swept brim.
+ f.box([0,1.496,.221],[.253,.081,.029],black)
+ f.box([0,1.511,.243],[.202,.024,.014],0xf49744)
+ f.box([0,1.492,.248],[.034,.137,.042],brass)
  f.rod([0,1.38,0],[0,1.613,0],.231,mail,.215,9)
  f.rod([0,1.56,0],[0,1.79,0],archer?.39:.244,mail,.071,10)
  f.rod([0,1.553,0],[0,1.581,0],archer?.4:.25,archer?gold:brass,archer?.38:.25,10)
@@ -59,6 +62,8 @@ function armour(f:Forge,archer:boolean,aim=false,pull=false){
  f.rod([0,1.921,-.058],[.038,1.784,-.404],.092,red,.012,6)
  for(const s of [-1,1]){
   if(!archer){
+   f.rod([s*.09,1.46,.188],[s*.203,1.37,.114],.069,mail,.052,5)
+   f.rod([s*.042,1.576,.249],[s*.212,1.639,.159],.022,gold,.006,4)
    f.rod([s*.29,1.238,0],[s*.416,.924,.087],.139,mail,.087)
    f.rod([s*.416,.924,.087],[s*.407,1.075,.261],.09,black,.069)
   }
@@ -76,6 +81,10 @@ function armour(f:Forge,archer:boolean,aim=false,pull=false){
   f.rod([-.394,1,.339],[-.394,1,.407],.328,0x26232a,.287,10)
   f.box([-.394,1,.401],[.307,.307,.05],red,0,.7854)
   f.box([-.394,1,.431],[.157,.157,.045],gold,0,.7854)
+  f.rod([-.394,1,.451],[-.394,1,.531],.075,jade,.019,6)
+  for(const s of [-1,1]){
+   f.rod([-.394+s*.087,1,.442],[-.394+s*.264,1.13,.416],.028,gold,.007,4)
+  }
  }
 }
 function boot(f:Forge,x:number,y:number){

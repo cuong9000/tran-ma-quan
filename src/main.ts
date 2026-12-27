@@ -56,6 +56,7 @@ import {centre,fraction,fuse,shellSpeed,surface,type Fuse,type Blast} from './ca
 import {PiercingLine,arrowLimit} from './pierce'
 import {cannonFx} from './cannonFx'
 import {showRecovery} from './contextRecovery'
+import {relics} from './relics'
 
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),hud=$('#hud'),canvas=document.querySelector('canvas')!
@@ -612,9 +613,19 @@ function recycle(m:T.Group){
 }
 const departures=new Departures(recycle)
 const fall=new DragonFall(recycle)
+const remains=relics(scene)
+game.onFallen=e=>{
+ if(prefs.reduced||stillMotion.matches||e.reserve||e.id==='light_warship'||e.id==='transport_ship')return
+ remains.hit(e,game.campaign,time)
+ // Detach before the simulation can assign this record to a reinforcement.
+ const m=models.get(e.uid)
+ if(!m||e.id==='hai_long_vuong')return
+ models.delete(e.uid)
+ departures.retire(m,e.uid,time,true,usesRanks(e))
+}
 game.onSink=e=>{
- if(prefs.reduced)return
- effects.sink(e,game.beach&&!stillMotion.matches)
+ if(prefs.reduced||stillMotion.matches)return
+ effects.sink(e,game.beach)
  // Detach at impact, before a reinforcement can reuse the Enemy record.
  const hull=models.get(e.uid)
  if(!hull)return
@@ -693,6 +704,7 @@ scene.add(contact)
 const footprint=new T.Object3D()
 const reserves=reserveModels(scene)
 const units=unitRanks(scene)
+const visibleIds=new Set<number>()
 let ranks:ReturnType<typeof legion>|undefined
 let incursion:ReturnType<typeof incursionFx>|undefined,wall:T.Group|undefined
 const muzzle=new T.Vector3(),endPoint=new T.Vector3()
@@ -737,11 +749,14 @@ function sync(forceClear=false){
  incursion?.update(army?game.enemies:[],army?.gate,time,prefs.reduced||stillMotion.matches)
  ranks?.update(game.enemies,time,prefs.reduced,clear,camera,canvas.height,army?game.scars:undefined)
  reserves.update(game.enemies,prefs.reduced||stillMotion.matches,time,clear)
- departures.update(time,clear)
- for(const [uid,m] of models)if(!game.enemies.some(e=>e.uid===uid)){
+ remains.update(time,prefs.quality===0,clear||stillMotion.matches)
+ departures.update(time,clear||stillMotion.matches,units.add)
+ visibleIds.clear()
+ for(const e of game.enemies)if(!e.reserve)visibleIds.add(e.uid)
+ for(const [uid,m] of models)if(!visibleIds.has(uid)){
   models.delete(uid)
   if(!m.parent)scene.add(m)
-  if(!fall.take(m,uid))departures.retire(m,uid,time,!clear)
+  if(!fall.take(m,uid))departures.retire(m,uid,time,!clear&&!stillMotion.matches)
  }
  for(const e of game.enemies){
   if(e.reserve){
@@ -1762,6 +1777,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   }:undefined,
   capacity:game.invasion?.capacity,pressure:game.pressure,gate:game.invasion?.gate,scars:game.scars.length,
   reserves:game.enemies.filter(e=>e.reserve).length,
+  relics:remains.count,
   coverage,burstInfo,inFlight:shots.filter(s=>s.left>0).length,
   zoom,weapon:game.weapon,ammo:game.ammo,aligned:arrow.hits.length,arrowInfo,
   boltCharge:game.boltCharge,rapidLeft:game.rapidLeft,mana:game.mana,reload:game.reloadLeft,
@@ -1781,6 +1797,7 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  incursion?.dispose()
  reserves.dispose()
  units.dispose()
+ remains.dispose()
  volleys.dispose()
  cannon.dispose()
  sound.dispose()

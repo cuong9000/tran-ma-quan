@@ -28,7 +28,10 @@ export function carve(f:Carver,root:Point,bow:Point,tip:Point,width:number,
       const p=center.clone().addScaledVector(side,x*radius).addScaledVector(front,h*depth*radius)
       pos.push(p.x,p.y,p.z)
       uv.push(j/sides,t)
-      const value=.56+.6*Math.max(h,0)
+      // Roots occlude each other. A narrow ridge catches the key light
+      // along the quill, with worn edges on long tapered feathers and claws.
+      const crest=Math.max(h,0)
+      const value=(.56+.49*crest+.37*crest**6)*(.66+.34*Math.min(1,t*3))
       tint.push(dye.r*value,dye.g*value,dye.b*value)
       if(i){
         const v=(i-1)*sides+j,w=(i-1)*sides+(j+1)%sides

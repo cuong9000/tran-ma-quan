@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 
 const url=process.env.TMQ_URL??'http://127.0.0.1:5190/'
-const dir=process.argv.includes('--p20')?'artifacts/p20/regions':process.argv.includes('--p19')?'artifacts/p19/regions':'artifacts/p18-7'
+const dir=process.argv.includes('--p21')?'artifacts/p21/regions':process.argv.includes('--p20')?'artifacts/p20/regions':process.argv.includes('--p19')?'artifacts/p19/regions':'artifacts/p18-7'
 mkdirSync(dir,{recursive:true})
 const write=(file,data)=>writeFileSync(dir+'/'+file+'.json',JSON.stringify(data,null,2))
 const regions=[
@@ -171,7 +171,7 @@ try{
    assert.ok(d.bossHp>=3200)
    await step(id==='heaven'?6:8)
    await snap(id+'-boss')
-   if(process.argv.includes('--p20')&&id==='abyss'){
+   if((process.argv.includes('--p20')||process.argv.includes('--p21'))&&id==='abyss'){
     const now=await diag()
     assert.ok(now.renderer.calls<300,'Ma Vực boss exceeded 300 draws')
     assert.equal(now.bossId,'demon_emperor')

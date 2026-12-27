@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {Forge,type Point} from './meshForge'
+import {Forge,type Point,ember,cyan} from './meshForge'
 
 // All surfaces keep the index, normals and UV layout expected by Forge.
 // A cross-section specifies x, y, z, half-width and depth.
@@ -23,6 +23,16 @@ function shell(f:Forge,points:number[],n:number,color:number,layer?:number){
  mesh.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
  mesh.computeVertexNormals()
  f.add(mesh,color,layer)
+ // Store cavity shadows and worn ridges on the opaque plates. Leave the
+ // independent emissive mask and exposed weak point at their authored tint.
+ if(layer||(layer===undefined&&(color===ember||color===cyan)))return
+ const dye=mesh.getAttribute('color')
+ for(let i=0;i<dye.count;i++){
+  const t=Math.floor(i/n)/(rows-1),column=i%n
+  const light=n===4?(column===1?1.36:column===3?.47:.76):
+   (.7+.32*t+.13*Math.cos(column*Math.PI*2/n))
+  dye.setXYZ(i,dye.getX(i)*light,dye.getY(i)*light,dye.getZ(i)*light)
+ }
 }
 
 // Sculpt an asymmetric limb/garment in horizontal sections from bottom to top.

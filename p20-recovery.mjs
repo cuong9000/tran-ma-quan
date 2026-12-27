@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 
-const dir='artifacts/p20/recovery'
+const dir=process.argv.includes('--p21')?'artifacts/p21/recovery':'artifacts/p20/recovery'
 const base=process.env.TMQ_URL??'http://127.0.0.1:5190/'
 const runId='recovery-'+Date.now()
 mkdirSync(dir,{recursive:true})

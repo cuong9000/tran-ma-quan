@@ -2,6 +2,7 @@ import * as T from 'three'
 import {fieldHeight} from './campaigns'
 import {impactAt,shockDelay,burnInterval,fireSeconds,fireRadius,shockRadius,fieldEnd,type MeteorField} from './meteor'
 import type {DepthUniforms} from './post'
+import {spellFolds} from './p21SpellFx'
 
 export type Sheet=(x:number,y:number,z:number,w:number,h:number,angle:number,mode:number,t:number,key:number,alpha:number)=>void
 const {sin,cos,sqrt,PI}=Math
@@ -140,6 +141,39 @@ export function meteorFx(root:T.Group,depth:DepthUniforms,noise:T.Texture,cloud:
  sparks.instanceColor!.setUsage(T.DynamicDrawUsage)
  stone.name='meteor-core';bed.name='meteor-field';sparks.name='meteor-embers'
  root.add(stone,bed,sparks)
+ const wings=spellFolds(root,'vermilion',depth)
+ // The wings pivot at the falling stone. Flight feathers lift in sequence,
+ // compress before contact, then break away into the rising plume.
+ function phoenix(field:MeteorField,size:number,t:number,low:boolean){
+  if(t>=.72)return
+  const node=wings.mesh,quill=wings.pose
+  const {x,y,z}=field.at
+  const age=Math.max(0,t),beat=smooth(t,-.025,.117)
+  if(t<0)node.position.copy(stone.position)
+  else node.position.set(x,y+size*(.42+age*2),z)
+  node.rotation.set(0,Math.atan2(-x,-z),.14*(x>0?-1:1)*(1-beat),'YXZ')
+  const n=low?7:12
+  for(let side=-1;side<=1;side+=2){
+   for(let j=0;j<n;j++){
+    const f=j/(n-1),open=smooth(t,-.53+.09*f,-.22+.09*f)
+    const fade=1-smooth(t,.1+.17*f,.49+.23*f)
+    const power=open*fade
+    if(power<.005)continue
+    const stroke=(.71-.23*f)*open-.22*smooth(t,-.1,-.035)+.72*beat
+    const a=.18+.74*f+stroke
+    const drift=age*(2+1.6*f)
+    const span=size*open*(2.1+1.73*(1-f)+.75*beat)
+    const weight=size*(low?.28:.19)*power
+    quill.position.set(
+     side*size*(.44+.76*(1-f)+drift*sin(a)),
+     size*(.18+.97*(1-f)+drift*cos(a)),
+     -size*(.27+.24*f+age*sin(13*f)))
+    quill.rotation.set(-.23+.36*f+.44*age,-side*.29+(side<0?PI:0),-side*a,'ZXY')
+    quill.scale.set(weight,span,weight)
+    wings.add(power*.94,.23+.98*(1-smooth(age,.05,.32)),5*f)
+   }
+  }
+ }
  function streak(x:number,y:number,z:number,vx:number,vy:number,vz:number,w:number,col:number,energy:number){
   if(w<=0||energy<=0||sparks.count>=sparks.instanceMatrix.count)return
   axis.set(vx,vy,vz)
@@ -230,6 +264,7 @@ export function meteorFx(root:T.Group,depth:DepthUniforms,noise:T.Texture,cloud:
   }
  }
  function update(field:MeteorField|undefined,mountain:boolean,low:boolean,quiet:boolean){
+  wings.reset(field?.age??0)
   stone.visible=sparks.visible=false
   sparks.count=0
   bed.visible=!!field
@@ -246,12 +281,15 @@ export function meteorFx(root:T.Group,depth:DepthUniforms,noise:T.Texture,cloud:
   if(air)bed.lookAt(0,7,0)
   else bed.rotation.set(-PI/2,0,0)
   if(quiet)return
-  if(t<0)drop(field,T.MathUtils.clamp(-z*.09,1.25,5.2),low)
+  const size=T.MathUtils.clamp(-z*.09,1.25,5.2)
+  if(t<0)drop(field,size,low)
   else blast(field,t,mountain,low)
+  phoenix(field,size,t,low)
   sparks.visible=sparks.count>0
   if(sparks.visible)sparks.instanceMatrix.needsUpdate=sparks.instanceColor!.needsUpdate=true
  }
  function dispose(){
+  wings.dispose()
   for(const m of [stone,sparks,bed]){
    m.removeFromParent();m.geometry.dispose();m.material.dispose()
   }

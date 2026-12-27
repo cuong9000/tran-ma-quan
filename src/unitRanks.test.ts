@@ -26,13 +26,16 @@ test('abyss ranks preserve the position of each articulated part and the hit sur
  expect(units.some(e=>e.id==='dread_guard')).toBe(true)
  expect(units.some(e=>e.id==='dread_rider')).toBe(true)
  const rigs=units.map(e=>rig(e))
- const expected=new Map<T.BufferGeometry,T.Matrix4[]>()
+ // Reflected and unreflected joints use opposite front-face winding. Check
+ // both draws against world space, including the reflection on the batch.
+ const expected=new Map<string,T.Matrix4[]>()
+ const key=(o:T.Mesh)=>o.geometry.uuid+':'+Math.sign(o.matrixWorld.determinant())
  for(const [i,m] of rigs.entries()){
   ranks.add(m,units[i])
   m.traverseVisible(node=>{
    if(!(node instanceof T.Mesh))return
-   if(!expected.has(node.geometry))expected.set(node.geometry,[])
-   expected.get(node.geometry)!.push(node.matrixWorld.clone())
+   if(!expected.has(key(node)))expected.set(key(node),[])
+   expected.get(key(node))!.push(node.matrixWorld.clone())
   })
  }
  scene.updateMatrixWorld()
@@ -40,12 +43,14 @@ test('abyss ranks preserve the position of each articulated part and the hit sur
  expect(scene.children.length).toBeLessThan([...expected.values()].flat().length)
  for(const item of scene.children){
   const batch=item as T.InstancedMesh
-  const list=expected.get(batch.geometry)!
+  const list=expected.get(key(batch))!
   expect(batch.count).toBe(list.length)
   expect(batch.instanceColor).toBeNull()
   const mat=new T.Matrix4()
   list.forEach((world,i)=>{
    batch.getMatrixAt(i,mat)
+   expect(mat.determinant()).toBeGreaterThan(0)
+   mat.premultiply(batch.matrixWorld)
    mat.elements.forEach((n,j)=>expect(n).toBeCloseTo(world.elements[j],4))
   })
  }

@@ -2,6 +2,7 @@ import * as T from 'three'
 import {Forge,cache,gilt,gold,black,cyan,ember,plume,type Point} from './meshForge'
 import {heaven} from './balance.json'
 import {carve} from './beastCarving'
+import {iris} from './p21ModelRelief'
 import type {Enemy} from './game'
 
 const ruby=0xb51139,pearl=0xfff6df,deep=0x142455,azure=0x0e77ad
@@ -12,7 +13,7 @@ const ring=(f:Forge,p:Point,r:number,t:number,color:number)=>
 function jewel(f:Forge,y:number,z:number,r:number){
  ring(f,[0,y,z-.15*r],1.05*r,.13*r,gold)
  f.oval([0,y,z-.15*r],[r,r,r*.63],deep)
- f.oval([0,y,z+.28*r],[r*.65,r*.65,r*.32],cyan)
+ iris(f,[0,y,z+.29*r],.8*r,.32*r,'azure')
  for(const [radius,depth,c] of [[1,.33,0xf77c03],[.81,.54,0xffc611],[.48,.71,0xfff69b]]){
   f.oval([0,y,z+depth*r],[radius*r,radius*r,r*.4],c,2)
  }
@@ -109,7 +110,7 @@ function fox(){
 }
 
 function phoenix(){
- const f=new Forge(),wing=new Forge(),tail=new Forge()
+ const f=new Forge(),wing=new Forge(),primaries=new Forge(),tail=new Forge()
  const wine=0x63113b,scarlet=0xf03613,orange=0xff8520
  f.oval([0,2.72,-.75],[2.45,2.79,3.42],wine)
  f.oval([0,4.84,.81],[1.64,2.37,1.73],scarlet)
@@ -123,6 +124,12 @@ function phoenix(){
   f.rod([x*5.5,4.5+y*5.5,-3.6],[x*6.13,4.5+y*6.13,-3.6],.18,i%2?gold:ember,0,4)
  }
  for(const s of [-1,1]){
+  // Down feathers descend from the throat round the dark blue breastplate.
+  for(let j=0;j<7;j++){
+   const u=j/6,x=1.41+.61*Math.sin(Math.PI*u),y=4.01-3.19*u
+   carve(f,[s*x,y,2.13],[s*(x+.6),y-.381,2.82],[s*(x+.851),y-.97,2.13],.393,wine,j%2?orange:gold,.53,.42)
+   carve(f,[s*(x-.046),y-.014,2.29],[s*(x+.55),y-.343,2.99],[s*(x+.8),y-.9,2.28],.081,scarlet,gilt,.44,.55,4,4)
+  }
   f.add(new T.SphereGeometry(1,14,8).scale(.529,.263,.2).rotateZ(.34*s).translate(s*.766,6.36,2.94),black)
   f.oval([s*.74,6.36,3.1],[.194,.181,.106],cyan)
   f.oval([s*.72,6.345,3.197],[.072,.123,.023],deep)
@@ -152,9 +159,19 @@ function phoenix(){
   const u=i/14,x=14.6-11.7*u**1.34,y=6.46-10.95*Math.sin(1.54*u),z=-1.04-u*3.8
   const h=2.82-3.67*u
   const mid:Point=[x*.87,y*.47-.75,z*.41]
-  carve(wing,[6.61*(1-u),h,-.78],mid,[x,y,z],1.21,i%2?wine:ruby,i%3?scarlet:orange,.373,.22,9)
-  carve(wing,[x*.52,h,-.23],[mid[0],mid[1]-.13,mid[2]+.43],[x*.99,y+.09,z+.048],.121,orange,gilt,.63,.21,8,4)
-  if(i<6)carve(wing,[x*.78,y*.52,z*.38],[x*.946,y*.576,z*.75],[x,y,z],.157,gold,gilt)
+  const fan=i<8?primaries:wing
+  carve(fan,[6.61*(1-u),h,-.78],mid,[x,y,z],1.21,i%2?wine:ruby,i%3?scarlet:orange,.373,.22,9)
+  carve(fan,[x*.52,h,-.23],[mid[0],mid[1]-.13,mid[2]+.43],[x*.99,y+.09,z+.048],.121,orange,gilt,.63,.21,8,4)
+  if(i<8){
+   // Teardrop-shaped ocelli, each embedded in its own flight feather.
+   const a=.04*6.61*(1-u)+.32*mid[0]+.64*x,b=h*.04+.32*mid[1]+.64*y
+   const c=.04*(-.78)+.32*mid[2]+.64*z+.388
+   const angle=Math.atan2(y-mid[1],x-mid[0])
+   for(const [k,hue] of [[1,gold],[.84,wine],[.55,azure],[.27,pearl]]){
+    fan.add(new T.SphereGeometry(1,8,4).scale(.603*k,.342*k,.144)
+      .rotateY(.18).rotateZ(angle).translate(a,b,c+.19*(1-k)),hue)
+   }
+  }
  }
  for(let row=0;row<3;row++){
   for(let j=0;j<11;j++){
@@ -179,6 +196,13 @@ function phoenix(){
   tail.oval([eye[0],eye[1],eye[2]+.26],[.205,.32,.09],ember)
  }
  const body=f.finish('sky_phoenix'),fan=wing.finish('phoenix-wing'),train=tail.finish('phoenix-train')
+ // Both wrists pivot under the coverts, sharing one mesh and one material.
+ const pivot=new T.Vector3(5.6,2.28,-.68)
+ for(const group of primaries.parts)for(const part of group)part.translate(-pivot.x,-pivot.y,-pivot.z)
+ const wrist=primaries.finish('phoenix-flight')
+ wrist.name='primaries'
+ wrist.position.copy(pivot)
+ fan.add(wrist)
  for(const side of [-1,1]){
   const part=fan.clone()
   part.name='wing'+side
@@ -234,6 +258,10 @@ export function celestialPose(m:T.Group,e:Enemy,reduced:boolean){
    w.rotation.z=s*(.104+.218*Math.sin(t*3.14)+.13*flare)
    w.rotation.y=s*(.218*Math.cos(t*3.14)-.11*flare)
    w.rotation.x=.11*Math.sin(t*3.14-.71)
+   // Lag the outer fan behind the shoulder and spread at the warning beat.
+   const wrist=w.getObjectByName('primaries')!
+   wrist.rotation.z=reduced?0:.162*Math.sin(t*3.14-1.243)+.115*flare
+   wrist.rotation.y=reduced?0:.109*Math.cos(t*3.14-1.243)-.074*flare
   }
  }else m.rotation.x=.23
  const n=boss?heaven.bossBlades:heaven.blades

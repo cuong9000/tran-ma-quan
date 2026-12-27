@@ -7,6 +7,7 @@ import {Forge,cache,plume,iron,edge,cloth,gold,brass,wood,black,jade,cyan,ember,
 import {celestialModel} from './skyModels'
 import {abyssModel} from './abyssModels'
 import {carve} from './beastCarving'
+import {iris} from './p21ModelRelief'
 
 function warrior(f:Forge,id:string){
   const archer=id==='archer'
@@ -315,6 +316,19 @@ function siegeEngine(id:string){
     head.add(new T.SphereGeometry(1,12,6).scale(.367,.195,.14).rotateZ(s*.42).translate(s*.635,.398,4.031),black)
     head.add(new T.SphereGeometry(1,12,6).scale(.227,.121,.095).rotateZ(s*.42).translate(s*.618,.386,4.148),ember)
     head.oval([s*.568,.373,4.23],[.045,.097,.026],black)
+    // Bristled bronze jowls and a stepped cheek guard on the sliding ram.
+    for(let i=0;i<(king?4:2);i++){
+      const y=.16-.156*i
+      carve(head,[s*.584,y,4.188],[s*(1.184+i*.111),y-.27,4.29],
+        [s*(1.458+i*.126),y+.397-i*.194,3.972],.111,brass,gilt,.78,.51,5,5)
+      carve(head,[s*.62,y-.048,4.225],[s*1.185,y-.399,4.257],
+        [s*(1.49+i*.14),y-.051-i*.242,3.78],.088,plate,lacquer,.66,.65,4,4)
+    }
+    if(king){
+      carve(head,[s*.94,1.196,3.924],[s*1.08,1.74,3.683],[s*.752,2.054,3.701],.134,brass,gilt)
+      carve(head,[s*.49,1.254,3.913],[s*.866,1.15,4.13],[s*.949,.671,4.221],.128,plate,gold)
+      carve(head,[s*.205,.116,4.251],[s*.493,.351,4.477],[s*.751,.294,4.325],.087,brass,gilt)
+    }
     carve(head,[s*.111,.423,4.201],[s*.876,.87,4.288],[s*1.494,1.165,3.782],.225,brass,gilt)
     carve(head,[s*.41,.23,4.216],[s*.93,.017,4.081],[s*1.387,.781,3.743],.127,plate,gold)
     carve(head,[s*.816,.084,4.01],[s*.927,-1.167,4.614],[s*.547,-1.486,4.284],.184,brass,gilt,.92,.99)
@@ -328,6 +342,7 @@ function siegeEngine(id:string){
   }
   head.oval([0,-.3,4.05],[.73,.68,.32],gold)
   head.oval([0,-.3,4.17],[.62,.57,.36],black)
+  iris(head,[0,-.3,4.47],.461,.172,'onyx')
   head.oval([0,-.3,4.46],[.55,.53,.42],0xff8a05,2)
   head.oval([0,-.3,4.68],[.36,.36,.28],0xfff574,2)
   const ram=head.finish(id+'-head')
@@ -471,6 +486,16 @@ function bullDemon(){
   f.oval([0,7.99,1],[1.68,1.79,1.37],mane)
   f.oval([0,7.99,1.87],[1.19,1.29,1.06],hide)
   f.oval([0,7.27,2.66],[.98,.6,.6],0x674244)
+  // Retain a dark muzzle between the plated mandibles and braided beard.
+  for(const s of [-1,1]){
+    carve(f,[s*1.107,7.311,2.49],[s*1.555,7.874,2.283],[s*1.804,8.451,1.693],.244,armor,brass)
+    carve(f,[s*1.092,7.118,2.422],[s*1.291,7.341,2.948],[s*1.249,7.969,2.879],.193,0xa67050,gilt,.88,.91)
+    for(let j=0;j<4;j++){
+      const y=7.89-.216*j
+      carve(f,[s*.99,y,2.185],[s*1.63,y-.089,2.282],[s*(1.99-.079*j),y-.173,1.817],
+        .163,j%2?mane:hide,j%2?brass:0x9b5447,.85,.93,4,5)
+    }
+  }
   f.add(new T.TorusGeometry(.355,.082,6,18).translate(0,6.89,3.13),gold)
   f.rod([0,8.95,2.58],[0,8.1,2.94],.43,brass,.05,5)
   for(const s of [-1,1]){
@@ -504,6 +529,9 @@ function bullDemon(){
   }
   f.box([0,5.72,2.11],[1.91,1.91,.32],brass,0,.785)
   f.box([0,5.72,2.31],[1.64,1.64,.25],black,0,.785)
+  for(const s of [-1,1])for(const h of [-1,1]){
+    carve(f,[s*.928,5.72,2.515],[s*.788,5.72+h*.596,2.677],[0,5.72+h*1.119,2.467],.136,brass,gilt)
+  }
   f.add(new T.OctahedronGeometry(1).scale(1.08,1.14,.65).translate(0,5.72,2.61),0xff9308,2)
   f.add(new T.OctahedronGeometry(1).scale(.58,.64,.36).translate(0,5.72,3.12),0xfff999,2)
   const group=f.finish('bull_demon')
@@ -632,8 +660,7 @@ function bloom(){
     f.oval([x*1.04,3.1+y*1.04,1.289],[.073,.073,.068],0xffcc82,1)
   }
   f.oval([0,3.1,.61],[.97,.97,.64],0x400e35)
-  f.oval([0,3.1,1.12],[.59,.59,.19],0xb9fe58,1)
-  f.oval([0,3.1,1.3],[.18,.5,.12],0x180d28)
+  iris(f,[0,3.1,1.183],.623,.234,'jade')
   core(f,3.1,1.42,.85)
   return f.finish('venom_bloom')
 }
@@ -672,6 +699,9 @@ function treeSpirit(id:string){
   for(const s of [-1,1]){
     f.add(new T.SphereGeometry(1,9,5).scale(.218,.108,.067).rotateZ(s*.38).translate(s*.209,2.25,.69),dark)
     f.add(new T.SphereGeometry(1,9,5).scale(.123,.047,.048).rotateZ(s*.38).translate(s*.202,2.25,.753),glow,1)
+    // Deep-set eyes retain a slit and catchlight on the larger forest masks.
+    f.add(new T.SphereGeometry(1,6,4).scale(.021,.047,.021).translate(s*.202,2.25,.795),dark)
+    f.add(new T.SphereGeometry(1,5,3).scale(.018,.018,.017).translate(s*.182,2.271,.806),0xd4ffe1,1)
     carve(f,[s*.044,2.29,.739],[s*.32,2.43,.77],[s*.571,2.71,.46],.093,bone,wood)
     carve(f,[s*.35,2.27,.646],[s*.282,2.03,.671],[s*.073,1.89,.673],.089,wood,bone)
     carve(f,[s*.115,2.07,.625],[s*.1,1.92,.77],[s*.062,1.8,.68],.063,bone,bone,.73,.99)
@@ -689,6 +719,19 @@ function treeSpirit(id:string){
     }
     if(boss){
       // Corkscrew vines, gilded bark ridges and hanging seed pods.
+      for(let j=0;j<5;j++){
+        const x=.09+j*.078
+        carve(f,[s*x,1.148,.458],[s*(x+.112),.81,.579],[s*(x-.119),.25+j*.051,.844],.078,bark,wood,.76,.8,5,5)
+        carve(f,[s*x,1.091,.498],[s*(x+.117),.848,.615],[s*(x-.065),.496+j*.047,.716],.019,leaf,sap,.7,.6,4,4)
+      }
+      // Broad lower leaves frame the heart without covering the golden hit surface.
+      for(let j=0;j<5;j++){
+        const y=1.643-.148*j
+        carve(f,[s*.323,y,.395],[s*.647,y-.094,.738],[s*(.878-.123*j),y-.35,.509],
+          .134,j%2?leaf:bark,j%2?sap:wood,.58,.81)
+        carve(f,[s*.391,y,.466],[s*.617,y-.141,.734],[s*(.878-.123*j),y-.35,.53],
+          .033,wood,sap,.46,.81,4,5)
+      }
       carve(f,[s*.81,2.868,.051],[s*1.31,3.14,.06],[s*1.19,3.49,.02],.104,bark,bone,.86)
       f.curve([[s*.258,2.42,.42],[s*.638,2.737,.24],[s*.708,2.947,.057],[s*.617,3.05,.185],[s*.665,3.192,.199]],.025,gold)
       f.curve([[s*.318,2.151,.67],[s*.48,2.41,.535],[s*.57,2.408,.491],[s*.691,2.668,.365]],.023,gold)
@@ -713,7 +756,12 @@ function treeSpirit(id:string){
   if(boss){
     f.oval([0,1.51,.49],[.435,.445,.164],dark)
     f.add(new T.TorusGeometry(.39,.034,6,24).translate(0,1.51,.58),gold)
-    f.oval([0,1.51,.63],[.24,.24,.11],0xc7ff4c,1)
+    iris(f,[0,1.51,.632],.298,.155,'jade')
+    for(let i=0;i<14;i++){
+      const a=i*Math.PI/7,x=Math.sin(a),y=Math.cos(a)
+      carve(f,[x*.332,1.51+y*.332,.632],[x*.411+y*.052,1.51+y*.411-x*.052,.744],
+        [x*.474,1.51+y*.474,.52],.061,i%2?leaf:wood,i%2?sap:bone,.64,.76,5,5)
+    }
     core(f,1.51,.72,.41)
   }
   const model=f.finish(id)

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {Forge,black,brass,gold,gilt,ember,type Point} from './meshForge'
 import {blade,loft,stone} from './demonForge'
+import {iris} from './p21ModelRelief'
 import {gait,rider} from './rider'
 import type {Enemy} from './game'
 import {abyss} from './balance.json'
@@ -166,8 +167,12 @@ function torso(f:Forge,boss:boolean,plate:number,trim:number){
  }
  ring(f,[0,1.807,.693],.274,.042,gold)
  stone(f,[0,1.807,.699],.229,.244,.113,black)
- stone(f,[0,1.807,.803],.111,.183,.047,ember)
- stone(f,[0,1.807,.851],.036,.124,.027,0xffad36,1)
+ iris(f,[0,1.807,.79],.211,.105,'garnet')
+ for(const s of [-1,1]){
+  blade(f,brass,.013,[[s*.116,1.988,.817,.024],[s*.192,1.926,.857,.018],
+   [s*.256,1.794,.833,.017],[s*.27,1.712,.777,.002]])
+  blade(f,gilt,.014,[[s*.167,1.699,.843,.017],[s*.119,1.634,.824,.018],[0,1.563,.783,.001]])
+ }
  lens(f,1.807,.919,.399)
 }
 
@@ -252,8 +257,21 @@ function arm(id:string,s:number,plate:number,trim:number,boss:boolean){
  blade(f,trim,.023,[[s*-.19,.178,.216,.011],[s*.146,.291,.256,.026],[s*.384,.341,.171,.038],[s*(boss?.759:.584),boss?.719:.48,-.159,.001]])
  if(boss){
   blade(f,trim,.06,[[s*.126,.031,.309,.052],[s*.326,.123,.281,.089],[s*.551,.195,.205,.047],[s*.716,.383,.124,.001]])
-  stone(f,[s*.142,.072,.302],.102,.156,.048,gold)
-  stone(f,[s*.142,.088,.353],.054,.091,.035,ember)
+  // A lion mask with a plated jaw anchored to each moving shoulder.
+  const x=s*.159
+  stone(f,[x,.069,.303],.178,.168,.067,brass)
+  stone(f,[x,.032,.372],.134,.133,.041,obsidian)
+  for(const k of [-1,1]){
+   blade(f,gold,.027,[[x+k*.008,.085,.422,.014],[x+k*.116,.163,.376,.037],[x+k*.215,.241,.282,.001]])
+   blade(f,ember,.013,[[x+k*.016,.06,.422,.007],[x+k*.064,.087,.417,.021],[x+k*.12,.102,.389,.001]],1)
+   blade(f,gilt,.022,[[x+k*.065,.027,.438,.022],[x+k*.089,-.018,.457,.019],[x+k*.068,-.083,.472,.001]])
+   for(let i=0;i<3;i++){
+    const y=.111-.076*i
+    blade(f,i===1?brass:trim,.031,[[x+k*.099,y,.367,.026],[x+k*.161,y-.021,.344,.043],[x+k*.231,y+.068,.19,.001]])
+   }
+  }
+  stone(f,[x,.019,.418],.072,.045,.033,trim)
+  stone(f,[x,.163,.383],.034,.068,.029,red)
   for(let i=0;i<4;i++){
    const z=.095+i*.125,y=-.587-i*.051,r=.178-i*.009
    f.rod([s*(.29+i*.024),y,z],[s*(.30+i*.024),y-.018,z+.042],r,trim,r+.009,8)
@@ -292,6 +310,10 @@ function arm(id:string,s:number,plate:number,trim:number,boss:boolean){
   }
   blade(f,brass,.035,[[x,y-.718,1.014,.002],[x,y+.058,1.038,.191],[x,y+.388,.957,.001]])
   stone(f,[x,y+.012,1.082],.082,.165,.071,ember,0)
+  for(const k of [-1,1]){
+   blade(f,trim,.012,[[x+k*.063,y-.25,1.119,.011],[x+k*.234,y-.074,1.083,.027],[x+k*.308,y+.148,1.015,.001]])
+   blade(f,wine,.021,[[x+k*.045,y-.337,1.093,.014],[x+k*.201,y-.195,1.067,.056],[x+k*.254,y-.078,1.015,.001]])
+  }
  }
  const part=f.finish(id+'-arm'+s)
  if(held&&boss){
@@ -405,8 +427,9 @@ export function abyssPose(m:T.Group,e:Enemy,reduced:boolean){
   cloth.rotation.z=s*(.069+.042*Math.sin(t*2.6+s)+.133*charge)
   if(emperor){
    const fan=m.getObjectByName('wing'+s)!
-   fan.rotation.y=s*(.04+.062*Math.sin(t*1.92)+.127*charge)
-   fan.rotation.z=s*(.025*Math.sin(t*1.62)+.145*charge-.135*recoil)
+   fan.rotation.y=s*(.04+.062*Math.sin(t*1.92)+.197*charge-.13*recoil)
+   fan.rotation.z=s*(.044*Math.sin(t*1.62)+.191*charge-.162*recoil)
+   fan.rotation.x=.134*recoil-.149*charge
   }
  }
 }

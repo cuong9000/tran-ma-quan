@@ -1,7 +1,7 @@
 ﻿import {campaignNames,creature,fieldHeight,fieldX,infantryX,mountainNames,stages,type Campaign} from './campaigns'
 import {approach,Formation} from './formation'
 import {Assault,countsForVictory,fronts,marchTime,runIn,type Arrival} from './assault'
-import {campAfter,campaigns,crawlerPeriod,finalWave} from './pass'
+import {campAfter,campaigns,crawlerPeriod,finalWave,passGold} from './pass'
 import {newRun} from './honours'
 import {Grove} from './grove'
 import {advanceReserve,berth,shipX,type Station} from './reserves'
@@ -195,6 +195,7 @@ export class Game {
   picked = -1
   onThreat?: (kind:'warning'|'strike'|'launch', enemy:Enemy) => void
   onSink?: (ship:Enemy) => void
+  onFallen?: (enemy:Enemy) => void
   onEffect?: (kind:'split'|'chain'|'burn', source:Enemy, target:Enemy, damage:number, weapon:number) => void
   mana = this.maxMana
   weapon = 0
@@ -273,7 +274,7 @@ export class Game {
   }
 
   start(campaign:Campaign=this.campaign,assault=false) {
-    const {uid, onEffect, onThreat,onSalvo,onSpellHit,onStormHit,onShatter,onSink} = this
+    const {uid, onEffect, onThreat,onSalvo,onSpellHit,onStormHit,onShatter,onSink,onFallen} = this
     Object.assign(this, new Game())
     this.campaign=campaign
     this.assault=assault
@@ -285,6 +286,7 @@ export class Game {
     this.onStormHit=onStormHit
     this.onShatter=onShatter
     this.onSink=onSink
+    this.onFallen=onFallen
     this.state = 'preparation'
   }
 
@@ -322,7 +324,7 @@ export class Game {
   private advancePass(){
     if(!this.unified||this.state!=='combat')return
     while(this.wave<finalWave&&this.kills>=this.plan.totals[this.wave]){
-      this.gold+=balance.waveBonus
+      this.gold+=balance.campaignRewards[this.campaign].clear
       if(campAfter(this.wave)){
         this.picked=-1
         this.state='intermission'
@@ -594,8 +596,9 @@ export class Game {
       this.combo++
       this.comboLeft=4
       const bonus=e.id==='vanguard'||e.launch?0:Math.min(5,this.combo-1)
-      this.comboBonus+=bonus
-      this.gold += e.def.rewardGold+bonus
+      this.comboBonus+=this.unified?passGold(this.campaign,0,bonus):bonus
+      this.gold += this.unified?passGold(this.campaign,e.def.rewardGold,bonus):e.def.rewardGold+bonus
+      if(countsForVictory(e))this.onFallen?.(e)
       if (e.def.isBoss || e.miniBoss || e.def.behavior === 'dive_emerge_attack' || e.id==='siege_ram'||e.id==='bull_demon'||e.id==='catapult'||e.id==='venom_bloom'||e.id==='sword_circle'||e.id==='abyss_ward') this.gems++
       if(e.miniBoss&&!this.mountain)this.notify(e.def.name+' đã gục · +1 Linh Thạch')
       // Keep positions, never pooled Enemy references. Retain a sparse
@@ -857,7 +860,8 @@ export class Game {
 
   private checkClear() {
     if (this.state !== 'combat' || this.remaining || this.unified&&this.wave!==finalWave) return
-    this.gold += balance.waveBonus
+    const clearReward=this.unified?balance.campaignRewards[this.campaign].clear:balance.waveBonus
+    this.gold += clearReward
     if(this.grove)this.forest=new Grove()
     this.state = this.assault||this.wave === this.stage.waves.length ? 'victory' : 'intermission'
     if(this.assault){
@@ -865,7 +869,7 @@ export class Game {
       this.clearSpells()
       this.enemies.length=0
     }
-    this.notify('Thủ thành thành công! +' + balance.waveBonus + ' Kim Nguyên')
+    this.notify('Thủ thành thành công! +' + clearReward + ' Kim Nguyên')
     this.intermissionLeft = this.stage.intermissionSeconds
     this.slots.forEach((s,i) => {
       s.ammo = weapons[i].magazineSize

@@ -202,37 +202,53 @@ export class DragonFall {
 // Death animation is detached from the live hit list. The simulation may
 // immediately reuse an enemy record, so retain only its mesh and start pose.
 export class Departures{
- private list:{mesh:T.Group,start:number,y:number,duration:number,lane:string,sign:number}[]=[]
+ private list:{mesh:T.Group,start:number,y:number,x:number,z:number,tilt:number,bank:number,duration:number,lane:string,sign:number,heavy:boolean,rank?:Enemy}[]=[]
  constructor(private recycle:(m:T.Group)=>void){}
- retire(mesh:T.Group,uid:number,time:number,enabled:boolean){
+ retire(mesh:T.Group,uid:number,time:number,enabled:boolean,batched=false){
   const e:Enemy=mesh.userData.enemy
   if(!enabled||!mesh.visible||e.uid!==uid||e.hp>0||e.id==='sky_blade'||e.id==='naval_shell'){
    this.recycle(mesh)
    return
   }
   const lane=e.def.lane
-  this.list.push({mesh,start:time,y:mesh.position.y,lane,sign:uid%2?1:-1,duration:lane==='land'?.8:ship(e.id)?2.25:1.45})
+  const heavy=!!(e.miniBoss||e.def.isBoss||e.id==='bull_demon'||e.id==='catapult'||e.id==='siege_ram')
+  if(batched&&this.list.reduce((n,p)=>n+Number(!!p.rank),0)>=12){
+   this.recycle(mesh)
+   return
+  }
+  const {x,y,z}=mesh.position
+  this.list.push({mesh,start:time,x,y,z,tilt:mesh.rotation.x,bank:mesh.rotation.z,lane,heavy,
+   rank:batched?{...e}:undefined,sign:uid%2?1:-1,duration:lane==='land'?heavy?1.38:.88:ship(e.id)?2.25:1.45})
  }
- update(time:number,clear:boolean){
+ update(time:number,clear:boolean,draw?:(mesh:T.Group,enemy:Enemy)=>void){
   for(let i=this.list.length-1;i>=0;i--){
-   const {mesh,start,y,duration,lane,sign}=this.list[i]
+   const {mesh,start,x,y,z,tilt,bank,duration,lane,sign,heavy,rank}=this.list[i]
    const u=(time-start)/duration
    if(clear||u>=1||u<0){
     this.recycle(mesh)
     this.list.splice(i,1)
    }else if(lane==='sky'){
-    mesh.rotation.z=sign*3.7*u
-    mesh.rotation.x=1.2*smooth(u,0,.9)
+    mesh.rotation.z=bank+sign*3.7*u
+    mesh.rotation.x=tilt+1.2*smooth(u,0,.9)
+    mesh.position.x=x+sign*2.2*Math.sin(Math.PI*u*.84)
+    mesh.position.z=z+3.8*u
     mesh.position.y=y-(y+8)*u*u
    }else if(lane==='land'){
-    mesh.rotation.x=-1.36*smooth(u,0,.61)
-    mesh.rotation.z=sign*.34*smooth(u,0,.5)
-    mesh.position.y=y-1.53*smooth(u,.39,1)
+    // Recoil, buckle at the knees, tip over, then settle after one bounce.
+    // Always evaluate from the impact transform so pauses never add drift.
+    const collapse=smooth(u,.14,.64),kick=Math.sin(Math.PI*Math.min(1,u/.34))
+    const bounce=Math.sin(Math.PI*smooth(u,.64,.83))
+    mesh.rotation.x=tilt*(1-collapse)+.23*kick-(heavy?.92:1.42)*collapse+.11*bounce
+    mesh.rotation.z=bank*(1-collapse)+sign*(heavy?.53:.34)*smooth(u,.11,.67)
+    mesh.position.x=x+sign*.31*collapse
+    mesh.position.z=z-(heavy?.37:.71)*smooth(u,0,.6)
+    mesh.position.y=y+.13*kick-.34*smooth(u,.18,.54)+.13*bounce-(heavy?4.8:1.84)*smooth(u,.72,1)
    }else{
     mesh.rotation.z=sign*.8*smooth(u,0,.84)
     mesh.rotation.x=.44*smooth(u,.19,1)
     mesh.position.y=y-13*u*u
    }
+   if(rank&&u>=0&&u<1&&!clear){mesh.updateMatrixWorld();draw?.(mesh,rank)}
   }
  }
 }

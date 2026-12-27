@@ -103,8 +103,15 @@ const sunstone=new T.ShaderMaterial({
  name:'Golden meridian',vertexColors:true,
  vertexShader:`varying vec3 N,V,dye;
  void main(){
-  vec4 mv=modelViewMatrix*vec4(position,1.);
-  N=normalMatrix*normal;
+  vec4 vertex=vec4(position,1.);
+  vec3 axis=normal;
+  #ifdef USE_INSTANCING
+   vertex=instanceMatrix*vertex;
+   mat3 basis=mat3(instanceMatrix);
+   axis=basis*(axis/vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2])));
+  #endif
+  vec4 mv=modelViewMatrix*vertex;
+  N=normalMatrix*axis;
   V=-mv.xyz;
   dye=color;
   gl_Position=projectionMatrix*mv;
