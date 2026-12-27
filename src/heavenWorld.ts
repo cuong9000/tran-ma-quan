@@ -86,6 +86,12 @@ export function buildHeaven(root:T.Group,sky:T.Texture,noise:T.Texture,front:T.I
     float h=asin(clamp(d.y,-1.,1.));
     vec2 uv=vec2(.5+atan(d.x,-d.z)/1.79,.31+h*.99);
     vec3 c=texture2D(sky,uv).rgb;
+    // Deep blue behind the white flying ranks and long sunlit cirrus.
+    float layer=smoothstep(.08,.3,h)*(1.-smoothstep(.52,.88,h));
+    vec2 wind=vec2(uv.x*.038+front.w*.00014,h*.26+.02*sin(uv.x*10.));
+    float curl=texture2D(grain,wind).r+.34*texture2D(grain,wind*2.7).r;
+    c*=mix(vec3(1.),vec3(.48,.63,.88),layer);
+    c+=vec3(.22,.16,.13)*smoothstep(.88,1.28,curl)*layer;
     if(front.x>0.){
      // Lower the value behind white flying units. The wisps follow the
      // star paths in the panorama and stay behind every flight lane.
@@ -144,6 +150,9 @@ export function buildHeaven(root:T.Group,sky:T.Texture,noise:T.Texture,front:T.I
     vec2 q=p*.00029+vec2(t*.00027,0.);
     float v=texture2D(grain,q).r*.56+texture2D(grain,q*2.9).r*.32+texture2D(grain,q*11.).r*.12;
     vec3 c=mix(vec3(.56,.53,.85),vec3(1.,.93,.93),smoothstep(.19,.68,v));
+    float edge=texture2D(grain,q*4.1+vec2(.003,.002)).r;
+    c*=.68+.32*smoothstep(.22,.66,v+.26*edge);
+    c+=vec3(.31,.16,.063)*smoothstep(.39,.7,v)*(1.-smoothstep(.44,.72,edge));
     c=mix(c,c*vec3(.72,.55,.97),.37*front.x+.63*front.y);
     c+=vec3(.25,.044,.01)*front.z*v;
     gl_FragColor=vec4(c,(1.-smoothstep(43.,153.,length(p)))*.87);

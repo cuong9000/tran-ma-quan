@@ -6,6 +6,7 @@ export default defineConfig({
   codeSplitting:{
    includeDependenciesRecursively:false,
    groups:[
+    {name:'cinematic',test:/[/\\](cinematic|fieldRelics|weaponLight|wind)\.ts$/},
     {name:'command',test:/[/\\](commandPanel|command|guardianModels|guardianFx|arrayFx)\.ts$/},
     // Workshop and training read the fortress data at module initialization.
     // Keep them with the entry point to avoid a circular startup dependency.

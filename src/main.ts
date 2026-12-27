@@ -62,6 +62,10 @@ import {regalia} from './regalia'
 import {fortressFx} from './fortressFx'
 import {defenceFx} from './defenceFx'
 import {guardianFx} from './guardianFx'
+import {fieldRelics} from './fieldRelics'
+import {weaponLight} from './weaponLight'
+import {cinematic} from './cinematic'
+import {wind} from './wind'
 import {commandPanel,commandHud} from './commandPanel'
 import {summonsList,type Order,type SummonId} from './command'
 import {dayWeather} from './dayWeather'
@@ -104,7 +108,10 @@ const gateReady=new Promise<void>(resolve=>{
  T.DefaultLoadingManager.onLoad=()=>{T.DefaultLoadingManager.onLoad=undefined;resolve()}
 })
 const assets=new BattleAssets()
-const {animate:animateWorld,prepare,ready}=world(scene,assets)
+const environment=world(scene,assets)
+const {animate:animateWorld,prepare,ready}=environment
+const landmarks=fieldRelics(scene)
+const breeze=wind(scene)
 const daylight=dayWeather(scene,camera)
 const guns=weapons.map((_,i)=>weaponModel(i))
 const pmrem=new T.PMREMGenerator(renderer)
@@ -116,6 +123,8 @@ scene.environmentIntensity=.52
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.toneMappingExposure=.94
 const post=createPost(renderer,scene,camera)
+const weaponFx=weaponLight(post.root,post.depth)
+const film=cinematic(scene,camera,environment,post.film)
 const defence=defenceFx(scene,camera,post)
 const guardians=guardianFx(scene,camera)
 const volleys=broadsideFx(post.root)
@@ -688,6 +697,7 @@ game.onReaction=(e,element)=>{
  if(!visible(e))return
  if(Math.abs(time-reactionAt)>.14){
   reactionAt=time;reactionBursts=0
+  if(game.unified&&!prefs.reduced&&!stillMotion.matches)film.ignite(projected.set(e.x,e.y+aimHeight(e),e.z),'spell')
   sound.play('critical',panOf(e,yaw),1.28)
   if(!prefs.reduced&&!stillMotion.matches)roll.kick(.32)
  }
@@ -988,6 +998,7 @@ function explodeShell(at:Blast,hit?:ReturnType<typeof trace>){
  const result=burstInfo=game.detonate(at,hit?.enemy,hit?.weak)
  if(game.unified&&result.hits)landed(game.run,!!hit?.weak&&result.direct>0)
  burstPoint.set(at.x,at.y+(at.lane==='sky'?1.3:.44),at.z)
+ if(game.unified&&!prefs.reduced&&!stillMotion.matches)film.ignite(burstPoint,'blast')
  const critical=!!hit?.weak
  if(!prefs.reduced){
   if(!stillMotion.matches)cannon.burst(at,game.mountain,game.beach)
@@ -1189,6 +1200,10 @@ function combat(dt:number){
   if(i===1)roll.kick(.83)
   if(game.reloadLeft)sound.play('load')
   effects.muzzle(guns[i],i,muzzle)
+  if(game.unified&&!prefs.reduced&&!stillMotion.matches){
+   if(i===0||i===1||i===2)film.ignite(muzzle,i)
+   weaponFx.fire(muzzle,i===1?ray.ray.at(5,endPoint):h?.point??ray.ray.at(near??w.range,endPoint),i,rapid)
+  }
   if(i===1){
    const p=shots.find(p=>!p.left)!
    p.fuse=plan
@@ -1309,6 +1324,11 @@ function beginEnding(lost:boolean){
  sync(!lost)
  if(lost)walls.update(game,0,true,true,true)
  daylight.update(game,true,true,true)
+ landmarks.update(game.campaign,0,false,true,true)
+ breeze.update(game.campaign,0,false,true,0)
+ weaponFx.update(0,true,true)
+ film.clear()
+ environment.surfaceLight.value.set(0,0,0,0)
  cannon.update(0,true)
  drawBoss(undefined,false)
  ambientFX([],true)
@@ -1441,6 +1461,15 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
    game.start(campaign,assault)
   }
   if(tour.active){tour.reset();post.root.visible=true}
+  if(state==='p29-mountain'||state==='p29-coast'){
+   const frozen=captureFrozen
+   captureFrozen=true
+   try{
+    const coast=state==='p29-coast'
+    await this.p24Scene({zone:coast?'coast':'mountain',wave:1,seconds:9,age:coast?13:16})
+   }finally{captureFrozen=frozen}
+   return {state}
+  }
   const incursionState=state.match(/^p17-(ranks|gate|swarm|guards|banner|jump|wall|scars|boss|defeat|raid)$/)
   if(incursionState){
    const name=incursionState[1]
@@ -1899,6 +1928,7 @@ function stepFrame(dt:number){
    if(!prefs.reduced&&!stillMotion.matches){
     roll.kick(.87)
     post.pulse(projected.set(at.x,at.y+1.3,at.z),1.58,.055)
+    if(game.unified)film.ignite(projected,'blast')
    }
   }
   if(age<impactAt+shockDelay&&field.age>=impactAt+shockDelay)
@@ -1927,6 +1957,13 @@ function stepFrame(dt:number){
   1-T.MathUtils.smoothstep(Math.abs(sinking-.32),.02,.15)):0
  animateWorld(time,game.enemies,weather,game.campaign,game.poisoned,prefs.reduced||game.unified&&stillMotion.matches,game)
  daylight.update(game,clear||game.state==='victory'||game.state==='defeat',prefs.reduced||stillMotion.matches,prefs.quality===0)
+ const quiet=prefs.reduced||stillMotion.matches
+ const low=prefs.quality===0
+ const stage=game.unified&&!clear&&game.state!=='victory'&&game.state!=='defeat'
+ const sky=daylight.state
+ environment.surfaceLight.value.set(sky.night,sky.amber,sky.condition==='fog'?0:sky.intensity,0)
+ landmarks.update(game.campaign,game.run.seconds,stage,low,quiet)
+ breeze.update(game.campaign,game.run.seconds,stage&&!quiet,low,sky.night,sky.intensity)
  tsunami.update(dragon,sinking,prefs.reduced)
  drawBoss(boss,!!fall.snapshot)
  ambientFX(game.enemies,prefs.reduced||stillMotion.matches,prefs.quality===0)
@@ -1956,6 +1993,9 @@ function stepFrame(dt:number){
  rainFx.update(prefs.reduced||stillMotion.matches?undefined:game.rain?.age)
  iceFx.update(elapsed,game.frost,game.enemies,camera,prefs.quality===0,clear||prefs.reduced||stillMotion.matches||game.state==='defeat')
  post.update(elapsed,clear||prefs.reduced)
+ weaponFx.update(elapsed,!stage||quiet,low)
+ if(stage)film.update(game.campaign,sky,game.run.seconds,elapsed,quiet,low,0,game.mountain&&game.wave===10)
+ else film.clear()
  feedback(elapsed,clear)
  return elapsed
 }
@@ -1971,6 +2011,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
    const reduced=prefs.reduced||stillMotion.matches
    tour.update(reduced,captureFrozen&&game.state!=='defeat')
    animateWorld(time+tour.seconds,game.enemies,weather,game.campaign,false,reduced,game)
+   if(game.unified)film.update(game.campaign,daylight.state,tour.seconds,0,reduced,prefs.quality===0,1)
    post.render(0)
   }else if(!display.render(elapsed,prefs.reduced,captureFrozen)&&game.state!=='intermission')post.render(elapsed)
  }
@@ -1998,6 +2039,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   relics:remains.count,
   fortressStage:walls.stage,masonry:walls.masonry,wallChips:walls.chips,bursts:walls.bursts,
   climate:daylight.state,breach:game.breach.target,gateBroken:game.breach.gateBroken,
+  cinema:{bursts:weaponFx.count,light:film.intensity,sun:post.film.sunScreen.value,grade:post.film.film.value},
   defence:{tower:game.garrison.tower,ward:game.garrison.ward,shield:game.garrison.shield,orders:game.garrison.orders(game),shots:game.garrison.volleys.length},
   command:{souls:game.command.souls(game),order:game.command.order,active:game.command.active,cooldown:game.command.cooldown,
    fieldAge:game.command.fieldAge,formation:game.command.formation,tower:game.command.towerType,impact:game.command.towerImpact,open:commanding},
@@ -2025,6 +2067,10 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  remains.dispose()
  walls.dispose()
  daylight.dispose()
+ landmarks.dispose()
+ breeze.dispose()
+ weaponFx.dispose()
+ film.dispose()
  defence.dispose()
  guardians.dispose()
  heraldry.dispose()

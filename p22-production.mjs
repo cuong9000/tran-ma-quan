@@ -4,8 +4,8 @@ import {chromium} from 'playwright'
 import {preview} from 'vite'
 
 // Exercise the dist entry point, menu and real inputs with no debug shortcuts.
-const p25=process.argv.includes('--p25')
-const dir=p25?'artifacts/p25/production':process.argv.includes('--p24')?'artifacts/p24/production':process.argv.includes('--p227')?'artifacts/p22/tuning/production':'artifacts/p22/production'
+const phase=['p29','p25','p24'].find(name=>process.argv.includes('--'+name))
+const dir=phase?'artifacts/'+phase+'/production':process.argv.includes('--p227')?'artifacts/p22/tuning/production':'artifacts/p22/production'
 mkdirSync(dir,{recursive:true})
 const server=await preview({preview:{host:'127.0.0.1',port:4190,strictPort:true}})
 const result={profiles:[],errors:[]}
@@ -32,7 +32,7 @@ try{
   for(const key of ['q','e'])await (mobile?use(key):p.keyboard.press(key))
   await p.waitForFunction(()=>document.querySelector('#target').textContent.includes('Băng Lôi'),undefined,{timeout:15000})
   const reaction=await p.locator('#target').innerText()
-  if(p25){
+  if(phase==='p29'||phase==='p25'){
    if(mobile)await use('command')
    else await p.keyboard.press('c')
    await p.locator('main.command-view:visible').waitFor()

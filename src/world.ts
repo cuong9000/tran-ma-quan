@@ -25,6 +25,8 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
   const warm=new THREE.Color(0xffe4b8),cold=new THREE.Color(0xaccffa)
   const edge=new THREE.Color(0xffecb9),silver=new THREE.Color(0x84caff),flame=new THREE.Color(0xff7342)
   const time = {value:0}
+  // Time-of-day uniform shared by the coastal and mountain ground shaders.
+  const surfaceLight={value:new THREE.Vector4()}
   const noise = new THREE.DataTexture(Uint8Array.from({length:256**2},()=>rand()*256),256,256,THREE.RedFormat)
   noise.wrapS = noise.wrapT = THREE.RepeatWrapping
   noise.generateMipmaps = true
@@ -348,9 +350,10 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
     const earth=new THREE.MeshLambertMaterial({color:0x686575})
     earth.onBeforeCompile=s=>{
       s.uniforms.grain={value:noise}
+      s.uniforms.surfaceLight=surfaceLight
       s.vertexShader='varying vec2 field;\n'+s.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\nfield=position.xz;')
-      s.fragmentShader='varying vec2 field;uniform sampler2D grain;\n'+s.fragmentShader.replace(
+      s.fragmentShader='varying vec2 field;uniform vec4 surfaceLight;uniform sampler2D grain;\n'+s.fragmentShader.replace(
         '#include <color_fragment>',`#include <color_fragment>
         vec2 p=field;
         float dirt=texture2D(grain,p*.019).r;
@@ -366,6 +369,31 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
         float lava=(1.-smoothstep(.01,.038,vein))*smoothstep(.45,.66,wind);
         totalEmissiveRadiance+=vec3(1.3,.131,.009)*lava*(.03+bank)*(1.-.89*smoothstep(24.,112.,-p.y));
         diffuseColor.rgb+=vec3(.063,.034,.027)*smoothstep(53.,127.,-p.y);
+        // Fractured slabs. Offset each course to keep the gaps from lining
+        // up into a grid, fade the seams before they become sub-pixel.
+        float detail=1.-smoothstep(28.,64.,-p.y);
+        vec2 cut=p/vec2(2.8,1.9)+(.06*dirt+.035*wind+.013*t);
+        cut.x+=.49*mod(floor(cut.y),2.);
+        vec2 uvSlab=fract(cut);
+        vec2 edge=min(uvSlab,1.-uvSlab);
+        float wear=texture2D(grain,floor(cut)*.006).r;
+        float road=(1.-smoothstep(4.4,7.9,abs(p.x)+2.8*wind+.79*ridges+p.y*.06))*detail;
+        float bevel=min(edge.x,edge.y)+.026*(sand-.5);
+        float seam=1.-smoothstep(.004,.047,bevel);
+        float chip=smoothstep(.032,.057,bevel)*(1.-smoothstep(.052,.083,bevel));
+        vec3 slate=mix(vec3(.41,.46,.52),vec3(.87,.85,.86),wear);
+        diffuseColor.rgb*=mix(vec3(1.),slate*(1.35-.94*seam),road);
+        diffuseColor.rgb+=vec3(.11,.081,.067)*chip*road*(uvSlab.y*.71+.22);
+        // Engraved brass borders are worn down along the wagon path.
+        float band=abs(abs(p.x)-4.24);
+        float bandD=min(band,abs(band-.21));
+        float trim=(1.-smoothstep(.024,.074,bandD))*(1.-seam)*smoothstep(.22,.6,dirt);
+        diffuseColor.rgb+=vec3(.29,.157,.049)*trim*detail;
+        float frost=surfaceLight.z*smoothstep(.45,.76,wind+.35*dirt+.24*bank);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.45,.56,.71)*(.53+.41*sand),frost*.63);
+        float reflection=exp(-abs(p.x+p.y*(-.305)+1.7*(wind-.5))*.39);
+        totalEmissiveRadiance+=vec3(.36,.1,.021)*reflection*detail*(1.-surfaceLight.x)*
+            (.19+smoothstep(.49,.75,dirt+.17*wear))*(1.-seam*road);
         `)
     }
     const plain=new THREE.PlaneGeometry(340,340,1,170).rotateX(-Math.PI/2)
@@ -462,7 +490,7 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
       case 'coast':{
         const [{bay},{beachWorld}]=await Promise.all([import('./bay'),import('./beachWorld')])
         water??=bay(causeway,noise,assets.texture('long-bay'),assets.texture('storm'))
-        tide??=beachWorld(beach,noise,assets.texture('long-bay'),assets.texture('storm'))
+        tide??=beachWorld(beach,noise,assets.texture('long-bay'),assets.texture('storm'),surfaceLight)
         break
       }
       case 'mountain':
@@ -569,6 +597,6 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
     ambient.intensity=.86-.21*storm
     scene.environmentIntensity=.52-.08*storm
   }
-  return {animate,prepare,ready}
+  return {animate,prepare,ready,sun,rim,ambient,noise,surfaceLight}
 }
 

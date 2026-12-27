@@ -26,6 +26,7 @@ const skyFunctions=`
 const surface=`
  ${skyFunctions}
  uniform sampler2D field,shade;
+ uniform vec4 surfaceLight;
  uniform float time;
  uniform vec4 hulls[8];
  uniform float motion[8];
@@ -58,6 +59,15 @@ const surface=`
   color+=vec3(.34,.26,.16)*smoothstep(.68,.85,salt)*(1.-smoothstep(.12,.47,ridge));
   color*=1.-.23*smoothstep(14.,32.,abs(p.x)-bars*3.);
   color=mix(color,vec3(.43,.539,.69)+sun*.32,.51*(1.-smoothstep(.0,3.,runup+salt)));
+  // Ruts from the siege carts cross the strand. The shallow gutter catches
+  // the sky before the dry sand, with irregular gaps where surf erased it.
+  float track=abs(abs(p.x+.18*p.y+.6*sin(p.y*.21))-5.2);
+  float rut=abs(track-.71+.022*holes);
+  float path=smoothstep(.24,.6,bars+.13*salt)*smoothstep(1.,5.,runup);
+  color*=1.-.32*(1.-smoothstep(.063,.19,rut))*path;
+  color+=vec3(.094,.068,.04)*path*(1.-smoothstep(.01,.082,abs(.185-rut)));
+  float damp=smoothstep(.55,.87,dunes+.28*holes+.2*surfaceLight.z);
+  color=mix(color,color*vec3(.42,.65,.91)+sun*.17,damp*.63);
   return color*mix(vec3(1.),vec3(.39,.50,.71),front.x)+vec3(.15,.17,.23)*front.y;
  }
  vec3 sea(vec2 p,vec3 eye,float surf,float sun,float spray){
@@ -77,6 +87,9 @@ const surface=`
   c+=vec3(.105,.146,.20)*smoothstep(.30,.63,crest)*(1.-.55*front.x);
   float glint=pow(max(0.,dot(ray,normalize(vec3(.47,.285,-1.)))),182.);
   c+=vec3(1.28,1.014,.79)*(.055*sun*(.5+a)+glint*.93)*(.4+fine)*(1.-front.x*.88);
+  float column=exp(-abs(eye.x+.47*eye.z+.11*(b-.5))*12.);
+  float spark=smoothstep(.58,.83,.53*fine+.37*b+.26*a);
+  c+=vec3(1.18,.85,.43)*column*(.048+spark)*(.57+1.25*surfaceLight.y)*(1.-.76*front.x);
 
   // Distorted silhouettes extend towards the observer. Wakes are in the
   // hull frame, so turning ships do not leave a fixed V on the water.
@@ -136,6 +149,8 @@ const surface=`
   }
   float occlusion=texture2D(shade,(p+vec2(51.2,76.8))/102.4).r;
   color*=mix(vec3(.42,.49,.59),vec3(1.),occlusion);
+  color*=mix(vec3(.99,1.,1.04),vec3(.28,.44,.75),surfaceLight.x);
+  color*=mix(vec3(1.),vec3(1.29,.89,.74),surfaceLight.y);
   float dist=length(P-cameraPosition);
   color=mix(color,haze(),smoothstep(50.,290.,dist));
   gl_FragColor=vec4(color,0.);
@@ -328,12 +343,13 @@ function strand(root:T.Group,noise:T.Texture){
  return mask
 }
 
-export function beachWorld(root:T.Group,noise:T.Texture,panorama:T.Texture,night:T.Texture){
+export function beachWorld(root:T.Group,noise:T.Texture,panorama:T.Texture,night:T.Texture,surfaceLight={value:new T.Vector4()}){
  for(const texture of [panorama,night]){
   texture.colorSpace=T.SRGBColorSpace
   texture.wrapS=T.MirroredRepeatWrapping
  }
  const uniforms={
+  surfaceLight,
   field:{value:noise},shade:{value:strand(root,noise)},time:{value:0},
   front:{value:new T.Vector3()},panorama:{value:panorama},night:{value:night},
   hulls:{value:Array.from({length:8},()=>new T.Vector4())},motion:{value:new Float32Array(8)},count:{value:0}

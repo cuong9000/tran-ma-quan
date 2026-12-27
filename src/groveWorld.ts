@@ -52,6 +52,15 @@ export function buildGrove(group:T.Group,grain:T.Texture,sky:T.Texture,front:T.I
      c=mix(c,vec3(.02,.49,.46),smoothstep(34.,102.,d));
      c=mix(c,vec3(c.b*.57,c.g*.31,c.b*.88),(.39*front.x+.48*front.y)*(1.-poison));
      c+=vec3(.16,.015,.05)*front.z*stream*(1.-poison)*fog;
+     // Moon reflected through broken pools and patches of water lilies.
+     float ribbon=abs(p.x+.36*p.y+1.4*(root-.5));
+     float wrinkle=n(p*vec2(.006,.054)+vec2(0.,t*.002));
+     float fleck=smoothstep(.49,.86,wrinkle+.18*(dust-.5));
+     float pool=exp(-ribbon*.29)*(.39+.61*stream)*(1.-smoothstep(23.,61.,d));
+     c*=.69+.29*root+.11*fine;
+     c+=mix(vec3(.24,.71,.61),vec3(.4,.62,.13),poison)*pool*(.11+.89*fleck);
+     float mossEdge=abs(root+.22*fine+.046*dust-.7);
+     c+=vec3(.029,.18,.112)*(1.-smoothstep(.002,.026,mossEdge))*moss*edge;
      gl_FragColor=vec4(c,1.-smoothstep(64.,101.,d));
      #include <colorspace_fragment>
     }`,transparent:true

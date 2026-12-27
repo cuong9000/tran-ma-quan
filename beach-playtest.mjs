@@ -5,7 +5,8 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 
-const phase=['p25','p24','p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
+const phase=['p29','p25','p24','p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
+const command=phase==='p29'||phase==='p25'
 const dir=phase?'artifacts/'+phase+'/landing':'artifacts/beach-playtest'
 mkdirSync(dir,{recursive:true})
 const save=(name,value)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(value,null,2)+'\n')
@@ -99,7 +100,7 @@ try{
      for(const id of [1,4,0,3,5,2])if(await button('select-'+id).isVisible()){await click('select-'+id);break}
      await click('claim')
     }
-    if(phase==='p25'&&!slow&&d.wave===3){
+    if(command&&!slow&&d.wave===3){
      await click('construct');await click('build-tower');await click('arts');await click('attune-thunder');await click('cards')
     }
     await click('training')
@@ -114,7 +115,7 @@ try{
     d=await read()
    }
    if(d.phase!=='combat')break
-   if(phase==='p25'&&!slow&&d.wave===4&&!play.ally&&d.landing.soldiers.length>=3){
+   if(command&&!slow&&d.wave===4&&!play.ally&&d.landing.soldiers.length>=3){
     if(mobile)await click('command')
     else await p.keyboard.press('c')
     await click('summon-phoenix')
@@ -165,7 +166,7 @@ try{
    await snap('retry',d)
   }else{
    assert.equal(d.phase,'victory')
-   if(phase==='p25')assert.equal(play.ally,'phoenix')
+   if(command)assert.equal(play.ally,'phoenix')
    if(missEvery)assert.ok(d.run.hits<d.run.shots)
    assert.ok(d.bossSlain||d.kills===200)
    assert.equal(play.waves.length,10)

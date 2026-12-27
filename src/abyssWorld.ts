@@ -155,6 +155,14 @@ export function buildAbyss(root:T.Group,sky:T.Texture,grain:T.Texture,front:T.IU
     float seam=bevel*smoothstep(.13,.83,heat+weather*.54);
     floorColor+=vec3(1.06,.085,.026)*front.x*breach*(1.-outer)*wave*((1.-smoothstep(.002,.018,ridge))+.73*seam+heat*.12);
     floorColor+=vec3(.57,.16,.027)*front.z*glow;
+    // Red grazing light rakes the raised joints on the route to the gate.
+    float lip=smoothstep(.40,.461,joints.y)*(1.-bevel)*step(.5,fract(q.y));
+    float obsidian=abs(rock-.53)*1.42+.34*weather;
+    float path=(1.-outer)*(1.-smoothstep(26.,70.,distance));
+    floorColor*=1.-.34*path;
+    floorColor+=vec3(.26,.045,.009)*(lip+heat*.33)*path*(obsidian+.2);
+    float mirrored=exp(-abs(p.x+.52*p.y+1.4*stone)*.23);
+    floorColor+=vec3(.78,.116,.008)*mirrored*path*(.04+smoothstep(.62,.95,ash+.3*obsidian))*(1.-bevel);
     floorColor=mix(floorColor,vec3(.17,.057,.083),smoothstep(41.,94.,distance));
     gl_FragColor=vec4(floorColor,1.-smoothstep(84.,103.,distance));
     #include <colorspace_fragment>

@@ -3,6 +3,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'
 import {FullScreenQuad, Pass} from 'three/addons/postprocessing/Pass.js'
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js'
+import {atmosphereGLSL,filmUniforms,type Film} from './cinematic'
 
 export type DepthUniforms={
  uDepth:{value:T.DepthTexture|null}, uScreen:{value:T.Vector2},
@@ -17,23 +18,25 @@ const vertexShader=`
 // so depth-tested smoke can safely read the original depth at the same time.
 class Composite extends Pass {
  private copy:FullScreenQuad
- constructor(base:T.WebGLRenderTarget,private layer:T.Scene,private camera:T.Camera,exposure:number){
+ constructor(base:T.WebGLRenderTarget,private layer:T.Scene,private camera:T.Camera,exposure:number,film:Film){
   super()
   this.needsSwap=false
   this.copy=new FullScreenQuad(new T.ShaderMaterial({
-   uniforms:{colorMap:{value:base.texture},zMap:{value:base.depthTexture},toneMappingExposure:{value:exposure}},
+   uniforms:{colorMap:{value:base.texture},zMap:{value:base.depthTexture},toneMappingExposure:{value:exposure},...film},
    depthFunc:T.AlwaysDepth,vertexShader,toneMapped:false,
    fragmentShader:`
     #include <tonemapping_pars_fragment>
     uniform sampler2D colorMap,zMap;
     varying vec2 coord;
+    ${atmosphereGLSL}
     void main(){
-     gl_FragDepth=texture2D(zMap,coord).x;
+     float depth=texture2D(zMap,coord).x;
+     gl_FragDepth=depth;
      // Compress specular highlights before adding effects. Only fresh HDR
      // colors in the effects layer should reach the bloom threshold.
      vec4 c=texture2D(colorMap,coord);
      vec3 mapped=ACESFilmicToneMapping(max(c.rgb,vec3(0.)));
-     gl_FragColor=vec4(mix(clamp(c.rgb,0.,1.),mapped,c.a),1.);
+     gl_FragColor=vec4(grade(mix(clamp(c.rgb,0.,1.),mapped,c.a),coord,depth),1.);
     }`
   }))
  }
@@ -51,14 +54,14 @@ function overlay(renderer:T.WebGLRenderer,layer:T.Scene,camera:T.Camera){
  try{renderer.render(layer,camera)}finally{renderer.autoClear=clear}
 }
 
-function hdr(renderer:T.WebGLRenderer,layer:T.Scene,camera:T.Camera){
+function hdr(renderer:T.WebGLRenderer,layer:T.Scene,camera:T.Camera,film:Film){
  const base=new T.WebGLRenderTarget(1,1,{
   type:T.HalfFloatType,samples:Math.min(2,renderer.capabilities.maxSamples),
   depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)
  })
  const composer=new EffectComposer(renderer,new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType}))
  composer.setPixelRatio(1)
- const composite=new Composite(base,layer,camera,renderer.toneMappingExposure)
+ const composite=new Composite(base,layer,camera,renderer.toneMappingExposure,film)
  const bloom=new UnrealBloomPass(new T.Vector2(1,1),.34,.26,1.35)
  // Fold a local, outward refraction wave into the final display transform.
  const finish=new ShaderPass(new T.ShaderMaterial({
@@ -103,6 +106,7 @@ function hdr(renderer:T.WebGLRenderer,layer:T.Scene,camera:T.Camera){
 
 export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera){
  const layer=new T.Scene(),root=new T.Group()
+ const film=filmUniforms()
  layer.add(root)
  const depth:DepthUniforms={
   uDepth:{value:null},uScreen:{value:new T.Vector2()},
@@ -117,7 +121,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Persp
   const enabled=quality>0&&!reduced&&!matchMedia('(pointer: coarse)').matches&&
     renderer.extensions.has('EXT_color_buffer_float')
   if(enabled){
-   pipeline??=hdr(renderer,layer,camera)
+   pipeline??=hdr(renderer,layer,camera,film)
    pipeline.resize(size.x,size.y)
   }else if(pipeline){pipeline.dispose();pipeline=undefined}
   depth.uHasDepth.value=pipeline?1:0
@@ -147,5 +151,5 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Persp
   pipeline.pulse.set(screen.x*.5+.5,screen.y*.5+.5,t,weight)
   pipeline.render(dt,root.children.some(child=>child.visible))
  }
- return {depth,root,resize,pulse,update,render,dispose:()=>pipeline?.dispose()}
+ return {depth,root,film,resize,pulse,update,render,dispose:()=>pipeline?.dispose()}
 }
