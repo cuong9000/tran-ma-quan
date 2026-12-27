@@ -1,6 +1,7 @@
 import type {Game} from './game'
 import {icon} from './treasure'
 import {roman} from './workshop'
+import {wardPower} from './garrison'
 import {boltGoal,rapidCount} from './repeater'
 import {finalWave} from './pass'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
@@ -29,7 +30,7 @@ export function battleHud(root:HTMLElement){
   <div class="fortress brass">
    <i class="emblem"></i>
    <div><strong>Hải Long Quan</strong><b id="hp"><span>Thành </span><span></span></b></div>
-   <div class="gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Độ bền thành"><i></i></div>
+   <div class="gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Độ bền thành"><i></i><span class="ward-charge" hidden></span></div>
   </div>
   <div id="wave"><strong></strong> <span></span><i role="meter" aria-label="Tiến độ đợt" aria-valuemin="0" hidden></i></div>
   <div id="money" class="brass">${icon('coin')}<b title="Kim Nguyên"></b>${icon('gem')}<b title="Linh Thạch"></b></div>
@@ -80,6 +81,7 @@ export function battleHud(root:HTMLElement){
  const el=(s:string)=>root.querySelector<HTMLElement>(s)!
  const region=el('.fortress strong'),hp=el('#hp span:last-child'),bar=el('.fortress .gauge'),mana=el('#mana'),mp=el('#mana span')
  const ult=el('#ultimate'),charge=el('#ultimate span'),cost=el('[data-a=g] em')
+ const ward=el('.ward-charge')
  const combo=el('#combo'),count=el('#combo strong'),bonus=el('#combo b')
  const repeater=el('#repeater'),mode=el('#repeater strong'),remaining=el('#repeater b'),cross=el('#cross')
  const wave=el('#wave strong'),left=el('#wave span'),gold=el('#money b'),jade=el('#money b:last-child')
@@ -105,6 +107,13 @@ export function battleHud(root:HTMLElement){
   const health=game.healthPercent,power=Math.floor(game.mana)
   write(hp,health+'%')
   meter(bar,health);meter(mana,power,game.maxMana)
+  const {shield,ward:level}=game.garrison
+  ward.hidden=!level
+  if(level){
+   const max=wardPower(level)
+   ward.style.width=100*shield/max+'%'
+   bar.setAttribute('aria-valuetext',health+'% · Khiên '+shield+'/'+max)
+  }else bar.removeAttribute('aria-valuetext')
   root.classList.toggle('wounded',health<=30)
   root.classList.toggle('still',quiet)
   write(mp,'Linh lực '+power+'/'+game.maxMana)

@@ -9,6 +9,7 @@ type Base={wave:number,hp:number,gold:number,gems:number,level:number,mana:numbe
 export type RecordV1=Base & {version:1}
 type RecordV2=Base & {
  unified?:true, kills?:number, run?:Run,
+ fortifications?:{tower:number,ward:number},
  version:2, intermission:boolean, earned:number, weapon:number, tiers:number[],
  ranks:number[], picked:number, cooldowns:number[], ultimate?:number, training?:Training
 }
@@ -17,8 +18,10 @@ export type CampaignRecord=RecordV1|RecordV2
 export function snapshot(game:Game,earned:number):RecordV2{
  const {wave,hp,gold,gems,level,mana,weapon,tiers,ranks,picked,cooldowns,state}=game
  const intermission=state==='intermission'
+ const {tower,ward}=game.garrison
  return {version:2,wave,hp,gold,gems,level,mana,weapon,intermission,earned:intermission?earned:0,
   ...(game.unified?{unified:true,kills:game.kills,run:{...game.run}}:{}),
+  ...(game.unified&&(tower||ward)?{fortifications:{tower,ward}}:{}),
   tiers:[...tiers],ranks:[...ranks],picked:intermission?picked:-1,cooldowns:[...cooldowns],ultimate:game.ultimate,
   training:{...game.training},...(game.campaign==='coast'?{}:{campaign:game.campaign})}
 }
@@ -29,6 +32,10 @@ export function restore(game:Game,data:CampaignRecord){
  Object.assign(game,{wave,hp,gold,gems,level,mana,campaign:data.campaign??'coast'})
  if(data.version===1)return 0
  if(data.unified)Object.assign(game,{unified:true,assault:true,kills:data.kills,run:restoreRun(data.run,wave)})
+ if(data.unified&&data.fortifications){
+  game.garrison.tower=data.fortifications.tower
+  game.garrison.ward=data.fortifications.ward
+ }
  const {tiers,ranks,picked,weapon,cooldowns,intermission,earned}=data
  Object.assign(game,{tiers:[...tiers],ranks:[...ranks],picked,weapon,ultimate:data.ultimate??0,
   training:data.training?{...data.training}:initialTraining(),
@@ -66,6 +73,8 @@ export function migrate(value:unknown):CampaignRecord|undefined{
    ![2,4].includes(cooldowns?.length)||!list(cooldowns,cooldowns.length,c=>Number.isFinite(c)&&c>=0)||
    !inRange(v.ultimate??0,100)||!inRange(picked,cards.length-1,-1))return
  const taken=ranks.reduce((a,b)=>a+b,0)
+ const fort=v.fortifications
+ if(fort!==undefined&&(!v.unified||!fort||!inRange(fort.tower,3)||!inRange(fort.ward,3)||fort.tower+fort.ward>wave/3))return
  if(v.unified!==undefined){
   const {totals}=campaigns[v.campaign??'coast']
   if(v.unified!==true||!intermission||!campAfter(wave)||
@@ -74,6 +83,7 @@ export function migrate(value:unknown):CampaignRecord|undefined{
  }else if((!intermission&&(earned||picked!==-1))||taken>wave-1+Number(picked!==-1))return
  if(picked!==-1&&(!ranks[picked]||!offerIds(wave,ranks,picked).includes(picked)))return
  return {version:2,wave,hp,gold,gems,level,mana,intermission,earned,weapon,tiers:[...tiers],ranks:[...ranks],picked,cooldowns:[...cooldowns],ultimate:v.ultimate??0,training:levels,
+  ...(fort?{fortifications:{tower:fort.tower,ward:fort.ward}}:{}),
   ...(v.unified?{unified:true,kills:v.kills,run:restoreRun(v.run,wave)}:{}),...(v.campaign?{campaign:v.campaign}:{})}
 }
 export async function checkpoint(data?:CampaignRecord|null,campaign:Campaign=data?.campaign??'coast',unified=data?.version===2&&!!data.unified){

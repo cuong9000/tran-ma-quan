@@ -60,6 +60,8 @@ import {relics} from './relics'
 import {warbandModels} from './warbandModels'
 import {regalia} from './regalia'
 import {fortressFx} from './fortressFx'
+import {defenceFx} from './defenceFx'
+import {dayWeather} from './dayWeather'
 import {campaigns} from './pass'
 
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
@@ -100,6 +102,8 @@ const gateReady=new Promise<void>(resolve=>{
 })
 const assets=new BattleAssets()
 const {animate:animateWorld,prepare,ready}=world(scene,assets)
+const daylight=dayWeather(scene,camera)
+const defence=defenceFx(scene,camera)
 const guns=weapons.map((_,i)=>weaponModel(i))
 const pmrem=new T.PMREMGenerator(renderer)
 const studio=new RoomEnvironment()
@@ -278,7 +282,7 @@ function show(){
   workshop.reset(game)
   if(requested==='training'&&game.campaign==='coast'&&game.wave===5)workshop.page='training'
  }
- const returnTo=main.classList.contains('forging')?'forge':'training'
+ const returnTo=main.classList.contains('construction')?'construct':main.classList.contains('forging')?'forge':'training'
  main.className=resting?'workshop '+workshop.page+(prefs.reduced?' still':''):''
  const browsing=s==='menu'&&portal.page==='arsenal'&&!settings
  canvas.classList.toggle('cartography',s==='menu'&&portal.page==='map')
@@ -299,7 +303,8 @@ function show(){
   if(wasKeyboard&&focused){
    const target=focused==='cards'&&workshop.page==='rewards'?returnTo:focused
    const next=main.querySelector<HTMLButtonElement>('[data-a="'+target+'"]:enabled')??
-    main.querySelector<HTMLButtonElement>('.branch[aria-pressed=true], .seal:enabled, .tabs [aria-pressed=true], .blessing[aria-pressed=true]:enabled')
+    main.querySelector<HTMLButtonElement>('.branch[aria-pressed=true], .seal:enabled, .tabs [aria-pressed=true], .blessing[aria-pressed=true]:enabled')??
+    main.querySelector<HTMLButtonElement>('.return')
    next?.focus({preventScroll:true})
   }
   return
@@ -533,7 +538,7 @@ function action(a:string){
    if(sea)sound.play('sea',panOf(sea,yaw))
   }
  }else if(a==='claim'&&(beforeCard!==game.picked||beforePending!==game.pendingCards))sound.play('loot')
- else if((a==='evolve'&&workshop.forged)||(a.startsWith('train-')&&workshop.bought)||a==='repair'||a==='upgrade')sound.play('forge')
+ else if((a==='evolve'&&workshop.forged)||((a.startsWith('train-')||a.startsWith('build-'))&&workshop.bought)||a==='repair'||a==='upgrade')sound.play('forge')
  else if(beforeWeapon!==game.weapon||a.startsWith('weapon-')||a==='equip')sound.play('draw')
  else if(['home','menu','cards','pause'].includes(a)||a==='settings'&&!settings)sound.play('back')
  else if(a==='resume'||game.state!=='combat')sound.play('tap')
@@ -572,6 +577,9 @@ window.onkeydown=e=>{
  else if(game.state==='intermission'){
   if((a==='escape'||a==='u')&&game.cardBreak)action('next')
   else if(a==='escape'&&workshop.page!=='rewards')action('cards')
+  else if(workshop.page==='construction'){
+   if(a==='1'||a==='2')action(a==='1'?'build-tower':'build-ward')
+  }
   else if(workshop.page==='training'){
    if(branches[+a-1])action('branch-'+branches[+a-1])
   }else if(['1','2','3'].includes(a))action(workshop.forging?'weapon-'+(+a-1):'select-'+game.offers[+a-1])
@@ -869,6 +877,7 @@ function sync(forceClear=false,elapsed=0){
  escorts.update(game,forceClear,reduced,low)
  heraldry.update(forceClear?undefined:game.enemies.find(e=>e.awakening),game.campaign,reduced,low)
  walls.update(game,elapsed,forceClear,reduced,low)
+ defence.update(game,forceClear,reduced)
  contact.instanceMatrix.needsUpdate=true
 }
 const arrow=new PiercingLine()
@@ -949,6 +958,18 @@ function explodeShell(at:Blast,hit?:ReturnType<typeof trace>){
  hitTime=0;hitDuration=result.hits>1?.94:.58
 }
 let hitTime=0,hitDuration=0
+function intercept(distance:number,index:number){
+ const damage=game.intercept(index)
+ if(!damage)return
+ const stopped=!game.breach.target
+ ray.ray.at(distance,contactPoint)
+ landed(game.run,false)
+ sound.play(stopped?'critical':'hit')
+ if(!prefs.reduced&&!stillMotion.matches)post.pulse(contactPoint,stopped?1.35:.65,.08)
+ mark.textContent=stopped?'Đã chặn':'× '+damage
+ mark.classList.toggle('critical',stopped)
+ hitTime=0;hitDuration=stopped?.7:.34
+}
 function impact(hit:ReturnType<typeof trace>,index:number,rapid=false){
  if(!hit)return
  const before=game.mana
@@ -1102,16 +1123,18 @@ function combat(dt:number){
  if(!piercing&&arrow.hits.length)arrow.reset(0)
  if(i!==2)arrowInfo=undefined
  let h=trace(w.range,piercing?arrow:undefined)
+ const near=game.breach.trace(ray.ray,h?camera.position.distanceTo(h.point):w.range)
+ if(near!==undefined){h=undefined;arrow.reset(0)}
  const aligned=arrow.hits.length
  cross.classList.toggle('dragon',piercing)
  cross.classList.toggle('aligned',aligned>1)
  const artillery=i===1&&game.assault
- const plan=artillery?fuse(game.campaign,camera.position,ray.ray.direction,w.range,game.enemies,h,game.beach):undefined
+ const plan=artillery&&near===undefined?fuse(game.campaign,camera.position,ray.ray.direction,w.range,game.enemies,h,game.beach):undefined
  if(plan&&h&&plan.distance<camera.position.distanceTo(h.point)-.001)h=undefined
  coverage=0
  if(plan)for(const e of game.enemies)if(e===h?.enemy||fraction(plan,e))coverage++
  cannon.aim(plan,game.mountain,coverage,game.beach)
- cross.classList.toggle('weak',!!h?.weak)
+ cross.classList.toggle('weak',near!==undefined||!!h?.weak)
  const rapid=i===0&&game.assault&&game.rapidLeft>0
  if((firing||tap)&&game.fire(firing&&!tap)){
   const dir=ray.ray.direction
@@ -1127,8 +1150,9 @@ function combat(dt:number){
    p.ball.position.copy(muzzle)
    if(!prefs.reduced)effects.fire(muzzle,ray.ray.at(5,endPoint),1)
   }else {
-   if(!prefs.reduced)effects.fire(muzzle,h?.point??ray.ray.at(w.range,endPoint),i,rapid&&!stillMotion.matches)
-   if(piercing)fireArrow()
+   if(!prefs.reduced)effects.fire(muzzle,h?.point??ray.ray.at(near??w.range,endPoint),i,rapid&&!stillMotion.matches)
+   if(near!==undefined)intercept(near,i)
+   else if(piercing)fireArrow()
    else impact(h,i,rapid)
   }
  }
@@ -1137,7 +1161,11 @@ function combat(dt:number){
   const step=Math.min(shellSpeed*dt,p.left)
   ray.set(p.position,p.dir)
   const hit=trace(step+(game.assault?.001:.1))
-  if(hit){
+  const breach=game.breach.trace(ray.ray,hit?p.position.distanceTo(hit.point):step)
+  if(breach!==undefined){
+   intercept(breach,1)
+   p.left=0
+  }else if(hit){
    if(game.assault&&!hit.enemy.launch)explodeShell(centre(hit.enemy),hit)
    else impact(hit,1)
    p.left=0
@@ -1195,7 +1223,9 @@ function combat(dt:number){
  const chain=game.unified?game.elements.text(game.run.seconds,target??boss):''
  const resonance=!!chain&&game.elements.until>game.run.seconds
  $('#target').classList.toggle('resonance',resonance&&!stopped)
- write('#target',stopped||(resonance?chain:'')||stormTip||tally||fireTip||chain||frozenTip||bowPreview||order||preview||tactical||hint||detail)
+ const close=near!==undefined&&game.breach.target
+ write('#target',close?'Lõi đột kích · '+close.hp+'/'+close.maxHp:
+  stopped||(resonance?chain:'')||stormTip||tally||fireTip||chain||frozenTip||bowPreview||order||preview||tactical||hint||detail)
  const notice=fall.snapshot||boss&&(boss.critical||boss.age<2||boss.phase===2)?'':game.message
  drawThreat('#left',left,vertical||'◀');drawThreat('#right',right,'▶')
  const warning=stone?.id==='naval_shell'?(stone.frozen?'Hỏa Châu bị đóng băng':
@@ -1208,22 +1238,24 @@ function combat(dt:number){
  const swords=blade?(blade.frozen?'Phi kiếm đóng băng':'Bắn hạ phi kiếm')+' ×'+bladeCount+' · '+Math.ceil(blade.attack-1e-9)+' s':
   circle?'Phá kiếm trận · Bắn lõi vàng · '+Math.ceil(circle.attack-1e-9)+' s':''
  const wards=wardCount?'Phá Ma Ấn trên không ×'+wardCount+' để gỡ giáp':''
- write('#alert',muster||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||game.warband.warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
+ write('#alert',muster||game.breach.warning||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||game.warband.warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
  drawHud(game,zoom,prefs.reduced)
 }
-function beginVictory(){
- if(game.unified&&!preview){
+function beginEnding(lost:boolean){
+ if(!lost&&game.unified&&!preview){
   try{personalBest=keepBest(game)}
   catch{warning='Không thể lưu thành tích trên thiết bị này.'}
  }
  releaseBattleInput()
- last='victory'
+ last=game.state
  hud.hidden=main.hidden=true
  if(document.pointerLockElement)document.exitPointerLock()
  guns.forEach(g=>g.visible=false)
  for(const p of shots){p.left=0;p.ball.visible=false}
  fall.update(0,true)
- sync(true)
+ sync(!lost)
+ if(lost)walls.update(game,0,true,true,true)
+ daylight.update(game,true,true,true)
  cannon.update(0,true)
  drawBoss(undefined,false)
  ambientFX([],true)
@@ -1238,9 +1270,9 @@ function beginVictory(){
  post.root.visible=false
  feedback(0,true)
  weather.flare=weather.rage=weather.storm=0
- sound.scene('victory',game.wave,false)
- sound.play('win')
- tour.begin(game.campaign,game.wrecks,game.beach,prefs.quality===0||matchMedia('(pointer:coarse)').matches)
+ sound.scene(game.state,game.wave,false)
+ sound.play(lost?'loss':'win')
+ tour.begin(game.campaign,game.wrecks,game.beach,prefs.quality===0||matchMedia('(pointer:coarse)').matches,lost,game.kills,game.wave,game.bossSlain)
 }
 let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
@@ -1272,6 +1304,34 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
    }
   })
   return buckets
+ },
+ async p24Scene({zone,wave,seconds,age,aimAt=false,camp=false}:{zone:Campaign,wave:number,seconds:number,age:number,aimAt?:boolean,camp?:boolean}){
+  if(!captureFrozen||!isCampaign(zone))return
+  if(tour.active){tour.reset();post.root.visible=true}
+  await prepare(zone)
+  zoom=firing=tap=settings=false
+  game.startPass(zone)
+  game.wave=wave
+  game.kills=campaigns[zone].totals[camp?wave:wave-1]
+  show();stepFrame(0)
+  if(camp){
+   game.state='intermission'
+   show()
+   return
+  }
+  if(wave>=4)game.garrison.tower=1
+  if(wave>=7)game.garrison.ward=1
+  game.next(troopLimit())
+  game.update(age)
+  game.run.seconds=seconds
+  yaw=0;pitch=game.beach?-28:game.heaven?9:-6
+  const t=game.breach.target
+  if(aimAt&&t){
+   const v=new T.Vector3(t.x,t.y,t.z).sub(camera.position).normalize()
+   pitch=T.MathUtils.radToDeg(Math.asin(v.y))
+   yaw=T.MathUtils.radToDeg(Math.atan2(-v.x,-v.z))
+  }
+  show();stepFrame(0)
  },
  async p22Scene({zone,form,integrity}:{zone:Campaign,form:number,integrity:number}){
   if(!captureFrozen||!isCampaign(zone))return
@@ -1775,8 +1835,10 @@ function stepFrame(dt:number){
  const narrowFov=2*Math.atan(.636/camera.aspect)*180/Math.PI
  const hp=game.hp,loading=game.reloadLeft>0,mustering=game.musterLeft>0
  const gate=game.invasion?.gate
+ const raider=game.breach.target
  const field=game.meteor,age=field?.age??0
  game.update(dt)
+ if(active&&game.breach.target&&raider!==game.breach.target)sound.play('danger',game.breach.target.side*.82,.88)
  if(active&&field&&field===game.meteor){
   const at=field.at
   if(age<impactAt&&field.age>=impactAt){
@@ -1811,6 +1873,7 @@ function stepFrame(dt:number){
   1-T.MathUtils.smoothstep(Math.abs(dragon.attack-.56),.03,.41),
   1-T.MathUtils.smoothstep(Math.abs(sinking-.32),.02,.15)):0
  animateWorld(time,game.enemies,weather,game.campaign,game.poisoned,prefs.reduced||game.unified&&stillMotion.matches,game)
+ daylight.update(game,clear||game.state==='victory'||game.state==='defeat',prefs.reduced||stillMotion.matches,prefs.quality===0)
  tsunami.update(dragon,sinking,prefs.reduced)
  drawBoss(boss,!!fall.snapshot)
  ambientFX(game.enemies,prefs.reduced||stillMotion.matches,prefs.quality===0)
@@ -1828,7 +1891,7 @@ function stepFrame(dt:number){
  if(game.state!==last){
   if(game.state==='intermission'&&!game.cardBreak)earned=Math.max(0,game.gold-startGold)
   if(game.state==='intermission'||game.state==='victory')save()
-  if(game.state==='victory'){beginVictory();return 0}
+  if(game.state==='victory'||game.unified&&game.state==='defeat'){beginEnding(game.state==='defeat');return 0}
   show()
  }
  if(!active&&!frozen)for(const p of shots){p.left=0;p.ball.visible=false}
@@ -1853,7 +1916,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   const elapsed=resting||tour.active?dt:stepFrame(dt)
   if(tour.active){
    const reduced=prefs.reduced||stillMotion.matches
-   tour.update(reduced,captureFrozen)
+   tour.update(reduced,captureFrozen&&game.state!=='defeat')
    animateWorld(time+tour.seconds,game.enemies,weather,game.campaign,false,reduced,game)
    post.render(0)
   }else if(!display.render(elapsed,prefs.reduced,captureFrozen)&&game.state!=='intermission')post.render(elapsed)
@@ -1881,6 +1944,8 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   reserves:game.enemies.filter(e=>e.reserve).length,
   relics:remains.count,
   fortressStage:walls.stage,masonry:walls.masonry,wallChips:walls.chips,bursts:walls.bursts,
+  climate:daylight.state,breach:game.breach.target,gateBroken:game.breach.gateBroken,
+  defence:{tower:game.garrison.tower,ward:game.garrison.ward,shield:game.garrison.shield,orders:game.garrison.orders(game),shots:game.garrison.volleys.length},
   ritual:game.enemies.find(e=>e.awakening)?.awakening,crest:heraldry.count,reaction:game.elements,
   airborne:game.enemies.filter(e=>e.toss).length,squads:game.enemies.flatMap(e=>e.warband?[e.warband.role]:[]),
   coverage,burstInfo,inFlight:shots.filter(s=>s.left>0).length,
@@ -1904,6 +1969,8 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  units.dispose()
  remains.dispose()
  walls.dispose()
+ daylight.dispose()
+ defence.dispose()
  heraldry.dispose()
  escorts.dispose()
  volleys.dispose()

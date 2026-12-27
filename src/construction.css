@@ -1,0 +1,46 @@
+.rewards .camp.fortified button{width:20%;font-size:clamp(11px,1.05vw,18px)}
+.camp .builder{color:#9effdf;background:linear-gradient(90deg,#14525790,transparent)}
+.camp.fortified .forge-link>.relic-icon:last-child{display:none}
+main.workshop.construction{
+ background:linear-gradient(#010e1ef2,#0614278f 45%,#010f20ed),#051322 url('/bastion.webp') center/cover
+}
+.construction section{justify-content:flex-start;padding-top:max(64px,9vh);touch-action:pan-y}
+.plans{margin:auto;text-align:center;color:#e9dabe;width:min(95%,880px)}
+.plans [role=status]{color:#9fffe5;margin-top:.5em}
+.sites{display:flex;gap:clamp(10px,2vw,30px);margin:3vh auto;justify-content:center}
+.sites article{
+ flex:1;position:relative;padding:clamp(12px,3vh,32px) 10px;display:flex;align-items:center;flex-direction:column;
+ border-block:1px solid #b8945d;background:radial-gradient(ellipse at 50% 0,#97663c75,transparent 75%),#071724d9;
+ box-shadow:inset 0 0 24px #0006;clip-path:polygon(0 13px,13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px))
+}
+.sites .ward{background:radial-gradient(ellipse at 50% 0,#15847f87,transparent 73%),#061625ed;border-color:#7adcce}
+.sites article>.relic-icon{width:clamp(42px,10vh,110px);height:clamp(42px,10vh,110px);color:#ffda83;filter:drop-shadow(0 4px 10px #ffac4366)}
+.sites .ward>.relic-icon,.sites .ward strong{color:#96ffe8;filter:drop-shadow(0 4px 10px #59ffcc66)}
+.sites h3{margin:.35em 0 .2em;font:bold clamp(17px,2.15vw,32px) 'Times New Roman',serif;color:#fff3ce}
+.sites strong{display:block;margin-top:.7em;font-size:1.25em;color:#ffd185}
+.sites p{margin:.4em auto 1.4em;flex:1}
+.sites .seal{width:min(92%,240px);min-height:44px}
+.sites .seal:disabled{filter:grayscale(1);opacity:.76}
+@media(max-width:1000px){
+ .camp.fortified button>.relic-icon:first-child{display:none}
+ .rewards .camp.fortified .forge-link span{font-size:1em}
+}
+@media(max-aspect-ratio:1/1){
+ .rewards .camp.fortified{flex-wrap:wrap}
+ .rewards .camp.fortified .forge-link{width:33.333%}
+ .rewards .camp.fortified .service{width:50%}
+ .plans{width:100%;font-size:12px}
+ .sites article{padding-inline:4px}
+ .sites strong{font-size:1.02em}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .plans{width:100%;font-size:12px}
+ .construction section{padding-top:51px}
+ .plans h2{font-size:20px}
+ .sites{margin:8px auto}
+ .sites article{padding:8px}
+ .sites article>.relic-icon{position:absolute;top:12px;left:6%;width:27px;height:27px}
+ .sites h3{margin:.15em 0}
+ .sites p{margin:4px auto 7px}
+ .sites strong{margin-top:.35em}
+}

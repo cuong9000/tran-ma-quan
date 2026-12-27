@@ -6,6 +6,9 @@ export default defineConfig({
   codeSplitting:{
    includeDependenciesRecursively:false,
    groups:[
+    // Workshop and training read the fortress data at module initialization.
+    // Keep them with the entry point to avoid a circular startup dependency.
+    {name:'fortifications',test:/[/\\](defenceFx|dayWeather|regionWeather|passWeather|garrison|tsunami)\.ts$/},
     {name:'after-battle',test:/[/\\](afterFlight|aftermath|ruinSmoke|victoryTour)\.ts$/},
     {name:'three-addons',test:/[/\\]three[/\\]examples[/\\]jsm[/\\]/},
     {name:'battle-detail',test:/[/\\](p21ModelRelief|p21SpellFx|spiritSurface|relics|regalia|warbandModels|fortressFx|convergence|warband)\.ts$/},

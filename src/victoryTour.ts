@@ -1,6 +1,6 @@
 import type {PerspectiveCamera,Scene} from 'three'
 import {aftermath} from './aftermath'
-import {duration,unlock} from './afterFlight'
+import {duration,unlock,defeatDuration} from './afterFlight'
 import {campaignNames,type Campaign} from './campaigns'
 import type {Wreck} from './game'
 import './victoryTour.css'
@@ -12,10 +12,10 @@ export function victoryTour(scene:Scene,camera:PerspectiveCamera,onFinish:()=>vo
  overlay.id='aftermath'
  overlay.type='button'
  overlay.hidden=true
- overlay.innerHTML='<span>Đại thắng</span><strong></strong><em></em>'
+ overlay.innerHTML='<span></span><strong></strong><small></small><em></em><i></i>'
  const hint=overlay.querySelector('em')!
  document.body.append(overlay)
- let elapsed=0,clock=0,fov=0
+ let elapsed=0,clock=0,fov=0,length=duration
  const position=camera.position.clone(),rotation=camera.quaternion.clone()
  function advance(){
   const now=performance.now()
@@ -42,11 +42,16 @@ export function victoryTour(scene:Scene,camera:PerspectiveCamera,onFinish:()=>vo
  return {
   get active(){return !overlay.hidden},
   get seconds(){return overlay.hidden?0:elapsed},
-  begin(region:Campaign,wrecks:Wreck[],beach=false,low=false){
+  begin(region:Campaign,wrecks:Wreck[],beach=false,low=false,lost=false,kills=0,wave=10,boss=false){
    position.copy(camera.position)
    rotation.copy(camera.quaternion)
    fov=camera.fov
-   ruins.begin(region,wrecks,beach,low)
+   ruins.begin(region,wrecks,beach,low,lost)
+   length=lost?defeatDuration:duration
+   overlay.classList.toggle('lost',lost)
+   overlay.querySelector('span')!.textContent=lost?'Thất thủ':'Đại thắng'
+   overlay.querySelector('small')!.textContent=(lost?'Vỡ phòng tuyến · Đợt '+wave:boss?'Đã hạ chủ tướng':'Đã giữ vững cửa ải')+
+    (kills?' · Hạ '+kills+' địch':'')
    elapsed=clock=0
    overlay.querySelector('strong')!.textContent=campaignNames[region]
    overlay.hidden=false
@@ -55,7 +60,8 @@ export function victoryTour(scene:Scene,camera:PerspectiveCamera,onFinish:()=>vo
   update(reduced:boolean,paused:boolean){
    if(paused||document.hidden)clock=0
    else advance()
-   if(elapsed>=duration){reset();onFinish();return}
+   if(elapsed>=length){reset();onFinish();return}
+   overlay.style.setProperty('--progress',String(reduced?0:elapsed/length))
    const locked=elapsed<unlock
    const label=locked?'Bỏ qua sau '+Math.ceil(unlock-elapsed)+' giây':'Chạm để bỏ qua  ›'
    if(hint.textContent!==label){

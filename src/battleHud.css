@@ -54,7 +54,13 @@
 #hud.wounded #hp{color:#ff9171}
 #hud.wounded .fortress .gauge{animation:fortress-warning 2s ease-in-out infinite}
 @keyframes fortress-warning{50%{box-shadow:0 0 8px 2px #ef481de0,inset 0 0 4px #dc2500}}
-#hud.wounded .fortress i:last-child{background:linear-gradient(#ffcca0,#ff542d,#bd0800 66%,#ff9227)}
+#hud.wounded .fortress .gauge i{background:linear-gradient(#ffcca0,#ff542d,#bd0800 66%,#ff9227)}
+#hud .fortress .gauge{position:relative}
+#hud .fortress .gauge:has(.ward-charge:not([hidden])) i{height:60%;align-self:flex-end}
+#hud .ward-charge{
+ position:absolute;inset:0 auto auto 0;height:40%;box-shadow:0 1px #03173d;
+ background:repeating-linear-gradient(115deg,#85bfff 0 7px,#d0fdff 7px 9px)
+}
 #wave{
  position:absolute;top:-2px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;
  width:clamp(248px,22vw,410px);height:clamp(57px,5.1vw,94px);padding-bottom:clamp(14px,1.3vw,24px);filter:var(--shadow);

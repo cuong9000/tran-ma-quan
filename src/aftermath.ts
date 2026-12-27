@@ -41,7 +41,7 @@ function silk(time:T.IUniform<number>){
  })
 }
 
-function dress(group:T.Group,zone:Campaign,time:T.IUniform<number>,wrecks:Wreck[],beach:boolean,low:boolean){
+function dress(group:T.Group,zone:Campaign,time:T.IUniform<number>,wrecks:Wreck[],beach:boolean,low:boolean,lost:boolean){
  let seed={mountain:19082,coast:238,grove:739,heaven:946,abyss:9786}[zone]
  const rand=()=>(seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296
  const fires:T.Vector4[]=[]
@@ -200,7 +200,23 @@ function dress(group:T.Group,zone:Campaign,time:T.IUniform<number>,wrecks:Wreck[
   stoneChip(bronze,-s*2.37,c*2.37,0,.23,.32,.19)
   shade(.87)
  }
- if(beach){
+ if(lost){
+  // A split gate frames the surviving horde as the camera drops into the
+  // breach. Use the same torn cloth, burnt timbers and fire as region wrecks.
+  for(const s of [-1,1]){
+   anchor(s*6,beach?.82:1,-8,s*.17)
+   for(let i=0;i<6;i++)for(let j=0;j<5;j++){
+    if(i+j>7)continue
+    beam(i%2?iron:stone,s*(j*1.53+.39*(i%2)),i+.49,0,1.49,.97,2.2,0,s*.025*rand())
+   }
+   for(let i=0;i<17;i++)stoneChip(i%3?stone:char,s*(rand()*3-3.6),rand()*.96,rand()*2,1.5,.92,1.26,rand(),rand())
+   standard(7.4,-s*.31)
+   beam(char,-s*1.94,2.36,.15,.69,6.77,.62,0,-s*.76)
+   beam(bronze,-s*1.94,2.36,.53,.17,6.77,.19,0,-s*.76)
+   burn(-s*1.74,1,.79,2.13)
+   burn(0,4.27,.2,1.44)
+  }
+ }else if(beach){
   for(const [x,d,a,s] of [[-20,39,.79,.88],[13,42,-.48,.94],[-5,49,.18,1.23],[25,62,.79,1.13],[-26,68,-.45,1.27],[6,74,.62,.86]]){
    anchor(x,-.35,-d,a,s);wreck()
   }
@@ -345,6 +361,20 @@ function dress(group:T.Group,zone:Campaign,time:T.IUniform<number>,wrecks:Wreck[
   spike(gilt,0,2.52,1.24,.24,1.24,.23,0,Math.PI)
   burn(0,1.12,.81,1.15)
  }
+ if(!lost){
+  // Signal fires and jade standards mark the liberated stretch of ground.
+  for(const s of [-1,1]){
+   anchor(s*10.6,sky?3:1,-27,.09*s)
+   if(sky)axle(iron,0,-1,0,3.5,2,3.5)
+   axle(iron,0,.2,0,1.6,.56,1.6)
+   axle(gilt,0,.44,0,1.36,.14,1.36)
+   axle(oak,0,4,0,.17,8,.17)
+   spike(gilt,0,8.45,0,.41,1.15,.41)
+   beam(gilt,0,7.7,0,3,.12,.13)
+   flag(0x098e82,0,5.74,.09,2.68,4,1)
+   burn(.68,.46,.55,.54)
+  }
+ }
  // The debris trail follows the player's actual kills. Keep fire sources
  // sparse so even a volley into a full rank leaves the view unobstructed.
  for(const {x,z,lane,heavy} of wrecks){
@@ -402,11 +432,11 @@ export function aftermath(scene:T.Scene){
   root.clear()
  }
  return {
-  begin(campaign:Campaign,wrecks:Wreck[],beach=false,low=false){
+  begin(campaign:Campaign,wrecks:Wreck[],beach=false,low=false,lost=false){
    end()
-   flight=victoryFlight(campaign)
+   flight=victoryFlight(campaign,lost)
    time.value=0
-   texture=dress(root,campaign,time,wrecks,beach,low)
+   texture=dress(root,campaign,time,wrecks,beach,low,lost)
    scene.add(root)
   },
   update(t:number,camera:T.PerspectiveCamera,reduced:boolean){

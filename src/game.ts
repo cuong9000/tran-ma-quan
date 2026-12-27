@@ -1,6 +1,8 @@
 ﻿import {campaignNames,creature,fieldHeight,fieldX,infantryX,mountainNames,stages,type Campaign} from './campaigns'
 import {approach,Formation} from './formation'
 import {Warband,type Warrior} from './warband'
+import {Breach} from './breach'
+import {Garrison} from './garrison'
 import {Convergence,imprint,launch,stepArc,type Element,type Mark,type LaunchArc} from './convergence'
 import {awaken,counter,unleash,type Awakening} from './ascension'
 import {Assault,countsForVictory,fronts,marchTime,runIn,type Arrival} from './assault'
@@ -206,6 +208,12 @@ export class Game {
   onReaction?: (e:Enemy,element:Element)=>void
   onRitual?: (e:Enemy,action:'begin'|'release'|'break')=>void
   warband=new Warband()
+  breach=new Breach()
+  garrison=new Garrison()
+  private hurt(power:number){
+    this.hp=Math.max(0,this.hp-this.garrison.absorb(power))
+  }
+  private static assist(g:Game,e:Enemy,power:number){g.damage(e,power)}
   elements=new Convergence()
   onEffect?: (kind:'split'|'chain'|'burn', source:Enemy, target:Enemy, damage:number, weapon:number) => void
   mana = this.maxMana
@@ -329,6 +337,8 @@ export class Game {
       this.musterLeft=this.wave===1?balance.siege.musterSeconds:0
     }
     if(!resume){
+      this.breach.reset()
+      this.garrison.depart()
       this.notify('Đợt '+this.wave+' · '+this.plan.orders[this.wave-1])
       this.update(0)
     }
@@ -470,13 +480,22 @@ export class Game {
     return true
   }
 
+  private resolveBolt(damage:number){
+    const restored=this.repeater.resolve(damage>0)
+    if(restored)this.mana=Math.min(this.maxMana,this.mana+restored)
+  }
+
+  intercept(i:number){
+    if(!this.unified||this.state!=='combat'||!weapons[i])return 0
+    const damage=this.breach.damage(this.stats(i).damage)
+    if(i===0)this.resolveBolt(damage)
+    return damage
+  }
+
   hit(e: Enemy, i: number, weak: boolean) {
     if(this.assault&&i===1&&!e.launch)return this.detonate(centre(e),e,weak).direct
     const damage=this.strike(e,i,weak)
-    if(this.assault&&i===0){
-      const restored=this.repeater.resolve(damage>0)
-      if(restored)this.mana=Math.min(this.maxMana,this.mana+restored)
-    }
+    if(this.assault&&i===0)this.resolveBolt(damage)
     this.advancePass()
     return damage
   }
@@ -670,7 +689,7 @@ export class Game {
       return false
     }
     const targets = this.enemies.filter(e => e.hp>0&&!e.hidden && (i === 0 || i===3 || !visible || visible(e)))
-    if (!targets.length) {
+    if (!targets.length&&!(i===0&&this.breach.target)) {
       this.notify('Chưa có mục tiêu')
       return false
     }
@@ -691,6 +710,7 @@ export class Game {
       else this.salvos.push({i,x,y,z,air:def.lane==='sky',ids:chosen.map(e=>e.uid),left:.55,tick:0})
       this.onSalvo?.(i,chosen)
     }else if (i === 0) {
+      this.breach.freeze(frostDuration)
       if(this.assault)this.frost={age:0,locked:targets.length,broken:0}
       for (const e of targets){
         if(this.state!=='combat')break
@@ -938,7 +958,7 @@ export class Game {
     if (e.hp <= e.maxHp * b.rageAt) e.phase = 2
     e.attack -= dt
     if (e.attack <= 1e-9) {
-      this.hp -= e.def.fortressDamage * b.waveMultiplier
+      this.hurt(e.def.fortressDamage * b.waveMultiplier)
       this.onThreat?.('strike',e)
       e.lastSurge=e.age
       e.attack = e.phase === 2 ? b.ragePeriod : b.period
@@ -973,7 +993,7 @@ export class Game {
           stone.launch={x:stone.x,y:stone.y,z:stone.z}
           this.onThreat?.('launch',e)
         }else{
-          this.hp-=e.def.fortressDamage
+          this.hurt(e.def.fortressDamage)
           this.onThreat?.('strike',e)
         }
         e.lastSurge=e.age
@@ -1030,7 +1050,7 @@ export class Game {
     if (frozen||holding||e.arrival||e.toss) return
     if(e.def.behavior==='abyss_slam'||e.id==='abyss_ward'){
       if(advanceAbyss(e,dt,ready,id=>this.spawn(id))){
-        this.hp-=e.def.fortressDamage
+        this.hurt(e.def.fortressDamage)
         this.onThreat?.('strike',e)
       }
       return
@@ -1052,7 +1072,7 @@ export class Game {
         landed=t>=1
       }
       if(landed){
-        this.hp-=e.def.fortressDamage
+        this.hurt(e.def.fortressDamage)
         this.onThreat?.('strike',e)
         this.retire(e)
         if(this.hp>0)this.checkClear()
@@ -1061,7 +1081,7 @@ export class Game {
     }
     if (e.def.lane === 'sky') {
       if (e.id==='cloud_fox'?glide(e):fly(e)) {
-        this.hp -= e.def.fortressDamage
+        this.hurt(e.def.fortressDamage)
         this.onThreat?.('strike',e)
       }
       return
@@ -1087,7 +1107,7 @@ export class Game {
       return
     }
     if (e.attack <= 0) {
-      this.hp -= e.def.fortressDamage
+      this.hurt(e.def.fortressDamage)
       this.onThreat?.('strike',e)
       if(e.route){this.retire(e);return}
       e.attack = this.unified&&e.id==='vanguard'?crawlerPeriod:balance.attackPeriod
@@ -1130,7 +1150,7 @@ export class Game {
       }
       const schedule = this.schedule
       if(this.poisoned){
-        this.hp=Math.max(0,this.hp-this.forest.tick(dt))
+        this.hurt(this.forest.tick(dt))
         if(!this.hp){this.state='defeat';this.clearSpells();return}
       }
       if(this.stream){
@@ -1158,7 +1178,7 @@ export class Game {
         if(moving&&!iced&&enemy.def.isBoss&&enemy.id===fronts[this.campaign].boss){
           const action=awaken(enemy,dt)
           if(action==='release'){
-            this.hp-=unleash(this.campaign,enemy,id=>this.spawn(id,undefined,enemy))
+            this.hurt(unleash(this.campaign,enemy,id=>this.spawn(id,undefined,enemy)))
             enemy.lastSurge=enemy.age
           }
           if(action)this.onRitual?.(enemy,action)
@@ -1171,7 +1191,13 @@ export class Game {
           return
         }
       }
-      if(moving)this.warband.update(this,dt)
+      if(moving){
+        this.warband.update(this,dt)
+        this.garrison.update(this,dt,Game.assist)
+        if(this.state!=='combat')return
+        this.hurt(this.breach.update(this,dt))
+        if(!this.hp){this.state='defeat';this.clearSpells();return}
+      }
       if(this.frost&&(this.frost.age+=dt)>=frostDuration-1e-9)this.frost=undefined
       this.advancePass()
     } while (seconds > 1e-9)

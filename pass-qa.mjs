@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 const url=process.env.TMQ_URL??'http://127.0.0.1:5190/'
-const dir=process.argv.includes('--p227')?'artifacts/p22/tuning/mountain':process.argv.includes('--p21')?'artifacts/p21/mountain':process.argv.includes('--p20')?'artifacts/p20/mountain':process.argv.includes('--p19')?'artifacts/p19/mountain':'artifacts/p18'
+const dir=process.argv.includes('--p24')?'artifacts/p24/mountain':process.argv.includes('--p227')?'artifacts/p22/tuning/mountain':process.argv.includes('--p21')?'artifacts/p21/mountain':process.argv.includes('--p20')?'artifacts/p20/mountain':process.argv.includes('--p19')?'artifacts/p19/mountain':'artifacts/p18'
 mkdirSync(dir,{recursive:true})
 const write=(name,data)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(data,null,2))
 const manifest={version:1,runId:'pass-'+Date.now(),captures:[],artifacts:[dir+'/qa.json',dir+'/victory.webm']}
@@ -120,6 +120,10 @@ try{
   assert.equal(camp.phase,'intermission')
   assert.equal(camp.pendingCards,2)
   await snap('camp')
+  if(process.argv.includes('--p24')){
+   await use('construct');await use('build-ward');await use('cards')
+   assert.deepEqual((await read(true)).fortifications,{tower:0,ward:1})
+  }
   await use('claim')
   await use('training');await use('train-walls');await use('cards')
   await use('forge');await use('evolve');await use('cards')
@@ -134,6 +138,10 @@ try{
    const d=await diag()
    assert.equal(d.pendingCards,1)
    assert.deepEqual(d.tiers,save.tiers)
+   if(process.argv.includes('--p24')){
+    assert.equal(d.defence.ward,1)
+    assert.equal(d.defence.orders,0)
+   }
    assert.equal(d.kills,save.kills)
    await use('next')
    await step(3)
@@ -141,6 +149,7 @@ try{
    await snap('defeat')
    await use('continue')
    assert.equal((await diag()).wave,3)
+   if(process.argv.includes('--p24'))assert.equal((await diag()).defence.ward,1)
   }
   await use('next')
   assert.equal((await diag()).muster,0)

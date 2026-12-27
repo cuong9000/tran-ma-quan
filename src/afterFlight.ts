@@ -33,12 +33,17 @@ const routes:Record<Campaign,Shot[]>={
 }
 
 export const duration=8,unlock=3
-export function victoryFlight(region:Campaign){
- const shots=routes[region]
+export const defeatDuration=6
+export function victoryFlight(region:Campaign,lost=false){
+ const shots:Shot[]=lost?[
+  [-8,16,1, 1,4,-14,57],[-4,10,1, 1,4,-12,52],
+  [1,6.5,0, 0,4,-13,48],[4,5,-1, -1,3.5,-11,51],
+  [7,8,1, -1,3,-13,59]
+ ]:routes[region]
  const curve=(offset:number)=>new T.CatmullRomCurve3(shots.map(row=>new T.Vector3().fromArray(row,offset)),false,'catmullrom',.45)
  const eye=curve(0),target=curve(3),focus=new T.Vector3()
  return (seconds:number,camera:T.PerspectiveCamera,reduced:boolean)=>{
-  const t=reduced?.32:T.MathUtils.clamp(seconds/duration,0,1)
+  const t=reduced?.32:T.MathUtils.clamp(seconds/(lost?defeatDuration:duration),0,1)
   const p=.54*t+.46*t*t*(3-2*t)
   eye.getPoint(p,camera.position)
   camera.lookAt(target.getPoint(p,focus))

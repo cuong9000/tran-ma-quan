@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 
-const phase=['p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
+const phase=['p24','p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
 const dir=phase?'artifacts/'+phase+'/landing':'artifacts/beach-playtest'
 mkdirSync(dir,{recursive:true})
 const save=(name,value)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(value,null,2)+'\n')
