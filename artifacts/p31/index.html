@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trấn Ma Quan · Chiến trường biến ảo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07111e;color:#ecede6;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1160px,92%);margin:30px auto 70px}header{display:flex;justify-content:space-between;align-items:center}
+header span,h4{letter-spacing:.11em;color:#efbc74;font-weight:700;font-size:13px}a{color:#83dfd6}
+h1,h2{font-family:Georgia,serif;line-height:1.15;color:#ffe5ac}h1{font-size:clamp(34px,6vw,64px);margin:34px 0 10px}
+h2{font-size:30px;margin:36px 0 12px}p{max-width:79ch;margin:8px 0 20px}small,figcaption{color:#bacbd7}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{margin:0}img,video{display:block;width:100%;border-radius:8px;border:1px solid #304455;background:#122333}
+figcaption{padding-top:6px;font-size:14px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+button{background:#17283b;color:#f4e6cc;border:1px solid #3c5269;padding:10px 14px;border-radius:6px;cursor:pointer;font:inherit}
+button[aria-pressed=true],button:hover{background:#f2c286;color:#101d26}button:focus-visible{outline:3px solid #69dcc8}
+#note{padding:12px 18px;border-left:2px solid #5ccbbe;background:#102234;max-width:none}
+@media(max-width:760px){section{grid-template-columns:1fr}main{margin-top:15px}header span{font-size:11px}nav{gap:5px}button{font-size:14px;padding:8px 10px}}
+</style>
+<main>
+<header><span>TRẤN MA QUAN &nbsp; / &nbsp; P31</span><a href="../../">Vào game ↗</a></header>
+<h1>Chiến trường biến ảo</h1>
+<p>Sau khi hạ một nhóm địch, nhìn dấu hiệu bên dưới thanh máu thành. Bạn có từ 2 đến 5 giây để đổi vũ khí, xoay về phía động tĩnh hoặc để dành linh lực cho đòn kế tiếp.</p>
+<nav aria-label="Chiến trường" id="tabs"></nav>
+<section>
+<figure><a id="link1"><img id="warning" alt="Dấu hiệu trước biến cố"></a><figcaption>Trước khi lộ diện</figcaption></figure>
+<figure><a id="link2"><img id="event" alt="Biến cố trên chiến trường"></a><figcaption>Khi biến cố xuất hiện</figcaption></figure>
+</section>
+<p id="note" aria-live="polite"></p>
+<h2>Diệt ngay hay đợi tiến hóa?</h2>
+<p>Vật chủ ở Sơn Môn hút hồn từ quân vừa bị hạ. Mỗi mốc 5, 15 và 30 hồn khiến nó lớn hơn và nguy hiểm hơn. Hạ sớm để giảm áp lực hoặc để nó tiến hóa nếu muốn săn thêm Kim Nguyên.</p>
+<section>
+<figure><video src="motion/souls.webm" poster="field/desktop-mountain-evolve-souls.png" controls muted playsinline loop></video><figcaption>Đoạn thử tiến hóa ở đợt 7. Kịch bản chủ động hạ quân để minh họa ba mốc hút hồn.</figcaption></figure>
+<figure><img src="field/mobile-coast-rescue-reveal.png" alt="Kiếm Tiên trợ chiến ở Hải Long Quan"><figcaption>Kiếm Tiên trợ chiến trong 8 giây. Khi có Linh tuyền, phép không tốn linh lực nhưng vẫn cần hồi chiêu.</figcaption></figure>
+</section>
+<h2>Chơi lại từ trại</h2>
+<p>Thử lại từ trại dùng lại hạt giống đã lưu. Chơi mới sẽ rút chuỗi khác. Nhịp ra quân thay đổi theo diễn biến giao tranh. Đợt 10 vẫn có thể thắng bằng cách hạ trùm hoặc đạt chỉ tiêu của vùng.</p>
+<a href="sim/summary.json">Kết quả mô phỏng 10.000 trận</a> · <a href="field/qa.json">Kiểm tra hình ảnh</a> · <a href="landing/qa.json">Ba trận trên Chrome</a>
+</main>
+<script>
+const regions=[
+ ['Sơn Môn','mountain-evolve','Chú ý dấu tím trên đầu vật chủ. Khi hạ quân xung quanh, bạn sẽ thấy hồn tím bay về phía nó.'],
+ ['Hải Long Quan','coast-heavy','Mặt biển nổi bọt báo hiệu hải yêu. Canh lúc nó trồi lên rồi bắn lõi khi mục tiêu còn lộ diện.'],
+ ['U Minh Cốc','grove-treasure','Hạ yêu thú có dấu vàng trong 12 giây để lấy thêm 100 Kim Nguyên và 1 Linh Thạch.'],
+ ['Thiên Tiên Đài','heaven-twins','Hai tướng bay xuất hiện cùng lúc. Dồn hỏa lực vào một tướng trước khi chuyển mục tiêu.'],
+ ['Ma Vực','abyss-ancient','Tiếng rìu báo hiệu một mối nguy ở cánh bên. Phá Ma Ấn để giảm giáp của Huyết Tướng Viễn Cổ.']
+]
+for(const [label,file,text] of regions){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>{
+  for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',String(el===b))
+  const base='field/desktop-'+file
+  document.getElementById('link1').href=document.getElementById('warning').src=base+'-clue.png'
+  document.getElementById('link2').href=document.getElementById('event').src=base+'-reveal.png'
+  document.getElementById('note').textContent=text
+ }
+ document.getElementById('tabs').appendChild(b)
+}
+document.querySelector('button').click()
+</script>
+</html>

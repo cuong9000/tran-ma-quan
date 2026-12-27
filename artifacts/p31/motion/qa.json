@@ -1,0 +1,29 @@
+{
+  "errors": [],
+  "seed": 1,
+  "zone": "mountain",
+  "wave": 7,
+  "progress": [
+    {
+      "seconds": 129.20999999999984,
+      "souls": 5,
+      "tier": 1
+    },
+    {
+      "seconds": 129.67979999999994,
+      "souls": 15,
+      "tier": 2
+    },
+    {
+      "seconds": 130.18310000000002,
+      "souls": 30,
+      "tier": 3
+    },
+    {
+      "seconds": 131.0331000000002,
+      "souls": 30,
+      "tier": 3
+    }
+  ],
+  "seconds": 6.70520000000298
+}

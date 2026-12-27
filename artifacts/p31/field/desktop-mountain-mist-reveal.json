@@ -1,0 +1,77 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "desktop",
+  "state": "mountain-mist-reveal",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 2,
+  "screenshotPath": "artifacts/p31/field/desktop-mountain-mist-reveal.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.275050990690943
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 2,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "mist",
+      "kind": "tactic",
+      "clue": "Sương lạnh tràn xuống",
+      "title": "Hàn giáp",
+      "hint": "Địch mới kháng Băng · Dùng Hỏa",
+      "age": 3.636666666666659,
+      "warning": 3,
+      "duration": 8
+    },
+    "history": [
+      "mist"
+    ],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": [
+      {
+        "uid": 990,
+        "id": "cavalry",
+        "name": "Lang Kỵ"
+      },
+      {
+        "uid": 991,
+        "id": "cavalry",
+        "name": "Lang Kỵ"
+      }
+    ]
+  },
+  "renderer": {
+    "frame": 9491,
+    "calls": 94,
+    "triangles": 262766,
+    "points": 2512,
+    "lines": 0,
+    "geometries": 150,
+    "textures": 35
+  },
+  "region": "mountain",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 75.66999999999977,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 144,
+  "fortress": 1000,
+  "text": "Hàn giáp\nĐịch mới kháng Băng · Dùng Hỏa\n8s",
+  "box": [
+    19.828125,
+    87.34375,
+    297.28125,
+    137.9375
+  ],
+  "hidden": false
+}

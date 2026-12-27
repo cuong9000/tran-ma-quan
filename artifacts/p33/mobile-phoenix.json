@@ -1,0 +1,74 @@
+{
+  "runId": "p33-1798390963061",
+  "mode": "mobile",
+  "state": "phoenix",
+  "requestedState": "phoenix",
+  "appliedState": "phoenix",
+  "screenshotPath": "artifacts/p33/mobile-phoenix.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "coast",
+  "phase": "combat",
+  "command": {
+    "souls": 250,
+    "order": "defend",
+    "active": {
+      "id": "phoenix",
+      "duration": 10,
+      "age": 0.7599999999999554,
+      "x": -4.2574725925925945,
+      "y": 3.100792592592592,
+      "z": -19.352148148148157,
+      "pulse": 0.09333333333333349,
+      "strikes": 1,
+      "splashes": [
+        {
+          "x": -4.714184210526316,
+          "y": 1.8425,
+          "z": -19.95
+        },
+        {
+          "x": -4.182789473684211,
+          "y": 1.9749999999999999,
+          "z": -17.3
+        },
+        {
+          "x": -1.457763157894737,
+          "y": 1.9275,
+          "z": -18.25
+        },
+        {
+          "x": -3.6513947368421054,
+          "y": 2.1075,
+          "z": -14.65
+        }
+      ]
+    },
+    "cooldown": 15.240000000000045,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 702,
+    "calls": 124,
+    "triangles": 311884,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 123,
+    "textures": 20
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 64.11529318285709,
+      "colorEntropyBits": 7.568241302855313
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

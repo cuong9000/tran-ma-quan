@@ -1,5 +1,29 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P33 · Thần Thú Hộ Thành
+
+[Chơi bản cục bộ](http://127.0.0.1:5190/) · [Ảnh và video của cả năm trợ thủ](http://127.0.0.1:5190/artifacts/p33/index.html) · [Hướng dẫn và kiểm thử](artifacts/p33/README.md)
+
+Trong Liên chiến, nhấn **C** hoặc chạm tinh thể tím để tạm dừng và mở bảng Chỉ huy. Chọn một chân dung để xem, kéo hoặc dùng phím mũi tên trên mô hình để xoay và nhấn **Home** để đặt lại. Bấm **Triệu hồi** để gọi trợ thủ đã chọn. Phím **1–5** gọi ngay trong bảng, có trừ Ma Hồn. Vòng xanh ở góc trên bên phải cho biết thời gian trợ chiến còn lại.
+
+## P32 · Thử thách thủ thành
+
+[Chơi bản cục bộ](http://127.0.0.1:5190/) · [Xem báo cáo theo độ khó](http://127.0.0.1:5190/artifacts/p32/) · [Hướng dẫn và kiểm thử](artifacts/p32/README.md)
+
+Chọn **Bản đồ thế giới → Xuất trận** rồi chọn **Thường**, **Ác Mộng** hoặc **Thiên Kiếp** dưới vũ khí. Mỗi độ khó có mốc lưu và kỷ lục riêng. Ở mức Thường, làm quen trong ba đợt đầu, nhấn **F** để gọi Thiên Hỏa và **G** để dùng Vạn Kiếm. Canh vương miện tinh anh, phá chiêu trùm và dùng thưởng để củng cố thành ở các trại sau đợt 3, 6 và 9.
+
+## P31 · Chiến trường biến ảo
+
+[Chơi trên máy](http://127.0.0.1:5190/) · [Xem dấu hiệu và video](artifacts/p31/index.html) · [Hướng dẫn và kết quả](artifacts/p31/README.md)
+
+Mở Bản đồ thế giới và chọn Xuất trận để lấy chuỗi biến cố mới. Hạ một nhóm quân rồi nhìn phía dưới thanh máu thành. Quan sát cánh có động tĩnh trong 2–5 giây. Nhắm dấu tím để diệt vật chủ trước khi nó hút 5, 15 hoặc 30 hồn, hoặc để nó lớn lên để săn thưởng. Dấu vàng có hạn 12 giây. Thử lại từ trại giữ hạt giống và lịch sử, chơi từ đầu rút lại. Tướng bất ngờ không thay thế trùm đợt 10.
+
+## P30 · Quân địch và trùm năm vùng
+
+[Chơi trên máy](http://127.0.0.1:5190/) · [Xem mô hình và video](http://127.0.0.1:5190/artifacts/p30/) · [Kết quả thử nghiệm](artifacts/p30/README.md)
+
+Ở Sơn Môn, theo dõi vuốt của Ma Trảo khi chúng ghì vai chuẩn bị vồ. Đợt 4 có kỵ thú, đợt 5 có Ngưu Ma. Nhắm lõi vàng khi Ngưu Ma giơ chùy. Ở Hải Long Quan, theo dõi chân lính khi chúng rời thuyền và giương cung. Đợt 10 của mỗi vùng có chuyển động lấy đà riêng cho trùm. Bật **Giảm hiệu ứng** để ẩn phản ứng choáng và các pha ngã kéo dài.
+
 ## P29 · Ánh sáng chiến trường
 
 [Chơi trên máy](http://127.0.0.1:5190/) · [So sánh trước và sau](http://127.0.0.1:5190/artifacts/p29/index.html) · [Video nỏ, pháo và cung](artifacts/p29/motion/weapons.webm) · [Hướng dẫn và kiểm tra](artifacts/p29/README.md)

@@ -1,0 +1,42 @@
+{
+  "mode": "mobile",
+  "state": "settled",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 50,
+  "kills": 1,
+  "shots": 3,
+  "corpses": 1,
+  "shards": 0,
+  "hits": 1,
+  "renderBudget": {
+    "frame": 642,
+    "calls": 46,
+    "triangles": 149644,
+    "points": 800,
+    "lines": 0,
+    "geometries": 119,
+    "textures": 21
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 57.75762280527716,
+    "colorEntropyBits": 7.484740806161426
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "settled",
+  "appliedState": "settled",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 57.75762280527716,
+      "colorEntropyBits": 7.484740806161426
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-settled.png",
+  "pageErrors": []
+}

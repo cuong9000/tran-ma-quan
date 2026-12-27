@@ -1,0 +1,43 @@
+{
+  "mode": "mobile",
+  "state": "heaven",
+  "zone": "heaven",
+  "boss": "sky_phoenix",
+  "wave": 10,
+  "phase": "combat",
+  "troops": 37,
+  "kills": 146,
+  "shots": 0,
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 216,
+    "calls": 105,
+    "triangles": 268307,
+    "points": 195,
+    "lines": 0,
+    "geometries": 122,
+    "textures": 19
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 74.42699318993608,
+    "colorEntropyBits": 7.656498585769441
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "heaven",
+  "appliedState": "heaven",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 74.42699318993608,
+      "colorEntropyBits": 7.656498585769441
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-heaven.png",
+  "pageErrors": []
+}

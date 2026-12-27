@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "runId": "p30-1798367289301",
+  "captures": [
+    {
+      "state": "mountain",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-mountain.json"
+    },
+    {
+      "state": "coast",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-coast.json"
+    },
+    {
+      "state": "grove",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-grove.json"
+    },
+    {
+      "state": "heaven",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-heaven.json"
+    },
+    {
+      "state": "abyss",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-abyss.json"
+    },
+    {
+      "state": "wolf",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-wolf.json"
+    },
+    {
+      "state": "bull_demon",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-bull_demon.json"
+    },
+    {
+      "state": "crawler",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-crawler.json"
+    },
+    {
+      "state": "shore",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-shore.json"
+    },
+    {
+      "state": "recoil",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-recoil.json"
+    },
+    {
+      "state": "collapse",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-collapse.json"
+    },
+    {
+      "state": "settled",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-settled.json"
+    },
+    {
+      "state": "quiet",
+      "mode": "desktop",
+      "report": "artifacts/p30/field/desktop-quiet.json"
+    },
+    {
+      "state": "mountain",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-mountain.json"
+    },
+    {
+      "state": "coast",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-coast.json"
+    },
+    {
+      "state": "grove",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-grove.json"
+    },
+    {
+      "state": "heaven",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-heaven.json"
+    },
+    {
+      "state": "abyss",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-abyss.json"
+    },
+    {
+      "state": "wolf",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-wolf.json"
+    },
+    {
+      "state": "bull_demon",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-bull_demon.json"
+    },
+    {
+      "state": "crawler",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-crawler.json"
+    },
+    {
+      "state": "shore",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-shore.json"
+    },
+    {
+      "state": "recoil",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-recoil.json"
+    },
+    {
+      "state": "collapse",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-collapse.json"
+    },
+    {
+      "state": "settled",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-settled.json"
+    },
+    {
+      "state": "quiet",
+      "mode": "mobile",
+      "report": "artifacts/p30/field/mobile-quiet.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p30/field/qa.json"
+  ]
+}

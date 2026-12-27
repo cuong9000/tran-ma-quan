@@ -1,0 +1,32 @@
+{
+  "runId": "intercept-1798388243564",
+  "mode": "mobile",
+  "state": "boss",
+  "requestedState": "boss",
+  "appliedState": "boss",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p32/landing/mobile-boss.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.461205267580226,
+      "deviation": 60.82213084019974
+    }
+  },
+  "phase": "combat",
+  "wave": 10,
+  "run": {
+    "fromWave": 1,
+    "seconds": 97.09333333333038,
+    "shots": 50,
+    "hits": 39,
+    "weakHits": 0
+  },
+  "fortress": 1303,
+  "target": "Cuồng Kích · 150/150"
+}

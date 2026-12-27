@@ -1,0 +1,42 @@
+{
+  "runId": "p33-1798390963061",
+  "mode": "desktop",
+  "state": "empty",
+  "requestedState": "empty",
+  "appliedState": "empty",
+  "screenshotPath": "artifacts/p33/desktop-empty.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 0,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 190,
+    "calls": 9,
+    "triangles": 16134,
+    "points": 0,
+    "lines": 0,
+    "geometries": 69,
+    "textures": 15
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 69.15637582339524,
+      "colorEntropyBits": 7.352466194879526
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

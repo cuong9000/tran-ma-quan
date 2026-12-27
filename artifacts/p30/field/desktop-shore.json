@@ -1,0 +1,48 @@
+{
+  "mode": "desktop",
+  "state": "shore",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 51,
+  "kills": 0,
+  "focus": {
+    "uid": 2234,
+    "id": "infantry",
+    "hp": 61,
+    "z": -20.364208479924773
+  },
+  "shots": 0,
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 4391,
+    "calls": 84,
+    "triangles": 299972,
+    "points": 2400,
+    "lines": 0,
+    "geometries": 114,
+    "textures": 37
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "metrics": {
+    "deviation": 52.82886950291366,
+    "colorEntropyBits": 7.297185584380713
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "shore",
+  "appliedState": "shore",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 52.82886950291366,
+      "colorEntropyBits": 7.297185584380713
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/desktop-shore.png",
+  "pageErrors": []
+}

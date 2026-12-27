@@ -1,0 +1,81 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "quiet",
+  "state": "heaven-twins-reveal",
+  "viewport": {
+    "width": 568,
+    "height": 320
+  },
+  "seed": 77,
+  "screenshotPath": "artifacts/p31/field/quiet-heaven-twins-reveal.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.603883795571164
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 77,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "twins",
+      "kind": "rare",
+      "clue": "Hai tiếng gầm đáp nhau",
+      "title": "Song tướng",
+      "hint": "Tập trung hạ từng tướng",
+      "age": 5.636666666666656,
+      "warning": 5,
+      "duration": 4
+    },
+    "history": [
+      "twins"
+    ],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": [
+      {
+        "uid": 36,
+        "id": "storm_hawk",
+        "mini": true,
+        "name": "Cửu Thiên Lôi Ưng",
+        "scale": 1.25
+      },
+      {
+        "uid": 37,
+        "id": "blood_hawk",
+        "mini": true,
+        "name": "Huyết Ưng Vương",
+        "scale": 1.25
+      }
+    ]
+  },
+  "renderer": {
+    "frame": 88,
+    "calls": 82,
+    "triangles": 214080,
+    "points": 195,
+    "lines": 0,
+    "geometries": 68,
+    "textures": 9
+  },
+  "region": "heaven",
+  "wave": 8,
+  "run": {
+    "fromWave": 1,
+    "seconds": 149.66999999999967,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 107,
+  "fortress": 1000,
+  "text": "Song tướng\nTập trung hạ từng tướng",
+  "box": [
+    8,
+    82,
+    155.796875,
+    119.171875
+  ],
+  "hidden": false
+}

@@ -1,0 +1,43 @@
+{
+  "mode": "mobile",
+  "state": "grove",
+  "zone": "grove",
+  "boss": "grove_lord",
+  "wave": 10,
+  "phase": "combat",
+  "troops": 87,
+  "kills": 204,
+  "shots": 0,
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 168,
+    "calls": 82,
+    "triangles": 299650,
+    "points": 520,
+    "lines": 0,
+    "geometries": 108,
+    "textures": 18
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 70.21273697559242,
+    "colorEntropyBits": 7.433651183906477
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "grove",
+  "appliedState": "grove",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 70.21273697559242,
+      "colorEntropyBits": 7.433651183906477
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-grove.png",
+  "pageErrors": []
+}

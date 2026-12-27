@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "runId": "p33-1798390963061",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "command",
+      "report": "artifacts/p33/desktop-command.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "empty",
+      "report": "artifacts/p33/desktop-empty.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cooldown",
+      "report": "artifacts/p33/desktop-cooldown.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon-view",
+      "report": "artifacts/p33/desktop-dragon-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon",
+      "report": "artifacts/p33/desktop-dragon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-view",
+      "report": "artifacts/p33/desktop-tiger-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger",
+      "report": "artifacts/p33/desktop-tiger.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix-view",
+      "report": "artifacts/p33/desktop-phoenix-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix",
+      "report": "artifacts/p33/desktop-phoenix.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle-view",
+      "report": "artifacts/p33/desktop-turtle-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle",
+      "report": "artifacts/p33/desktop-turtle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal-view",
+      "report": "artifacts/p33/desktop-immortal-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal",
+      "report": "artifacts/p33/desktop-immortal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "command",
+      "report": "artifacts/p33/mobile-command.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "empty",
+      "report": "artifacts/p33/mobile-empty.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cooldown",
+      "report": "artifacts/p33/mobile-cooldown.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon-view",
+      "report": "artifacts/p33/mobile-dragon-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "report": "artifacts/p33/mobile-dragon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-view",
+      "report": "artifacts/p33/mobile-tiger-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger",
+      "report": "artifacts/p33/mobile-tiger.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix-view",
+      "report": "artifacts/p33/mobile-phoenix-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "report": "artifacts/p33/mobile-phoenix.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle-view",
+      "report": "artifacts/p33/mobile-turtle-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle",
+      "report": "artifacts/p33/mobile-turtle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal-view",
+      "report": "artifacts/p33/mobile-immortal-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal",
+      "report": "artifacts/p33/mobile-immortal.json"
+    },
+    {
+      "mode": "portrait",
+      "state": "command",
+      "report": "artifacts/p33/portrait-command.json"
+    },
+    {
+      "mode": "small",
+      "state": "command",
+      "report": "artifacts/p33/small-command.json"
+    },
+    {
+      "mode": "tablet",
+      "state": "command",
+      "report": "artifacts/p33/tablet-command.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p33/qa.json"
+  ]
+}

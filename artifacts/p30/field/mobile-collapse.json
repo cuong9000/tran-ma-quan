@@ -1,0 +1,42 @@
+{
+  "mode": "mobile",
+  "state": "collapse",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 50,
+  "kills": 1,
+  "shots": 3,
+  "corpses": 1,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 598,
+    "calls": 47,
+    "triangles": 144002,
+    "points": 800,
+    "lines": 0,
+    "geometries": 117,
+    "textures": 21
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 54.837881450688265,
+    "colorEntropyBits": 7.231043151114136
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "collapse",
+  "appliedState": "collapse",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 54.837881450688265,
+      "colorEntropyBits": 7.231043151114136
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-collapse.png",
+  "pageErrors": []
+}

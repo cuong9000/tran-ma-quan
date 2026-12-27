@@ -1,0 +1,72 @@
+{
+  "mode": "mobile",
+  "state": "heaven",
+  "zone": "heaven",
+  "wave": 1,
+  "seconds": 9,
+  "age": 16,
+  "metrics": {
+    "deviation": 75.13180894115249,
+    "colorEntropyBits": 7.713337604131084
+  },
+  "renderBudget": {
+    "calls": 52,
+    "triangles": 193416,
+    "textures": 16,
+    "geometries": 86,
+    "depth": 0
+  },
+  "phase": "combat",
+  "troops": 33,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.3207567953412143,
+      "y": 0.334058329483762,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.71,
+      "w": 0.05
+    }
+  },
+  "enemyDetail": {
+    "corpses": 0,
+    "shards": 0,
+    "hits": 0
+  },
+  "delta": {
+    "calls": 1,
+    "triangles": -536
+  },
+  "runId": "after-1798367349845",
+  "requestedState": "heaven",
+  "appliedState": "heaven",
+  "screenshotPath": "artifacts/p30/paired/mobile-heaven.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 75.13180894115249,
+      "colorEntropyBits": 7.713337604131084
+    }
+  }
+}

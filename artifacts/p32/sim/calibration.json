@@ -1,0 +1,129 @@
+{
+  "key": "49852eac91e21b50a1ca",
+  "runs": 10000,
+  "modes": {
+    "normal": {
+      "winPct": 73.2,
+      "profiles": {
+        "beginner": 42.07,
+        "regular": 85.53,
+        "artillery": 70.6,
+        "commander": 94.6
+      },
+      "regions": {
+        "mountain": {
+          "beginner": 13.67,
+          "regular": 85,
+          "artillery": 34.33,
+          "commander": 97.33
+        },
+        "coast": {
+          "beginner": 56.33,
+          "regular": 43.33,
+          "artillery": 20.67,
+          "commander": 75.67
+        },
+        "grove": {
+          "beginner": 52.33,
+          "regular": 100,
+          "artillery": 100,
+          "commander": 100
+        },
+        "heaven": {
+          "beginner": 42.33,
+          "regular": 100,
+          "artillery": 100,
+          "commander": 100
+        },
+        "abyss": {
+          "beginner": 45.67,
+          "regular": 99.33,
+          "artillery": 98,
+          "commander": 100
+        }
+      }
+    },
+    "nightmare": {
+      "winPct": 44.45,
+      "profiles": {
+        "beginner": 0,
+        "regular": 59.6,
+        "artillery": 42.4,
+        "commander": 75.8
+      },
+      "regions": {
+        "mountain": {
+          "beginner": 0,
+          "regular": 43,
+          "artillery": 1,
+          "commander": 67
+        },
+        "coast": {
+          "beginner": 0,
+          "regular": 2,
+          "artillery": 0,
+          "commander": 23
+        },
+        "grove": {
+          "beginner": 0,
+          "regular": 81,
+          "artillery": 82,
+          "commander": 100
+        },
+        "heaven": {
+          "beginner": 0,
+          "regular": 100,
+          "artillery": 67,
+          "commander": 100
+        },
+        "abyss": {
+          "beginner": 0,
+          "regular": 72,
+          "artillery": 62,
+          "commander": 89
+        }
+      }
+    },
+    "calamity": {
+      "winPct": 15.35,
+      "profiles": {
+        "beginner": 0,
+        "regular": 23.8,
+        "artillery": 6.4,
+        "commander": 31.2
+      },
+      "regions": {
+        "mountain": {
+          "beginner": 0,
+          "regular": 0,
+          "artillery": 0,
+          "commander": 0
+        },
+        "coast": {
+          "beginner": 0,
+          "regular": 0,
+          "artillery": 0,
+          "commander": 0
+        },
+        "grove": {
+          "beginner": 0,
+          "regular": 23,
+          "artillery": 16,
+          "commander": 71
+        },
+        "heaven": {
+          "beginner": 0,
+          "regular": 85,
+          "artillery": 9,
+          "commander": 63
+        },
+        "abyss": {
+          "beginner": 0,
+          "regular": 11,
+          "artillery": 7,
+          "commander": 22
+        }
+      }
+    }
+  }
+}

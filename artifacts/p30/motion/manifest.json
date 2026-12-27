@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "runId": "motion-1798367297004",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "idle",
+      "report": "artifacts/p30/motion/desktop-idle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "repeater",
+      "report": "artifacts/p30/motion/desktop-repeater.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cannon",
+      "report": "artifacts/p30/motion/desktop-cannon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "smoke",
+      "report": "artifacts/p30/motion/desktop-smoke.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "bow",
+      "report": "artifacts/p30/motion/desktop-bow.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cool",
+      "report": "artifacts/p30/motion/desktop-cool.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "reduced",
+      "report": "artifacts/p30/motion/desktop-reduced.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "idle",
+      "report": "artifacts/p30/motion/mobile-idle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "repeater",
+      "report": "artifacts/p30/motion/mobile-repeater.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cannon",
+      "report": "artifacts/p30/motion/mobile-cannon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "smoke",
+      "report": "artifacts/p30/motion/mobile-smoke.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "bow",
+      "report": "artifacts/p30/motion/mobile-bow.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cool",
+      "report": "artifacts/p30/motion/mobile-cool.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "reduced",
+      "report": "artifacts/p30/motion/mobile-reduced.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p30/motion/weapons.webm",
+    "artifacts/p30/motion/qa.json"
+  ]
+}

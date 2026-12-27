@@ -1,0 +1,32 @@
+{
+  "runId": "intercept-1798375720698",
+  "mode": "desktop",
+  "state": "boss",
+  "requestedState": "boss",
+  "appliedState": "boss",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p31/landing/desktop-boss.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.523097749952285,
+      "deviation": 65.11261086220155
+    }
+  },
+  "phase": "combat",
+  "wave": 10,
+  "run": {
+    "fromWave": 1,
+    "seconds": 91.55999999999736,
+    "shots": 48,
+    "hits": 47,
+    "weakHits": 0
+  },
+  "fortress": 1364,
+  "target": "Vùng nổ · 2 mục tiêu"
+}

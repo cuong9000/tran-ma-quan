@@ -1,0 +1,221 @@
+{
+  "shots": [
+    {
+      "name": "desktop-briefing",
+      "wave": 1,
+      "phase": "preparation",
+      "kills": 0,
+      "troops": 0,
+      "calls": 16
+    },
+    {
+      "name": "desktop-gather",
+      "wave": 1,
+      "phase": "combat",
+      "kills": 0,
+      "troops": 420,
+      "calls": 45
+    },
+    {
+      "name": "desktop-march",
+      "wave": 1,
+      "phase": "combat",
+      "kills": 0,
+      "troops": 484,
+      "calls": 54
+    },
+    {
+      "name": "desktop-cards",
+      "wave": 2,
+      "phase": "intermission",
+      "kills": 30,
+      "troops": 477,
+      "calls": 18
+    },
+    {
+      "name": "desktop-camp",
+      "wave": 3,
+      "phase": "intermission",
+      "kills": 120,
+      "troops": 410,
+      "calls": 18
+    },
+    {
+      "name": "desktop-defeat",
+      "wave": 4,
+      "phase": "defeat",
+      "kills": 131,
+      "troops": 484,
+      "calls": 107
+    },
+    {
+      "name": "desktop-siege",
+      "wave": 4,
+      "phase": "combat",
+      "kills": 132,
+      "troops": 481,
+      "calls": 136
+    },
+    {
+      "name": "desktop-bull",
+      "wave": 5,
+      "phase": "combat",
+      "kills": 182,
+      "troops": 484,
+      "calls": 155
+    },
+    {
+      "name": "desktop-rift",
+      "wave": 7,
+      "phase": "combat",
+      "kills": 331,
+      "troops": 472,
+      "calls": 179
+    },
+    {
+      "name": "desktop-king",
+      "wave": 10,
+      "phase": "combat",
+      "kills": 640,
+      "troops": 491,
+      "calls": 193
+    },
+    {
+      "name": "desktop-tour",
+      "wave": 10,
+      "phase": "victory",
+      "kills": 657,
+      "troops": 0,
+      "calls": 35
+    },
+    {
+      "name": "desktop-landmark",
+      "wave": 10,
+      "phase": "victory",
+      "kills": 657,
+      "troops": 0,
+      "calls": 31
+    },
+    {
+      "name": "desktop-victory",
+      "wave": 10,
+      "phase": "victory",
+      "kills": 657,
+      "troops": 0,
+      "calls": 25
+    },
+    {
+      "name": "mobile-gather",
+      "wave": 1,
+      "phase": "combat",
+      "kills": 0,
+      "troops": 210,
+      "calls": 37
+    },
+    {
+      "name": "mobile-march",
+      "wave": 1,
+      "phase": "combat",
+      "kills": 0,
+      "troops": 284,
+      "calls": 41
+    },
+    {
+      "name": "mobile-cards",
+      "wave": 2,
+      "phase": "intermission",
+      "kills": 30,
+      "troops": 277,
+      "calls": 18
+    },
+    {
+      "name": "mobile-camp",
+      "wave": 3,
+      "phase": "intermission",
+      "kills": 120,
+      "troops": 210,
+      "calls": 18
+    },
+    {
+      "name": "mobile-siege",
+      "wave": 4,
+      "phase": "combat",
+      "kills": 131,
+      "troops": 282,
+      "calls": 96
+    },
+    {
+      "name": "mobile-bull",
+      "wave": 5,
+      "phase": "combat",
+      "kills": 183,
+      "troops": 284,
+      "calls": 97
+    },
+    {
+      "name": "mobile-rift",
+      "wave": 7,
+      "phase": "combat",
+      "kills": 330,
+      "troops": 271,
+      "calls": 113
+    },
+    {
+      "name": "mobile-king",
+      "wave": 10,
+      "phase": "combat",
+      "kills": 640,
+      "troops": 292,
+      "calls": 123
+    },
+    {
+      "name": "mobile-portrait",
+      "wave": 10,
+      "phase": "combat",
+      "kills": 640,
+      "troops": 292,
+      "calls": 123
+    },
+    {
+      "name": "mobile-tour",
+      "wave": 10,
+      "phase": "victory",
+      "kills": 790,
+      "troops": 0,
+      "calls": 27
+    },
+    {
+      "name": "mobile-victory",
+      "wave": 10,
+      "phase": "victory",
+      "kills": 790,
+      "troops": 0,
+      "calls": 17
+    }
+  ],
+  "runs": [
+    {
+      "mode": "desktop",
+      "via": "boss",
+      "kills": 657,
+      "unlocked": 3.0555000000000003,
+      "skip": false,
+      "legacyRetained": true
+    },
+    {
+      "mode": "mobile",
+      "via": "quota",
+      "kills": 790,
+      "unlocked": 3.0662999999970197,
+      "skip": true,
+      "legacyRetained": true
+    }
+  ],
+  "errors": [],
+  "videoBytes": 1834196,
+  "playback": {
+    "seconds": 7.250899,
+    "width": 1280,
+    "height": 720
+  }
+}

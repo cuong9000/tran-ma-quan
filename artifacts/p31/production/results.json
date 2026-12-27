@@ -1,0 +1,27 @@
+{
+  "profiles": [
+    {
+      "mode": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "region": "coast",
+      "debug": false,
+      "reduced": false,
+      "reaction": "Băng Lôi ×1 · Cộng hưởng"
+    },
+    {
+      "mode": "mobile",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "region": "coast",
+      "debug": false,
+      "reduced": true,
+      "reaction": "Băng Lôi ×1 · Cộng hưởng"
+    }
+  ],
+  "errors": []
+}

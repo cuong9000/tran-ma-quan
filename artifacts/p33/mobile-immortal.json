@@ -1,0 +1,64 @@
+{
+  "runId": "p33-1798390963061",
+  "mode": "mobile",
+  "state": "immortal",
+  "requestedState": "immortal",
+  "appliedState": "immortal",
+  "screenshotPath": "artifacts/p33/mobile-immortal.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "heaven",
+  "phase": "combat",
+  "command": {
+    "souls": 220,
+    "order": "defend",
+    "active": {
+      "id": "immortal",
+      "duration": 10,
+      "age": 0.7599999999999554,
+      "x": -14.362926833355678,
+      "y": 18.485802465617333,
+      "z": -29.771604931234663,
+      "pulse": 0.09333333333333349,
+      "strikes": 1,
+      "splashes": [
+        {
+          "x": -14.342185750072252,
+          "y": 17.242751406895724,
+          "z": -34.52264814814816
+        },
+        {
+          "x": -10.353886429081287,
+          "y": 23.129013328768814,
+          "z": -32.47222222038891
+        }
+      ]
+    },
+    "cooldown": 15.240000000000045,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 901,
+    "calls": 86,
+    "triangles": 229108,
+    "points": 195,
+    "lines": 0,
+    "geometries": 134,
+    "textures": 19
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 71.14923688579836,
+      "colorEntropyBits": 7.677227521548048
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

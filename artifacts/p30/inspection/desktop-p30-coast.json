@@ -1,0 +1,632 @@
+{
+  "url": "http://127.0.0.1:5190/",
+  "mode": "desktop",
+  "state": "p30-coast",
+  "requestedState": "p30-coast",
+  "appliedState": "p30-coast",
+  "runId": "p30-1798367396142",
+  "seed": null,
+  "screenshotPath": "artifacts\\p30\\inspection\\desktop-p30-coast.png",
+  "gpu": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA Quadro 2000 (0x00000DD8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "softwareRendered": false
+  },
+  "result": {
+    "ok": true,
+    "reason": "nonblank",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    },
+    "drawingBuffer": {
+      "width": 1280,
+      "height": 720
+    },
+    "alphaPixels": 4096,
+    "variance": 255,
+    "colorBuckets": 498,
+    "metrics": {
+      "colorBuckets": 711,
+      "colorEntropyBits": 7.59,
+      "edgeDensity": 0.638,
+      "luminance": {
+        "mean": 122.2,
+        "p5": 22.6,
+        "p95": 208.2,
+        "contrast": 185.6
+      },
+      "dominantColorShare": 0.029,
+      "nonBackgroundShare": 0.971
+    },
+    "renderBudget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 141,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 382315,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 64,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 31,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "diagnostics": {
+      "renderer": {
+        "frame": 90,
+        "calls": 141,
+        "triangles": 382315,
+        "points": 0,
+        "lines": 0,
+        "geometries": 64,
+        "textures": 31
+      },
+      "simTime": 0,
+      "fortress": 1000,
+      "phase": "combat",
+      "run": {
+        "fromWave": 1,
+        "seconds": 9,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "stars": 0,
+      "personalBest": false,
+      "unified": true,
+      "wave": 1,
+      "waveKills": 0,
+      "waveTarget": 10,
+      "pendingCards": 0,
+      "cardBreak": false,
+      "gold": 0,
+      "gems": 0,
+      "ranks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tiers": [
+        1,
+        1,
+        1
+      ],
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "muster": 0,
+      "mini": false,
+      "bossSlain": false,
+      "assault": true,
+      "kills": 0,
+      "quota": 200,
+      "troops": 51,
+      "tour": 0,
+      "region": "coast",
+      "landing": {
+        "shells": [],
+        "escorts": [
+          {
+            "side": -1,
+            "attack": 1.5,
+            "warning": false
+          },
+          {
+            "side": 1,
+            "attack": 4.5,
+            "warning": false
+          }
+        ],
+        "volleyParts": 0,
+        "ships": [
+          {
+            "uid": 1,
+            "x": 0,
+            "z": -77.4999999999993,
+            "hp": 260,
+            "ramp": 0,
+            "phase": "withdraw",
+            "remaining": 0,
+            "aboard": []
+          },
+          {
+            "uid": 2,
+            "x": -11,
+            "z": -70.13333333333257,
+            "hp": 260,
+            "ramp": 0,
+            "phase": "withdraw",
+            "remaining": 0,
+            "aboard": []
+          },
+          {
+            "uid": 3,
+            "x": 11,
+            "z": -68.83333333333256,
+            "hp": 260,
+            "ramp": 0,
+            "phase": "withdraw",
+            "remaining": 0,
+            "aboard": []
+          },
+          {
+            "uid": 4,
+            "x": -22,
+            "z": -66.66666666666588,
+            "hp": 260,
+            "ramp": 0,
+            "phase": "withdraw",
+            "remaining": 0,
+            "aboard": []
+          },
+          {
+            "uid": 5,
+            "x": 22,
+            "z": -62.33333333333254,
+            "hp": 260,
+            "ramp": 0,
+            "phase": "withdraw",
+            "remaining": 0,
+            "aboard": []
+          }
+        ],
+        "soldiers": [
+          {
+            "id": "infantry",
+            "x": -1.2158088044018083,
+            "y": 0.9822440071753347,
+            "z": -14.355119856493307,
+            "uid": 12,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 1.301726769295769,
+            "y": 0.9390167877851475,
+            "z": -15.219664244297048,
+            "uid": 13,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -7.584050295442737,
+            "y": 0.7629711123772243,
+            "z": -18.740577752455515,
+            "uid": 14,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -4.779417217082835,
+            "y": 0.6862345521709469,
+            "z": -20.275308956581064,
+            "uid": 15,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 4.839624829357892,
+            "y": 0.6712221554094495,
+            "z": -20.57555689181101,
+            "uid": 16,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 7.690901269391082,
+            "y": 0.7484389940846885,
+            "z": -19.03122011830623,
+            "uid": 17,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -1.440002423070199,
+            "y": 0.8007855890419772,
+            "z": -17.984288219160458,
+            "uid": 18,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 1.4413140267324134,
+            "y": 0.7998044681922893,
+            "z": -18.003910636154213,
+            "uid": 19,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -13.342936726368432,
+            "y": 0.7689597646500428,
+            "z": -18.620804706999145,
+            "uid": 20,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -11.216381617402671,
+            "y": 0.6793517956656313,
+            "z": -20.412964086687374,
+            "uid": 21,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 12.125443463716731,
+            "y": 0.5822079538210468,
+            "z": -22.355840923579063,
+            "uid": 22,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 15.458887966479962,
+            "y": 0.5930933011237128,
+            "z": -22.138133977525744,
+            "uid": 23,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -8.379012412018433,
+            "y": 0.6243997178870061,
+            "z": -21.51200564225988,
+            "uid": 24,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -5.333095978253915,
+            "y": 0.548178168151911,
+            "z": -23.03643663696178,
+            "uid": 25,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 5.393349100533849,
+            "y": 0.5331544237514024,
+            "z": -23.336911524971953,
+            "uid": 26,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 8.476316723358671,
+            "y": 0.6098423799699625,
+            "z": -21.80315240060075,
+            "uid": 27,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -1.7585892323917265,
+            "y": 0.5624726214392597,
+            "z": -22.750547571214806,
+            "uid": 28,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 1.8243839786532674,
+            "y": 0.5132560789601541,
+            "z": -23.734878420796917,
+            "uid": 29,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -16.403378707939353,
+            "y": 0.5145923208624333,
+            "z": -23.708153582751333,
+            "uid": 30,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -12.512382993738614,
+            "y": 0.5408589601741639,
+            "z": -23.182820796516722,
+            "uid": 31,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 13.417074001090182,
+            "y": 0.444182193359317,
+            "z": -25.11635613281366,
+            "uid": 32,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 17.12055555532553,
+            "y": 0.4549844464077644,
+            "z": -24.900311071844712,
+            "uid": 33,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -9.30525278571627,
+            "y": 0.4858283233967786,
+            "z": -24.28343353206443,
+            "uid": 34,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -5.8867747394250305,
+            "y": 0.4101217841328666,
+            "z": -25.79756431734267,
+            "uid": 35,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 5.965395524493478,
+            "y": 0.38754907051742704,
+            "z": -26.24901858965146,
+            "uid": 36,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 9.661837043433826,
+            "y": 0.4324810722421836,
+            "z": -25.35037855515633,
+            "uid": 37,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -1.943631089055974,
+            "y": 0.42405548456442904,
+            "z": -25.51889030871142,
+            "uid": 38,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 1.9850099639603762,
+            "y": 0.3752525264759037,
+            "z": -26.494949470481927,
+            "uid": 39,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -18.088335399599952,
+            "y": 0.376434915797536,
+            "z": -26.47130168404928,
+            "uid": 40,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -13.808384370074641,
+            "y": 0.4023661246826873,
+            "z": -25.952677506346255,
+            "uid": 41,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 14.614054209228625,
+            "y": 0.30615643289757877,
+            "z": -27.876871342048425,
+            "uid": 42,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 18.99972213907209,
+            "y": 0.30662358524136146,
+            "z": -27.86752829517277,
+            "uid": 43,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -10.315673947939537,
+            "y": 0.3232000848401567,
+            "z": -27.535998303196866,
+            "uid": 44,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -6.572286595265632,
+            "y": 0.2720654001138222,
+            "z": -28.558691997723557,
+            "uid": 45,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 6.6879137635728645,
+            "y": 0.24955904629830672,
+            "z": -29.008819074033866,
+            "uid": 46,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 10.478233265880988,
+            "y": 0.29426826697511077,
+            "z": -28.114634660497785,
+            "uid": 47,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -19.557725242426187,
+            "y": 0.23827751073262995,
+            "z": -29.2344497853474,
+            "uid": 48,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": -15.445833927550208,
+            "y": 0.2447697621649949,
+            "z": -29.104604756700102,
+            "uid": 49,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 16.276626070623525,
+            "y": 0.16606640694801894,
+            "z": -30.67867186103962,
+            "uid": 50,
+            "jumping": false
+          },
+          {
+            "id": "infantry",
+            "x": 20.311985586194975,
+            "y": 0.16863824867541785,
+            "z": -30.627235026491643,
+            "uid": 51,
+            "jumping": false
+          }
+        ],
+        "driftwood": 0,
+        "intercepted": 0,
+        "yaw": 0,
+        "pitch": -28,
+        "ready": true
+      },
+      "pressure": 0,
+      "scars": 0,
+      "reserves": 4,
+      "relics": 0,
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "fortressStage": 0,
+      "masonry": 46,
+      "wallChips": 0,
+      "bursts": 0,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "gateBroken": false,
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.755548187020725,
+          "y": 0.9939100996214603,
+          "z": 1.7777777777777777,
+          "w": 0.7615349679747964
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "command": {
+        "souls": 0,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "crest": 0,
+      "reaction": {
+        "hits": 0,
+        "label": "",
+        "until": 0,
+        "count": 0
+      },
+      "airborne": 0,
+      "squads": [
+        "blade",
+        "blade",
+        "guard",
+        "guard"
+      ],
+      "coverage": 0,
+      "inFlight": 0,
+      "zoom": false,
+      "weapon": 0,
+      "ammo": 30,
+      "aligned": 0,
+      "boltCharge": 0,
+      "rapidLeft": 0,
+      "mana": 100,
+      "reload": 0,
+      "blades": 0,
+      "rainTrails": 0,
+      "swordCooldown": 0,
+      "fireCooldown": 0,
+      "stormCooldown": 0,
+      "stormSegments": 0,
+      "frostCooldown": 0,
+      "iceShells": 0,
+      "snowflakes": 0,
+      "iceFragments": 0,
+      "fireVisible": false,
+      "fallingRock": false,
+      "embers": 0,
+      "living": 51,
+      "jumping": 0,
+      "spiritBatches": 1,
+      "depth": 1,
+      "activeEffects": 1
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0
+}

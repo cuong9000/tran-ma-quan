@@ -1,0 +1,64 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "coast-rescue-clue",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 63,
+  "screenshotPath": "artifacts/p31/field/mobile-coast-rescue-clue.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.445506351854419
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 63,
+    "event": {
+      "id": 1,
+      "side": -1,
+      "effect": "rescue",
+      "kind": "aid",
+      "clue": "Kiếm khí xé mây",
+      "title": "Kiếm Tiên cứu viện",
+      "hint": "Phi kiếm trợ chiến trong 8 giây",
+      "age": 1.2666666666666668,
+      "warning": 2,
+      "duration": 8
+    },
+    "history": [],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 530,
+    "calls": 87,
+    "triangles": 225470,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 116,
+    "textures": 21
+  },
+  "region": "coast",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 73.29999999999993,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 43,
+  "fortress": 1000,
+  "text": "Kiếm khí xé mây\n1s",
+  "box": [
+    10,
+    56,
+    170.296875,
+    90
+  ],
+  "hidden": false
+}

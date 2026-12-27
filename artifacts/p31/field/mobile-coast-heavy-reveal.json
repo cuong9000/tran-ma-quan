@@ -1,0 +1,72 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "coast-heavy-reveal",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 3,
+  "screenshotPath": "artifacts/p31/field/mobile-coast-heavy-reveal.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.448249584151199
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 3,
+    "event": {
+      "id": 1,
+      "side": -1,
+      "effect": "heavy",
+      "kind": "assault",
+      "clue": "Mặt biển sủi bọt trắng",
+      "title": "Hải yêu trồi lên",
+      "hint": "Canh lúc trồi lên · Nhắm lõi",
+      "age": 3.636666666666659,
+      "warning": 3,
+      "duration": 4
+    },
+    "history": [
+      "heavy"
+    ],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": [
+      {
+        "uid": 314,
+        "id": "sea_drake",
+        "name": "Thủy Quái"
+      }
+    ]
+  },
+  "renderer": {
+    "frame": 254,
+    "calls": 91,
+    "triangles": 241482,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 94,
+    "textures": 18
+  },
+  "region": "coast",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 75.66999999999977,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 43,
+  "fortress": 1000,
+  "text": "Hải yêu trồi lên\nCanh lúc trồi lên · Nhắm lõi",
+  "box": [
+    10,
+    56,
+    189.84375,
+    97.296875
+  ],
+  "hidden": false
+}

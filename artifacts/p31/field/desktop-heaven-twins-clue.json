@@ -1,0 +1,64 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "desktop",
+  "state": "heaven-twins-clue",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 77,
+  "screenshotPath": "artifacts/p31/field/desktop-heaven-twins-clue.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.555148718820419
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 77,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "twins",
+      "kind": "rare",
+      "clue": "Hai tiếng gầm đáp nhau",
+      "title": "Song tướng",
+      "hint": "Tập trung hạ từng tướng",
+      "age": 3.1566666666666663,
+      "warning": 5,
+      "duration": 4
+    },
+    "history": [],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 4952,
+    "calls": 98,
+    "triangles": 227777,
+    "points": 195,
+    "lines": 0,
+    "geometries": 117,
+    "textures": 34
+  },
+  "region": "heaven",
+  "wave": 8,
+  "run": {
+    "fromWave": 1,
+    "seconds": 147.18999999999983,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 107,
+  "fortress": 1000,
+  "text": "Hai tiếng gầm đáp nhau\nCánh phải\n2s",
+  "box": [
+    19.828125,
+    87.34375,
+    269.890625,
+    137.9375
+  ],
+  "hidden": false
+}

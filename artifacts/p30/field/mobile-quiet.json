@@ -1,0 +1,42 @@
+{
+  "mode": "mobile",
+  "state": "quiet",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 50,
+  "kills": 1,
+  "shots": 3,
+  "corpses": 0,
+  "shards": 0,
+  "hits": 1,
+  "renderBudget": {
+    "frame": 686,
+    "calls": 42,
+    "triangles": 147844,
+    "points": 0,
+    "lines": 0,
+    "geometries": 119,
+    "textures": 21
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 58.6765269573218,
+    "colorEntropyBits": 7.524854346993379
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "quiet",
+  "appliedState": "quiet",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 58.6765269573218,
+      "colorEntropyBits": 7.524854346993379
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-quiet.png",
+  "pageErrors": []
+}

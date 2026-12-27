@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "runId": "after-1798367349845",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "mountain",
+      "report": "artifacts/p30/paired/desktop-mountain.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast",
+      "report": "artifacts/p30/paired/desktop-coast.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove",
+      "report": "artifacts/p30/paired/desktop-grove.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven",
+      "report": "artifacts/p30/paired/desktop-heaven.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss",
+      "report": "artifacts/p30/paired/desktop-abyss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "mist",
+      "report": "artifacts/p30/paired/desktop-mist.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dusk",
+      "report": "artifacts/p30/paired/desktop-dusk.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "night",
+      "report": "artifacts/p30/paired/desktop-night.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain",
+      "report": "artifacts/p30/paired/mobile-mountain.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast",
+      "report": "artifacts/p30/paired/mobile-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove",
+      "report": "artifacts/p30/paired/mobile-grove.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven",
+      "report": "artifacts/p30/paired/mobile-heaven.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss",
+      "report": "artifacts/p30/paired/mobile-abyss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mist",
+      "report": "artifacts/p30/paired/mobile-mist.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dusk",
+      "report": "artifacts/p30/paired/mobile-dusk.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "night",
+      "report": "artifacts/p30/paired/mobile-night.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p30/paired/qa.json"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "errors": [],
+  "before": {
+    "phase": "intermission",
+    "wave": 3,
+    "kills": 120,
+    "seed": 3443358912,
+    "history": [
+      "flank"
+    ]
+  },
+  "record": {
+    "seed": 3443358912,
+    "history": [
+      "flank"
+    ],
+    "shots": [
+      0,
+      0,
+      0
+    ],
+    "ice": 0
+  },
+  "after": {
+    "phase": "intermission",
+    "wave": 3,
+    "kills": 120,
+    "seed": 3443358912,
+    "history": [
+      "flank"
+    ]
+  },
+  "forecasts": [
+    {
+      "id": 2,
+      "side": 1,
+      "effect": "shield",
+      "kind": "aid",
+      "clue": "Tiếng chuông từ trên thành",
+      "title": "Kết giới hộ thành",
+      "hint": "Chặn sát thương trong 8 giây",
+      "age": 0.06666666666666667,
+      "warning": 2,
+      "duration": 8
+    },
+    {
+      "id": 2,
+      "side": 1,
+      "effect": "shield",
+      "kind": "aid",
+      "clue": "Tiếng chuông từ trên thành",
+      "title": "Kết giới hộ thành",
+      "hint": "Chặn sát thương trong 8 giây",
+      "age": 0.06666666666666667,
+      "warning": 2,
+      "duration": 8
+    }
+  ],
+  "fresh": {
+    "phase": "combat",
+    "wave": 1,
+    "kills": 0,
+    "seed": 2642527764,
+    "history": []
+  }
+}

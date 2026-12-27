@@ -114,6 +114,18 @@ dist/
 !/artifacts/p24/
 !/artifacts/p25/
 !/artifacts/p29/
+!/artifacts/p30/
+!/artifacts/p31/
+/artifacts/p31/sim/cache/
+!/artifacts/p32/
+!/artifacts/p33/
+/artifacts/p32/sim/cache/
+/artifacts/p32/sim/pilot.json
+/artifacts/p31/sim/baseline.json
+/artifacts/p30/mountain/*
+!/artifacts/p30/mountain/qa.json
+/artifacts/p30/regions/*
+!/artifacts/p30/regions/qa.json
 # Keep the dedicated P24 captures. Campaign regression runs regenerate
 # their own full sets of intermediate frames on the local machine.
 /artifacts/p24/mountain/*

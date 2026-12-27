@@ -1,0 +1,910 @@
+{
+  "runId": "after-1798367349845",
+  "results": [
+    {
+      "mode": "desktop",
+      "state": "mountain",
+      "zone": "mountain",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 57.9467798049369,
+        "colorEntropyBits": 7.404954959354654
+      },
+      "renderBudget": {
+        "calls": 54,
+        "triangles": 274502,
+        "textures": 14,
+        "geometries": 68,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 484,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "lod": {
+          "near": 0,
+          "mid": 53,
+          "far": 410,
+          "falling": 0
+        },
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": -6494
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "coast",
+      "zone": "coast",
+      "wave": 1,
+      "seconds": 9,
+      "age": 13,
+      "metrics": {
+        "deviation": 59.6260889901948,
+        "colorEntropyBits": 7.578567302814918
+      },
+      "renderBudget": {
+        "calls": 143,
+        "triangles": 370862,
+        "textures": 18,
+        "geometries": 75,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 23,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.755548187020725,
+          "y": 0.9939100996214603,
+          "z": 1.7777777777777777,
+          "w": 0.7615349679747964
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": 7024
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "grove",
+      "zone": "grove",
+      "wave": 1,
+      "seconds": 9,
+      "age": 15,
+      "metrics": {
+        "deviation": 57.73528373134672,
+        "colorEntropyBits": 7.671013064755243
+      },
+      "renderBudget": {
+        "calls": 53,
+        "triangles": 388676,
+        "textures": 19,
+        "geometries": 75,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 86,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7315095692478168,
+          "y": 0.8068326664819311,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven",
+      "zone": "heaven",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 81.45090149716202,
+        "colorEntropyBits": 7.790581063833088
+      },
+      "renderBudget": {
+        "calls": 73,
+        "triangles": 252407,
+        "textures": 33,
+        "geometries": 86,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 33,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.2818058681749782,
+          "y": 0.334058329483762,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss",
+      "zone": "abyss",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 65.50779984792048,
+        "colorEntropyBits": 7.3442949116870295
+      },
+      "renderBudget": {
+        "calls": 55,
+        "triangles": 235732,
+        "textures": 34,
+        "geometries": 94,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 98,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.8152592965498456,
+          "y": 0.862939422564797,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 1
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": 0
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "mist",
+      "zone": "mountain",
+      "wave": 4,
+      "seconds": 37,
+      "age": 5,
+      "metrics": {
+        "deviation": 64.012290336847,
+        "colorEntropyBits": 7.586671252429369
+      },
+      "renderBudget": {
+        "calls": 119,
+        "triangles": 409419,
+        "textures": 35,
+        "geometries": 135,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 484,
+      "climate": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 1,
+        "flash": 0,
+        "t": 37
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.30534604751968464,
+          "y": 0.775217951780778,
+          "z": 1.7777777777777777,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 7.03,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "lod": {
+          "near": 0,
+          "mid": 0,
+          "far": 479,
+          "falling": 0
+        },
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 14,
+        "triangles": -7662
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "dusk",
+      "zone": "coast",
+      "wave": 4,
+      "seconds": 94,
+      "age": 13,
+      "metrics": {
+        "deviation": 59.96850922810463,
+        "colorEntropyBits": 7.548673957091523
+      },
+      "renderBudget": {
+        "calls": 136,
+        "triangles": 456177,
+        "textures": 37,
+        "geometries": 120,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 52,
+      "climate": {
+        "phase": "dawn",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0.21600000000000008,
+        "amber": 1,
+        "flash": 0,
+        "t": 94
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.755548187020725,
+          "y": 0.9939100996214603,
+          "z": 1.7777777777777777,
+          "w": 0.672709529310216
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 17.86,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": 15680
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "night",
+      "zone": "abyss",
+      "wave": 10,
+      "seconds": 71,
+      "age": 7.5,
+      "metrics": {
+        "deviation": 68.40704910443006,
+        "colorEntropyBits": 7.558071718434803
+      },
+      "renderBudget": {
+        "calls": 201,
+        "triangles": 441255,
+        "textures": 35,
+        "geometries": 161,
+        "depth": 1
+      },
+      "phase": "combat",
+      "troops": 99,
+      "climate": {
+        "phase": "night",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 71
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.8152592965498456,
+          "y": 0.862939422564797,
+          "z": 1.7777777777777777,
+          "w": 0.45999999999999996
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 13.49,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 16,
+        "triangles": 19748
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain",
+      "zone": "mountain",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 58.05531656912436,
+        "colorEntropyBits": 7.360644843487535
+      },
+      "renderBudget": {
+        "calls": 41,
+        "triangles": 145038,
+        "textures": 8,
+        "geometries": 67,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 284,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "lod": {
+          "near": 0,
+          "mid": 0,
+          "far": 284,
+          "falling": 0
+        },
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": -7384
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "coast",
+      "zone": "coast",
+      "wave": 1,
+      "seconds": 9,
+      "age": 13,
+      "metrics": {
+        "deviation": 59.137271126286365,
+        "colorEntropyBits": 7.5430863895089715
+      },
+      "renderBudget": {
+        "calls": 81,
+        "triangles": 163606,
+        "textures": 12,
+        "geometries": 71,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 23,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7099290003961722,
+          "y": 0.9939100996214603,
+          "z": 2.164102564102564,
+          "w": 0.7615349679747964
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": -28480
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "grove",
+      "zone": "grove",
+      "wave": 1,
+      "seconds": 9,
+      "age": 15,
+      "metrics": {
+        "deviation": 58.80967716037063,
+        "colorEntropyBits": 7.588909104924824
+      },
+      "renderBudget": {
+        "calls": 44,
+        "triangles": 248340,
+        "textures": 13,
+        "geometries": 74,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 86,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.6901816366648732,
+          "y": 0.8068326664819311,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": -34646
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven",
+      "zone": "heaven",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 75.13180894115249,
+        "colorEntropyBits": 7.713337604131084
+      },
+      "renderBudget": {
+        "calls": 52,
+        "triangles": 193416,
+        "textures": 16,
+        "geometries": 86,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 33,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3207567953412143,
+          "y": 0.334058329483762,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 1,
+        "triangles": -536
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss",
+      "zone": "abyss",
+      "wave": 1,
+      "seconds": 9,
+      "age": 16,
+      "metrics": {
+        "deviation": 65.13364817667902,
+        "colorEntropyBits": 7.3750242501846515
+      },
+      "renderBudget": {
+        "calls": 43,
+        "triangles": 155428,
+        "textures": 17,
+        "geometries": 93,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 98,
+      "climate": {
+        "phase": "day",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0,
+        "amber": 0,
+        "flash": 0,
+        "t": 9
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7589807807360501,
+          "y": 0.862939422564797,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 1.71,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 1
+      },
+      "delta": {
+        "calls": 0,
+        "triangles": -13356
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "mist",
+      "zone": "mountain",
+      "wave": 4,
+      "seconds": 37,
+      "age": 5,
+      "metrics": {
+        "deviation": 61.2233791656136,
+        "colorEntropyBits": 7.521213088766672
+      },
+      "renderBudget": {
+        "calls": 74,
+        "triangles": 197391,
+        "textures": 18,
+        "geometries": 133,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 284,
+      "climate": {
+        "phase": "sunset",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 0,
+        "amber": 1,
+        "flash": 0,
+        "t": 37
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.3400946993842592,
+          "y": 0.775217951780778,
+          "z": 2.164102564102564,
+          "w": 1
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 7.03,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "lod": {
+          "near": 0,
+          "mid": 0,
+          "far": 279,
+          "falling": 0
+        },
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 6,
+        "triangles": -38291
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "dusk",
+      "zone": "coast",
+      "wave": 4,
+      "seconds": 94,
+      "age": 13,
+      "metrics": {
+        "deviation": 59.037161148666655,
+        "colorEntropyBits": 7.498797087813728
+      },
+      "renderBudget": {
+        "calls": 92,
+        "triangles": 237872,
+        "textures": 20,
+        "geometries": 118,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 52,
+      "climate": {
+        "phase": "dawn",
+        "condition": "clear",
+        "intensity": 0,
+        "night": 0.21600000000000008,
+        "amber": 1,
+        "flash": 0,
+        "t": 94
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7099290003961722,
+          "y": 0.9939100996214603,
+          "z": 2.164102564102564,
+          "w": 0.672709529310216
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 17.86,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 2,
+        "triangles": -22856
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "night",
+      "zone": "abyss",
+      "wave": 10,
+      "seconds": 71,
+      "age": 7.5,
+      "metrics": {
+        "deviation": 68.93573687863118,
+        "colorEntropyBits": 7.578559910383774
+      },
+      "renderBudget": {
+        "calls": 117,
+        "triangles": 240981,
+        "textures": 18,
+        "geometries": 162,
+        "depth": 0
+      },
+      "phase": "combat",
+      "troops": 99,
+      "climate": {
+        "phase": "night",
+        "condition": "fog",
+        "intensity": 1,
+        "night": 1,
+        "amber": 0,
+        "flash": 0,
+        "t": 71
+      },
+      "cinema": {
+        "bursts": 0,
+        "light": 0,
+        "sun": {
+          "x": 0.7589807807360501,
+          "y": 0.862939422564797,
+          "z": 2.164102564102564,
+          "w": 0.45999999999999996
+        },
+        "grade": {
+          "x": 1,
+          "y": 0,
+          "z": 13.49,
+          "w": 0.05
+        }
+      },
+      "enemyDetail": {
+        "corpses": 0,
+        "shards": 0,
+        "hits": 0
+      },
+      "delta": {
+        "calls": 13,
+        "triangles": -14809
+      }
+    }
+  ],
+  "errors": []
+}

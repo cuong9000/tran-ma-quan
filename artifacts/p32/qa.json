@@ -1,0 +1,669 @@
+{
+  "errors": [],
+  "views": [
+    {
+      "shot": "568-trial.png",
+      "bounds": [
+        {
+          "button": "trial-normal",
+          "text": "Thường",
+          "x": 29,
+          "y": 267,
+          "w": 58,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-nightmare",
+          "text": "Ác Mộng",
+          "x": 89,
+          "y": 267,
+          "w": 65,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-calamity",
+          "text": "Thiên Kiếp",
+          "x": 155,
+          "y": 267,
+          "w": 73,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "next",
+          "text": "Vào trận",
+          "x": 323,
+          "y": 251,
+          "w": 206,
+          "h": 44,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "calamity",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "preparation",
+      "wave": 1,
+      "kills": 0,
+      "run": {
+        "fromWave": 1,
+        "seconds": 0,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "568-lesson.png",
+      "bounds": [
+        {
+          "button": "banner",
+          "text": "Chạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng",
+          "x": 8,
+          "y": 56,
+          "w": 165,
+          "h": 50,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "normal",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "combat",
+      "wave": 1,
+      "kills": 0,
+      "run": {
+        "fromWave": 1,
+        "seconds": 8.999999999999979,
+        "shots": 1,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "1280-trial.png",
+      "bounds": [
+        {
+          "button": "trial-normal",
+          "text": "Thường",
+          "x": 179,
+          "y": 639,
+          "w": 104,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-nightmare",
+          "text": "Ác Mộng",
+          "x": 283,
+          "y": 639,
+          "w": 112,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-calamity",
+          "text": "Thiên Kiếp",
+          "x": 396,
+          "y": 639,
+          "w": 122,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "next",
+          "text": "Vào trận",
+          "x": 893,
+          "y": 587,
+          "w": 303,
+          "h": 49,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "calamity",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "preparation",
+      "wave": 1,
+      "kills": 0,
+      "run": {
+        "fromWave": 1,
+        "seconds": 0,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "1280-lesson.png",
+      "bounds": [
+        {
+          "button": "banner",
+          "text": "[F] Thiên Hỏa\nNhắm giữa cụm quân để đốt cả vùng",
+          "x": 20,
+          "y": 87,
+          "w": 278,
+          "h": 51,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "normal",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "combat",
+      "wave": 1,
+      "kills": 0,
+      "run": {
+        "fromWave": 1,
+        "seconds": 8.999999999999979,
+        "shots": 1,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "1280-elite.png",
+      "bounds": [
+        {
+          "button": "banner",
+          "text": "Tinh anh · Cuồng Kích\nĐóng băng để dập cuồng kích",
+          "x": 20,
+          "y": 87,
+          "w": 235,
+          "h": 51,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "calamity",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": [
+          "fury"
+        ]
+      },
+      "phase": "combat",
+      "wave": 7,
+      "kills": 366,
+      "run": {
+        "fromWave": 1,
+        "seconds": 129.5399999999998,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "1280-boss.png",
+      "bounds": [
+        {
+          "button": "banner",
+          "text": "Kiếm Tiên cứu viện\nPhi kiếm trợ chiến trong 8 giây\n7s",
+          "x": 20,
+          "y": 122,
+          "w": 263,
+          "h": 51,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "nightmare",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "boss": "iron",
+        "arts": []
+      },
+      "phase": "combat",
+      "wave": 10,
+      "kills": 179,
+      "run": {
+        "fromWave": 1,
+        "seconds": 183.13999999999982,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "844-trial.png",
+      "bounds": [
+        {
+          "button": "trial-normal",
+          "text": "Thường",
+          "x": 136,
+          "y": 339,
+          "w": 69,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-nightmare",
+          "text": "Ác Mộng",
+          "x": 206,
+          "y": 339,
+          "w": 76,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-calamity",
+          "text": "Thiên Kiếp",
+          "x": 283,
+          "y": 339,
+          "w": 84,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "next",
+          "text": "Vào trận",
+          "x": 569,
+          "y": 305,
+          "w": 226,
+          "h": 44,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "calamity",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "preparation",
+      "wave": 1,
+      "kills": 0,
+      "run": {
+        "fromWave": 1,
+        "seconds": 0,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "844-lesson.png",
+      "bounds": [
+        {
+          "button": "banner",
+          "text": "Chạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng",
+          "x": 10,
+          "y": 56,
+          "w": 219,
+          "h": 56,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "normal",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "combat",
+      "wave": 1,
+      "kills": 0,
+      "run": {
+        "fromWave": 1,
+        "seconds": 8.999999999999979,
+        "shots": 1,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "844-resume.png",
+      "bounds": [
+        {
+          "button": "trial-normal",
+          "text": "Thường",
+          "x": 136,
+          "y": 339,
+          "w": 69,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-nightmare",
+          "text": "Ác Mộng",
+          "x": 206,
+          "y": 339,
+          "w": 76,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "trial-calamity",
+          "text": "Thiên Kiếp",
+          "x": 283,
+          "y": 339,
+          "w": 84,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "continue",
+          "text": "Tiếp tục sau đợt 3 · Thường",
+          "x": 559,
+          "y": 226,
+          "w": 246,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "button": "next",
+          "text": "Chơi từ đầu",
+          "x": 569,
+          "y": 294,
+          "w": 226,
+          "h": 44,
+          "visible": true
+        }
+      ],
+      "challenge": {
+        "mode": "normal",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "preparation",
+      "wave": 1,
+      "kills": 0,
+      "run": {
+        "fromWave": 1,
+        "seconds": 0,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "shot": "844-defeat.png",
+      "bounds": [],
+      "challenge": {
+        "mode": "normal",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 1,
+        "arts": []
+      },
+      "phase": "defeat",
+      "wave": 4,
+      "kills": 127,
+      "run": {
+        "fromWave": 1,
+        "seconds": 101.26666666666348,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    }
+  ],
+  "slots": [
+    {
+      "challenge": {
+        "mode": "normal",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 0,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "intermission",
+      "wave": 3,
+      "kills": 120,
+      "run": {
+        "fromWave": 1,
+        "seconds": 0,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    },
+    {
+      "challenge": {
+        "mode": "calamity",
+        "casts": 0,
+        "elites": 0,
+        "bonus": 135,
+        "intensity": "steady",
+        "failures": 0,
+        "arts": []
+      },
+      "phase": "intermission",
+      "wave": 3,
+      "kills": 120,
+      "run": {
+        "fromWave": 1,
+        "seconds": 0,
+        "shots": 0,
+        "hits": 0,
+        "weakHits": 0
+      },
+      "mana": 100
+    }
+  ],
+  "inputs": [
+    {
+      "width": 568,
+      "before": {
+        "challenge": {
+          "mode": "normal",
+          "casts": 0,
+          "elites": 0,
+          "bonus": 0,
+          "intensity": "steady",
+          "failures": 0,
+          "arts": []
+        },
+        "phase": "combat",
+        "wave": 1,
+        "kills": 0,
+        "run": {
+          "fromWave": 1,
+          "seconds": 8.999999999999979,
+          "shots": 1,
+          "hits": 0,
+          "weakHits": 0
+        },
+        "mana": 100
+      },
+      "after": {
+        "challenge": {
+          "mode": "normal",
+          "casts": 4,
+          "elites": 0,
+          "bonus": 0,
+          "intensity": "steady",
+          "failures": 0,
+          "arts": []
+        },
+        "phase": "combat",
+        "wave": 1,
+        "kills": 0,
+        "run": {
+          "fromWave": 1,
+          "seconds": 9.999999999999975,
+          "shots": 1,
+          "hits": 0,
+          "weakHits": 0
+        },
+        "mana": 37.0000000000001
+      }
+    },
+    {
+      "width": 1280,
+      "before": {
+        "challenge": {
+          "mode": "normal",
+          "casts": 0,
+          "elites": 0,
+          "bonus": 0,
+          "intensity": "steady",
+          "failures": 0,
+          "arts": []
+        },
+        "phase": "combat",
+        "wave": 1,
+        "kills": 0,
+        "run": {
+          "fromWave": 1,
+          "seconds": 8.999999999999979,
+          "shots": 1,
+          "hits": 0,
+          "weakHits": 0
+        },
+        "mana": 100
+      },
+      "after": {
+        "challenge": {
+          "mode": "normal",
+          "casts": 4,
+          "elites": 0,
+          "bonus": 0,
+          "intensity": "steady",
+          "failures": 0,
+          "arts": []
+        },
+        "phase": "combat",
+        "wave": 1,
+        "kills": 0,
+        "run": {
+          "fromWave": 1,
+          "seconds": 9.999999999999975,
+          "shots": 1,
+          "hits": 0,
+          "weakHits": 0
+        },
+        "mana": 37.0000000000001
+      }
+    },
+    {
+      "width": 844,
+      "before": {
+        "challenge": {
+          "mode": "normal",
+          "casts": 0,
+          "elites": 0,
+          "bonus": 0,
+          "intensity": "steady",
+          "failures": 0,
+          "arts": []
+        },
+        "phase": "combat",
+        "wave": 1,
+        "kills": 0,
+        "run": {
+          "fromWave": 1,
+          "seconds": 8.999999999999979,
+          "shots": 1,
+          "hits": 0,
+          "weakHits": 0
+        },
+        "mana": 100
+      },
+      "after": {
+        "challenge": {
+          "mode": "normal",
+          "casts": 4,
+          "elites": 0,
+          "bonus": 0,
+          "intensity": "steady",
+          "failures": 0,
+          "arts": []
+        },
+        "phase": "combat",
+        "wave": 1,
+        "kills": 0,
+        "run": {
+          "fromWave": 1,
+          "seconds": 9.999999999999975,
+          "shots": 1,
+          "hits": 0,
+          "weakHits": 0
+        },
+        "mana": 37.0000000000001
+      }
+    }
+  ],
+  "seed": 3107,
+  "completed": true,
+  "restored": {
+    "challenge": {
+      "mode": "normal",
+      "casts": 0,
+      "elites": 0,
+      "bonus": 0,
+      "intensity": "steady",
+      "failures": 0,
+      "arts": []
+    },
+    "phase": "intermission",
+    "wave": 3,
+    "kills": 120,
+    "run": {
+      "fromWave": 1,
+      "seconds": 0,
+      "shots": 0,
+      "hits": 0,
+      "weakHits": 0
+    },
+    "mana": 100
+  },
+  "streakIsolated": true
+}

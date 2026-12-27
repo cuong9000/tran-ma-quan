@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trấn Ma Quan · Quân địch P30</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a101a;color:#e9e4d8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(12px,3vw,36px)}
+header,nav,footer{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #8a7346;padding-bottom:16px}
+h1{font:600 clamp(25px,4vw,40px)/1.1 Cambria,serif;margin:6px 0;color:#f8da9a}
+small{letter-spacing:.19em;font-weight:bold;color:#92c6c7}
+nav{justify-content:flex-start;margin:16px 0;gap:6px}
+button,a,select{color:#dee7ef;background:#171f2e;font:inherit;border:1px solid #344559;padding:8px 12px;border-radius:4px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],a:hover,button:hover,select:hover{background:#342c20;border-color:#bd9a5d;color:#ffdb88}
+figure{margin:0}
+img,video{display:block;width:100%;height:auto;background:#070c12;border:1px solid #786039;border-radius:5px}
+figcaption{margin:14px 0;color:#c5d2d9;min-height:1.5em}
+footer{justify-content:flex-start}
+[hidden]{display:none}
+@media(max-width:650px){button,select,a{font-size:14px;padding:7px 9px}}
+</style>
+<main>
+ <header><div><small>TRẤN MA QUAN &nbsp; / &nbsp; P30</small><h1>Quân địch và trùm năm vùng</h1></div>
+ <select aria-label="Cấu hình thử" id="mode"><option value="desktop">Máy tính · 1280 × 720</option><option value="mobile">Cảm ứng giả lập · 844 × 390</option></select></header>
+ <nav aria-label="Chọn nhóm ảnh" id="group"></nav>
+ <figure>
+ <img id="picture" src="beasts/poses.png" alt="Thú cưỡi và Ngưu Ma">
+ <video controls playsinline muted hidden preload="none" poster="field/desktop-crawler.png" src="motion/weapons.webm"></video>
+ <figcaption aria-live="polite"></figcaption>
+ </figure>
+ <footer><button id="prev" aria-label="Trước">←</button><select id="item" aria-label="Cảnh"></select><button id="next" aria-label="Sau">→</button><a id="open" target="_blank" rel="noopener">Mở bản gốc</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const groups=[
+ ['Tư thế', [['beasts/poses.png','Lang Kỵ, Ma Thú Kỵ, Ma Kỵ Binh và Ngưu Ma','Ba tư thế của từng mô hình. Xem chân trụ, trọng tâm kỵ sĩ và điểm chạm của chùy.'],['bosses/poses.png','Năm trùm','Từ trên xuống là tư thế chờ, lấy đà và hồi đòn. Lõi sáng ở giữa là điểm yếu.']]],
+ ['Cận chiến',[['crawler','Ma Trảo','Giáp vai, sừng và vuốt của tuyến trước ở Sơn Môn.'],['wolf','Lang Kỵ','Đội kỵ binh xông đến cổng ở đợt 4.'],['bull_demon','Ngưu Ma','Cận cảnh chùy, sừng và lõi ngực ở đợt 5.']]],
+ ['Trúng đòn',[['shore','Đổ bộ'],['recoil','Trúng tên'],['collapse','Ngã xuống'],['settled','Sau va chạm'],['quiet','Giảm chuyển động']]],
+ ['Đợt 10',[['mountain','Thiết Giáp Vương'],['coast','Hải Long Vương'],['grove','Mộc Yêu Vương'],['heaven','Thiên Hỏa Phượng'],['abyss','Ma Đế']]],
+ ['Đội hình',[['mountain','Sơn Môn'],['coast','Hải Long Quan'],['grove','U Minh Cốc'],['heaven','Thiên Tiên Đài'],['abyss','Ma Vực'],['mist','Sương mù'],['dusk','Hoàng hôn'],['night','Đêm Ma Vực']]],
+ ['Video',[['motion/weapons.webm','Sơn Môn','Cảnh chiến đấu ghi trực tiếp từ canvas trong Chrome.']]]
+]
+const item=$('#item'),mode=$('#mode'),pic=$('#picture'),video=$('video')
+let group=0
+function show(){
+ const [name,title,caption]=groups[group][1][item.selectedIndex]
+ const clip=group===5
+ const url=group===0||clip?name:(group===4?'paired/':'field/')+mode.value+'-'+name+'.png'
+ video.pause()
+ pic.hidden=clip
+ video.hidden=!clip
+ if(!clip){pic.src=url;pic.alt=title}
+ $('#open').href=url
+ $('figcaption').textContent=caption||title+' · '+mode.selectedOptions[0].textContent
+ mode.hidden=group===0||clip
+ for(const el of [$('#prev'),item,$('#next')])el.hidden=clip
+}
+function choose(i){
+ group=i
+ item.replaceChildren(...groups[i][1].map(([_,title])=>new Option(title)))
+ item.selectedIndex=0
+ Array.from($('#group').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+ show()
+}
+groups.forEach(([label],i)=>{
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>choose(i)
+ $('#group').append(b)
+})
+mode.onchange=item.onchange=show
+for(const [k,delta] of [['prev',-1],['next',1]])$('#'+k).onclick=()=>{
+ item.selectedIndex=(item.selectedIndex+delta+item.length)%item.length
+ show()
+}
+choose(0)
+</script>
+</html>

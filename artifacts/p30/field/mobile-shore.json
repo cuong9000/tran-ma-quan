@@ -1,0 +1,48 @@
+{
+  "mode": "mobile",
+  "state": "shore",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 51,
+  "kills": 0,
+  "focus": {
+    "uid": 1431,
+    "id": "infantry",
+    "hp": 52,
+    "z": -20.23946008135869
+  },
+  "shots": 0,
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 434,
+    "calls": 41,
+    "triangles": 146288,
+    "points": 800,
+    "lines": 0,
+    "geometries": 112,
+    "textures": 20
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 56.611669655078764,
+    "colorEntropyBits": 7.339527910575271
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "shore",
+  "appliedState": "shore",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 56.611669655078764,
+      "colorEntropyBits": 7.339527910575271
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-shore.png",
+  "pageErrors": []
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "desktop",
+  "state": "bull_demon",
+  "zone": "mountain",
+  "wave": 5,
+  "phase": "combat",
+  "troops": 484,
+  "kills": 181,
+  "focus": {
+    "uid": 1249,
+    "id": "bull_demon",
+    "hp": 1170,
+    "z": -18
+  },
+  "shots": 0,
+  "lod": {
+    "near": 30,
+    "mid": 120,
+    "far": 119,
+    "falling": 0
+  },
+  "corpses": 0,
+  "shards": 3,
+  "hits": 1,
+  "renderBudget": {
+    "frame": 3881,
+    "calls": 149,
+    "triangles": 557069,
+    "points": 2512,
+    "lines": 0,
+    "geometries": 150,
+    "textures": 37
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "metrics": {
+    "deviation": 72.57648661263272,
+    "colorEntropyBits": 7.488146551340833
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "bull_demon",
+  "appliedState": "bull_demon",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 72.57648661263272,
+      "colorEntropyBits": 7.488146551340833
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/desktop-bull_demon.png",
+  "pageErrors": []
+}

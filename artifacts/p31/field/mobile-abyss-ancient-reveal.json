@@ -1,0 +1,74 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "abyss-ancient-reveal",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 10,
+  "screenshotPath": "artifacts/p31/field/mobile-abyss-ancient-reveal.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.504383131861687
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 10,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "ancient",
+      "kind": "rare",
+      "clue": "Tiếng rìu vọng từ vực sâu",
+      "title": "Huyết Tướng Viễn Cổ",
+      "hint": "Hạ tướng để nhận Linh Thạch",
+      "age": 5.636666666666656,
+      "warning": 5,
+      "duration": 4
+    },
+    "history": [
+      "ancient"
+    ],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": [
+      {
+        "uid": 534,
+        "id": "blood_marshal",
+        "mini": true,
+        "name": "Huyết Tướng Viễn Cổ",
+        "scale": 1.56
+      }
+    ]
+  },
+  "renderer": {
+    "frame": 492,
+    "calls": 111,
+    "triangles": 213117,
+    "points": 1420,
+    "lines": 0,
+    "geometries": 163,
+    "textures": 20
+  },
+  "region": "abyss",
+  "wave": 7,
+  "run": {
+    "fromWave": 1,
+    "seconds": 131.66999999999967,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 112,
+  "fortress": 1000,
+  "text": "Huyết Tướng Viễn Cổ\nHạ tướng để nhận Linh Thạch",
+  "box": [
+    10,
+    84,
+    202.21875,
+    125.296875
+  ],
+  "hidden": false
+}

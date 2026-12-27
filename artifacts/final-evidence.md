@@ -1,5 +1,62 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P33 · Thần Thú Hộ Thành
+
+[Bảng Chỉ huy](p33/desktop-command.png) · [Cảm ứng](p33/portrait-command.png) · [Năm đòn đánh](p33/motion/contact.png) · [Ảnh và video](p33/index.html) · [Phạm vi, chỉ số và giới hạn](p33/README.md)
+
+Đã kiểm tra 571 ca trong 64 tệp, dựng production và chạy Chrome. 33 ảnh kiểm tra trên 5 kích thước, 5 đoạn WebM và kiểm tra khởi động bản dựng ở 1280 × 720 và 568 × 320. [Kết quả WebGL](p33/qa.json) · [Khung hình và nhịp đánh](p33/motion/qa.json) · [Bản dựng và phát lại](p33/production.json). Chưa đo trên điện thoại thật hay phát hành lên web.
+
+## P32 · Thử thách thủ thành
+
+Đã kiểm tra ba độ khó, 5 vùng và 4 kiểu chơi. Trong 10.000 trận cuối, tỷ lệ thắng ở Thường là 77,95%, Ác Mộng 38,95% và Thiên Kiếp 9%. Cả 560 kiểm thử và kiểm tra 53 tệp bản dựng đều đạt. Đã chạy giao diện Chrome trên máy tính và cảm ứng giả lập. [Báo cáo và giới hạn](p32/README.md) · [Kết quả theo vùng](p32/sim/summary.json) · [Thử mốc lưu](p32/qa.json).
+
+## P31 · Chiến trường biến ảo
+
+[Thiết kế và vòng chơi](p31/design.md) · [Hướng dẫn, kiểm tra và giới hạn](p31/README.md) · [Thư viện hình ảnh](p31/index.html) · [Video thôn hồn](p31/motion/souls.webm)
+
+Game dùng đồng hồ chiến đấu với bước tối đa 1/30 giây. Tiếp viện đi vào luồng điều khiển và kiểm tra trúng đạn sẵn có. Cảnh báo và hồn bay dùng cùng một lưới động với giới hạn 3.072 đỉnh. Dùng lại mô hình P30 và tín hiệu âm thanh hiện có. Không có tác vụ tạo tài nguyên ngoài đang chờ. [Ảnh song tướng 844 × 390](p31/field/mobile-heaven-twins-reveal.json) ghi 84 lệnh vẽ và 223.242 tam giác ở khung mẫu. Đó là số đo của một khung hình Chrome, chưa phải tốc độ trên điện thoại thật.
+
+Đã kiểm tra [32 cảnh](p31/field/qa.json), [3 trận tự ngắm ở Hải Long Quan](p31/landing/qa.json), [khôi phục trại](p31/checkpoint.json) và [hai cấu hình bản dựng](p31/production/results.json). Dùng công cụ phát triển để dựng cảnh, tạo chuỗi hạ địch và kiểm tra mốc. Video WebM quay canvas, phát lại 960 × 540 trong 2,386 giây. [10.000 lượt mô phỏng](p31/sim/summary.json) không lỗi, 14 loại biến cố, 80.568 lần xuất hiện, 70.568 cặp liền kề không trùng. Kết quả của bot mới và bot chỉ huy chênh lệch lớn. Chưa kiểm chứng khả năng giữ chân người thật.
+
+## P30 · Quân địch và trùm năm vùng
+
+[Xem ảnh và video](p30/index.html) · [Thay đổi và lệnh kiểm tra](p30/README.md) · [Thú cưỡi và Ngưu Ma](p30/beasts/poses.png) · [Năm trùm](p30/bosses/poses.png) · [Phim chiến đấu](p30/motion/weapons.webm)
+
+**Mục tiêu.** Tách rõ giáp, sừng, vuốt, bờm, da và cử động theo trọng lượng ở hàng đầu. Giữ nhận diện và điểm yếu của trùm, giữ luật chơi và định dạng lưu P29. Mô hình được dựng bằng Three.js từ bộ phận của game. Không có khóa Tripo trong môi trường làm việc, không có tác vụ sinh GLB bên ngoài.
+
+**Chuyển động.** [Ma Trảo](p30/field/desktop-crawler.png) tì vai, vồ và ngã nghiêng. [Kỵ thú](p30/field/desktop-wolf.png) có khớp cổ, hàm, chân và yên. [Ngưu Ma](p30/field/mobile-bull_demon.png) trụ chân, giơ chùy và giáng đòn bằng vai và khuỷu. Lõi năm trùm được kiểm tra bằng tia ngắm ở nhiều tư thế. Đòn đánh mạnh làm mục tiêu chao đảo và bung ba vệt vàng, dùng chung một lệnh vẽ cho tối đa 48 mảnh hoặc 18 ở mức thấp. Hình ảnh hất tung đi theo quỹ đạo gốc. [Lính trúng đòn](p30/field/mobile-recoil.png) có thể [ngã](p30/field/mobile-collapse.png) và [nằm lại](p30/field/mobile-settled.png), tách khỏi danh sách mục tiêu ngay khi chết. [Giảm chuyển động](p30/field/mobile-quiet.png) dọn mảnh vàng và thân giáp. Hiệu ứng trúng đòn dùng lại atlas PixelFX sẵn có.
+
+**Đối chiếu.** So [16 mẫu P29](p29/after/qa.json) và [16 mẫu P30](p30/paired/qa.json) ở cùng số quân, thời điểm và cấu hình. Tối ưu bộ đệm theo vùng, các lưới xa và đám đông. Tám mẫu cảm ứng đều giảm số tam giác. Trên máy tính, số tam giác có thể tăng ở cảnh gần do các khớp và giáp mới.
+
+| Mẫu đối chiếu | Tam giác P29 → P30 | Lệnh vẽ P29 → P30 |
+|---|---:|---:|
+| [Sơn Môn, 484 địch, máy tính](p30/paired/desktop-mountain.png) | 280.996 → 274.502 | 54 → 54 |
+| [Sơn Môn trong sương, cảm ứng](p30/paired/mobile-mist.png) | 235.682 → 197.391 | 68 → 74 |
+| [Hải Long Quan, cảm ứng](p30/paired/mobile-coast.png) | 192.086 → 163.606 | 81 → 81 |
+| [Ma Vực ban đêm, cảm ứng](p30/paired/mobile-night.png) | 255.790 → 240.981 | 104 → 117 |
+| [Ma Vực ban đêm, máy tính](p30/paired/desktop-night.png) | 421.507 → 441.255 | 185 → 201 |
+
+Sau khi qua năm vùng, [mẫu Ma Vực ban đêm P29](p29/after/mobile-night.json) có 215 đối tượng hình học trên GPU, [P30](p30/paired/mobile-night.json) còn 162. Đây là số đối tượng, chưa đo dung lượng bộ nhớ. [26 cảnh cận chiến và trùm](p30/field/qa.json) có các cực đại riêng trên máy tính là 206 lệnh vẽ, 719.669 tam giác, 159 hình học và 38 kết cấu. Cảm ứng giả lập lần lượt là 120, 299.650, 161 và 21. Cảnh trùm U Minh Cốc vẫn gần mức tham khảo 300.000 tam giác. Phép thử riêng 500 Ma Trảo ở xa đo 55.000 tam giác trong hai lệnh vẽ cho thân và mắt.
+
+**Kiểm tra.** 531 bài trong 60 tệp. [Sơn Môn](p30/mountain/qa.json) và [các vùng khác](p30/regions/qa.json) có 10 lượt thử tăng tốc sát thương. [Ba lượt Hải Long Quan](p30/landing/qa.json) có hai lượt thắng, một lượt thua và thử lại. [Bản dựng](p30/production/results.json) đã được thử ở hai cấu hình. [Chín khung hình](p30/motion/frames.jpg) cho thấy quân áp sát, pháo nổ, hàng đầu ngã và quân sau tiếp tục tiến. Video 6,13 giây, 5 phát bắn, 109 khung hình khi phát lại. Số khung phát lại không đại diện cho FPS của game.
+
+**Đánh giá hình ảnh.** Đối chiếu ba ảnh chuẩn và thang 0–3 của threejs-aaa-graphics-builder. Bốn mẫu [kiểm tra canvas](p30/inspection/manifest.json) trên Chrome dùng GPU phần cứng có entropy 7,59–7,69 bit, mật độ biên 0,584–0,638 và độ tương phản 147,3–185,6. Không có mẫu trống. Điểm thủ công trung bình từ 2,35 lên 2,4.
+
+| Mục | P29 → P30 | Quan sát |
+|---|---:|---|
+| Mỹ thuật | 2,5 → 2,5 | Đồng, sừng ngà và màu quái phù hợp cảnh nền. |
+| Vũ khí | 2,5 → 2,5 | Giữ vệt nỏ, pháo và cung. |
+| Địch | 2 → 2,5 | Tư thế trụ, lấy đà, chạm đất, ngã và khớp riêng cho trùm. |
+| Tương tác | 2 → 2 | Lõi ngực và phản hồi sát thương rõ, đôi lúc cảnh báo trước thành che một phần thú cưỡi. |
+| Bối cảnh | 2,5 → 2,5 | Xác, mảnh giáp và hố đạn phân lớp đội hình. |
+| Vật liệu | 2,5 → 2,5 | Lông và đá tách độ nhám, vảy dùng chung kết cấu. |
+| Ánh sáng | 2,5 → 2,5 | Giữ viền sáng và cùng chế độ thấp. |
+| Chuyển động | 2,5 → 2,5 | Trọng lượng bám động tác, tuyến xa vẫn có ít khớp. |
+| Giao diện | 2 → 2 | Không thêm nút hoặc thay đổi cách điều khiển. |
+| Hiệu năng | 2,5 → 2,5 | Có ảnh đối chiếu, chưa đo FPS liên tục trên điện thoại. |
+
+**Phạm vi.** Dùng hướng dẫn Game Director, 3D Generator, AAA Graphics Builder, AAA VFX Builder, PixelFX, Debug Profiler và QA Release cho mô hình, phản ứng trúng đòn, đo và kiểm thử. Cảm ứng được mô phỏng trên Chrome. P30 chưa đẩy Git hay cập nhật website.
+
 ## P29 · Ánh sáng chiến trường
 
 Mã `b80f579` · [Trang đối chiếu 16 cặp ảnh](p29/index.html) · [Thiết kế, hiệu ứng và lệnh kiểm thử](p29/README.md) · [Video vũ khí](p29/motion/weapons.webm) · [Hậu chiến](p29/mountain/victory.webm)

@@ -1,0 +1,72 @@
+{
+  "mode": "desktop",
+  "state": "dusk",
+  "zone": "coast",
+  "wave": 4,
+  "seconds": 94,
+  "age": 13,
+  "metrics": {
+    "deviation": 59.96850922810463,
+    "colorEntropyBits": 7.548673957091523
+  },
+  "renderBudget": {
+    "calls": 136,
+    "triangles": 456177,
+    "textures": 37,
+    "geometries": 120,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 52,
+  "climate": {
+    "phase": "dawn",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0.21600000000000008,
+    "amber": 1,
+    "flash": 0,
+    "t": 94
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.755548187020725,
+      "y": 0.9939100996214603,
+      "z": 1.7777777777777777,
+      "w": 0.672709529310216
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 17.86,
+      "w": 0.05
+    }
+  },
+  "enemyDetail": {
+    "corpses": 0,
+    "shards": 0,
+    "hits": 0
+  },
+  "delta": {
+    "calls": 0,
+    "triangles": 15680
+  },
+  "runId": "after-1798367349845",
+  "requestedState": "dusk",
+  "appliedState": "dusk",
+  "screenshotPath": "artifacts/p30/paired/desktop-dusk.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 59.96850922810463,
+      "colorEntropyBits": 7.548673957091523
+    }
+  }
+}

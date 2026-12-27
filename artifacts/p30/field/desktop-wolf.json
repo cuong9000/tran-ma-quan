@@ -1,0 +1,54 @@
+{
+  "mode": "desktop",
+  "state": "wolf",
+  "zone": "mountain",
+  "wave": 4,
+  "phase": "combat",
+  "troops": 484,
+  "kills": 122,
+  "focus": {
+    "uid": 766,
+    "id": "cavalry",
+    "hp": 112,
+    "z": -12
+  },
+  "shots": 0,
+  "lod": {
+    "near": 30,
+    "mid": 120,
+    "far": 121,
+    "falling": 0
+  },
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 3422,
+    "calls": 124,
+    "triangles": 517871,
+    "points": 2512,
+    "lines": 0,
+    "geometries": 138,
+    "textures": 37
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "metrics": {
+    "deviation": 75.90230274197313,
+    "colorEntropyBits": 7.722600974047964
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "wolf",
+  "appliedState": "wolf",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 75.90230274197313,
+      "colorEntropyBits": 7.722600974047964
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/desktop-wolf.png",
+  "pageErrors": []
+}

@@ -1,0 +1,72 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "desktop",
+  "state": "grove-treasure-reveal",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 31,
+  "screenshotPath": "artifacts/p31/field/desktop-grove-treasure-reveal.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.432838437693135
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 31,
+    "event": {
+      "id": 1,
+      "side": -1,
+      "effect": "treasure",
+      "kind": "aid",
+      "clue": "Kim quang ở phía xa",
+      "title": "Yêu thú giữ báu",
+      "hint": "Hạ dấu vàng trong 12 giây",
+      "age": 2.636666666666666,
+      "warning": 2,
+      "duration": 12
+    },
+    "history": [
+      "treasure"
+    ],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": [
+      {
+        "uid": 496,
+        "id": "thorn_imp",
+        "name": "Yêu thú giữ báu"
+      }
+    ]
+  },
+  "renderer": {
+    "frame": 4272,
+    "calls": 71,
+    "triangles": 242879,
+    "points": 2920,
+    "lines": 0,
+    "geometries": 102,
+    "textures": 33
+  },
+  "region": "grove",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 74.66999999999985,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 56,
+  "fortress": 1000,
+  "text": "Yêu thú giữ báu\nHạ dấu vàng trong 12 giây",
+  "box": [
+    19.828125,
+    87.34375,
+    233.140625,
+    137.9375
+  ],
+  "hidden": false
+}

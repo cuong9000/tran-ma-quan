@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "runId": "p30-1798367396142",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "p30-mountain",
+      "report": "artifacts/p30/inspection/desktop-p30-mountain.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p30-coast",
+      "report": "artifacts/p30/inspection/desktop-p30-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p30-mountain",
+      "report": "artifacts/p30/inspection/mobile-p30-mountain.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p30-coast",
+      "report": "artifacts/p30/inspection/mobile-p30-coast.json"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "mode": "desktop",
+  "state": "collapse",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 50,
+  "kills": 1,
+  "shots": 4,
+  "corpses": 1,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 5938,
+    "calls": 102,
+    "triangles": 298535,
+    "points": 2400,
+    "lines": 0,
+    "geometries": 119,
+    "textures": 38
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "metrics": {
+    "deviation": 51.006029650206166,
+    "colorEntropyBits": 7.137213325189805
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "collapse",
+  "appliedState": "collapse",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 51.006029650206166,
+      "colorEntropyBits": 7.137213325189805
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/desktop-collapse.png",
+  "pageErrors": []
+}

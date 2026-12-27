@@ -1,0 +1,50 @@
+{
+  "mode": "mobile",
+  "state": "cannon",
+  "phase": "combat",
+  "weapon": 1,
+  "shots": 2,
+  "cinema": {
+    "bursts": 1,
+    "light": 0,
+    "sun": {
+      "x": 0.3400946993842592,
+      "y": 0.775217951780778,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.8737799999999993,
+      "w": 0.05
+    }
+  },
+  "renderer": {
+    "frame": 220,
+    "calls": 40,
+    "triangles": 128594,
+    "points": 0,
+    "lines": 0,
+    "geometries": 79,
+    "textures": 11
+  },
+  "depth": 0,
+  "runId": "motion-1798367297004",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p30/motion/mobile-cannon.png",
+  "requestedState": "cannon",
+  "appliedState": "cannon",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 61.93440319669576,
+      "colorEntropyBits": 7.477757001994178
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

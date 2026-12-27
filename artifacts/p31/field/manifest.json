@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "runId": "p31-1798375518584",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "mountain-evolve-clue",
+      "report": "artifacts/p31/field/desktop-mountain-evolve-clue.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "mountain-evolve-reveal",
+      "report": "artifacts/p31/field/desktop-mountain-evolve-reveal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "mountain-evolve-souls",
+      "report": "artifacts/p31/field/desktop-mountain-evolve-souls.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-heavy-clue",
+      "report": "artifacts/p31/field/desktop-coast-heavy-clue.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-heavy-reveal",
+      "report": "artifacts/p31/field/desktop-coast-heavy-reveal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove-treasure-clue",
+      "report": "artifacts/p31/field/desktop-grove-treasure-clue.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove-treasure-reveal",
+      "report": "artifacts/p31/field/desktop-grove-treasure-reveal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven-twins-clue",
+      "report": "artifacts/p31/field/desktop-heaven-twins-clue.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven-twins-reveal",
+      "report": "artifacts/p31/field/desktop-heaven-twins-reveal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss-ancient-clue",
+      "report": "artifacts/p31/field/desktop-abyss-ancient-clue.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss-ancient-reveal",
+      "report": "artifacts/p31/field/desktop-abyss-ancient-reveal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-rescue-clue",
+      "report": "artifacts/p31/field/desktop-coast-rescue-clue.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-rescue-reveal",
+      "report": "artifacts/p31/field/desktop-coast-rescue-reveal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "mountain-mist-clue",
+      "report": "artifacts/p31/field/desktop-mountain-mist-clue.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "mountain-mist-reveal",
+      "report": "artifacts/p31/field/desktop-mountain-mist-reveal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain-evolve-clue",
+      "report": "artifacts/p31/field/mobile-mountain-evolve-clue.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain-evolve-reveal",
+      "report": "artifacts/p31/field/mobile-mountain-evolve-reveal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain-evolve-souls",
+      "report": "artifacts/p31/field/mobile-mountain-evolve-souls.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-heavy-clue",
+      "report": "artifacts/p31/field/mobile-coast-heavy-clue.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-heavy-reveal",
+      "report": "artifacts/p31/field/mobile-coast-heavy-reveal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove-treasure-clue",
+      "report": "artifacts/p31/field/mobile-grove-treasure-clue.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove-treasure-reveal",
+      "report": "artifacts/p31/field/mobile-grove-treasure-reveal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven-twins-clue",
+      "report": "artifacts/p31/field/mobile-heaven-twins-clue.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven-twins-reveal",
+      "report": "artifacts/p31/field/mobile-heaven-twins-reveal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss-ancient-clue",
+      "report": "artifacts/p31/field/mobile-abyss-ancient-clue.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss-ancient-reveal",
+      "report": "artifacts/p31/field/mobile-abyss-ancient-reveal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-rescue-clue",
+      "report": "artifacts/p31/field/mobile-coast-rescue-clue.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-rescue-reveal",
+      "report": "artifacts/p31/field/mobile-coast-rescue-reveal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain-mist-clue",
+      "report": "artifacts/p31/field/mobile-mountain-mist-clue.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "mountain-mist-reveal",
+      "report": "artifacts/p31/field/mobile-mountain-mist-reveal.json"
+    },
+    {
+      "mode": "quiet",
+      "state": "heaven-twins-clue",
+      "report": "artifacts/p31/field/quiet-heaven-twins-clue.json"
+    },
+    {
+      "mode": "quiet",
+      "state": "heaven-twins-reveal",
+      "report": "artifacts/p31/field/quiet-heaven-twins-reveal.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p31/field/qa.json"
+  ]
+}

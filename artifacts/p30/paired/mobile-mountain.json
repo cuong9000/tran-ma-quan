@@ -1,0 +1,78 @@
+{
+  "mode": "mobile",
+  "state": "mountain",
+  "zone": "mountain",
+  "wave": 1,
+  "seconds": 9,
+  "age": 16,
+  "metrics": {
+    "deviation": 58.05531656912436,
+    "colorEntropyBits": 7.360644843487535
+  },
+  "renderBudget": {
+    "calls": 41,
+    "triangles": 145038,
+    "textures": 8,
+    "geometries": 67,
+    "depth": 0
+  },
+  "phase": "combat",
+  "troops": 284,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.3400946993842592,
+      "y": 0.775217951780778,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.71,
+      "w": 0.05
+    }
+  },
+  "enemyDetail": {
+    "lod": {
+      "near": 0,
+      "mid": 0,
+      "far": 284,
+      "falling": 0
+    },
+    "corpses": 0,
+    "shards": 0,
+    "hits": 0
+  },
+  "delta": {
+    "calls": 0,
+    "triangles": -7384
+  },
+  "runId": "after-1798367349845",
+  "requestedState": "mountain",
+  "appliedState": "mountain",
+  "screenshotPath": "artifacts/p30/paired/mobile-mountain.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 58.05531656912436,
+      "colorEntropyBits": 7.360644843487535
+    }
+  }
+}

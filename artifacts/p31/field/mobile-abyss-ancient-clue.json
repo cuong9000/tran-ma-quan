@@ -1,0 +1,64 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "abyss-ancient-clue",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 10,
+  "screenshotPath": "artifacts/p31/field/mobile-abyss-ancient-clue.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.435372261534212
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 10,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "ancient",
+      "kind": "rare",
+      "clue": "Tiếng rìu vọng từ vực sâu",
+      "title": "Huyết Tướng Viễn Cổ",
+      "hint": "Hạ tướng để nhận Linh Thạch",
+      "age": 3.1566666666666663,
+      "warning": 5,
+      "duration": 4
+    },
+    "history": [],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 460,
+    "calls": 71,
+    "triangles": 169200,
+    "points": 1420,
+    "lines": 0,
+    "geometries": 129,
+    "textures": 20
+  },
+  "region": "abyss",
+  "wave": 7,
+  "run": {
+    "fromWave": 1,
+    "seconds": 129.18999999999983,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 112,
+  "fortress": 1000,
+  "text": "Tiếng rìu vọng từ vực sâu\nCánh phải\n2s",
+  "box": [
+    10,
+    56,
+    227.390625,
+    97.296875
+  ],
+  "hidden": false
+}

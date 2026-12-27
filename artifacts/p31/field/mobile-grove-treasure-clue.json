@@ -1,0 +1,64 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "grove-treasure-clue",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 31,
+  "screenshotPath": "artifacts/p31/field/mobile-grove-treasure-clue.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.348724542418495
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 31,
+    "event": {
+      "id": 1,
+      "side": -1,
+      "effect": "treasure",
+      "kind": "aid",
+      "clue": "Kim quang ở phía xa",
+      "title": "Yêu thú giữ báu",
+      "hint": "Hạ dấu vàng trong 12 giây",
+      "age": 1.2666666666666668,
+      "warning": 2,
+      "duration": 12
+    },
+    "history": [],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 306,
+    "calls": 46,
+    "triangles": 213280,
+    "points": 1320,
+    "lines": 0,
+    "geometries": 95,
+    "textures": 18
+  },
+  "region": "grove",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 73.29999999999993,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 56,
+  "fortress": 1000,
+  "text": "Kim quang ở phía xa\nCánh trái\n1s",
+  "box": [
+    10,
+    56,
+    195.421875,
+    97.296875
+  ],
+  "hidden": false
+}

@@ -1,0 +1,42 @@
+{
+  "runId": "p33-1798390963061",
+  "mode": "desktop",
+  "state": "rotated",
+  "requestedState": "rotated",
+  "appliedState": "rotated",
+  "screenshotPath": "artifacts/p33/desktop-rotated.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 883,
+    "calls": 9,
+    "triangles": 16134,
+    "points": 0,
+    "lines": 0,
+    "geometries": 112,
+    "textures": 29
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.79722477432273,
+      "colorEntropyBits": 7.355272041666467
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

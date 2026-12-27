@@ -1,0 +1,54 @@
+{
+  "mode": "mobile",
+  "state": "crawler",
+  "zone": "mountain",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 284,
+  "kills": 1,
+  "focus": {
+    "uid": 1137,
+    "id": "vanguard",
+    "hp": 18,
+    "z": -19.705888888888953
+  },
+  "shots": 0,
+  "lod": {
+    "near": 0,
+    "mid": 22,
+    "far": 173,
+    "falling": 0
+  },
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 394,
+    "calls": 47,
+    "triangles": 149732,
+    "points": 800,
+    "lines": 0,
+    "geometries": 150,
+    "textures": 20
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 64.11329858878965,
+    "colorEntropyBits": 7.548910285171587
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "crawler",
+  "appliedState": "crawler",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 64.11329858878965,
+      "colorEntropyBits": 7.548910285171587
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-crawler.png",
+  "pageErrors": []
+}

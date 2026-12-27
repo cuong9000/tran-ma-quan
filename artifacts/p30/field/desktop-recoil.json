@@ -1,0 +1,42 @@
+{
+  "mode": "desktop",
+  "state": "recoil",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 51,
+  "kills": 0,
+  "shots": 1,
+  "corpses": 0,
+  "shards": 3,
+  "hits": 1,
+  "renderBudget": {
+    "frame": 4748,
+    "calls": 99,
+    "triangles": 299077,
+    "points": 2400,
+    "lines": 0,
+    "geometries": 117,
+    "textures": 37
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "metrics": {
+    "deviation": 53.267318432024595,
+    "colorEntropyBits": 7.353884436917724
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "recoil",
+  "appliedState": "recoil",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 53.267318432024595,
+      "colorEntropyBits": 7.353884436917724
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/desktop-recoil.png",
+  "pageErrors": []
+}

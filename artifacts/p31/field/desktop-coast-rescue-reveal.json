@@ -1,0 +1,66 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "desktop",
+  "state": "coast-rescue-reveal",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 63,
+  "screenshotPath": "artifacts/p31/field/desktop-coast-rescue-reveal.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.5302776674579945
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 63,
+    "event": {
+      "id": 1,
+      "side": -1,
+      "effect": "rescue",
+      "kind": "aid",
+      "clue": "Kiếm khí xé mây",
+      "title": "Kiếm Tiên cứu viện",
+      "hint": "Phi kiếm trợ chiến trong 8 giây",
+      "age": 2.636666666666666,
+      "warning": 2,
+      "duration": 8
+    },
+    "history": [
+      "rescue"
+    ],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 8335,
+    "calls": 110,
+    "triangles": 305003,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 119,
+    "textures": 36
+  },
+  "region": "coast",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 74.66999999999985,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 43,
+  "fortress": 1000,
+  "text": "Kiếm Tiên cứu viện\nPhi kiếm trợ chiến trong 8 giây\n8s",
+  "box": [
+    19.828125,
+    87.34375,
+    282.90625,
+    137.9375
+  ],
+  "hidden": false
+}

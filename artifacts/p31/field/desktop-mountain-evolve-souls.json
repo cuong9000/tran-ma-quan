@@ -1,0 +1,73 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "desktop",
+  "state": "mountain-evolve-souls",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1,
+  "screenshotPath": "artifacts/p31/field/desktop-mountain-evolve-souls.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.512001813160168
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 1,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "evolve",
+      "kind": "tactic",
+      "clue": "Hồn tím đang hội tụ",
+      "title": "Thôn hồn",
+      "hint": "Hạ vật chủ hoặc đợi tiến hóa",
+      "age": 3.976666666666658,
+      "warning": 3,
+      "duration": 4
+    },
+    "history": [
+      "evolve"
+    ],
+    "souls": 16,
+    "tier": 2,
+    "adaptation": "normal",
+    "units": [
+      {
+        "uid": 372,
+        "id": "cavalry",
+        "name": "Huyết thú",
+        "scale": 1.68
+      }
+    ]
+  },
+  "renderer": {
+    "frame": 1399,
+    "calls": 111,
+    "triangles": 283708,
+    "points": 2512,
+    "lines": 0,
+    "geometries": 113,
+    "textures": 25
+  },
+  "region": "mountain",
+  "wave": 7,
+  "run": {
+    "fromWave": 1,
+    "seconds": 130.0099999999998,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 382,
+  "fortress": 1000,
+  "text": "Thôn hồn\nHạ vật chủ hoặc đợi tiến hóa",
+  "box": [
+    19.828125,
+    87.34375,
+    245.703125,
+    137.9375
+  ],
+  "hidden": false
+}

@@ -1,0 +1,73 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "desktop",
+  "state": "mountain-evolve-reveal",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1,
+  "screenshotPath": "artifacts/p31/field/desktop-mountain-evolve-reveal.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.51402858250367
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 1,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "evolve",
+      "kind": "tactic",
+      "clue": "Hồn tím đang hội tụ",
+      "title": "Thôn hồn",
+      "hint": "Hạ vật chủ hoặc đợi tiến hóa",
+      "age": 3.636666666666659,
+      "warning": 3,
+      "duration": 4
+    },
+    "history": [
+      "evolve"
+    ],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": [
+      {
+        "uid": 372,
+        "id": "cavalry",
+        "name": "Vật chủ thôn hồn",
+        "scale": 1.2
+      }
+    ]
+  },
+  "renderer": {
+    "frame": 753,
+    "calls": 105,
+    "triangles": 267419,
+    "points": 2512,
+    "lines": 0,
+    "geometries": 112,
+    "textures": 25
+  },
+  "region": "mountain",
+  "wave": 7,
+  "run": {
+    "fromWave": 1,
+    "seconds": 129.6699999999998,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 366,
+  "fortress": 1000,
+  "text": "Thôn hồn\nHạ vật chủ hoặc đợi tiến hóa",
+  "box": [
+    19.828125,
+    87.34375,
+    245.703125,
+    137.9375
+  ],
+  "hidden": false
+}

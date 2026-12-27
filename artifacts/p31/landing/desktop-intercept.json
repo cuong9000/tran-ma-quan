@@ -1,0 +1,32 @@
+{
+  "runId": "intercept-1798375720698",
+  "mode": "desktop",
+  "state": "intercept",
+  "requestedState": "intercept",
+  "appliedState": "intercept",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p31/landing/desktop-intercept.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.143554570313427,
+      "deviation": 59.42442134703785
+    }
+  },
+  "phase": "combat",
+  "wave": 1,
+  "run": {
+    "fromWave": 1,
+    "seconds": 5.759999999999981,
+    "shots": 3,
+    "hits": 3,
+    "weakHits": 0
+  },
+  "fortress": 1000,
+  "target": "Đã chặn 8 lính đổ bộ"
+}

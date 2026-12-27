@@ -1,0 +1,72 @@
+{
+  "mode": "desktop",
+  "state": "night",
+  "zone": "abyss",
+  "wave": 10,
+  "seconds": 71,
+  "age": 7.5,
+  "metrics": {
+    "deviation": 68.40704910443006,
+    "colorEntropyBits": 7.558071718434803
+  },
+  "renderBudget": {
+    "calls": 201,
+    "triangles": 441255,
+    "textures": 35,
+    "geometries": 161,
+    "depth": 1
+  },
+  "phase": "combat",
+  "troops": 99,
+  "climate": {
+    "phase": "night",
+    "condition": "fog",
+    "intensity": 1,
+    "night": 1,
+    "amber": 0,
+    "flash": 0,
+    "t": 71
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.8152592965498456,
+      "y": 0.862939422564797,
+      "z": 1.7777777777777777,
+      "w": 0.45999999999999996
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 13.49,
+      "w": 0.05
+    }
+  },
+  "enemyDetail": {
+    "corpses": 0,
+    "shards": 0,
+    "hits": 0
+  },
+  "delta": {
+    "calls": 16,
+    "triangles": 19748
+  },
+  "runId": "after-1798367349845",
+  "requestedState": "night",
+  "appliedState": "night",
+  "screenshotPath": "artifacts/p30/paired/desktop-night.png",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.40704910443006,
+      "colorEntropyBits": 7.558071718434803
+    }
+  }
+}

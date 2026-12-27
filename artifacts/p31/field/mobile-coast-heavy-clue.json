@@ -1,0 +1,64 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "coast-heavy-clue",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 3,
+  "screenshotPath": "artifacts/p31/field/mobile-coast-heavy-clue.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.443877437937772
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 3,
+    "event": {
+      "id": 1,
+      "side": -1,
+      "effect": "heavy",
+      "kind": "assault",
+      "clue": "Mặt biển sủi bọt trắng",
+      "title": "Hải yêu trồi lên",
+      "hint": "Canh lúc trồi lên · Nhắm lõi",
+      "age": 1.896666666666667,
+      "warning": 3,
+      "duration": 4
+    },
+    "history": [],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 220,
+    "calls": 87,
+    "triangles": 225454,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 91,
+    "textures": 18
+  },
+  "region": "coast",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 73.92999999999988,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 43,
+  "fortress": 1000,
+  "text": "Mặt biển sủi bọt trắng\nCánh trái\n2s",
+  "box": [
+    10,
+    56,
+    206.90625,
+    97.296875
+  ],
+  "hidden": false
+}

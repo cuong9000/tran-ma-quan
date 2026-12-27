@@ -1,0 +1,42 @@
+{
+  "mode": "mobile",
+  "state": "recoil",
+  "zone": "coast",
+  "wave": 1,
+  "phase": "combat",
+  "troops": 51,
+  "kills": 0,
+  "shots": 1,
+  "corpses": 0,
+  "shards": 3,
+  "hits": 1,
+  "renderBudget": {
+    "frame": 502,
+    "calls": 43,
+    "triangles": 145366,
+    "points": 800,
+    "lines": 0,
+    "geometries": 115,
+    "textures": 20
+  },
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "metrics": {
+    "deviation": 57.449066031498575,
+    "colorEntropyBits": 7.386114127235487
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "recoil",
+  "appliedState": "recoil",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 57.449066031498575,
+      "colorEntropyBits": 7.386114127235487
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/mobile-recoil.png",
+  "pageErrors": []
+}

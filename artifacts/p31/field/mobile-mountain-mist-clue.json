@@ -1,0 +1,64 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "mountain-mist-clue",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 2,
+  "screenshotPath": "artifacts/p31/field/mobile-mountain-mist-clue.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.571050392049074
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 2,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "mist",
+      "kind": "tactic",
+      "clue": "Sương lạnh tràn xuống",
+      "title": "Hàn giáp",
+      "hint": "Địch mới kháng Băng · Dùng Hỏa",
+      "age": 1.896666666666667,
+      "warning": 3,
+      "duration": 8
+    },
+    "history": [],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 604,
+    "calls": 72,
+    "triangles": 188117,
+    "points": 912,
+    "lines": 0,
+    "geometries": 144,
+    "textures": 20
+  },
+  "region": "mountain",
+  "wave": 4,
+  "run": {
+    "fromWave": 1,
+    "seconds": 73.92999999999988,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 144,
+  "fortress": 1000,
+  "text": "Sương lạnh tràn xuống\nCánh phải\n2s",
+  "box": [
+    10,
+    56,
+    210.921875,
+    97.296875
+  ],
+  "hidden": false
+}

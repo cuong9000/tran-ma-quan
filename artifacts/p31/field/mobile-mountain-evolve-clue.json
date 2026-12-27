@@ -1,0 +1,64 @@
+{
+  "runId": "p31-1798375518584",
+  "mode": "mobile",
+  "state": "mountain-evolve-clue",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 1,
+  "screenshotPath": "artifacts/p31/field/mobile-mountain-evolve-clue.png",
+  "result": {
+    "ok": true,
+    "entropy": 7.397128320822958
+  },
+  "phase": "combat",
+  "omen": {
+    "seed": 1,
+    "event": {
+      "id": 1,
+      "side": 1,
+      "effect": "evolve",
+      "kind": "tactic",
+      "clue": "Hồn tím đang hội tụ",
+      "title": "Thôn hồn",
+      "hint": "Hạ vật chủ hoặc đợi tiến hóa",
+      "age": 1.896666666666667,
+      "warning": 3,
+      "duration": 4
+    },
+    "history": [],
+    "souls": 0,
+    "tier": 0,
+    "adaptation": "normal",
+    "units": []
+  },
+  "renderer": {
+    "frame": 62,
+    "calls": 83,
+    "triangles": 208173,
+    "points": 912,
+    "lines": 0,
+    "geometries": 101,
+    "textures": 10
+  },
+  "region": "mountain",
+  "wave": 7,
+  "run": {
+    "fromWave": 1,
+    "seconds": 127.92999999999988,
+    "shots": 0,
+    "hits": 0,
+    "weakHits": 0
+  },
+  "kills": 366,
+  "fortress": 1000,
+  "text": "Hồn tím đang hội tụ\nCánh phải\n2s",
+  "box": [
+    10,
+    56,
+    193.140625,
+    97.296875
+  ],
+  "hidden": false
+}

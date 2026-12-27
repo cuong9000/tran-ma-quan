@@ -1,0 +1,72 @@
+{
+  "mode": "mobile",
+  "state": "abyss",
+  "zone": "abyss",
+  "wave": 1,
+  "seconds": 9,
+  "age": 16,
+  "metrics": {
+    "deviation": 65.13364817667902,
+    "colorEntropyBits": 7.3750242501846515
+  },
+  "renderBudget": {
+    "calls": 43,
+    "triangles": 155428,
+    "textures": 17,
+    "geometries": 93,
+    "depth": 0
+  },
+  "phase": "combat",
+  "troops": 98,
+  "climate": {
+    "phase": "day",
+    "condition": "clear",
+    "intensity": 0,
+    "night": 0,
+    "amber": 0,
+    "flash": 0,
+    "t": 9
+  },
+  "cinema": {
+    "bursts": 0,
+    "light": 0,
+    "sun": {
+      "x": 0.7589807807360501,
+      "y": 0.862939422564797,
+      "z": 2.164102564102564,
+      "w": 1
+    },
+    "grade": {
+      "x": 1,
+      "y": 0,
+      "z": 1.71,
+      "w": 0.05
+    }
+  },
+  "enemyDetail": {
+    "corpses": 0,
+    "shards": 0,
+    "hits": 1
+  },
+  "delta": {
+    "calls": 0,
+    "triangles": -13356
+  },
+  "runId": "after-1798367349845",
+  "requestedState": "abyss",
+  "appliedState": "abyss",
+  "screenshotPath": "artifacts/p30/paired/mobile-abyss.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.13364817667902,
+      "colorEntropyBits": 7.3750242501846515
+    }
+  }
+}

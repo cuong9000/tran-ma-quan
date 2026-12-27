@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử thách thủ thành · Trấn Ma Quan P32</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--jade:#90f4dc;--gold:#ffdc99;--fog:#b9cbdb;--line:#385066}
+body{margin:0;background:radial-gradient(ellipse at top,#173449 0,transparent 48rem),#081421;color:#edf5ff;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;width:92%;margin:30px auto 70px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:15px;border-bottom:1px solid #79817d}
+header span{font-size:14px;letter-spacing:.14em;color:var(--gold);font-weight:bold}
+a{color:var(--jade);text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;line-height:1.1;color:#ffe7b7;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,66px);margin:32px 0 14px}
+h2{font-size:clamp(24px,3vw,36px);margin:36px 0 18px}
+p{max-width:82ch;color:#d2e0ed}strong{color:white}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0}
+img{width:100%;display:block;border:1px solid #456077;border-radius:5px;aspect-ratio:16/9;object-fit:cover}
+figcaption,small{color:var(--fog);font-size:14px;display:block;margin-top:10px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{cursor:pointer;min-height:45px;padding:8px 22px;background:#0e2134;color:#ffe7b7;border:1px solid #6e889a;font:650 16px system-ui;border-radius:4px}
+button:hover,button[aria-pressed=true]{color:#082232;background:var(--jade);border-color:var(--jade)}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-variant-numeric:tabular-nums;background:#0b1b2a}
+td,th{padding:11px 16px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;font-weight:550}
+td{background:linear-gradient(90deg,#19494a var(--w),#102639 var(--w));border-left:1px solid #294151}
+thead,tfoot{color:var(--gold);background:#162c42}
+tfoot td{font-weight:700;background:#162c42}
+#summary{color:var(--jade);min-height:1.6em;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:20px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:700px){.shots{grid-template-columns:1fr}button{font-size:14px;padding-inline:12px}td,th{padding:9px 4px;font-size:13px}main{margin-top:16px}figcaption,small{font-size:13px}}
+</style>
+<main>
+<header><span>TRẤN MA QUAN &nbsp; / &nbsp; P32</span><a href="../../">Vào game ↗</a></header>
+<h1>Thử thách thủ thành</h1>
+<p>Chọn độ khó dưới vũ khí trước khi vào trận. Mỗi vùng có ba mốc lưu độc lập theo độ khó. Chọn lại mức đã chơi để trở về trại. Chỉ tiêu diệt địch và điều kiện hạ trùm vẫn giữ nguyên.</p>
+<div class="shots">
+ <figure><a href="1280-trial.png"><img src="1280-trial.png" alt="Màn chuẩn bị và ba mức độ khó"></a><figcaption>Ác Mộng thêm 24 Kim Nguyên mỗi đợt và 1 Linh Thạch mỗi trại. Thiên Kiếp thêm 45 Kim Nguyên và 2 Linh Thạch.</figcaption></figure>
+ <figure><a href="844-lesson.png"><img src="844-lesson.png" alt="Gợi ý Thiên Hỏa và nút phép được đánh dấu"></a><figcaption>Ngắm giữa cụm quân rồi nhấn F hoặc chạm Hỏa. Khi đầy thanh tuyệt kỹ, nhấn G hoặc chạm Kiếm để dùng Vạn Kiếm miễn phí.</figcaption></figure>
+</div>
+<h2>Tỷ lệ thắng qua 10.000 trận mô phỏng</h2>
+<nav aria-label="Chọn độ khó để xem thống kê">
+ <button data-mode="normal" aria-pressed="true">Thường</button>
+ <button data-mode="nightmare" aria-pressed="false">Ác Mộng</button>
+ <button data-mode="calamity" aria-pressed="false">Thiên Kiếp</button>
+</nav>
+<p id="summary" role="status">Đang đọc kết quả…</p>
+<table aria-label="Tỷ lệ thắng theo vùng và chiến thuật">
+<thead><tr><th>Vùng</th><th>Mới</th><th>Nỏ</th><th>Pháo</th><th>Chỉ huy</th></tr></thead>
+<tbody></tbody><tfoot></tfoot>
+</table>
+<small id="note"></small>
+<p>Mỗi trận bắt đầu ở đợt 1. Nhóm mới dùng nỏ và Lôi. Nhóm nỏ và pháo biết xây tháp, luyện tường, rèn vũ khí và dùng phép diện rộng. Nhóm chỉ huy còn chặn đột kích và triệu hồi linh thú. Mỗi nhóm có tốc độ phản ứng và xác suất ngắm trúng khác nhau. Tỷ lệ này đo hành vi của bot, không dự đoán tỷ lệ thắng của người thật.</p>
+<h2>Nhìn dấu hiệu để phản đòn</h2>
+<div class="shots">
+ <figure><a href="1280-elite.png"><img src="1280-elite.png" alt="Tinh anh Cuồng Kích ở Sơn Môn"></a><figcaption>Vương miện đỏ báo Cuồng Kích, dùng Băng để triệt tiêu. Bắn hai lần để phá Kim Giáp màu vàng. Dồn sát thương trong 3 giây khi Hồi Nguyên màu xanh bắt đầu hồi máu.</figcaption></figure>
+ <figure><a href="1280-boss.png"><img src="1280-boss.png" alt="Hải Long Vương dùng Thiết giáp"></a><figcaption>Trùm có thể gọi phục binh, dựng giáp hoặc hút sinh lực. Bắn ngắt chiêu hoặc ghép hai phép trên cùng mục tiêu trong 4 giây. Hạ trùm thưởng thêm 150 Kim Nguyên và 1 Linh Thạch.</figcaption></figure>
+</div>
+<footer><a href="sim/summary.json">Kết quả mô phỏng</a><a href="qa.json">Kiểm tra Chrome</a><a href="844-resume.png">Mốc lưu riêng</a><a href="production/results.json">Kiểm tra bản dựng</a></footer>
+</main>
+<script type="module">
+const format=n=>n.toLocaleString('vi-VN')
+const zones={mountain:'Sơn Môn',coast:'Hải Long Quan',grove:'U Minh Cốc',heaven:'Thiên Tiên Đài',abyss:'Ma Vực'}
+const buttons=document.querySelectorAll('button[data-mode]')
+function row(title,stats){
+ const tr=document.createElement('tr')
+ const th=document.createElement('th')
+ th.textContent=title
+ tr.append(th)
+ for(const id of ['beginner','regular','artillery','commander']){
+  const cell=tr.insertCell(),p=stats.profiles[id]
+  cell.style.setProperty('--w',p.winPct+'%')
+  cell.textContent=format(p.winPct)+'%'
+  cell.title=format(p.wins)+' / '+format(p.runs)+' trận thắng'
+ }
+ return tr
+}
+const summary=document.querySelector('#summary')
+try{
+ const {byMode}=await (await fetch('./sim/summary.json')).json()
+ function render(mode){
+  const data=byMode[mode]
+  for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.mode===mode))
+  summary.textContent=format(data.wins)+' / '+format(data.runs)+' trận thắng · '+format(data.boss)+' hạ trùm · '+format(data.quota)+' đủ chỉ tiêu'
+  document.querySelector('tbody').replaceChildren(...Object.entries(zones).map(([id,name])=>row(name,data.byZone[id])))
+  document.querySelector('tfoot').replaceChildren(row('Cả 5 vùng',data))
+  document.querySelector('#note').textContent=format(data.runs/20)+' trận mỗi ô · '+format(data.eliteKills)+' tinh anh bị hạ · '+data.errors+' lỗi · '+data.timeouts+' trận quá 600 giây.'
+ }
+ for(const button of buttons)button.onclick=()=>render(button.dataset.mode)
+ render('normal')
+}catch{summary.textContent='Chưa đọc được dữ liệu. Hãy mở báo cáo từ máy chủ game.'}
+</script>
+</html>

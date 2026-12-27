@@ -1,0 +1,43 @@
+{
+  "mode": "desktop",
+  "state": "abyss",
+  "zone": "abyss",
+  "boss": "demon_emperor",
+  "wave": 10,
+  "phase": "combat",
+  "troops": 101,
+  "kills": 186,
+  "shots": 0,
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 2929,
+    "calls": 201,
+    "triangles": 453345,
+    "points": 620,
+    "lines": 0,
+    "geometries": 159,
+    "textures": 37
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "metrics": {
+    "deviation": 76.52403975281523,
+    "colorEntropyBits": 7.458422439231072
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "abyss",
+  "appliedState": "abyss",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 76.52403975281523,
+      "colorEntropyBits": 7.458422439231072
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/desktop-abyss.png",
+  "pageErrors": []
+}

@@ -1,0 +1,49 @@
+{
+  "mode": "desktop",
+  "state": "mountain",
+  "zone": "mountain",
+  "boss": "mountain_king",
+  "wave": 10,
+  "phase": "combat",
+  "troops": 490,
+  "kills": 640,
+  "shots": 0,
+  "lod": {
+    "near": 1,
+    "mid": 154,
+    "far": 255,
+    "falling": 0
+  },
+  "corpses": 0,
+  "shards": 0,
+  "hits": 0,
+  "renderBudget": {
+    "frame": 107,
+    "calls": 184,
+    "triangles": 719669,
+    "points": 112,
+    "lines": 0,
+    "geometries": 125,
+    "textures": 29
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "metrics": {
+    "deviation": 70.18013244989851,
+    "colorEntropyBits": 7.485312627453823
+  },
+  "runId": "p30-1798367289301",
+  "requestedState": "mountain",
+  "appliedState": "mountain",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 70.18013244989851,
+      "colorEntropyBits": 7.485312627453823
+    }
+  },
+  "screenshotPath": "artifacts/p30/field/desktop-mountain.png",
+  "pageErrors": []
+}
