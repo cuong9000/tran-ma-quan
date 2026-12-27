@@ -3,6 +3,7 @@ import {icon} from './treasure'
 import {roman} from './workshop'
 import {boltGoal,rapidCount} from './repeater'
 import {finalWave} from './pass'
+import {suggestedSpell} from './tutor'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {skills} from '../tran-ma-quan-spec/specs/skills.json'
 import './battleHud.css'
@@ -79,7 +80,7 @@ export function battleHud(root:HTMLElement){
  </aside>`
  const el=(s:string)=>root.querySelector<HTMLElement>(s)!
  const region=el('.fortress strong'),hp=el('#hp span:last-child'),bar=el('.fortress .gauge'),mana=el('#mana'),mp=el('#mana span')
- const ult=el('#ultimate'),charge=el('#ultimate span'),cost=el('[data-a=g] em')
+ const ult=el('#ultimate'),charge=el('#ultimate span')
  const ward=el('.ward-charge')
  const combo=el('#combo'),count=el('#combo strong'),bonus=el('#combo b')
  const repeater=el('#repeater'),mode=el('#repeater strong'),remaining=el('#repeater b'),cross=el('#cross')
@@ -87,7 +88,7 @@ export function battleHud(root:HTMLElement){
  const progress=el('#wave i'),choices=el('[data-a=choices]'),pending=el('[data-a=choices] b')
  const ammo=el('#ammo'),name=el('#ammo strong'),rounds=el('#ammo b'),reload=el('[data-a=r]'),zoom=el('[data-a=zoom]')
  const slots=weapons.map((_,j)=>el('[data-a="'+(j+1)+'"]'))
- const casts=spellKeys.map(k=>({button:el('[data-a='+k+']'),timer:el('[data-a='+k+'] span')}))
+ const casts=spellKeys.map(k=>({button:el('[data-a='+k+']'),timer:el('[data-a='+k+'] span'),cost:el('[data-a='+k+'] em')}))
  function write(node:HTMLElement,value:string){
   if(node.textContent!==value)node.textContent=value
  }
@@ -120,7 +121,6 @@ export function battleHud(root:HTMLElement){
   meter(ult,energy)
   ult.classList.toggle('charged',full)
   write(charge,full?'Kiếm miễn phí':'Tuyệt kỹ '+energy+'%')
-  write(cost,full?'0':String(skills[3].manaCost))
   if(combo.hidden!==(game.combo<2))combo.hidden=game.combo<2
   if(!combo.hidden){
    write(count,'Liên trảm ×'+game.combo)
@@ -175,8 +175,11 @@ export function battleHud(root:HTMLElement){
   reload.classList.toggle('loading',loading)
   const fill=Math.round(100*(loading?1-game.reloadLeft/game.stats(i).reloadSeconds:game.ammo/w.magazineSize))+'%'
   if(ammo.style.getPropertyValue('--fill')!==fill)ammo.style.setProperty('--fill',fill)
-  casts.forEach(({button,timer},j)=>{
-   const cd=game.cooldowns[j]??0,s=skills[j],free=j===3&&full,dry=!free&&power<s.manaCost
+  const guided=suggestedSpell(game)
+  casts.forEach(({button,timer,cost},j)=>{
+   button.classList.toggle('guided',j===guided)
+   const cd=game.cooldowns[j]??0,s=skills[j],free=game.director.free||j===3&&full,dry=!free&&power<s.manaCost
+   write(cost,free?'0':String(s.manaCost))
    const time=cd?Math.ceil(cd)+'s':''
    write(timer,time)
    const label=s.name+', '+(free?'miễn phí':s.manaCost+' linh lực')+(cd?', hồi sau '+time:dry?', thiếu linh lực':'')

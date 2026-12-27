@@ -229,6 +229,9 @@ export function reserveModels(scene:T.Scene){
     scene.remove(b);b.dispose();b.geometry.dispose()
    }
    sets.clear()
+   current=[]
+   live.length=falling.length=hits.length=0
+   closest=Infinity
   }
  }
 }

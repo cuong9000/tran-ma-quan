@@ -1,4 +1,6 @@
 import {pose,Departures,DragonFall} from './actors'
+import {adornBoss,animateBoss} from './bossRegalia'
+import {applyImpulse,shockMarks} from './wound'
 import {createTsunami} from './tsunami'
 import {heart} from './longvuong'
 import {bossHud} from './bossHud'
@@ -10,9 +12,11 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {createEffects} from './atmosphere'
 import {createPost} from './post'
 import * as T from 'three'
+import {OmenFx} from './omenFx'
+import {isTrial,eliteArts,trialIds,type Trial} from './challenge'
 import {world} from './world'
 import {BattleAssets} from './battleAssets'
-import {aimingFromShore,beachEye,shoreDepth} from './shore'
+import {beachEye,shoreDepth} from './shore'
 import {cargoLabel} from './landing'
 import {enemyModel,weaponModel} from './models'
 import {junk} from './junk'
@@ -66,7 +70,8 @@ import {fieldRelics} from './fieldRelics'
 import {weaponLight} from './weaponLight'
 import {cinematic} from './cinematic'
 import {wind} from './wind'
-import {commandPanel,commandHud} from './commandPanel'
+import {commandPanel,commandHud,selectGuardian} from './commandPanel'
+import {guardianPreview} from './guardianPreview'
 import {summonsList,type Order,type SummonId} from './command'
 import {dayWeather} from './dayWeather'
 import {campaigns} from './pass'
@@ -126,7 +131,8 @@ const post=createPost(renderer,scene,camera)
 const weaponFx=weaponLight(post.root,post.depth)
 const film=cinematic(scene,camera,environment,post.film)
 const defence=defenceFx(scene,camera,post)
-const guardians=guardianFx(scene,camera)
+const guardians=guardianFx(scene,camera,post)
+const shrine=guardianPreview(renderer,scene.environment)
 const volleys=broadsideFx(post.root)
 const tour=victoryTour(scene,camera,()=>{post.root.visible=true;show()})
 const effects=createEffects(post)
@@ -142,6 +148,10 @@ const iceFx=frostFx(post.root,post.depth,snowAtlas)
 const tsunami=createTsunami(post.root,post.depth)
 const aura=dragonAura(post.root)
 const drawHud=battleHud(hud)
+const omens=new OmenFx(post.root,post.depth)
+const omenSound=(cue:'danger'|'blast'|'critical'|'loot')=>sound.play(cue)
+const defeats=new Map<string,number>()
+const trialKey=()=>game.campaign+'/'+game.challenge.mode
 const drawCommand=commandHud(hud)
 const lockMark=hud.appendChild(document.createElement('div'))
 lockMark.id='command-mark'
@@ -239,7 +249,7 @@ function demoReward(wave:number){
 function preparePreview(){
  if(!preview)return
  if(assaultPreview){
-  if(unifiedPreview)game.startPass(unifiedPreview)
+  if(unifiedPreview)game.startPass(unifiedPreview,Number(params.get('seed'))||undefined)
   else game.assault=game.canChooseMode=true
   if(game.mountain)game.switchWeapon(1)
   return
@@ -254,13 +264,20 @@ let saved:CampaignRecord|undefined,warning=''
 let personalBest=false
 const legacy:Partial<Record<Campaign,CampaignRecord>>={}
 const slots:Partial<Record<Campaign,CampaignRecord>>={}
+const camps=new Map<string,CampaignRecord>()
+function latest(campaign:Campaign,preferred:Trial){
+ const at=(mode:Trial)=>camps.get(campaign+'/'+mode)
+ return at(preferred)??trialIds.map(at).find(Boolean)??legacy[campaign]
+}
 function failed(){warning='Không thể lưu tiến độ trên thiết bị này.'}
 if(!preview){
  try{
   await Promise.all(Object.keys(saveKeys).filter(isCampaign).map(async campaign=>{
-   const [original,unified]=await Promise.all([checkpoint(undefined,campaign),checkpoint(undefined,campaign,true)])
+   const [original,...records]=await Promise.all([checkpoint(undefined,campaign),...trialIds.map(id=>checkpoint(undefined,campaign,true,id))])
    legacy[campaign]=original
-   slots[campaign]=unified??original
+   records.forEach((r,i)=>{if(r)camps.set(campaign+'/'+trialIds[i],r)})
+   const preferred=localStorage.getItem('tmqTrial.'+campaign)
+   slots[campaign]=latest(campaign,isTrial(preferred)?preferred:'normal')
   }))
   const active=localStorage.getItem('tmqCampaign')
   if(isCampaign(active))game.campaign=active
@@ -272,11 +289,17 @@ function save(){
  if(game.assault&&(!game.unified||game.cardBreak||!['intermission','victory'].includes(game.state)))return
  const record=game.state==='victory'?undefined:snapshot(game,earned)
  if(!game.unified)legacy[game.campaign]=record
- saved=record??legacy[game.campaign]
+ else if(record)camps.set(trialKey(),record)
+ else camps.delete(trialKey())
+ const mode=game.challenge.mode
+ saved=record??latest(game.campaign,mode)
  slots[game.campaign]=saved
  if(!preview){
-  checkpoint(record??null,game.campaign,game.unified).catch(failed)
-  try{localStorage.setItem('tmqCampaign',game.campaign)}catch{failed()}
+  checkpoint(record??null,game.campaign,game.unified,mode).catch(failed)
+  try{
+   localStorage.setItem('tmqCampaign',game.campaign)
+   if(game.unified)localStorage.setItem('tmqTrial.'+game.campaign,mode)
+  }catch{failed()}
  }
 }
 
@@ -305,7 +328,8 @@ function show(){
  const browsing=s==='menu'&&portal.page==='arsenal'&&!settings
  canvas.classList.toggle('cartography',s==='menu'&&portal.page==='map')
  canvas.classList.toggle('pass-rewards',game.unified&&resting)
- canvas.classList.toggle('battle-view',s==='combat'||s==='paused'||s==='victory'||s==='defeat')
+ canvas.classList.toggle('battle-view',s==='combat'||(s==='paused'&&!commanding)||s==='victory'||s==='defeat')
+ if(!commanding)shrine.close()
  canvas.dataset.region=game.campaign
  if(!resting&&!browsing&&s!=='preparation')display.clear()
  if(arrived)forge.sync(game.tiers)
@@ -332,7 +356,7 @@ function show(){
  if(s==='preparation'){
   const focused=document.activeElement?.matches(':focus-visible')?(document.activeElement as HTMLElement).dataset.a:null
   main.className='workshop forging preparation'+still
-  section.innerHTML=briefing(game,zoomHint)
+  section.innerHTML=briefing(game,zoomHint,game.unified&&!preview?camps.get(trialKey())?.wave:undefined)
   $('#note').textContent=warning
   display.refresh({weapon:game.weapon,tier:game.tiers[game.weapon]})
   if(focused)section.querySelector<HTMLButtonElement>('[data-a="'+focused+'"]')?.focus({preventScroll:true})
@@ -353,8 +377,9 @@ function show(){
  }
  if(s==='paused'){
   if(commanding){
-   main.className='command-view'
+   main.className='command-view'+still
    section.innerHTML=commandPanel(game,commandAim)
+   shrine.open(section.querySelector<HTMLElement>('.guardian-stage')!,game.command.active?.id??'dragon')
    section.scrollTop=0
    section.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true})
    return
@@ -437,7 +462,18 @@ function action(a:string){
  if(contextLost||tour.active)return
  if(commanding){
   const [kind,key]=a.split('-')
+  if(kind==='inspect'&&summonsList.includes(key as SummonId)){
+   selectGuardian(main,game,key as SummonId)
+   shrine.select(key as SummonId)
+   sound.play('tap')
+   return
+  }
   if(kind!=='summon'&&kind!=='order'&&a!=='command-close'&&a!=='resume')return
+  // A quick key that can't summon still shows that ally and why it's unavailable.
+  if(kind==='summon'&&summonsList.includes(key as SummonId)){
+   const button=selectGuardian(main,game,key as SummonId)
+   if(button.disabled){shrine.select(key as SummonId);return}
+  }
   game.resume()
   const applied=kind==='summon'?game.command.summon(game,key as SummonId):
    kind==='order'?game.command.issue(game,key as Order,commandAim):true
@@ -499,7 +535,12 @@ function action(a:string){
  if(a==='menu'||game.state==='menu')portal.handle(a,saved)
  if(a==='map')portal.region=Number(Object.keys(mapCampaigns).find(i=>mapCampaigns[Number(i)]===game.campaign)??1)
  if(a==='settings')settings=!settings
+ if(game.unified&&game.state==='preparation'&&!preview&&(a==='next'||a==='continue')){
+  saved=camps.get(trialKey())
+  if(a==='continue'&&!saved)return
+ }
  if(a==='start'||a==='restart'||a==='continue'||a==='raid'){
+ const priorMode=game.challenge.mode
  personalBest=false
  if(!preview&&a!=='continue')game.startPass(game.campaign)
  else game.start(game.campaign)
@@ -507,10 +548,18 @@ function action(a:string){
  if(a==='continue'&&saved)earned=restore(game,saved)
  else if(preview&&game.campaign===previewCampaign)preparePreview()
  else game.switchWeapon(portal.equipped)
+ if(a==='restart'&&game.unified)game.challenge.mode=priorMode
+ if(game.unified)game.director.failures=defeats.get(trialKey())??0
+ }
+ if(a.startsWith('trial-')&&game.unified&&game.state==='preparation'){
+  const mode=a.slice(6)
+  if(!isTrial(mode))return
+  game.challenge.mode=mode
+  game.director.failures=defeats.get(trialKey())??0
  }
  if(game.state==='preparation'&&game.canChooseMode&&(a==='assault'||a==='classic'))game.assault=a==='assault'
  if(game.state==='intermission')workshop.handle(a,game,save)
- if(a==='menu'){game.start();game.state='menu'}
+ if(a==='menu'){game.start();game.state='menu';saved=slots[game.campaign]}
  if(a==='pause')game.pause()
  if(a==='resume')game.resume()
  if(a==='next'&&game.unified&&game.deployed){
@@ -677,7 +726,8 @@ function recycle(m:T.Group){
  scene.remove(m)
  pool.get(m.name)!.push(m)
 }
-const departures=new Departures(recycle)
+const departures=new Departures(recycle,true)
+const jolts=shockMarks(scene)
 const fall=new DragonFall(recycle)
 const remains=relics(scene)
 const escorts=warbandModels(scene,models)
@@ -704,7 +754,9 @@ game.onReaction=(e,element)=>{
  if(!prefs.reduced&&!stillMotion.matches&&reactionBursts++<4)walls.impact(e,element,.87)
 }
 game.onFallen=e=>{
+ omens.fallen(e)
  if(prefs.reduced||stillMotion.matches||e.reserve||e.id==='light_warship'||e.id==='transport_ship')return
+ ranks?.down(e,time)
  remains.hit(e,game.campaign,time)
  // Detach before the simulation can assign this record to a reinforcement.
  const m=models.get(e.uid)
@@ -738,8 +790,6 @@ game.onStormHit=(enemy,first)=>{
  if(prefs.reduced)return
  if(!enemy.hp)fall.begin(enemy)
  if(stillMotion.matches)return
- const actor=models.get(enemy.uid)
- if(actor)actor.userData.stagger=time
  projected.set(enemy.x,enemy.y+aimHeight(enemy),enemy.z+1)
  spirits.hit(enemy,projected,false,game.campaign)
  if(first){
@@ -760,8 +810,6 @@ game.onSpellHit=(enemy,amount,first,rainWave)=>{
    if(!enemy.hp)fall.begin(enemy)
    if((first||!enemy.hp)&&!stillMotion.matches)
     spirits.hit(enemy,projected.set(enemy.x,enemy.y+aimHeight(enemy),enemy.z+1),false,game.campaign)
-   const actor=models.get(enemy.uid)
-   if(actor&&first)actor.userData.stagger=time
   }
   return
  }
@@ -800,6 +848,7 @@ const reserves=reserveModels(scene)
 const units=unitRanks(scene)
 const visibleIds=new Set<number>()
 let ranks:ReturnType<typeof legion>|undefined
+let drawnRegion:Campaign|undefined
 let incursion:ReturnType<typeof incursionFx>|undefined,wall:T.Group|undefined
 const muzzle=new T.Vector3(),endPoint=new T.Vector3()
 // Combine hits of the same type from one shot so crowded lanes stay legible.
@@ -829,7 +878,35 @@ const shots=Array.from({length:4},()=>{
 function sync(forceClear=false,elapsed=0){
  lightSpirits(game.campaign)
  targets.length=0
- units.clear(camera,renderer.shadowMap.enabled?sunlight:undefined)
+ if(drawnRegion!==game.campaign){
+  // No enemy from another battlefield can be reused as a live target.
+  // Free its instance and GPU buffers. The CPU templates remain reusable.
+  if(drawnRegion!==undefined){
+   fall.update(0,true)
+   reserves.dispose()
+   ranks?.dispose()
+   ranks=undefined
+   incursion?.dispose()
+   incursion=undefined
+   if(wall){
+    wall.removeFromParent()
+    wall.traverse(n=>{if(n instanceof T.Mesh)n.geometry.dispose()})
+    wall=undefined
+   }
+   departures.update(time,true)
+   for(const m of models.values())recycle(m)
+   models.clear()
+   const geometry=new Set<T.BufferGeometry>()
+   for(const stack of pool.values())for(const rig of stack)rig.traverse(n=>{
+    if(n instanceof T.Mesh)geometry.add(n.geometry)
+    if(n instanceof T.InstancedMesh)n.dispose()
+   })
+   pool.clear()
+   units.dispose(geometry)
+  }
+  drawnRegion=game.campaign
+ }
+ units.clear(camera,renderer.shadowMap.enabled?sunlight:undefined,canvas.height)
  contact.count=0
  const clear=forceClear||prefs.reduced||game.state==='menu'||game.state==='preparation'
  if(game.mountain&&!ranks)ranks=legion(scene)
@@ -841,10 +918,12 @@ function sync(forceClear=false,elapsed=0){
  }
  if(wall)wall.visible=!!army&&!forceClear
  incursion?.update(army?game.enemies:[],army?.gate,time,prefs.reduced||stillMotion.matches)
- ranks?.update(game.enemies,time,prefs.reduced,clear,camera,canvas.height,army?game.scars:undefined)
+ const reduced=prefs.reduced||stillMotion.matches,low=prefs.quality===0
+ ranks?.update(game.enemies,time,reduced,clear,camera,canvas.height,army?game.scars:undefined)
+ jolts.update(game.enemies,clear||reduced,low)
  reserves.update(game.enemies,prefs.reduced||stillMotion.matches,time,clear)
  remains.update(time,prefs.quality===0,clear||stillMotion.matches)
- departures.update(time,clear||stillMotion.matches,units.add)
+ departures.update(time,clear||stillMotion.matches,units.add,low)
  visibleIds.clear()
  for(const e of game.enemies)if(!e.reserve)visibleIds.add(e.uid)
  for(const [uid,m] of models)if(!visibleIds.has(uid)){
@@ -883,27 +962,32 @@ function sync(forceClear=false,elapsed=0){
   if(!m){
    if(!pool.has(poolKey))pool.set(poolKey,[])
    m=pool.get(poolKey)!.pop()??dress(foot?marine(e.id==='archer'):vessel?junk(!!e.landing,!!e.landing,lowShip):enemyModel(kind),kind)
-   m.userData.stagger=0
+   if(e.def.isBoss)adornBoss(m,kind)
    m.name=poolKey;m.userData.enemy=e
    if(!batched)scene.add(m)
    models.set(e.uid,m)
   }
   m.visible=!e.hidden
   if(e.hidden)continue
-  pose(m,e,prefs.reduced||!!e.beach&&stillMotion.matches)
+  if(m.userData.omenScaled){
+   m.scale.copy(m.userData.omenBase)
+   m.userData.omenScaled=false
+  }
+  pose(m,e,reduced)
+  if(e.omenScale){
+   m.userData.omenBase??=new T.Vector3()
+   m.userData.omenBase.copy(m.scale)
+   m.userData.omenScaled=true
+   m.scale.multiplyScalar(e.omenScale)
+  }
   if(e.def.isBoss){
+   animateBoss(m,e,reduced,low)
    const base=m.userData.restScale??=m.scale.clone()
    const a=e.awakening
    const form=a?a.phase-1+(prefs.reduced||stillMotion.matches?1:T.MathUtils.smoothstep(a.age,0,.72)):0
    m.scale.set(base.x*(1+.071*form),base.y*(1+.05*form),base.z*(1+.05*form))
   }
-  if(e.toss&&!prefs.reduced&&!stillMotion.matches)m.rotation.x-=e.toss.lift*.19
-  const age=time-m.userData.stagger
-  // Keep the drawn bow aligned with its shot even if a hit lands mid-draw.
-  if(!clear&&m.userData.stagger&&age>=0&&age<.24&&!e.frozen&&!aimingFromShore(e)){
-   const flinch=Math.sin(Math.PI*T.MathUtils.smoothstep(age,0,.24))
-   m.rotation.x-=flinch*(e.def.isBoss?.014:.087)*(1-(e.landing?.ramp??0))
-  }
+  if(!clear&&!reduced)applyImpulse(m,e)
   m.updateMatrixWorld()
   if(batched)units.add(m,e)
   targets.push(m)
@@ -928,7 +1012,6 @@ function sync(forceClear=false,elapsed=0){
   if(contact.count<maxTroops)contact.setMatrixAt(contact.count++,footprint.matrix)
   footprint.rotation.x=0
  }
- const reduced=prefs.reduced||stillMotion.matches,low=prefs.quality===0
  escorts.update(game,forceClear,reduced,low)
  heraldry.update(forceClear?undefined:game.enemies.find(e=>e.awakening),game.campaign,reduced,low)
  walls.update(game,elapsed,forceClear,reduced,low)
@@ -946,6 +1029,7 @@ function trace(range:number,line?:PiercingLine):Contact|undefined{
  ray.far=range
  let nearest:Contact|undefined
  for(const hit of ray.intersectObjects(targets,true)){
+  if(hit.object.userData.ornament)continue
   if(line&&hit.distance>line.limit)break
   let obj=hit.object
   while(obj.visible&&obj.parent&&obj.parent!==scene)obj=obj.parent
@@ -971,8 +1055,6 @@ function hitEffects({enemy,point}:Contact,index:number,critical:boolean){
  if(prefs.reduced)return
  effects.hit(enemy,point,index,critical)
  spirits.hit(enemy,point,critical,game.campaign)
- const m=models.get(enemy.uid)
- if(m)m.userData.stagger=time
  if(!enemy.hp)fall.begin(enemy)
  if(critical)salvo.critical(enemy)
 }
@@ -1256,7 +1338,9 @@ function combat(dt:number){
  const distant=game.assault&&!i&&!h&&!game.enemies.some(e=>!e.hidden&&Math.hypot(e.x,e.z)<w.range)
  const hint=game.beach&&game.musterLeft&&!target?'Ngắm thuyền vận binh để chặn đổ bộ':
   (game.musterLeft&&!i)||distant?'Ngoài tầm nỏ · Đổi sang pháo hoặc cung':''
- const tactical=!target?.hp?'':target.landing?
+ const tactical=!target?.hp?'':target.elite?
+  eliteArts[target.elite.art][0]+' · '+target.hp+'/'+target.maxHp+(target.elite.healIn?' · Hồi sau '+Math.ceil(target.elite.healIn)+'s':''):
+  target.landing?
   cargoLabel(target.landing)+' · '+target.hp+'/'+target.maxHp:
   target.warband?target.def.name+(target.warband.protected?' · Giáp trận':'')+' · '+target.hp+'/'+target.maxHp:
   target.reserve?target.def.name+' · Tiếp viện · '+target.hp+'/'+target.maxHp:
@@ -1299,7 +1383,9 @@ function combat(dt:number){
  const swords=blade?(blade.frozen?'Phi kiếm đóng băng':'Bắn hạ phi kiếm')+' ×'+bladeCount+' · '+Math.ceil(blade.attack-1e-9)+' s':
   circle?'Phá kiếm trận · Bắn lõi vàng · '+Math.ceil(circle.attack-1e-9)+' s':''
  const wards=wardCount?'Phá Ma Ấn trên không ×'+wardCount+' để gỡ giáp':''
- write('#alert',muster||game.breach.warning||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||game.warband.warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
+ const breach=game.breach.warning
+ const severe=game.breach.target&&game.challenge.intensity==='veteran'&&!game.beach&&!game.mountain
+ write('#alert',muster||(severe?'⚠ '+breach:breach)||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||game.warband.warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
  drawHud(game,zoom,prefs.reduced)
  drawCommand(game)
  const focus=game.command.focus(game)
@@ -1310,6 +1396,7 @@ function combat(dt:number){
  }
 }
 function beginEnding(lost:boolean){
+ if(game.unified&&!preview)defeats.set(trialKey(),lost?(defeats.get(trialKey())??0)+1:0)
  if(!lost&&game.unified&&!preview){
   try{personalBest=keepBest(game)}
   catch{warning='Không thể lưu thành tích trên thiết bị này.'}
@@ -1350,6 +1437,30 @@ function beginEnding(lost:boolean){
 let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  setPausedForScreenshot(value:boolean){captureFrozen=value},
+ async p31Scene(zone:Campaign,wave:number,seed:number,mode='normal'){
+  if(!captureFrozen||!isCampaign(zone)||wave<2||wave>10)return
+  if(tour.active){tour.reset();post.root.visible=true}
+  await prepare(zone)
+  zoom=firing=tap=settings=false
+  game.startPass(zone,seed,isTrial(mode)?mode:'normal')
+  game.wave=wave
+  game.kills=campaigns[zone].totals[wave-1]+Math.ceil(game.waveTarget*.4)
+  show();stepFrame(0)
+  game.next(troopLimit())
+  game.run.seconds=wave*18
+  yaw=0;pitch=game.beach?-20:game.heaven?10:game.mountain?0:-5
+  show();stepFrame(.04)
+  return game.director.active
+ },
+ p31Feed(count:number){
+  if(!captureFrozen||!game.mountain||!game.director.hostUid)return
+  for(let i=0;i<count;i++){
+   const crawler=game.enemies.find(e=>e.id==='vanguard'&&!e.guardFor)
+   if(!crawler)break
+   game.hit(crawler,2,true)
+  }
+  stepFrame(.02)
+ },
  drawGroups(){
   const volumes=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
   const buckets:Record<string,{tris:number,hidden:number,calls:number}>={}
@@ -1454,6 +1565,20 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
    stepFrame(delta);seconds-=delta
   }
  },
+ // Focus a live formation member without changing its path, HP or cooldowns.
+ focusEnemy(kind:string){
+  if(!captureFrozen||game.state!=='combat')return
+  const candidates=game.enemies.filter(e=>!e.hidden&&!e.reserve&&e.z< -6&&
+   (kind==='shore'?e.beach&&e.id==='infantry'&&e.z> -30:creature(e)===kind))
+  const target=candidates.sort((a,b)=>b.z-a.z+.35*(Math.abs(a.x)-Math.abs(b.x)))[0]
+  if(!target)return
+  const v=new T.Vector3(target.x,target.y+aimHeight(target),target.z).sub(camera.position).normalize()
+  pitch=T.MathUtils.radToDeg(Math.asin(v.y))
+  yaw=T.MathUtils.radToDeg(Math.atan2(-v.x,-v.z))
+  zoom=true
+  stepFrame(0)
+  return {uid:target.uid,id:target.id,hp:target.hp,z:target.z}
+ },
  async setState(state:string){
   // Inspector scenes can bypass the menu or follow a different region.
   async function enter(campaign:Campaign,assault=false){
@@ -1461,12 +1586,13 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
    game.start(campaign,assault)
   }
   if(tour.active){tour.reset();post.root.visible=true}
-  if(state==='p29-mountain'||state==='p29-coast'){
+  if(state==='p30-mountain'||state==='p30-coast'||state==='p29-mountain'||state==='p29-coast'){
    const frozen=captureFrozen
    captureFrozen=true
    try{
-    const coast=state==='p29-coast'
-    await this.p24Scene({zone:coast?'coast':'mountain',wave:1,seconds:9,age:coast?13:16})
+    const coast=state.endsWith('-coast')
+    const age=state.startsWith('p30-')?(coast?18:19):(coast?13:16)
+    await this.p24Scene({zone:coast?'coast':'mountain',wave:1,seconds:9,age})
    }finally{captureFrozen=frozen}
    return {state}
   }
@@ -1809,8 +1935,9 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
    if(state==='home-save'){
     await prepare('coast')
     demoReward(5)
-    saved=snapshot(game,earned)
+    const sample=snapshot(game,earned)
     action('menu')
+    saved=sample
    }
    portal.equipped=0
    if(state.includes('arsenal')){
@@ -1976,6 +2103,7 @@ function stepFrame(dt:number){
  cannon.update(elapsed,!active&&!frozen)
  aura.update(dragon,dragon&&models.get(dragon.uid),sinking,prefs.reduced)
  if(active&&game.state==='combat')combat(dt)
+ omens.update(game,elapsed,quiet,omenSound)
  guns.forEach((g,i)=>{g.visible=active&&game.weapon===i})
  if(active)animateWeapon(game,prefs.reduced)
  if(game.state!==last){
@@ -2001,7 +2129,9 @@ function stepFrame(dt:number){
 }
 if(!contextLost)renderer.setAnimationLoop(now=>{
  const dt=captureFrozen?0:Math.min(.1,Math.max(0,(now-previous)/1000));previous=now
- if(game.state==='menu'){
+ if(commanding){
+  shrine.render(dt,prefs.reduced||stillMotion.matches,prefs.quality===0)
+ }else if(game.state==='menu'){
   if(!display.render(dt,prefs.reduced,captureFrozen))portal.render(renderer,dt,prefs.reduced||captureFrozen)
  }else{
   const resting=game.state==='intermission'&&last==='intermission'
@@ -2016,6 +2146,11 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   }else if(!display.render(elapsed,prefs.reduced,captureFrozen)&&game.state!=='intermission')post.render(elapsed)
  }
  if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_DIAGNOSTICS__:{
+  challenge:{...game.challenge.record(),intensity:game.challenge.intensity,failures:game.director.failures,
+   boss:game.enemies.find(e=>e.strategy)?.strategy,arts:game.enemies.filter(e=>e.elite).map(e=>e.elite!.art)},
+  omen:{seed:game.director.seed,event:game.director.active,history:game.director.history,
+    souls:game.director.souls,tier:game.director.tier,adaptation:game.director.adaptation,
+    units:game.enemies.filter(e=>e.omen).map(e=>({uid:e.uid,id:e.id,mini:e.miniBoss,name:e.def.name,scale:e.omenScale}))},
   renderer:{...renderer.info.render,...renderer.info.memory},
   simTime:time,fortress:game.hp,phase:game.state,
   run:{...game.run},stars:grade(game),personalBest,
@@ -2037,6 +2172,8 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   capacity:game.invasion?.capacity,pressure:game.pressure,gate:game.invasion?.gate,scars:game.scars.length,
   reserves:game.enemies.filter(e=>e.reserve).length,
   relics:remains.count,
+  enemyDetail:{lod:ranks?.counts,corpses:departures.bodies,shards:jolts.count,
+   hits:game.enemies.filter(e=>e.struckAt!==undefined&&e.age-e.struckAt<.49).length},
   fortressStage:walls.stage,masonry:walls.masonry,wallChips:walls.chips,bursts:walls.bursts,
   climate:daylight.state,breach:game.breach.target,gateBroken:game.breach.gateBroken,
   cinema:{bursts:weaponFx.count,light:film.intensity,sun:post.film.sunScreen.value,grade:post.film.film.value},
@@ -2064,6 +2201,8 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  incursion?.dispose()
  reserves.dispose()
  units.dispose()
+ ranks?.dispose()
+ jolts.dispose()
  remains.dispose()
  walls.dispose()
  daylight.dispose()
@@ -2073,6 +2212,7 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  film.dispose()
  defence.dispose()
  guardians.dispose()
+ shrine.dispose()
  heraldry.dispose()
  escorts.dispose()
  volleys.dispose()

@@ -194,7 +194,7 @@ export class Workshop {
   return `<div class="reward-title">
    <div class="milestone">${entry}</div>
    ${heading(claimed?'Đã nhận '+cards[game.picked].name:'Chọn nâng cấp')}
-   <div class="guidance">${claimed?'Hiệu lực đến hết chiến dịch':game.unified?'Chọn 1 trong 3 thẻ · Còn '+game.pendingCards+' lượt':'Chọn 1 trong 3 thẻ miễn phí'}</div></div>
+   <div class="guidance">${claimed&&game.garrison.orders(game)?'Còn lệnh xây dựng · Dựng tháp để hỗ trợ bắn':claimed?'Hiệu lực đến hết chiến dịch':game.unified?'Chọn 1 trong 3 thẻ · Còn '+game.pendingCards+' lượt':'Chọn 1 trong 3 thẻ miễn phí'}</div></div>
    <div class="deck ${claimed?'claimed':''}">${choice}</div>
    <div class="decision">${claimed?button('next',next,'seal'):button('claim','Xác nhận','seal')}
     ${claimed?'':button('next',later+icon('back'),'skip')}</div>

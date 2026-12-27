@@ -6,8 +6,10 @@ export default defineConfig({
   codeSplitting:{
    includeDependenciesRecursively:false,
    groups:[
+    {name:'omens',test:/[/\\](omenFx|omens|director)\.ts$/},
+    {name:'enemy-detail',test:/[/\\](rider|mountGiant|bossRegalia|beastCarving|wound|rankLod)\.ts$/},
     {name:'cinematic',test:/[/\\](cinematic|fieldRelics|weaponLight|wind)\.ts$/},
-    {name:'command',test:/[/\\](commandPanel|command|guardianModels|guardianFx|arrayFx)\.ts$/},
+    {name:'command',test:/[/\\](commandPanel|command|guardianModels|guardianSculpt|guardianPreview|guardianBattle|guardianFx|arrayFx)\.ts$/},
     // Workshop and training read the fortress data at module initialization.
     // Keep them with the entry point to avoid a circular startup dependency.
     {name:'fortifications',test:/[/\\](defenceFx|dayWeather|regionWeather|passWeather|garrison|tsunami)\.ts$/},

@@ -30,9 +30,9 @@ export type Art=Tower|Formation
 export const arts={...towers,...formations}
 export const soulRates:Record<Campaign,number>={mountain:1,coast:4,grove:3,heaven:4,abyss:3}
 export const lifetime=10,recall=16
-const windup=.65,interval=1.45
+export const windup=.65,interval=1.45
 type LastCall={id:SummonId,at:number}
-type Active={id:SummonId,duration:number,age:number,x:number,y:number,z:number,pulse:number,strikes:number}
+type Active={id:SummonId,duration:number,age:number,x:number,y:number,z:number,pulse:number,strikes:number,splashes?:Point[]}
 export type CommandRecord={
  spent:number,unlocked:Art[],towerType:Tower,formation:Formation,order:'defend'|'attack',last?:LastCall
 }
@@ -144,7 +144,7 @@ export class Command {
   }
  }
  // Select the group before the first lethal hit swaps the enemy pool.
- private area(g:Game,hit:Hit,p:Point,origin:Enemy|undefined,power:number,count:number,radius:number,direct=power){
+ private area(g:Game,hit:Hit,p:Point,origin:Enemy|undefined,power:number,count:number,radius:number,direct=power,splashes?:Point[]){
   const targets:Enemy[]=[]
   const distances:number[]=[]
   for(const e of g.enemies){
@@ -161,6 +161,9 @@ export class Command {
   if(origin&&direct)hit(g,origin,direct)
   for(const e of targets){
    if(g.state!=='combat')break
+   // Freeze the impact point before a lethal hit returns this enemy to
+   // the pool. These short-lived coordinates never enter a checkpoint.
+   splashes?.push({x:e.x,y:e.y+aimHeight(e),z:e.z})
    hit(g,e,power)
   }
  }
@@ -187,9 +190,11 @@ export class Command {
   s.x=p.x;s.y=p.y+(enemy?aimHeight(enemy):0);s.z=p.z
   s.pulse=0
   if(breach)g.breach.damage(power)
-  if(s.id==='dragon')this.area(g,hit,s,enemy,power,2,24)
-  else if(s.id==='phoenix')this.area(g,hit,s,enemy,power,4,12)
-  else if(s.id==='immortal')this.area(g,hit,s,enemy,power,2,Infinity)
+  if(s.splashes)s.splashes.length=0
+  else s.splashes=[]
+  if(s.id==='dragon')this.area(g,hit,s,enemy,power,2,24,power,s.splashes)
+  else if(s.id==='phoenix')this.area(g,hit,s,enemy,power,4,12,power,s.splashes)
+  else if(s.id==='immortal')this.area(g,hit,s,enemy,power,2,Infinity,power,s.splashes)
   else if(enemy)hit(g,enemy,power)
  }
  update(g:Game,dt:number,hit:Hit){

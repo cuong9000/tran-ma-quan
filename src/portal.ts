@@ -9,6 +9,7 @@ import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {maxTier} from './progression'
 import {finalWave} from './pass'
 import {clockText,readBest} from './honours'
+import {trials,trialIds} from './challenge'
 import './portal.css'
 
 const glyphs={
@@ -32,8 +33,11 @@ const regions=[
 ]
 const cta=(a:string,label:string)=>`<button type="button" class="gate-action" data-a="${a}">${label}</button>`
 const play=(s?:CampaignRecord)=>s?cta('continue','Tiếp tục'):cta('start','Xuất trận')
-const progress=(s:CampaignRecord)=>(s.version===2&&s.unified?'':'Bản cũ · ')+
- (s.version===2&&s.intermission?'Sau đợt ':'Đợt ')+s.wave+' / '+finalWave
+function progress(s:CampaignRecord){
+ const mode=s.version===2&&s.challenge?.mode
+ const prefix=s.version!==2||!s.unified?'Bản cũ · ':mode&&mode!=='normal'?trials[mode].name+' · ':''
+ return prefix+(s.version===2&&s.intermission?'Sau đợt ':'Đợt ')+s.wave+' / '+finalWave
+}
 const back=`<button type="button" data-a="home" class="go-back">${icon('back')}Trang chủ</button>`
 
 function home(s:CampaignRecord|undefined,warning:string,active:Campaign){
@@ -55,7 +59,8 @@ function home(s:CampaignRecord|undefined,warning:string,active:Campaign){
 }
 function worldMap(index:number,s?:CampaignRecord){
  const active=mapCampaigns[index]
- const best=active&&readBest(active)
+ const bestMode=active&&[...trialIds].reverse().find(id=>readBest(active,id))||'normal'
+ const best=active&&readBest(active,bestMode)
  const [name,terrain,summary]=regions[index]
  const completed=s?s.wave-1+Number(s.version===2&&s.intermission):0
  return `<div class="map-head">${back}<h2>Bản đồ thế giới</h2></div>
@@ -67,7 +72,7 @@ function worldMap(index:number,s?:CampaignRecord){
  <span class="land-kind">${terrain}</span><h3>${name}</h3>
  <p>${summary}</p>
  ${best?`<div class="map-best">
-  <strong>Kỷ lục</strong>
+  <strong>Kỷ lục${bestMode==='normal'?'':' · '+trials[bestMode].name}</strong>
   <span role="img" aria-label="${best.stars} trên 3 sao">${'★'.repeat(best.stars)}<b>${'☆'.repeat(3-best.stars)}</b></span>
   ${best.seconds===null?'':`<div>Thời gian <time>${clockText(best.seconds)}</time> · Bắn trúng ${best.accuracy}</div>`}
  </div>`:''}

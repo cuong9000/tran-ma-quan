@@ -12,8 +12,12 @@ test.each(summonsList)('%s · summoning, impact, pausing and disposal share a bo
  scene.traverse(o=>{if(o instanceof T.InstancedMesh)batches.push(o)})
  expect(batches).toHaveLength(7)
  const group=scene.children[0]
+ const mantle=group.getObjectByName('guardian · mantle') as T.Mesh
+ const effects=scene.children.slice(1) as T.Mesh[]
+ expect(effects).toHaveLength(2)
  let disposed=0
- for(const m of batches)m.geometry.addEventListener('dispose',()=>disposed++)
+ const all=[...batches,mantle,...effects]
+ for(const m of all)m.geometry.addEventListener('dispose',()=>disposed++)
  const world=new T.Matrix4(),p=new T.Vector3()
  for(const zone of ['coast','heaven'] as const){
   g.startPass(zone)
@@ -38,12 +42,19 @@ test.each(summonsList)('%s · summoning, impact, pausing and disposal share a bo
       expect(m.instanceMatrix.array.every(Number.isFinite)).toBe(true)
       triangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)*m.count/3
      }
-     expect(triangles).toBeLessThan(22000)
+     triangles+=mantle.geometry.drawRange.count/3
+     expect(triangles).toBeLessThan(low?20000:32000)
+     for(const m of effects)if(m.visible){
+      expect(m.geometry.attributes.position.array.every(Number.isFinite)).toBe(true)
+      expect(Math.min(m.geometry.drawRange.count,m.geometry.index!.count)/3).toBeLessThan(800)
+     }
      const body=batches[0]
-     body.getMatrixAt(0,world)
+     if(mantle.visible)world.copy(mantle.matrix)
+     else body.getMatrixAt(0,world)
      p.setFromMatrixPosition(world).project(cam)
-     expect(p.x).toBeLessThan(-.12)
-     expect(p.x).toBeGreaterThan(-1.02)
+     const flank=(id==='phoenix'||id==='immortal'?1:-1)*p.x
+     expect(flank).toBeGreaterThan(.12)
+     expect(flank).toBeLessThan(1.02)
      if(reduced&&Number.isFinite(previous))expect(p.x).toBe(previous)
      previous=p.x
     }
@@ -55,8 +66,9 @@ test.each(summonsList)('%s · summoning, impact, pausing and disposal share a bo
   g.command.active=undefined
   fx.update(g,false,false,false)
   expect(group.visible).toBe(false)
+  expect(effects.some(m=>m.visible)).toBe(false)
  }
  fx.dispose()
  expect(scene.children).toHaveLength(0)
- expect(disposed).toBe(batches.length)
+ expect(disposed).toBe(all.length)
 })

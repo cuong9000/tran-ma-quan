@@ -1,11 +1,12 @@
 import * as T from 'three'
 import type {Enemy} from './game'
 import {gait} from './rider'
+import {animateBull} from './mountGiant'
 import {celestialPose} from './skyModels'
 import {abyssPose} from './abyssModels'
 import {shipYaw} from './campaigns'
 import {lowerRamp,drawBow} from './marines'
-import {gangway,rampStart} from './shore'
+import {gangway,rampStart,sandHeight,shoreDepth} from './shore'
 import {animateLongVuong} from './longvuong'
 import {flight,siege} from './balance.json'
 
@@ -83,20 +84,7 @@ export function pose(m:T.Group,e:Enemy,reduced:boolean,death=0){
   for(const s of [-1,1])m.getObjectByName('axle'+s)!.rotation.x=reduced?0:e.z/1.28
   return
  }
- if(e.id==='bull_demon'){
-  const pace=e.z< -siege.bullStop?Math.sin(age*3.22):0
-  const windup=reduced||!e.critical?0:smooth(siege.warning-e.attack,0,1.45)*smooth(e.attack,0,.34)
-  const slam=reduced?0:1-smooth(e.age-(e.lastSurge??-5),0,.72)
-  m.rotation.x=.075*slam
-  m.position.y+=.165*Math.abs(pace)
-  for(const s of [-1,1]){
-   m.getObjectByName('hoof'+s)!.rotation.x=s*pace*.32
-   const arm=m.getObjectByName('arm'+s)!
-   arm.rotation.x=-.17*s*pace-(s>0?1.97*windup-.4*slam:.25*windup)
-   arm.rotation.z=s*(.08+windup*.19)
-  }
-  return
- }
+ if(e.id==='bull_demon')return animateBull(m,e,reduced)
  if(e.def.behavior==='siege_ram'){
   const d=-e.z
   const roll=reduced?0:(65-d)/(.93*m.scale.x)
@@ -121,18 +109,27 @@ export function pose(m:T.Group,e:Enemy,reduced:boolean,death=0){
    const along=rampStart+e.z
    m.rotation.x=descent*smooth(along,0,.64)*smooth(gangway.run-along,0,.64)
   }
-  gait(m,age,e.z < -(e.stop??12)&&!e.blocked&&!reduced&&e.age>0,jump?.velocity)
-  if(!e.field)m.getObjectByName('balance')!.rotation.x=e.beach?-.96*m.rotation.x:0
+  gait(m,age,e.z < -(e.stop??12)&&!e.blocked&&!reduced&&e.age>0,jump?.velocity,
+   !reduced&&e.plunge?.landed!==undefined?e.age-e.plunge.landed:undefined)
+  if(e.beach)m.getObjectByName('balance')!.rotation.x-=.96*m.rotation.x
  }else if(land){
   const moving=!e.blocked&&e.z<-(e.stop??(e.id==='archer'?32:12))
   const step=e.beach?age*11.25+e.uid*2.41:age*(e.id==='archer'?5.8:8.45)
-  const angle=jump ? .52 : moving&&!reduced?(e.beach?.61:.34)*Math.sin(step):.09
-  m.getObjectByName('legL')!.rotation.x=angle
-  m.getObjectByName('legR')!.rotation.x=-angle
-  m.position.y+=(e.beach?.15:.06)*Math.abs(Math.sin(angle))
+  const landing=!reduced&&e.plunge?.landed!==undefined?
+   Math.sin(Math.PI*smooth(e.age-e.plunge.landed,0,.29)):0
+  const stride=moving&&!reduced?Math.sin(step):0
+  const reach=jump ? .48+.24*Math.tanh(jump.velocity*.3) : moving ? (e.beach?.61:.39)*stride : .09
+  const push=attack*.73
+  // The leading knee stays tucked, the trailing leg reaches for water.
+  m.getObjectByName('legL')!.rotation.x=jump ? .52 : reach+.33*landing+push
+  m.getObjectByName('legR')!.rotation.x=-reach-.45*landing-push
+  // At contact the hips dip, then rise as the weight passes over the planted foot.
+  m.position.y+=(e.beach?.083:.048)*(1-stride*stride)*Number(moving&&!reduced)-.115*landing
   if(e.beach&&moving)m.rotation.x+=.138
-  if(jump)m.rotation.x+=.15+.019*jump.velocity
-  m.rotation.z=.087*angle
+  if(jump)m.rotation.x+=.15-.019*jump.velocity
+  m.rotation.x+=.21*landing
+  m.rotation.z=.055*stride
+  m.rotation.y+=.095*stride+push
   if(e.beach&&e.id==='archer'){
    drawBow(m,e,reduced)
    if(!moving){
@@ -202,8 +199,9 @@ export class DragonFall {
 // Death animation is detached from the live hit list. The simulation may
 // immediately reuse an enemy record, so retain only its mesh and start pose.
 export class Departures{
- private list:{mesh:T.Group,start:number,y:number,x:number,z:number,tilt:number,bank:number,duration:number,lane:string,sign:number,heavy:boolean,rank?:Enemy}[]=[]
- constructor(private recycle:(m:T.Group)=>void){}
+ private list:{mesh:T.Group,start:number,y:number,x:number,z:number,tilt:number,bank:number,duration:number,lane:string,sign:number,heavy:boolean,rank?:Enemy,rest?:number}[]=[]
+ constructor(private recycle:(m:T.Group)=>void,private leaveBodies=false){}
+ get bodies(){return this.list.filter(p=>p.rest!==undefined).length}
  retire(mesh:T.Group,uid:number,time:number,enabled:boolean,batched=false){
   const e:Enemy=mesh.userData.enemy
   if(!enabled||!mesh.visible||e.uid!==uid||e.hp>0||e.id==='sky_blade'||e.id==='naval_shell'){
@@ -213,20 +211,31 @@ export class Departures{
   const lane=e.def.lane
   const heavy=!!(e.miniBoss||e.def.isBoss||e.id==='bull_demon'||e.id==='catapult'||e.id==='siege_ram')
   if(batched&&this.list.reduce((n,p)=>n+Number(!!p.rank),0)>=12){
-   this.recycle(mesh)
-   return
+   // Give a new fall priority over the oldest settled corpse.
+   const old=this.list.findIndex(p=>p.rest!==undefined&&time-p.start>=p.duration)
+   if(old<0){this.recycle(mesh);return}
+   this.recycle(this.list.splice(old,1)[0].mesh)
   }
   const {x,y,z}=mesh.position
-  this.list.push({mesh,start:time,x,y,z,tilt:mesh.rotation.x,bank:mesh.rotation.z,lane,heavy,
+  const keep=this.leaveBodies&&batched&&lane==='land'&&!e.def.isBoss&&e.id!=='catapult'
+   &&z<=-6&&z>=-55&&(!e.beach||z> -shoreDepth)&&!e.climb
+   &&!this.list.some(p=>p.rest!==undefined&&(p.x-x)**2+(p.z-z)**2<3.24)
+  const mount=e.id==='cavalry'||e.id==='dread_rider'
+  const rest=keep?(e.beach?sandHeight(z-.71):e.y-(e.toss?.lift??0))+
+   (mount?.36:e.id==='bull_demon'?.71:e.id==='thorn_imp'||e.id==='shade'?.19:.12):undefined
+  this.list.push({mesh,start:time,x,y,z,tilt:mesh.rotation.x,bank:mesh.rotation.z,lane,heavy,rest,
    rank:batched?{...e}:undefined,sign:uid%2?1:-1,duration:lane==='land'?heavy?1.38:.88:ship(e.id)?2.25:1.45})
  }
- update(time:number,clear:boolean,draw?:(mesh:T.Group,enemy:Enemy)=>void){
+ update(time:number,clear:boolean,draw?:(mesh:T.Group,enemy:Enemy)=>void,low=false){
+  let settled=0
   for(let i=this.list.length-1;i>=0;i--){
-   const {mesh,start,x,y,z,tilt,bank,duration,lane,sign,heavy,rank}=this.list[i]
-   const u=(time-start)/duration
-   if(clear||u>=1||u<0){
+   const {mesh,start,x,y,z,tilt,bank,duration,lane,sign,heavy,rank,rest}=this.list[i]
+   const age=time-start,life=rest===undefined?duration:low?4:9
+   const u=Math.min(1,age/duration)
+   if(clear||age>=life||age<0||(u===1&&++settled>(low?2:6))){
     this.recycle(mesh)
     this.list.splice(i,1)
+    continue
    }else if(lane==='sky'){
     mesh.rotation.z=bank+sign*3.7*u
     mesh.rotation.x=tilt+1.2*smooth(u,0,.9)
@@ -238,17 +247,21 @@ export class Departures{
     // Always evaluate from the impact transform so pauses never add drift.
     const collapse=smooth(u,.14,.64),kick=Math.sin(Math.PI*Math.min(1,u/.34))
     const bounce=Math.sin(Math.PI*smooth(u,.64,.83))
-    mesh.rotation.x=tilt*(1-collapse)+.23*kick-(heavy?.92:1.42)*collapse+.11*bounce
-    mesh.rotation.z=bank*(1-collapse)+sign*(heavy?.53:.34)*smooth(u,.11,.67)
+    const side=rest!==undefined&&(rank?.id==='cavalry'||rank?.id==='dread_rider')
+    mesh.rotation.x=tilt*(1-collapse)+.23*kick-(side?.22:rest!==undefined?1.52:heavy?.92:1.42)*collapse+.11*bounce
+    mesh.rotation.z=bank*(1-collapse)+sign*(side?1.54:heavy?.53:.34)*smooth(u,.11,.67)
     mesh.position.x=x+sign*.31*collapse
     mesh.position.z=z-(heavy?.37:.71)*smooth(u,0,.6)
-    mesh.position.y=y+.13*kick-.34*smooth(u,.18,.54)+.13*bounce-(heavy?4.8:1.84)*smooth(u,.72,1)
+    mesh.position.y=y+.13*kick+.13*bounce
+    if(rest!==undefined){
+     mesh.position.y+=(rest-y)*collapse-(heavy?4.8:2.6)*smooth(age,life-.85,life)
+    }else mesh.position.y-=.34*smooth(u,.18,.54)+(heavy?4.8:1.84)*smooth(u,.72,1)
    }else{
     mesh.rotation.z=sign*.8*smooth(u,0,.84)
     mesh.rotation.x=.44*smooth(u,.19,1)
     mesh.position.y=y-13*u*u
    }
-   if(rank&&u>=0&&u<1&&!clear){mesh.updateMatrixWorld();draw?.(mesh,rank)}
+   if(rank){mesh.updateMatrixWorld();draw?.(mesh,rank)}
   }
  }
 }

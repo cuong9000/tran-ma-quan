@@ -116,7 +116,7 @@ try{
    }
    await open()
    const prior=(await diag()).command.souls
-   if(mobile)await use('summon-'+id)
+   if(mobile){await use('inspect-'+id);await use('summon-'+id)}
    else {await p.keyboard.press(String(scenes.findIndex(row=>row[0]===id)+1));await wait()}
    await step(.84)
    d=await capture(id,'combat')

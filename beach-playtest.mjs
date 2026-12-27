@@ -5,12 +5,13 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 
-const phase=['p29','p25','p24','p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
-const command=phase==='p29'||phase==='p25'
+const phase=['p32','p31','p30','p29','p25','p24','p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
+const seeded=phase==='p31'||phase==='p32'
+const command=seeded||phase==='p30'||phase==='p29'||phase==='p25'
 const dir=phase?'artifacts/'+phase+'/landing':'artifacts/beach-playtest'
 mkdirSync(dir,{recursive:true})
 const save=(name,value)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(value,null,2)+'\n')
-const url=new URL('?pass=hai-long-quan',process.env.TMQ_URL??'http://127.0.0.1:5190/').href
+const url=new URL('?pass=hai-long-quan'+(seeded?'&seed=3107':''),process.env.TMQ_URL??'http://127.0.0.1:5190/').href
 const runId='intercept-'+Date.now()
 const cases=[
  {mode:'desktop',width:1280,height:720,delay:.5,states:['intercept','boss']},
@@ -19,7 +20,7 @@ const cases=[
 ]
 save('manifest',{version:1,runId,captures:cases.flatMap(({mode,states,slow})=>
  states.map(state=>({mode,state,report:dir+'/'+(slow?'slow':mode)+'-'+state+'.json'}))),artifacts:[dir+'/qa.json']})
-const qa={runId,errors:[],plays:[]}
+const qa={runId,errors:[],plays:[],seed:seeded?3107:undefined}
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
  for(const {mode,width,height,delay,missEvery,slow} of cases){
@@ -153,6 +154,10 @@ try{
     await snap('boss',d)
     bossCaptured=true
    }
+  }
+  if(seeded){
+   play.events=await p.evaluate(()=>window.__THREE_GAME_DIAGNOSTICS__.omen.history)
+   assert.ok(play.events.length>0)
   }
   Object.assign(play,{phase:d.phase,run:d.run,kills:d.kills,hp:d.fortress,bossSlain:d.bossSlain,stars:d.stars})
   console.log(mode,d.phase,d.run,d.kills,d.fortress,play.camps)

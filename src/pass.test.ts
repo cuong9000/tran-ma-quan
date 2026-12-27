@@ -7,7 +7,7 @@ import {branches} from './training'
 
 function start(capacity=300){
  const g=new Game()
- g.startPass()
+ g.startPass('mountain',3108)
  g.next(capacity)
  return g
 }

@@ -29,7 +29,10 @@ function patina(){
    bytes[i]=255*(.58*grain+.42*brush)
    bytes[i+1]=255*grain
    bytes[i+2]=Math.round(124+65*knot+58*Math.sin(knot*12))
-   bytes[i+3]=255
+   // Staggered rows of overlapping scales share the patina texture.
+   const row=Math.floor(y/16),dx=((x+8*(row%2))%16-8)/8,dy=(y%16)/16
+   const ridge=Math.abs(dy-.75+.41*dx*dx)
+   bytes[i+3]=Math.round(255*(.12+.58*dy+.27*Math.min(1,ridge*9)))
   }
  }
  const tex=new T.DataTexture(bytes,n,n)
@@ -67,17 +70,19 @@ function armour(side:T.Side){
    float metal=max(bronze,iron*.82);
    vec2 st=vForge.xy+vec2(.48,-.34)*vForge.z;
    vec3 marks=texture2D(forgeGrain,st*1.04).rgb-.5;
-   vec3 flecks=texture2D(forgeGrain,st*.274).rgb-.5;
+   vec4 dermis=texture2D(forgeGrain,st*.274)-.5;
+   vec3 flecks=dermis.rgb;
+   float hide=(1.-metal)*smoothstep(.01,.093,abs(dye.r-dye.g)+abs(dye.b-dye.g));
    float weave=mix(marks.b,flecks.r,metal);
    float grainValue=.32*weave+.23*marks.r+.15*flecks.g;
-   diffuseColor.rgb*=1.+grainValue+bronze*.19;
+   diffuseColor.rgb*=1.+grainValue+bronze*.19+hide*.48*dermis.a;
   `)
   .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    roughnessFactor=clamp(.77-.49*metal+.18*marks.r+.12*flecks.g,.21,.91);`)
   .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
    metalnessFactor=.045+metal*.67;`)
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-   normal=normalize(normal+vec3(marks.rg*.065+flecks.rg*.042,0.));`)
+   normal=normalize(normal+vec3(marks.rg*.065+flecks.rg*.042+vec2(.016,.107)*hide*dermis.a,0.));`)
   .replace('#include <opaque_fragment>',`
    vec3 eyeDir=normalize(vViewPosition+vec3(1e-5));
    float rim=clamp(1.-dot(normal,eyeDir),.0,1.);
@@ -143,6 +148,10 @@ export function dress(model:T.Group,id:string){
   // The sea dragon has its own reactive scales and filament shader.
   if(dragon||!node.geometry.hasAttribute('color'))return
   const mat=node.material
+  if(mat instanceof T.MeshStandardMaterial&&mat.userData.organic){
+   node.receiveShadow=true
+   return
+  }
   if(mat instanceof T.MeshStandardMaterial&&mat.vertexColors&&!mat.map){
    node.material=mat.side===T.DoubleSide?cloth:scales
    node.receiveShadow=true

@@ -102,7 +102,7 @@ export class Warband{
   }
   const flankLimit=game.wave<4?2:game.wave<7?3:4
   if(left<flankLimit||right<flankLimit)for(const e of game.enemies){
-   if(e.id!==body||e.warband||!e.hp||e.hidden||e.frozen||e.arrival||e.reserve||e.route||e.guardFor||
+   if(e.id!==body||e.omen||e.warband||!e.hp||e.hidden||e.frozen||e.arrival||e.reserve||e.route||e.guardFor||
     e.miniBoss||e.def.isBoss||e.launch||e.plunge||e.z< -74||e.beach&&e.z< -30)continue
    const side=sideOf(e),n=side<0?left:right
    if(n>=flankLimit)continue

@@ -1,4 +1,5 @@
 import type {Game} from './game'
+import {retryTip} from './tutor'
 import {icon} from './treasure'
 import {accuracy,clockText,grade} from './honours'
 import './outcome.css'
@@ -98,10 +99,13 @@ function statistics(game:Game){
 
 export function outcome(game:Game,canRetry:boolean,personalBest=false):string {
  const won=game.state==='victory'
+ const bonus=game.challenge.bonus+50*game.challenge.elites
+ const trial=game.unified?'<br>'+game.challenge.rules.name:''
+ const tally=won?(bonus?' · Thưởng +'+bonus+' Kim Nguyên':''):' · Tổng '+game.kills+' địch'
  const retry=(!game.assault||game.unified)&&!won&&canRetry
  const progress=game.assault&&!game.unified?'Liên chiến':`Đợt ${game.wave}/${game.stage.waves.length}`
  const tip=game.unified?
-  !won?`Đợt này đã hạ ${game.waveKills}/${game.waveTarget} địch. Tổng cộng đã hạ ${game.kills} địch.`:
+  !won?`Đợt này đã hạ ${game.waveKills}/${game.waveTarget} địch. ${retryTip(game)}`:
   game.bossSlain?`${game.bossName} đã gục ngã. Tổng cộng đã hạ ${game.kills} địch!`:
   `Đã hạ ${game.kills} địch qua ${game.wave} đợt. ${game.regionName} đứng vững!`:
   game.assault?
@@ -122,7 +126,7 @@ export function outcome(game:Game,canRetry:boolean,personalBest=false):string {
   <div class="result-wave">${game.regionName} <i></i> ${progress}</div>
   <h2>${won?'Đại thắng':'Thất thủ'}</h2>
   ${ranked?honours(game):''}
-  <p>${tip}</p>
+  <p>${tip}${trial&&trial+tally}</p>
  </div>
  <div class="result-summary">
   <dl class="spoils">

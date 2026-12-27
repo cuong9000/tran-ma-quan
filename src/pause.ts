@@ -9,7 +9,7 @@ export function pausePanel(game:Game){
  return `<div class="hall-modal truce">
   <div class="truce-summary">
    <div class="truce-seal"></div>
-   <div class="land-kind">${game.regionName}</div>
+   <div class="land-kind">${game.regionName}${game.unified?' · '+game.challenge.rules.name:''}</div>
    <h2>Tạm dừng</h2>
    <div class="truce-wave">${game.unified?
     `Đợt ${game.wave}/${finalWave} <i></i> Hạ ${game.waveKills}/${game.waveTarget}${game.wave===finalWave?' hoặc hạ trùm':''}`:game.assault?

@@ -3,8 +3,9 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs'
-const before=process.argv.includes('--before')
-const label=before?'before':'after',dir='artifacts/p29/'+label
+const p30=process.argv.includes('--p30')
+const before=!p30&&process.argv.includes('--before')
+const label=before?'before':'after',dir=p30?'artifacts/p30/paired':'artifacts/p29/'+label
 const runId=label+'-'+Date.now()
 const shots=[
  ['mountain',1,9,16],['coast',1,9,13],['grove',1,9,15],['heaven',1,9,16],['abyss',1,9,16],
@@ -41,7 +42,8 @@ try{
    const renderBudget={calls,triangles,textures,geometries,depth:d.depth}
    const row={mode,state,zone,wave,seconds,age,metrics,renderBudget,phase:d.phase,troops:d.troops,climate:d.climate,cinema:d.cinema}
    if(!before){
-    const base=JSON.parse(readFileSync('artifacts/p29/before/'+name+'.json','utf8'))
+    const base=JSON.parse(readFileSync('artifacts/p29/'+(p30?'after':'before')+'/'+name+'.json','utf8'))
+    if(p30)row.enemyDetail=d.enemyDetail
     assert.equal(d.troops,base.troops)
     row.delta={calls:calls-base.renderBudget.calls,triangles:triangles-base.renderBudget.triangles}
    }

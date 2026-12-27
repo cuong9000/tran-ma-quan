@@ -2,7 +2,8 @@ import {chromium} from 'playwright'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
-const dir='artifacts/p29/motion',runId='motion-'+Date.now()
+const p30=process.argv.includes('--p30')
+const dir=p30?'artifacts/p30/motion':'artifacts/p29/motion',runId='motion-'+Date.now()
 mkdirSync(dir,{recursive:true})
 const write=(name,row)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(row,null,2)+'\n')
 const modes=['desktop','mobile']
@@ -68,7 +69,8 @@ try{
   await capture('reduced',0,4,false)
   if(!mobile){
    await p.emulateMedia({reducedMotion:'no-preference'})
-   await call('p24Scene',{zone:'mountain',wave:1,seconds:2,age:15})
+   await call('p24Scene',{zone:'mountain',wave:1,seconds:2,age:p30?18.6:15})
+   if(p30)await call('focusEnemy','crawler')
    await wait()
    await p.evaluate(()=>{
     const stream=document.querySelector('canvas').captureStream(30),parts=[]

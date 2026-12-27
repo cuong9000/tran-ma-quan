@@ -4,9 +4,10 @@ import {chromium} from 'playwright'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {inspectPage,summarize} from './.agents/skills/threejs-qa-release/scripts/inspect-threejs-canvas.mjs'
 import assert from 'node:assert/strict'
-const dir='artifacts/p29/inspection',runId='cinema-'+Date.now()
+const phase=process.argv.includes('--p30')?'p30':'p29'
+const dir='artifacts/'+phase+'/inspection',runId=phase+'-'+Date.now()
 mkdirSync(dir,{recursive:true})
-const captures=['desktop','mobile'].flatMap(mode=>['p29-mountain','p29-coast'].map(state=>({mode,state,report:dir+'/'+mode+'-'+state+'.json'})))
+const captures=['desktop','mobile'].flatMap(mode=>[phase+'-mountain',phase+'-coast'].map(state=>({mode,state,report:dir+'/'+mode+'-'+state+'.json'})))
 const save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n')
 save(dir+'/manifest.json',{version:1,runId,captures})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})

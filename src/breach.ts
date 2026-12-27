@@ -110,6 +110,9 @@ export class Breach {
    return ram?12:0
   }
   this.message=claw?'Cự trảo đánh trúng thành':'Địch đã lọt vào thành'
-  return claw?12:22
+  // Experienced defenders can no longer safely ignore a succession of
+  // unanswered intrusions. Freeze and intercept before the countdown ends.
+  const contested=g.challenge.intensity==='veteran'&&!g.beach&&!g.mountain
+  return contested?(claw?96:68):(claw?12:22)
  }
 }

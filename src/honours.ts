@@ -1,5 +1,6 @@
 import type {Campaign} from './campaigns'
 import type {Game} from './game'
+import type {Trial} from './challenge'
 import {campAfter} from './pass'
 
 export function newRun(fromWave=1){
@@ -43,12 +44,12 @@ export function grade(game:Game){
  return 1+Number(game.hp*2>=game.maxHp)+Number((percent(game.run)??0)>=60)
 }
 
-const key=(id:Campaign)=>'tmqHonours.v1.'+id
+const key=(id:Campaign,mode:Trial)=>'tmqHonours.v1.'+id+(mode==='normal'?'':'.'+mode)
 type Medal={stars:number,seconds:number|null,precision:number|null}
 const validTime=(s:number)=>Number.isFinite(s)&&s>=0&&s<=Number.MAX_SAFE_INTEGER
-export function readBest(id:Campaign){
+export function readBest(id:Campaign,mode:Trial='normal'){
  try{
-  const raw=localStorage.getItem(key(id))
+  const raw=localStorage.getItem(key(id,mode))
   if(!raw)return
   const {stars,seconds,precision}=JSON.parse(raw) as Medal
   if(!Number.isInteger(stars)||stars<1||stars>3||
@@ -62,11 +63,11 @@ export function keepBest(game:Game){
  const stars=grade(game)
  if(!stars)return false
  const {run,campaign}=game
- const old=readBest(campaign)
+ const old=readBest(campaign,game.challenge.mode)
  const full=run.fromWave===1
  const seconds=full?Math.floor(run.seconds+1e-7):null
  if(old&&(old.stars>stars||old.stars===stars&&(seconds===null||old.seconds!==null&&seconds>=old.seconds)))return false
  const entry:Medal={stars,seconds,precision:full?percent(run):null}
- localStorage.setItem(key(campaign),JSON.stringify(entry))
+ localStorage.setItem(key(campaign,game.challenge.mode),JSON.stringify(entry))
  return true
 }

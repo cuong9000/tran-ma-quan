@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {preview} from 'vite'
 
 // Exercise the dist entry point, menu and real inputs with no debug shortcuts.
-const phase=['p29','p25','p24'].find(name=>process.argv.includes('--'+name))
+const phase=['p32','p31','p30','p29','p25','p24'].find(name=>process.argv.includes('--'+name))
 const dir=phase?'artifacts/'+phase+'/production':process.argv.includes('--p227')?'artifacts/p22/tuning/production':'artifacts/p22/production'
 mkdirSync(dir,{recursive:true})
 const server=await preview({preview:{host:'127.0.0.1',port:4190,strictPort:true}})
@@ -21,7 +21,13 @@ try{
   p.on('console',m=>{if(m.type()==='error')result.errors.push(m.text())})
   const use=id=>p.locator('[data-a="'+id+'"]:visible').first()[mobile?'tap':'click']()
   await p.goto('http://127.0.0.1:4190/')
-  for(const action of ['map','region-1','start','next'])await use(action)
+  for(const action of ['map','region-1','start'])await use(action)
+  if(phase==='p32'){
+   const trial=mobile?'nightmare':'calamity'
+   await use('trial-'+trial)
+   assert.equal(await p.locator('.trials [aria-pressed=true]').getAttribute('data-a'),'trial-'+trial)
+  }
+  await use('next')
   await p.locator('#hud.unified:visible').waitFor()
   const details=await p.evaluate(()=>({
    region:document.querySelector('canvas').dataset.region,
@@ -32,7 +38,7 @@ try{
   for(const key of ['q','e'])await (mobile?use(key):p.keyboard.press(key))
   await p.waitForFunction(()=>document.querySelector('#target').textContent.includes('Băng Lôi'),undefined,{timeout:15000})
   const reaction=await p.locator('#target').innerText()
-  if(phase==='p29'||phase==='p25'){
+  if(phase==='p32'||phase==='p31'||phase==='p30'||phase==='p29'||phase==='p25'){
    if(mobile)await use('command')
    else await p.keyboard.press('c')
    await p.locator('main.command-view:visible').waitFor()

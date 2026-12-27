@@ -1,6 +1,7 @@
 import type {Enemy} from './game'
 import balance from './balance.json'
 import {ritualName} from './ascension'
+import {bossArts} from './challenge'
 
 // A mini-boss retains its normal attack cycle. A hawk's diving phase is
 // unrelated to the final boss's health-triggered rage.
@@ -56,7 +57,8 @@ export function bossHud(hud:HTMLElement){
    life.setAttribute('aria-valuenow',String(value))
    bar.style.setProperty('--life',100*value/maxHp+'%')
   }
-  const title=boss.miniBoss?miniOrder(boss):[siege?'I · Công thành':'I · Thức tỉnh','II · Viện binh','III · Cuồng nộ'][boss.phase]
+  const title=boss.miniBoss?miniOrder(boss):boss.strategy?['I','II','III'][boss.phase]+' · '+bossArts[boss.strategy]:
+   [siege?'I · Công thành':'I · Thức tỉnh','II · Viện binh','III · Cuồng nộ'][boss.phase]
   const timer=(Math.ceil(attack*10)/10).toFixed(1).replace('.',',')+' s'
   const reduction=boss.def.isBoss?balance.abyss.bossReduction:balance.abyss.shieldReduction
   const a=boss.awakening

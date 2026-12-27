@@ -54,6 +54,8 @@ export class LandingFleet {
  private late=false
  private refill=0
  private reinforcements=false
+ private rushLeft=0
+ rush(){this.rushLeft=8;this.refill=0;this.wait=0}
  private row=0
  private wait=0
  private support=0
@@ -108,6 +110,7 @@ export class LandingFleet {
  }
 
  update(dt:number,army:Enemy[],wave:number,orders:Orders){
+  this.rushLeft=Math.max(0,this.rushLeft-dt)
   this.late=wave>=7
   this.time+=dt
   if(this.orders!==orders){
@@ -162,7 +165,7 @@ export class LandingFleet {
     depth=-e.z+17
     count++
    }
-   const limit=this.reinforcements?4:3
+   const limit=this.reinforcements||this.rushLeft>0?4:3
    while(count<limit){
     const e=this.spawn('light_warship',at(depth))
     e.track=side
@@ -181,7 +184,7 @@ export class LandingFleet {
   const load=e.landing!
   switch(load.phase){
    case 'approach':
-    e.z=Math.min(-anchorage,e.z+dt*((this.late?pressure.reinforcementPace:10)+(this.reinforcements?3:0)))
+    e.z=Math.min(-anchorage,e.z+dt*((this.late?pressure.reinforcementPace:10)+(this.reinforcements||this.rushLeft>0?3:0)))
     // Steer into the surf, then square the bow before lowering the ramp.
     e.heading=-.145*e.track*Math.min(1,(-e.z-anchorage)/23)
     if(e.z===-anchorage)load.phase='lower'

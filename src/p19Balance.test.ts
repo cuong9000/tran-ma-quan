@@ -9,7 +9,8 @@ import {summonsList} from './command'
 // still wait for the cannon, its magazine, range and all spell costs.
 function defend(id:Campaign,commanding=false){
  const g=new Game()
- g.startPass(id)
+ // Fixed event draw for the marksman benchmark. The separate P31 simulation varies seeds.
+ g.startPass(id,3107)
  g.next(300)
  g.switchWeapon(1)
  let fired=0,lastWave=0,firstBoss=-1,peak=0,finalDamage=0
@@ -95,7 +96,7 @@ test.each(Object.keys(campaigns) as Campaign[])('%s · P25 combined arms over te
 // Isolate pressure by starting fresh without purchases or survivors.
 function pressure(id:Campaign,wave:number){
  const g=new Game()
- g.startPass(id)
+ g.startPass(id,3107)
  g.wave=wave
  g.next(300)
  let first=0,peak=0

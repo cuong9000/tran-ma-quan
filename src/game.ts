@@ -4,6 +4,9 @@ import {Warband,type Warrior} from './warband'
 import {Breach} from './breach'
 import {Garrison} from './garrison'
 import {Command} from './command'
+import {BattleDirector,freshSeed} from './director'
+import {Challenge,type Trial,type Elite,type Tactic} from './challenge'
+import type {Side} from './omens'
 import {Convergence,imprint,launch,stepArc,type Element,type Mark,type LaunchArc} from './convergence'
 import {awaken,counter,unleash,type Awakening} from './ascension'
 import {Assault,countsForVictory,fronts,marchTime,runIn,type Arrival} from './assault'
@@ -41,6 +44,14 @@ export type Scar={x:number,y:number,z:number,angle:number,kind:'body'|'crater',u
 export const frostDuration=skills[0].durationSeconds!
 export type FrostArray={age:number,locked:number,broken:number}
 export interface Enemy {
+  elite?:{art:Elite,charges:number,healIn?:number}
+  strategy?:Tactic
+  omenScale?:number
+  coldWard?:boolean
+  omen?:boolean
+  // Presentation only. The enemy clock also stops during a freeze.
+  struckAt?:number
+  shock?:number
   warband?:Warrior
   mark?:Mark
   toss?:LaunchArc
@@ -128,6 +139,7 @@ function sea(e: Enemy, dt: number, beach=false) {
   // the causeway near shore. Forward speed and landing distance stay the same.
   if(beach)e.x=ship?e.track*33:e.def.isBoss?0:-6+Math.sin(e.age*.8)*.9
   else e.x = ship?shipX(e.track,e.z):-.38*e.z+e.track*1.55+Math.sin((65+e.z)*.12)*.9
+  if(beach&&e.omen&&e.id==='sea_drake')e.x=14*e.track+Math.sin(e.age)*1.3
   e.y = .18 * Math.sin(e.age*2 + e.track)
   e.critical = deploy && -e.z < stop + 8
   if (e.def.behavior === 'dive_emerge_attack') {
@@ -139,6 +151,8 @@ function sea(e: Enemy, dt: number, beach=false) {
 }
 
 export class Game {
+  challenge=new Challenge()
+  director=new BattleDirector()
   campaign:Campaign='coast'
   assault=false
   unified=false
@@ -213,6 +227,8 @@ export class Game {
   garrison=new Garrison()
   command=new Command()
   private hurt(power:number){
+    if(!power||this.director.immune)return
+    if(this.unified)power=this.challenge.incoming(this,power)
     this.hp=Math.max(0,this.hp-this.garrison.absorb(this.command.protect(power)))
   }
   private static assist(g:Game,e:Enemy,power:number){g.damage(e,power)}
@@ -314,10 +330,38 @@ export class Game {
     this.state = 'preparation'
   }
 
-  startPass(campaign:Campaign='mountain'){
+  startPass(campaign:Campaign='mountain',seed=freshSeed(),mode:Trial='normal'){
     this.start(campaign,true)
     this.unified=true
+    this.director=new BattleDirector((seed>>>0)||1)
+    this.challenge.mode=mode
   }
+
+  announce(message:string){this.notify(message)}
+  fleetRush(){this.stream?.fleet?.rush()}
+
+  eventUnit(id:string,side:Side,i:number){
+    if(this.invasion&&this.enemies.filter(e=>!e.launch).length>=this.invasion.capacity)return
+    const sky=id.includes('hawk')||id==='cloud_fox'||id==='sword_circle'
+    const from=sky?56:id==='sea_drake'?65:id==='shade'?29:44
+    const depth=from+25+i*6
+    const e=this.reinforcement(id,{depth,from,seconds:(depth-from)/10})
+    e.omen=true
+    if(id==='cavalry'||id==='dread_rider'||id==='shade'||id==='blood_marshal'||id==='bull_demon'||id==='thorn_imp'){
+      e.track=side*(id==='shade'?1:id==='blood_marshal'?2.2:3.3+i*.5)
+      if(this.mountain)ground(e,0)
+      else if(this.abyss)march(e,0)
+      else this.forest.move(e,0)
+      e.arrival!.x=e.x*from/depth
+    }
+    if(id==='sea_drake'){e.track=side;e.arrival!.x=side*14}
+    if(sky||id==='sea_drake'||this.director.adaptation==='spread'||id==='cavalry'){
+      e.arrival!.start={x:side*(this.director.adaptation==='spread'?42:30),y:e.y}
+    }
+    runIn(e)
+    return e
+  }
+  assistEvent(e:Enemy,power:number){this.damage(e,power)}
 
   openCards(){
     if(this.state!=='combat'||!this.pendingCards)return false
@@ -339,6 +383,8 @@ export class Game {
       this.musterLeft=this.wave===1?balance.siege.musterSeconds:0
     }
     if(!resume){
+      this.challenge.depart()
+      this.challenge.assess(this)
       this.breach.reset()
       this.command.depart()
       this.garrison.depart(this.command.formation==='lotus')
@@ -352,7 +398,9 @@ export class Game {
     if(!this.unified||this.state!=='combat')return
     while(this.wave<finalWave&&this.kills>=this.plan.totals[this.wave]){
       this.gold+=balance.campaignRewards[this.campaign].clear
+      this.challenge.reward(this)
       if(campAfter(this.wave)){
+        this.director.camp()
         this.picked=-1
         this.state='intermission'
         this.gems++
@@ -476,7 +524,10 @@ export class Game {
   fire(held=false) {
     const slot = this.slots[this.weapon]
     if (this.state !== 'combat' || slot.wait || slot.reload || !slot.ammo) return false
-    if(this.unified)this.run.shots++
+    if(this.unified){
+      this.run.shots++
+      this.director.shots[this.weapon]++
+    }
     const rate=this.stats(this.weapon).fireRatePerSecond
     slot.wait=slot.interval=this.assault&&this.weapon===0?this.repeater.fire(this.elapsed,rate,held):1/rate
     if (--slot.ammo === 0) this.reload()
@@ -619,12 +670,17 @@ export class Game {
 
   private damage(e: Enemy, amount: number) {
     if(this.state!=='combat'||e.hp<=0)return 0
+    if(e.elite||e.strategy)amount=this.challenge.mitigate(e,amount)
     if(e.guards)amount=Math.max(1,Math.round(amount*(1-.32*e.guards)))
     if(e.seals)amount=Math.max(1,Math.round(amount*(1-(e.def.isBoss?balance.abyss.bossReduction:balance.abyss.shieldReduction))))
     else if(this.unified&&e.id==='demon_emperor'&&e.seals===0)
       amount=Math.round(amount*(1+balance.campaignPressure.abyss.exposedBonus))
     const actual = Math.min(amount, e.hp)
     e.hp -= actual
+    if(actual>0){
+      e.struckAt=e.age
+      e.shock=Math.min(1,actual/Math.max(1,e.maxHp)*2.6)
+    }
     if (e.hp === 0) {
       // Snapshot the break before retire can reuse this object for a recruit.
       if(this.frost&&e.frozen>0){
@@ -642,7 +698,16 @@ export class Game {
       const bonus=e.id==='vanguard'||e.launch?0:Math.min(5,this.combo-1)
       this.comboBonus+=this.unified?passGold(this.campaign,0,bonus):bonus
       this.gold += this.unified?passGold(this.campaign,e.def.rewardGold,bonus):e.def.rewardGold+bonus
-      if(countsForVictory(e))this.onFallen?.(e)
+      if(e.elite){
+        this.challenge.elites++
+        this.gold+=50
+        this.gems++
+        this.announce('Hạ tinh anh · +50 Kim Nguyên · +1 Linh Thạch')
+      }
+      if(countsForVictory(e)){
+        this.onFallen?.(e)
+        if(this.unified)this.director.fallen(this,e)
+      }
       if (e.def.isBoss || e.miniBoss || e.def.behavior === 'dive_emerge_attack' || e.id==='siege_ram'||e.id==='bull_demon'||e.id==='catapult'||e.id==='venom_bloom'||e.id==='sword_circle'||e.id==='abyss_ward') this.gems++
       if(e.miniBoss&&!this.mountain)this.notify(e.def.name+' đã gục · +1 Linh Thạch')
       // Keep positions, never pooled Enemy references. Retain a sparse
@@ -686,7 +751,8 @@ export class Game {
   skill(i: number, visible?: (e: Enemy) => boolean, aim?: (e:Enemy)=>number) {
     const skill = skills[i]
     if (this.state !== 'combat' || !Number.isInteger(i) || !skill || this.cooldowns[i]) return false
-    const free=i===3&&this.ultimate>=100
+    const charged=i===3&&this.ultimate>=100
+    const free=charged||this.director.free
     if (!free&&this.mana < skill.manaCost) {
       this.notify('Không đủ linh lực')
       return false
@@ -697,8 +763,10 @@ export class Game {
       return false
     }
     this.notify(skill.name)
-    if(free)this.ultimate=0
-    else this.mana -= skill.manaCost
+    if(this.unified)this.challenge.casts|=1<<i
+    if(charged&&!this.director.free)this.ultimate=0
+    if(!free)this.mana -= skill.manaCost
+    if(i===0)this.director.ice++
     this.cooldowns[i] = this.cooldown(i)
     if(i===3&&this.assault){
       const chosen=lockSwords(targets,this.mountain,visible,aim)
@@ -717,7 +785,7 @@ export class Game {
       if(this.assault)this.frost={age:0,locked:targets.length,broken:0}
       for (const e of targets){
         if(this.state!=='combat')break
-        e.frozen=frostDuration
+        e.frozen=e.coldWard?frostDuration*.4:frostDuration
         // Ice has no base damage. When used as a finisher, shatter the
         // stored element rather than giving the whole field free damage.
         if(this.unified&&!e.launch){
@@ -837,6 +905,9 @@ export class Game {
     const def = definitions.get(id)!
     const e = this.pool.pop() ?? {} as Enemy
     e.uid = ++this.uid
+    e.elite=e.strategy=undefined
+    e.omenScale=e.omen=e.coldWard=undefined
+    e.struckAt=e.shock=undefined
     e.warband=e.mark=e.toss=e.awakening=undefined
     e.id = id
     e.def = def
@@ -912,6 +983,7 @@ export class Game {
       const source=id==='sky_blade'?caster?.id:id
       const power=this.unified&&source===fronts[this.campaign].boss?balance.campaignPressure[this.campaign].bossPower:1
       if(def.fortressDamage)e.def={...e.def,fortressDamage:Math.round(def.fortressDamage*scale*power)}
+      if(this.unified&&countsForVictory(e))this.challenge.recruit(this,e)
     }
     this.enemies.push(e)
     if(this.abyss&&def.lane==='land')linkWards(this.enemies)
@@ -935,6 +1007,7 @@ export class Game {
     if (this.state !== 'combat' || this.remaining || this.unified&&this.wave!==finalWave) return
     const clearReward=this.unified?balance.campaignRewards[this.campaign].clear:balance.waveBonus
     this.gold += clearReward
+    if(this.unified)this.challenge.reward(this,true)
     if(this.grove)this.forest=new Grove()
     this.state = this.assault||this.wave === this.stage.waves.length ? 'victory' : 'intermission'
     if(this.assault){
@@ -1157,7 +1230,7 @@ export class Game {
         if(!this.hp){this.state='defeat';this.clearSpells();return}
       }
       if(this.stream){
-        if(this.stream.update(holding?0:dt,this.kills,this.enemies,this.unified?this.wave:0)){
+        if(this.stream.update(holding?0:dt*this.director.pace,this.kills,this.enemies,this.unified?this.wave:0)){
           this.notify(this.unified?this.plan.orders[finalWave-1]:this.bossName+' xuất hiện! Hạ trùm hoặc đủ '+this.quota+' mạng')
         }
       }else while (schedule[this.cursor]?.time <= this.elapsed+1e-9) this.spawn(schedule[this.cursor++].id)
@@ -1171,9 +1244,14 @@ export class Game {
       if(this.state!=='combat')return
       if(this.mountain&&!this.invasion)this.army.advance(this.enemies)
       const moving=this.unified&&!holding&&dt>0
+      if(moving){
+        this.director.update(this,dt)
+        if(this.state!=='combat')return
+      }
       if(moving)this.warband.beforeMove(this)
       for (let i=this.enemies.length-1; i>=0; i--) {
         const enemy=this.enemies[i],warned=enemy.critical,iced=enemy.frozen>0
+        if(moving&&enemy.elite)this.challenge.tick(enemy,dt)
         if(enemy.toss)enemy.y-=enemy.toss.lift
         this.advance(enemy,dt,holding)
         if(this.state!=='combat')return
@@ -1181,6 +1259,7 @@ export class Game {
         if(moving&&!iced&&enemy.def.isBoss&&enemy.id===fronts[this.campaign].boss){
           const action=awaken(enemy,dt)
           if(action==='release'){
+            this.challenge.ritual(this,enemy)
             this.hurt(unleash(this.campaign,enemy,id=>this.spawn(id,undefined,enemy)))
             enemy.lastSurge=enemy.age
           }

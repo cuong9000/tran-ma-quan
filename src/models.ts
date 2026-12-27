@@ -1,6 +1,7 @@
 import {longVuong} from './longvuong'
 import {crossbow} from './crossbow'
 import {rider} from './rider'
+import {giantJoint} from './mountGiant'
 import {junk} from './junk'
 import * as T from 'three'
 import {Forge,cache,plume,iron,edge,cloth,gold,brass,wood,black,jade,cyan,ember,gilt,enamel,teak,type Point} from './meshForge'
@@ -363,6 +364,27 @@ export function crawlerParts(distant=false){
   // hooked claws and dipped horn tips without separate per-instance decals.
   const hook=(part:Forge,a:Point,b:Point,c:Point,r:number,start:number,end:number)=>
     carve(part,a,b,c,r,start,end,.74,.92,2,4)
+  if(!distant){
+    // Nested scapular plates follow the rib cage. Dark undercuts, polished
+    // edging and asymmetric keratin barbs read in the overhead gate view.
+    for(const s of [-1,1]){
+      for(let j=0;j<3;j++){
+        const z=.31-.3*j,w=.52-.064*j
+        hook(f,[s*.11,1.39-j*.061,z],[s*w,1.33-j*.065,z-.18],
+          [s*(w+.29),.85-j*.06,z-.21],.192,j===0?0x955749:0x512b45,0xc98955)
+        hook(f,[s*.09,1.43-j*.061,z+.018],[s*w,1.44-j*.065,z-.13],
+          [s*(w+.24),1.01-j*.06,z-.17],.042,0xdeb27e,0xb96742)
+      }
+      hook(f,[s*.079,1.31,.58],[s*.26,1.34,.92],[s*.032,.97,1.158],.103,0x7c4954,0xf1b16b)
+      hook(f,[s*.24,.65,1.091],[s*.379,.58,1.18],[s*.46,.76,1.27],.077,0x70273a,0xffe0aa)
+      hook(f,[s*.44,.81,.75],[s*.73,.91,.49],[s*.808,.52,.29],.127,0x3a2533,0x963d41)
+    }
+    for(let i=0;i<3;i++){
+      const x=.43-i*.038,y=-.27-.144*i,z=.295+i*.124
+      hook(arm,[x-.084,y,z],[x+.184,y+.061,z],[x+.16,y-.16,z+.247],.12,0x945039,0xedbb76)
+    }
+    lump(leg,[.29,-.15,-.29],[.227,.244,.32],0x65293b)
+  }
   lump(f,[0,.73,-.23],[.61,.59,.96],hide)
   lump(f,[0,.92,.16],[.7,.54,.57],slate)
   for(let i=0;i<4;i++){
@@ -378,14 +400,17 @@ export function crawlerParts(distant=false){
     carve(f,[s*.27,1,.59],[s*.87,1.27,.62],[s*.67,1.68,.26],.205,scales,bone,.79,.98,distant?2:4,distant?4:5)
     hook(f,[s*.017,.92,1.11],[s*.31,1.16,1.08],[s*.62,1.22,.64],.114,scales,0xcc7e6d)
     if(!distant)hook(f,[s*.29,.78,.94],[s*.61,.74,.98],[s*.72,.56,.69],.147,slate,0xb37b79)
-    eyes.rod([s*.065,.841,1.13],[s*.352,.99,.982],.046,0xffffff,.084,4)
+    // Outward facing facets avoid spending closed cylinders on eye slits
+    // that can be just a couple of pixels across in the back ranks.
+    eyes.add(new T.SphereGeometry(1,4,2).scale(.208,.063,.054)
+      .rotateZ(s*.46).rotateY(s*.41).translate(s*.216,.926,1.065),0xffffff)
     hook(f,[s*.26,.802,1.07],[s*.32,.55,1.33],[s*.18,.335,1.29],.122,0xd38465,bone)
     if(!distant)hook(f,[s*.115,.764,1.166],[s*.154,.627,1.22],[s*.08,.581,1.23],.064,bone,bone)
     for(let j=0;j<(distant?1:3);j++){
       hook(f,[s*.367,.96,.35-j*.35],[s*.81,1.18,.39-j*.35],[s*(.98-.08*j),1.26-j*.06,-.12-j*.35],.214,slate,0xa07782)
     }
   }
-  eyes.rod([0,.96,1.082],[0,1.23,.87],.061,0xffffff,.012,4)
+  eyes.add(new T.SphereGeometry(1,3,2).scale(.047,.157,.035).rotateX(-.65).translate(0,1.099,1.002),0xffffff)
   arm.rod([0,0,0],[.46,-.18,.21],.214,scales,.169,6)
   arm.rod([.46,-.18,.21],[.32,-.85,.76],.183,slate,.137,6)
   hook(arm,[.39,-.31,.28],[.65,-.16,.28],[.74,.14,.04],.143,scales,bone)
@@ -453,7 +478,8 @@ function catapult(){
 }
 
 function bullDemon(){
-  const f=new Forge(),hide=0x362935,mane=0x201520,armor=0x353045,trim=0xe79b38
+  const chest=new Forge(),hide=0x462c36,mane=0x201520,armor=0x353045,trim=0xe79b38
+  let f=chest
   // Hunched torso and overlapping bronze lamellar plates.
   f.oval([0,5.88,-.38],[2.72,2.62,1.85],hide)
   f.oval([0,4.1,0],[1.85,1.53,1.43],iron)
@@ -467,6 +493,20 @@ function bullDemon(){
     f.curve([[0,4.58,2],[s*1.54,5.24,1.85],[s*2.4,6.5,1.22]],.17,trim)
     f.curve([[0,4.18,1.9],[s*1.45,4.85,1.81],[s*2.52,6.13,1.21]],.094,brass)
     f.oval([s*2.7,6.8,0],[1.48,1.28,1.67],armor)
+    // Sloped scale plates, each with a warm worn lip. Keep the inward
+    // edge beyond the diamond on the chest at every attack angle.
+    for(let i=0;i<3;i++){
+      const h=6.94-.345*i
+      carve(f,[s*2.19,h,1.516],[s*3.213,h-.39,2.044],
+        [s*4.28,h+.246,1.108],.388,0x232039,0x637491,.39,.68,7,6)
+      carve(f,[s*2.162,h-.128,1.59],[s*3.218,h-.68,2.192],
+        [s*4.296,h+.241,1.121],.096,brass,gilt,.77,.92,7,5)
+    }
+    for(let i=0;i<4;i++){
+      const x=s*(1.75+.54*i)
+      carve(f,[x,7.58,.38],[x+.34*s,8.16,-.41],
+        [x+s*(1.09-.127*i),9.377-.45*i,-1.39],.54,0x251827,0xa22e2a,.49,.88)
+    }
     for(let i=0;i<3;i++){
       const x=s*(1.97+i*.69)
       f.curve([[x,6.28,1.51],[x,7.48,1.23],[x,7.98,0],[x,7.35,-1.39]],.145,i===1?brass:trim)
@@ -483,6 +523,7 @@ function bullDemon(){
     }
   }
   // Bull muzzle, ring, brows, luminous eyes and swept ivory horns.
+  f=new Forge()
   f.oval([0,7.99,1],[1.68,1.79,1.37],mane)
   f.oval([0,7.99,1.87],[1.19,1.29,1.06],hide)
   f.oval([0,7.27,2.66],[.98,.6,.6],0x674244)
@@ -526,7 +567,26 @@ function bullDemon(){
       const band=new T.Vector3(...path[i]).lerp(end,.78)
       f.rod(band.toArray(),end.toArray(),r[i+1]+.079,i===2?brass:armor,r[i+1]+.05,12)
     }
+    // Tapered ridges on the keratin and hanging red tassels mark head turns.
+    for(let i=0;i<4;i++){
+      const a=new T.Vector3(...path[3]),b=new T.Vector3(...path[4])
+      const t=i*.213,radius=.37-.161*t
+      f.rod(a.clone().lerp(b,t).toArray(),a.lerp(b,t+.079).toArray(),radius,brass,radius-.014,9)
+    }
+    const hook=s*2.105
+    f.add(new T.TorusGeometry(.243,.057,5,12).translate(hook,8.432,1.71),gilt,3)
+    for(let i=-1;i<2;i++){
+      carve(f,[hook,8.26,1.71],[hook+.152*s*i,7.923,1.91],
+        [hook+.18*s*i,7.496+.107*Math.abs(i),1.924],.092,cloth,0xff5949,.65,.88,5,4)
+    }
+    for(let i=0;i<6;i++){
+      const x=s*(.18+.131*i)
+      carve(f,[x,7.91,2.852-.042*i],[x*1.214,7.818,2.98-.053*i],
+        [x*1.444,7.464+.045*i,2.664-.031*i],.092,0x231420,0xae6862,.56,.82,4,4)
+    }
   }
+  const skull=f.finish()
+  f=chest
   f.box([0,5.72,2.11],[1.91,1.91,.32],brass,0,.785)
   f.box([0,5.72,2.31],[1.64,1.64,.25],black,0,.785)
   for(const s of [-1,1])for(const h of [-1,1]){
@@ -535,24 +595,37 @@ function bullDemon(){
   f.add(new T.OctahedronGeometry(1).scale(1.08,1.14,.65).translate(0,5.72,2.61),0xff9308,2)
   f.add(new T.OctahedronGeometry(1).scale(.58,.64,.36).translate(0,5.72,3.12),0xfff999,2)
   const group=f.finish('bull_demon')
+  giantJoint(group,skull,'bull-poll',0,7.6,.68)
+  let hoof:T.Group|undefined
   for(const s of [-1,1]){
-    const arm=new Forge(),leg=new Forge()
-    leg.rod([0,0,0],[0,-1.55,.34],.92,hide,.71)
-    leg.rod([0,-1.3,.32],[0,-3.22,0],.71,iron,.51)
-    for(const y of [-1.45,-2.12,-2.83])leg.rod([0,y,.2],[0,y-.18,.2],.76,brass,.74)
-    leg.oval([0,-3.23,.29],[.84,.48,1.13],black)
-    for(const t of [-1,1])leg.oval([t*.376,-3.31,.643],[.423,.389,1.016],0x221622)
-    carve(leg,[0,-1.383,1.057],[0,-2.132,1.057],[0,-2.955,.773],.422,armor,brass,.43,.43)
-    const limb=leg.finish('hoof'+s)
+    if(!hoof){
+      const leg=new Forge()
+      leg.rod([0,0,0],[0,-1.55,.34],.92,hide,.71)
+      leg.rod([0,-1.3,.32],[0,-3.22,0],.71,iron,.51)
+      for(const y of [-1.45,-2.12,-2.83])leg.rod([0,y,.2],[0,y-.18,.2],.76,brass,.74)
+      leg.oval([0,-3.23,.29],[.84,.48,1.13],black)
+      for(const t of [-1,1])leg.oval([t*.376,-3.31,.643],[.423,.389,1.016],0x221622)
+      carve(leg,[0,-1.383,1.057],[0,-2.132,1.057],[0,-2.955,.773],.422,armor,brass,.43,.43)
+      hoof=leg.finish()
+    }
+    const limb=hoof.clone()
     limb.name='hoof'+s;limb.position.set(s*1.29,3.69,0);group.add(limb)
-    arm.rod([0,0,0],[s*.75,-1.73,.31],.92,hide,.73)
+    const upper=new Forge(),arm=new Forge()
+    upper.rod([0,0,0],[s*.75,-1.73,.31],.92,hide,.73)
+    upper.oval([s*.63,-1.274,.393],[.861,.975,.824],hide)
+    carve(upper,[s*.39,-.316,.67],[s*.843,-.484,1.65],[s*.966,-1.741,.956],
+      .512,0x513346,0x8f5b52,.68,.92)
     arm.rod([s*.75,-1.73,.31],[s*.94,-3.05,1.5],.86,armor,.64)
     for(let j=0;j<3;j++){
       const y=-1.74-.54*j,z=.41+.48*j
       arm.rod([s*.8,y,z],[s*.8,y-.16,z+.16],.91-j*.06,trim,.9-j*.06)
     }
     arm.oval([s*.93,-3.45,1.89],[.83,.84,.87],hide)
-    for(let j=0;j<4;j++)arm.oval([s*(.48+.3*j),-3.83,2.49],[.18,.44,.26],hide)
+    for(let j=0;j<4;j++){
+      const x=s*(.48+.3*j)
+      arm.oval([x,-3.83,2.49],[.18,.44,.26],hide)
+      carve(arm,[x,-3.859,2.611],[x,-4.122,2.932],[x,-4.343,2.416],.163,brass,gilt,.82,.92,5,5)
+    }
     if(s===1){
       arm.rod([.88,-3.7,-.75],[1.28,-2.96,6],.21,brass)
       arm.rod([1.13,-3.2,4],[1.3,-2.89,6.64],.76,iron,1,10)
@@ -568,7 +641,8 @@ function bullDemon(){
         }
       }
     }
-    const hand=arm.finish('arm'+s)
+    const hand=upper.finish()
+    giantJoint(hand,arm.finish(),'elbow',s*.75,-1.73,.31)
     hand.name='arm'+s;hand.position.set(s*2.76,6.4,0);group.add(hand)
   }
   return group

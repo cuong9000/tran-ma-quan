@@ -7,8 +7,9 @@ import {enemies} from '../tran-ma-quan-spec/specs/enemies.json'
 import {skills} from '../tran-ma-quan-spec/specs/skills.json'
 import {icon} from './treasure'
 import {collected,roman} from './workshop'
-import balance from './balance.json'
+import {readBest} from './honours'
 import {finalWave} from './pass'
+import {trialIds,trials} from './challenge'
 import './briefing.css'
 
 const ornament=`<svg aria-hidden="true" viewBox="0 0 110 28" fill="currentColor">
@@ -52,14 +53,18 @@ function orders(wave:Game['stage']['waves'][number],mountain:boolean){
  return 'Giữ nút bắn và rê tâm ngắm dọc theo hàng bộ binh.'
 }
 
-export function briefing(game:Game,zoomHint='Phóng to'):string{
+export function briefing(game:Game,zoomHint='Phóng to',camp?:number):string{
  const tactic=game.weapon===1?'Ngắm vào giữa nhóm địch. Dấu xanh chỉ vùng nổ.':
   game.weapon===2?`${zoomHint} để bắn Long Tiễn xuyên tối đa ${arrowLimit} địch.`:
   `Bắn trúng ${boltGoal} lần để mở ${rapidCount} phát Liên Xạ. Trong loạt này, mỗi lần trúng hồi 1 linh lực.`
  const wave=game.stage.waves[game.wave-1]
  const lanes=new Set(wave.groups.map(g=>g.lane))
  const front=game.campaign!=='coast'?game.regionName:wave.isBossWave?'Hải Long Vương':lanes.has('sky')?'Không chiến':lanes.size===2?'Sơn đạo & Hải cảng':lanes.has('land')?'Sơn đạo':'Hải cảng'
- const modePicker=game.canChooseMode&&!game.unified?`<div class="mode-picker" role="group" aria-label="Chọn chế độ">
+ const {mode,rules}=game.challenge
+ const best=game.unified?readBest(game.campaign,mode):undefined
+ const modePicker=game.unified?`<div class="mode-picker trials" role="group" aria-label="Độ khó" data-trial="${mode}">
+  ${trialIds.map(id=>`<button type="button" data-a="trial-${id}" aria-pressed="${id===mode}">${trials[id].name}</button>`).join('')}
+ </div>`:game.canChooseMode?`<div class="mode-picker" role="group" aria-label="Chọn chế độ">
   <button type="button" data-a="assault" aria-pressed="${game.assault}">Liên chiến</button>
   <button type="button" data-a="classic" aria-pressed="${!game.assault}">10 đợt</button>
  </div>`:''
@@ -98,21 +103,21 @@ export function briefing(game:Game,zoomHint='Phóng to'):string{
   </div>
   <div class="recipe">
    <div class="weapon-title">
-    <div class="milestone"><i></i> ${game.unified?`${finalWave} đợt liên tiếp`:game.assault?'Liên chiến':'Quân địch'} <i></i></div>
+    <div class="milestone"><i></i> ${game.unified?(best?rules.name+' · '+'★'.repeat(best.stars):`${finalWave} đợt liên tiếp`):game.assault?'Liên chiến':'Quân địch'} <i></i></div>
     ${game.unified?`<h3 class="assault-goal">Đợt ${game.wave} · Hạ <b>${game.waveTarget} địch</b>${game.wave===finalWave?' hoặc <b>hạ trùm</b>':''}</h3>`:
      game.assault?`<h3 class="assault-goal">Hạ <b>${game.quota} địch</b> hoặc <b>hạ trùm</b></h3>`:
      `<h3 class="${wave.groups.length>4?'many-enemies':''}">${scouts}</h3>`}
    </div>
-   <div class="orders">${game.unified?`Địch tập kết ${balance.siege.musterSeconds} giây. ${opening[game.campaign]} Ghép hai phép trong 4 giây trên cùng mục tiêu. Tự lưu sau đợt 3, 6, 9.`:
+   <div class="orders" aria-live="polite">${game.unified?`${game.director.failures>=2?'Có trợ lực hộ thành.':mode==='normal'?'Ba đợt đầu giảm sát thương lên thành.':`Địch đánh mạnh hơn ${Math.round((rules.power-1)*100)}%.`} ${mode==='normal'?opening[game.campaign]:`+${rules.bonus}&nbsp;Kim&nbsp;Nguyên mỗi đợt, +${rules.jade}&nbsp;Linh&nbsp;Thạch mỗi trại.`} Lưu sau đợt 3, 6, 9.`:
     game.assault?`${tactic} ${game.bossName} xuất hiện khi hạ ${game.bossAt} địch.`:orders(wave,game.mountain)}</div>
-   <div class="compare cast">${spells}</div>
+   ${camp?`<button class="resume-trial" type="button" data-a="continue">Tiếp tục sau đợt ${camp} · ${rules.name}</button>`:`<div class="compare cast">${spells}</div>`}
    <div class="mouse-help">
     <span>Di chuột để ngắm${game.unified?' · <kbd>U</kbd> Chọn thẻ':''}</span>
     <span><kbd>Trái</kbd> Bắn</span><span><kbd>Phải</kbd> Phóng to</span>
     <span><kbd>1–3</kbd> Đổi vũ khí</span><span><kbd>R</kbd> Nạp đạn</span><span><kbd>Esc</kbd> Tạm dừng</span>
    </div>
    <div class="swipe-help">Vuốt để ngắm · Giữ BẮN để tấn công</div>
-   <div class="decision"><button type="button" data-a="next" class="seal">Vào trận</button></div>
+   <div class="decision"><button type="button" data-a="next" class="seal">${camp?'Chơi từ đầu':'Vào trận'}</button></div>
   </div>
  </div>
  <div id="note" role="status"></div>`

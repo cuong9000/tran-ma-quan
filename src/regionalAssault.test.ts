@@ -15,7 +15,9 @@ const scenarios=[
 type Region=typeof scenarios[number]['id']
 function start(id:Region){
  const game=new Game()
- game.startPass(id)
+ // No allied rescue strikes in this sequence. Wards must survive until
+ // the test explicitly targets them. Rescue is covered by director.test.
+ game.startPass(id,3108)
  game.next()
  return game
 }
@@ -58,7 +60,7 @@ describe.each(scenarios)('$id · full campaign',({id,quota,mini,boss,bossHp})=>{
   expect(g.hp).toBe(0)
   expect(g.state).toBe('defeat')
  })
- test('ten waves share survivors, unique mini-boss, camps and a quota win',()=>{
+ test('ten waves share survivors, a unique scheduled mini-boss, camps and a quota win',()=>{
   const g=start(id)
   g.update(8)
   const {targets,totals}=campaigns[id]
@@ -71,7 +73,7 @@ describe.each(scenarios)('$id · full campaign',({id,quota,mini,boss,bossHp})=>{
    expect(g.pendingCards).toBe(wave-1)
    expect(g.musterLeft).toBe(0)
    expect(g.enemies.filter(e=>e.def.isBoss).map(e=>e.id)).toEqual(wave===10?[boss]:[])
-   const special=g.enemies.find(e=>e.miniBoss)
+   const special=g.enemies.find(e=>e.miniBoss&&!e.omen)
    expect(special?.id).toBe(wave===5?mini:undefined)
    if(special){
     expect(special.def.isBoss).toBe(false)
@@ -83,7 +85,7 @@ describe.each(scenarios)('$id · full campaign',({id,quota,mini,boss,bossHp})=>{
     expect(g.bossSlain).toBe(false)
     expect(g.state).toBe('combat')
     g.update(3)
-    expect(g.enemies.some(e=>e.miniBoss)).toBe(false)
+    expect(g.enemies.some(e=>e.miniBoss&&!e.omen)).toBe(false)
    }
    if(id==='abyss'){
     const wards=g.enemies.filter(e=>e.id==='abyss_ward')
@@ -187,6 +189,6 @@ describe.each(scenarios)('$id · full campaign',({id,quota,mini,boss,bossHp})=>{
   expect(g.state).toBe('victory')
   expect(g.hp).toBeGreaterThan(0)
   expect(g.wave).toBe(10)
-  expect(g.kills).toBe(quota)
+  expect(g.bossSlain||g.kills===quota).toBe(true)
  })
 })

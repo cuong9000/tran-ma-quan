@@ -117,7 +117,7 @@ export function battlefieldScars(scene:T.Scene,body:T.Mesh,arm:T.Mesh,leg:T.Mesh
   batch.setColorAt(batch.count++,tint.setHex(color))
  }
  let last:Scar|undefined,size=0,waiting=false
- return (scars:readonly Scar[],falling:ReadonlySet<number>)=>{
+ function update(scars:readonly Scar[],falling:ReadonlySet<number>){
   if(!waiting&&last===scars.at(-1)&&size===scars.length)return
   last=scars.at(-1);size=scars.length;waiting=false
   for(const b of batches)b.count=0
@@ -159,4 +159,9 @@ export function battlefieldScars(scene:T.Scene,body:T.Mesh,arm:T.Mesh,leg:T.Mesh
    b.instanceColor!.needsUpdate=true
   }
  }
+ update.dispose=()=>{
+  for(const b of batches){b.removeFromParent();b.dispose();b.geometry.dispose()}
+  material.dispose()
+ }
+ return update
 }

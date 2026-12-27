@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 const url=process.env.TMQ_URL??'http://127.0.0.1:5190/'
-const phase=['p29','p25'].find(name=>process.argv.includes('--'+name))
+const phase=['p30','p29','p25'].find(name=>process.argv.includes('--'+name))
 const p25=!!phase
 const dir=phase?'artifacts/'+phase+'/mountain':process.argv.includes('--p24')?'artifacts/p24/mountain':process.argv.includes('--p227')?'artifacts/p22/tuning/mountain':process.argv.includes('--p21')?'artifacts/p21/mountain':process.argv.includes('--p20')?'artifacts/p20/mountain':process.argv.includes('--p19')?'artifacts/p19/mountain':'artifacts/p18'
 mkdirSync(dir,{recursive:true})

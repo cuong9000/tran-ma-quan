@@ -1,0 +1,44 @@
+/* Occupy only the space under the fortress. The middle lane stays free
+   for the boss bar, immediate damage warnings and the aiming reticle. */
+#hud .omen{
+ --tone:#ffad63;--wash:#6a2e1c;
+ position:absolute;left:0;top:calc(100% + 7px);
+ display:flex;align-items:center;gap:.55em;width:max-content;max-width:min(29vw,380px);
+ padding:.38em 1em .46em .52em;text-align:left;
+ font-size:clamp(13px,1.1vw,18px);font-weight:700;line-height:1.32;
+ background:linear-gradient(108deg,var(--wash),#08192df5 30%,#061123ed 92%,#02132c85);
+ clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,3px 50%);
+ border-block:1px solid var(--tone);pointer-events:none
+}
+#hud.duel .omen{top:calc(100% + 42px)}
+#hud .omen[data-kind="tactic"],#hud .omen[data-kind="soul"]{--tone:#efb2ff;--wash:#4e2365}
+#hud .omen[data-kind="rare"]{--tone:#ff937a;--wash:#860e1f}
+#hud .omen[data-kind="aid"]{--tone:#8dffe2;--wash:#055a4e}
+#hud .omen[data-kind="treasure"]{--tone:#ffe582;--wash:#74430c}
+#hud .omen svg{width:1.6em;height:2em;flex:none;color:var(--tone)}
+#hud .omen strong,#hud .omen span{display:block}
+#hud .omen strong{color:var(--tone);font-size:1.06em}
+#hud .omen span{color:#fff5de;font-size:max(12px,.92em)}
+#hud .omen b{font:bold 1.21em/1.2 var(--serif);color:#fff7d9}
+#hud .omen b:empty{display:none}
+#hud .omen i{position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--tone);transform-origin:left}
+@media(max-width:1000px),(max-height:530px){
+ #hud .omen{font-size:12px;gap:5px;max-width:26vw;top:calc(100% + 5px);padding:3px 12px 5px 6px}
+ #hud.duel .omen{top:calc(100% + 33px)}
+ #hud .omen span{font-size:11px}
+ #hud .omen svg{width:16px}
+}
+@media(max-width:720px) and (orientation:landscape){
+ #hud .omen{font-size:11px;max-width:29vw;line-height:1.2}
+ #hud .omen svg{display:none}
+ #hud .omen b{font-size:1.1em}
+ #hud.duel .omen{top:calc(100% + 31px)}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #hud .omen,#hud.unified .omen{
+  top:calc(100% + 94px);left:50%;transform:translateX(-50%);width:max-content;max-width:94%;
+  padding-inline:12px;line-height:1.25;
+ }
+ #hud.unified.duel .omen{top:calc(100% + 170px)}
+ #hud .omen svg{width:20px}
+}

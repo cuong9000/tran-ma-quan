@@ -43,6 +43,19 @@ function archerKit(f:Forge,aim:boolean,pull:boolean){
  }
 }
 function armour(f:Forge,archer:boolean,aim=false,pull=false){
+ // Riveted gorget, lacquered collar and segmented cheek guards. Keep the
+ // geometry identical on all three bow targets, including the stowed one.
+ for(const s of [-1,1]){
+  f.rod([s*.035,1.019,.298],[s*.276,1.302,.166],.045,trim,.023,4)
+  f.rod([s*.126,1.52,.199],[s*.206,1.302,.123],.064,mail,.039,5)
+  f.rod([s*.138,1.502,.248],[s*.196,1.351,.165],.019,trim,.011,4)
+  for(let i=0;i<3;i++){
+   const h=.86+i*.104
+   f.rod([s*.105,h,.247],[s*.208,h,.163],.014,gold,.017,4)
+  }
+ }
+ f.box([0,1.094,.303],[.118,.118,.04],brass,0,.785)
+ f.box([0,1.094,.33],[.065,.065,.031],jade,0,.785)
  f.rod([0,.51,0],[0,.99,0],.329,archer?0x263644:red,.214,8)
  f.rod([0,.87,0],[0,1.29,0],.218,mail,.315,9)
  for(let j=0;j<4;j++){
@@ -139,7 +152,35 @@ export function marine(archer:boolean){
  return m.clone()
 }
 
-export function boardingParty(){
+// The same silhouette serves as a distant marching body, never as the
+// hit proxy or an archer's nocked, moving bow.
+export function deckKit(archer:boolean){
+ const key=archer?'deck-archer':'deck-guard'
+ let model=cache.get(key)
+ if(!model){
+  const f=new Forge(true)
+  f.rod([0,.48,0],[0,1.31,0],.32,mail,.29,6)
+  f.rod([0,.67,0],[0,.81,0],.324,red,.318,6)
+  f.rod([0,1.28,0],[0,1.59,0],.199,black,.23,6)
+  f.rod([0,1.54,0],[0,1.79,0],archer?.4:.278,mail,.062,7)
+  f.rod([0,1.53,0],[0,1.58,0],archer?.41:.285,gold,archer?.37:.272,7)
+  f.rod([0,1.72,0],[0,1.93,-.27],.098,red,.028,4)
+  for(const side of [-1,1]){
+   f.rod([side*.28,1.25,0],[side*.39,.95,.19],.163,mail,.107,5)
+   if(archer)f.rod([.4,1.07,.29],[.54,1.07+side*.81,.06],.045,gold,.024,4)
+  }
+  if(!archer){
+   f.rod([.36,.11,.2],[.49,2.08,.309],.032,wood,.03,4)
+   f.rod([.49,2.04,.31],[.51,2.36,.325],.082,0xe7d1a3,.001,4)
+   f.rod([-.39,1,.23],[-.39,1,.35],.38,brass,.34,7)
+   f.box([-.39,1,.35],[.33,.33,.05],red,0,.785)
+  }
+  model=f.finish(key)
+ }
+ return model.children[0] as T.Mesh
+}
+
+export function boardingParty(low=false){
  const crew=marine(false)
  const group=new T.Group()
  function batch(mesh:T.Mesh,name:string,count:number){
@@ -150,9 +191,12 @@ export function boardingParty(){
   instances.instanceMatrix.setUsage(T.DynamicDrawUsage)
   group.add(instances)
  }
- batch(crew.getObjectByName('body') as T.Mesh,'deck',cargoSize)
- const archer=marine(true).getObjectByName('body') as T.Mesh
- batch(new T.Mesh(stowed,archer.material),'deck-bows',cargoSize/2)
+ batch(low?deckKit(false):crew.getObjectByName('body') as T.Mesh,'deck',cargoSize)
+ if(low)batch(deckKit(true),'deck-bows',cargoSize/2)
+ else{
+  const archer=marine(true).getObjectByName('body') as T.Mesh
+  batch(new T.Mesh(stowed,archer.material),'deck-bows',cargoSize/2)
+ }
  batch(crew.getObjectByName('legL')!.children[0] as T.Mesh,'deck-legs',cargoSize*2)
  return group
 }

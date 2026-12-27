@@ -285,7 +285,7 @@ export function junk(transport:boolean,carrier=false,low=false):T.Group{
     hull(yard,transport,carrier)
     rig(yard,transport,carrier)
     ship=yard.finish()
-    if(carrier)ship.add(gangway(),boardingParty())
+    if(carrier)ship.add(gangway(),boardingParty(low))
     // Broad beam when projected head-on down the harbor lane.
     ship.scale.x=transport?1.22:1.23
     prototypes.set(key,ship)
