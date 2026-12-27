@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 74" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffecaa"/><stop offset=".23" stop-color="#bc7635"/><stop offset=".46" stop-color="#ffe9a1"/><stop offset=".7" stop-color="#c38237"/><stop offset=".86" stop-color="#ffdf88"/><stop offset="1" stop-color="#ac5414"/></linearGradient>
+  <linearGradient id="lapis" x2="0" y2="1"><stop stop-color="#173a51"/><stop offset=".4" stop-color="#061323"/><stop offset="1" stop-color="#133047"/></linearGradient>
+  <g id="wing">
+   <path d="M70 53H48Q23 53 26 35L9 24l25 1Q13 19 3 8q33 4 52 18z" fill="url(#lapis)" stroke="#121623" stroke-width="4"/>
+   <g fill="url(#gold)">
+    <path d="M56 40Q52 18 2 7q7 9 26 14Q18 17 12 11q26 8 32 19Q24 20 6 23q23 8 28 16L24 28q14 4 32 12Z"/>
+    <path d="M66 54H46q-25-1-19-18-1 15 18 15-16-4-12-12 4-8 16-3l10 5-6 3q-16-13-17-2 0 4 5 3l-2-3q7-4 5 4l10 4q-10-10-20-11 19 0 32 15Z"/>
+   </g>
+  </g>
+ </defs>
+ <use href="#wing"/><use href="#wing" transform="translate(320) scale(-1 1)"/>
+ <path d="M34 3h252l-8 24-29 28h-75l-14 15-14-15H71L42 27Z" fill="url(#lapis)" stroke="#191626" stroke-width="5"/>
+ <path d="M34 3h252l-8 24-29 28h-75l-14 15-14-15H71L42 27Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M41 8h238l-6 17-26 25H73L47 25Z" fill="none" stroke="#c49c55" opacity=".6"/>
+ <path d="M46 10h31L51 13l1 9zm228 0h-31l26 3-1 9zM146 52l14 14 14-14-14 5Z" fill="url(#gold)"/>
+ <path d="M160 49l6 6-6 7-6-7Z" fill="#28ebe6" stroke="#fcdd82"/><path d="M160 50v6h-5Z" fill="white"/>
+</svg>

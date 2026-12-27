@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 60" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="g" x2=".24" y2="1"><stop stop-color="#7e4110"/><stop offset=".27" stop-color="#ffe8a1"/><stop offset=".49" stop-color="#bb711c"/><stop offset=".78" stop-color="#ffdf6b"/><stop offset="1" stop-color="#74340c"/></linearGradient>
+  <g id="wing" stroke="#701c06" stroke-width=".8" fill="url(#g)">
+   <path d="M0 30L14 5L44 5Q26 7 23 18L11 30L23 42Q25 55 44 55H14Z"/>
+   <path d="M11 30Q23 14 51 11Q36 14 26 30Q25 38 41 44Q17 42 11 30Z"/>
+   <path d="M22 30Q34 16 49 17Q36 20 35 28Q32 34 54 37Q27 39 22 30Z"/>
+   <path d="M36 30L44 25L57 30L44 35Z"/>
+   <path d="M49 14Q73 4 115 5Q76 7 49 14M51 46Q92 56 108 55Q63 58 51 46"/>
+   <path fill="#fff6c3" d="M3 30L8 25L14 30L8 35Z"/>
+  </g>
+ </defs>
+ <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(300 0) scale(-1 1)"/>
+</svg>
