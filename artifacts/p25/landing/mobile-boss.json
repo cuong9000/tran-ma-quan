@@ -1,0 +1,32 @@
+{
+  "runId": "intercept-1798350673683",
+  "mode": "mobile",
+  "state": "boss",
+  "requestedState": "boss",
+  "appliedState": "boss",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p25/landing/mobile-boss.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.065555118955672,
+      "deviation": 50.70649791549799
+    }
+  },
+  "phase": "combat",
+  "wave": 10,
+  "run": {
+    "fromWave": 1,
+    "seconds": 104.09333333332998,
+    "shots": 54,
+    "hits": 44,
+    "weakHits": 0
+  },
+  "fortress": 1347,
+  "target": "Thiên Hỏa 2.2s · Trúng 2 · Hạ 0"
+}

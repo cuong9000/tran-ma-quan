@@ -1,0 +1,59 @@
+{
+  "mode": "desktop",
+  "state": "tiger",
+  "zone": "grove",
+  "phase": "combat",
+  "wave": 7,
+  "command": {
+    "souls": 252,
+    "order": "defend",
+    "active": {
+      "id": "tiger",
+      "duration": 10,
+      "age": 0.8400000000000001,
+      "x": -20.331060606060603,
+      "y": 4.1,
+      "z": -78.33333333333333,
+      "pulse": 0.17333333333333345,
+      "strikes": 1
+    },
+    "cooldown": 15.16,
+    "fieldAge": 0.8066666666666668,
+    "formation": "lotus",
+    "tower": "ice",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 36,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 3776,
+    "calls": 75,
+    "triangles": 266689,
+    "points": 520,
+    "lines": 0,
+    "geometries": 127,
+    "textures": 31
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-tiger.png",
+  "requestedState": "tiger",
+  "appliedState": "tiger",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.79617357437958,
+      "colorEntropyBits": 7.6030830958134175
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

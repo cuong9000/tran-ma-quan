@@ -1,0 +1,59 @@
+{
+  "mode": "mobile",
+  "state": "turtle",
+  "zone": "coast",
+  "phase": "combat",
+  "wave": 7,
+  "command": {
+    "souls": 274,
+    "order": "defend",
+    "active": {
+      "id": "turtle",
+      "duration": 10,
+      "age": 0.8400000000000001,
+      "x": 0,
+      "y": 1.7166325481635976,
+      "z": -73.33333333333337,
+      "pulse": 0.17333333333333345,
+      "strikes": 1
+    },
+    "cooldown": 15.16,
+    "fieldAge": 0.8066666666666668,
+    "formation": "lotus",
+    "tower": "ice",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 36,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 759,
+    "calls": 97,
+    "triangles": 244146,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 170,
+    "textures": 20
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p25/qa/mobile-turtle.png",
+  "requestedState": "turtle",
+  "appliedState": "turtle",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 64.59771716879989,
+      "colorEntropyBits": 7.537458552280441
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

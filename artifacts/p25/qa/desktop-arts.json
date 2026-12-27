@@ -1,0 +1,49 @@
+{
+  "mode": "desktop",
+  "state": "arts",
+  "zone": "mountain",
+  "phase": "intermission",
+  "wave": 6,
+  "command": {
+    "souls": 262,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 224,
+    "calls": 0,
+    "triangles": 0,
+    "points": 0,
+    "lines": 0,
+    "geometries": 67,
+    "textures": 18
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-arts.png",
+  "requestedState": "arts",
+  "appliedState": "arts",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 33.31662176796261,
+      "colorEntropyBits": 5.7439145831085625
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

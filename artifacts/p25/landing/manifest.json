@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "runId": "intercept-1798350673683",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "intercept",
+      "report": "artifacts/p25/landing/desktop-intercept.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/p25/landing/desktop-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "intercept",
+      "report": "artifacts/p25/landing/mobile-intercept.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "boss",
+      "report": "artifacts/p25/landing/mobile-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "retry",
+      "report": "artifacts/p25/landing/slow-retry.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p25/landing/qa.json"
+  ]
+}

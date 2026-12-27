@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "runId": "summons-1798350602679",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "empty",
+      "report": "artifacts/p25/qa/desktop-empty.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "construction",
+      "report": "artifacts/p25/qa/desktop-construction.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "arts",
+      "report": "artifacts/p25/qa/desktop-arts.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "command",
+      "report": "artifacts/p25/qa/desktop-command.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "attack",
+      "report": "artifacts/p25/qa/desktop-attack.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "focus",
+      "report": "artifacts/p25/qa/desktop-focus.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cooldown",
+      "report": "artifacts/p25/qa/desktop-cooldown.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon",
+      "report": "artifacts/p25/qa/desktop-dragon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger",
+      "report": "artifacts/p25/qa/desktop-tiger.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix",
+      "report": "artifacts/p25/qa/desktop-phoenix.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle",
+      "report": "artifacts/p25/qa/desktop-turtle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal",
+      "report": "artifacts/p25/qa/desktop-immortal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "empty",
+      "report": "artifacts/p25/qa/mobile-empty.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "construction",
+      "report": "artifacts/p25/qa/mobile-construction.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "arts",
+      "report": "artifacts/p25/qa/mobile-arts.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "command",
+      "report": "artifacts/p25/qa/mobile-command.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "attack",
+      "report": "artifacts/p25/qa/mobile-attack.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "focus",
+      "report": "artifacts/p25/qa/mobile-focus.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cooldown",
+      "report": "artifacts/p25/qa/mobile-cooldown.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "report": "artifacts/p25/qa/mobile-dragon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger",
+      "report": "artifacts/p25/qa/mobile-tiger.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "report": "artifacts/p25/qa/mobile-phoenix.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle",
+      "report": "artifacts/p25/qa/mobile-turtle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal",
+      "report": "artifacts/p25/qa/mobile-immortal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait-arts",
+      "report": "artifacts/p25/qa/mobile-portrait-arts.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait-command",
+      "report": "artifacts/p25/qa/mobile-portrait-command.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p25/qa/qa.json",
+    "artifacts/p25/qa/guardians.webm"
+  ]
+}

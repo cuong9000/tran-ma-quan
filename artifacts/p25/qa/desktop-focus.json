@@ -1,0 +1,49 @@
+{
+  "mode": "desktop",
+  "state": "focus",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 7,
+  "command": {
+    "souls": 262,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0.3866666666666667,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 1623,
+    "calls": 120,
+    "triangles": 448809,
+    "points": 112,
+    "lines": 0,
+    "geometries": 104,
+    "textures": 30
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-focus.png",
+  "requestedState": "focus",
+  "appliedState": "focus",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 56.15199697231279,
+      "colorEntropyBits": 7.267236461313587
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

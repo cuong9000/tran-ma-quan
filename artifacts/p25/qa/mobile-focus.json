@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "focus",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 7,
+  "command": {
+    "souls": 262,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0.3866666666666667,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 342,
+    "calls": 75,
+    "triangles": 244248,
+    "points": 112,
+    "lines": 0,
+    "geometries": 103,
+    "textures": 13
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p25/qa/mobile-focus.png",
+  "requestedState": "focus",
+  "appliedState": "focus",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 61.09389149618222,
+      "colorEntropyBits": 7.364756994880736
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

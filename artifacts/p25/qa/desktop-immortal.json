@@ -1,0 +1,59 @@
+{
+  "mode": "desktop",
+  "state": "immortal",
+  "zone": "abyss",
+  "phase": "combat",
+  "wave": 7,
+  "command": {
+    "souls": 218,
+    "order": "defend",
+    "active": {
+      "id": "immortal",
+      "duration": 10,
+      "age": 0.8400000000000001,
+      "x": -15.4,
+      "y": 8.478405759539218,
+      "z": -32,
+      "pulse": 0.17333333333333345,
+      "strikes": 1
+    },
+    "cooldown": 15.16,
+    "fieldAge": 0.8066666666666668,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 1
+  },
+  "renderer": {
+    "frame": 6714,
+    "calls": 102,
+    "triangles": 245465,
+    "points": 620,
+    "lines": 0,
+    "geometries": 193,
+    "textures": 40
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-immortal.png",
+  "requestedState": "immortal",
+  "appliedState": "immortal",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.49136605383065,
+      "colorEntropyBits": 7.592575440532528
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

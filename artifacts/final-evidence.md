@@ -1,5 +1,20 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P25 · Chỉ huy và triệu hồi
+
+Mã `212d341` · [Thiết kế](p25/design.md) · [Hướng dẫn và lệnh kiểm thử](p25/README.md) · [Chỉ huy](p25/qa/mobile-command.png) · [Tháp và trận pháp](p25/qa/mobile-arts.png)
+
+[Thanh Long](p25/qa/desktop-dragon.png) · [Bạch Hổ](p25/qa/mobile-tiger.png) · [Chu Tước](p25/qa/mobile-phoenix.png) · [Huyền Vũ](p25/qa/mobile-turtle.png) · [Video Kiếm Tiên](p25/qa/guardians.webm) · [Chiến thắng Sơn Môn](p25/mountain/victory.webm)
+
+| Hạng mục | Kết quả kiểm tra |
+| --- | --- |
+| Mô phỏng | 483 bài đạt trong 54 tệp. Mô phỏng chiến đấu với bước tối đa 1/30 giây. Kiểm tra 10 đợt có và không có chỉ huy ở 5 vùng, khôi phục trại cũ, chi phí, hồi chiêu, khóa mục tiêu và sát thương diện rộng. |
+| Chiến dịch | [2 lượt Sơn Môn](p25/mountain/qa.json) và [8 lượt còn lại](p25/regions/qa.json) có tăng tốc sát thương. Máy tính hạ trùm, cảm ứng giả lập hạ đủ chỉ tiêu. Phim Sơn Môn phát lại được 8,34 giây. |
+| Thao tác | [3 lượt Hải Long Quan](p25/landing/qa.json) tự động điều khiển ngắm bắn. Hai lượt dùng Chu Tước và tháp Lôi Điện thắng, một lượt phản ứng chậm thua và thử lại. [26 ảnh kiểm tra](p25/qa/qa.json) với 3 kích thước. Video Kiếm Tiên phát lại 5,67 giây, Chrome hiển thị 142 khung hình khi xem lại. |
+| Đồ họa | `src/guardianModels.ts` và `src/guardianFx.ts` dựng hình và chuyển động trợ thủ bằng 7 nhóm vẽ dùng chung. `src/defenceFx.ts` và `src/arrayFx.ts` vẽ công trình và trận pháp. Tái sử dụng âm thanh trong game. |
+| Chi phí vẽ | Trong 5 cảnh trợ thủ ở đợt 7, toàn cảnh dùng 75–161 lệnh vẽ và 221.645–467.309 tam giác trên máy tính, 50–97 lệnh và 174.594–257.710 tam giác ở cấu hình cảm ứng chất lượng thấp. Đây là số đo khung hình mẫu. |
+| Bản dựng | [Chrome chạy bản dựng](p25/production/results.json) qua hai cấu hình, bao gồm giảm chuyển động, chuyển lệnh và ghép Băng Lôi. Kiểm tra 50 tệp. Chưa đo trên điện thoại thật, chưa triển khai công khai. |
+
 ## P24 · Phòng tuyến biến động
 
 Mã `fc4475f` · [Sơn Môn ban đêm](p24/qa/desktop-moon.png) · [Phá cổng trên bãi biển](p24/qa/desktop-rain.png) · [Bắn lõi đóng băng](p24/qa/mobile-frozen.png)

@@ -1,0 +1,59 @@
+{
+  "mode": "mobile",
+  "state": "phoenix",
+  "zone": "heaven",
+  "phase": "combat",
+  "wave": 7,
+  "command": {
+    "souls": 214,
+    "order": "defend",
+    "active": {
+      "id": "phoenix",
+      "duration": 10,
+      "age": 0.8400000000000001,
+      "x": -41.99114560682958,
+      "y": 26.796528768261254,
+      "z": -83.57894736842105,
+      "pulse": 0.17333333333333345,
+      "strikes": 1
+    },
+    "cooldown": 15.16,
+    "fieldAge": 0.8066666666666668,
+    "formation": "blades",
+    "tower": "flame",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 658,
+    "calls": 74,
+    "triangles": 187066,
+    "points": 195,
+    "lines": 0,
+    "geometries": 144,
+    "textures": 15
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p25/qa/mobile-phoenix.png",
+  "requestedState": "phoenix",
+  "appliedState": "phoenix",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.23854077133868,
+      "colorEntropyBits": 7.571371980360709
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

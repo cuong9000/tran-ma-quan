@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P25 · Chỉ huy và triệu hồi
+
+[Chơi chiến dịch](http://127.0.0.1:5190/) · [Cách chơi và kiểm thử](artifacts/p25/README.md) · [Thanh Long](artifacts/p25/qa/desktop-dragon.png) · [Video Kiếm Tiên](artifacts/p25/qa/guardians.webm)
+
+Trong Liên chiến 10 đợt, nhấn **C** hoặc chạm tinh thể tím để ra lệnh **Giữ thành**, **Tiến công** hoặc **Tập trung**. Hạ địch để lấy Ma Hồn, rồi nhấn **1–5** trong bảng Chỉ huy để gọi Thanh Long, Bạch Hổ, Chu Tước, Huyền Vũ hoặc Kiếm Tiên. Sau đợt 3, 6 và 9, vào **Xây dựng → Pháp thuật** để đổi hệ tháp và trận pháp.
+
 ## P24 · Phòng tuyến biến động
 
 [Chơi chiến dịch](http://127.0.0.1:5190/) · [Cách xây dựng và phòng thủ](artifacts/p24/README.md) · [Xem cự trảo](artifacts/p24/qa/siege.webm) · [Cảnh chiến thắng](artifacts/p24/mountain/victory.webm)

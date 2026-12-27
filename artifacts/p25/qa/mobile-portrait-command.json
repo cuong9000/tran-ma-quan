@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "portrait-command",
+  "zone": "mountain",
+  "phase": "paused",
+  "wave": 7,
+  "command": {
+    "souls": 262,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0.3866666666666667,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": true
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 232,
+    "calls": 63,
+    "triangles": 216868,
+    "points": 112,
+    "lines": 0,
+    "geometries": 103,
+    "textures": 13
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 360,
+    "height": 740
+  },
+  "screenshotPath": "artifacts/p25/qa/mobile-portrait-command.png",
+  "requestedState": "portrait-command",
+  "appliedState": "portrait-command",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 42.33309696490683,
+      "colorEntropyBits": 5.775876064639306
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

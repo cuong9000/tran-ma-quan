@@ -1,0 +1,65 @@
+{
+  "mode": "desktop",
+  "state": "cooldown",
+  "zone": "mountain",
+  "phase": "paused",
+  "wave": 7,
+  "command": {
+    "souls": 232,
+    "order": "focus",
+    "active": {
+      "id": "dragon",
+      "duration": 10,
+      "age": 0.8400000000000009,
+      "x": 0,
+      "y": 6.159880444444443,
+      "z": -115.13333333333333,
+      "pulse": 0.17333333333333345,
+      "strikes": 1
+    },
+    "cooldown": 15.159999999999998,
+    "fieldAge": 1.2266666666666675,
+    "formation": "blades",
+    "tower": "thunder",
+    "impact": {
+      "x": 0,
+      "y": 6.159880444444443,
+      "z": -115.13333333333333,
+      "age": 0.17333333333333345
+    },
+    "open": true
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 1
+  },
+  "renderer": {
+    "frame": 2949,
+    "calls": 119,
+    "triangles": 443465,
+    "points": 112,
+    "lines": 0,
+    "geometries": 110,
+    "textures": 30
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-cooldown.png",
+  "requestedState": "cooldown",
+  "appliedState": "cooldown",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 29.867942713477387,
+      "colorEntropyBits": 5.500120117887491
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

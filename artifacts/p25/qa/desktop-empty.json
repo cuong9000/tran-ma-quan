@@ -1,0 +1,49 @@
+{
+  "mode": "desktop",
+  "state": "empty",
+  "zone": "mountain",
+  "phase": "paused",
+  "wave": 1,
+  "command": {
+    "souls": 0,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "defence": {
+    "tower": 0,
+    "ward": 0,
+    "shield": 0,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 88,
+    "calls": 30,
+    "triangles": 214372,
+    "points": 0,
+    "lines": 0,
+    "geometries": 62,
+    "textures": 14
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-empty.png",
+  "requestedState": "empty",
+  "appliedState": "empty",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 29.829988898523155,
+      "colorEntropyBits": 5.436292252381463
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

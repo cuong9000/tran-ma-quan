@@ -1,0 +1,988 @@
+{
+  "runId": "summons-1798350602679",
+  "results": [
+    {
+      "mode": "desktop",
+      "state": "empty",
+      "zone": "mountain",
+      "phase": "paused",
+      "wave": 1,
+      "command": {
+        "souls": 0,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 88,
+        "calls": 30,
+        "triangles": 214372,
+        "points": 0,
+        "lines": 0,
+        "geometries": 62,
+        "textures": 14
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "construction",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "command": {
+        "souls": 330,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 224,
+        "calls": 0,
+        "triangles": 0,
+        "points": 0,
+        "lines": 0,
+        "geometries": 67,
+        "textures": 18
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "arts",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "command": {
+        "souls": 262,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 224,
+        "calls": 0,
+        "triangles": 0,
+        "points": 0,
+        "lines": 0,
+        "geometries": 67,
+        "textures": 18
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "command",
+      "zone": "mountain",
+      "phase": "paused",
+      "wave": 7,
+      "command": {
+        "souls": 262,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0.3866666666666667,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": true
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 399,
+        "calls": 108,
+        "triangles": 424965,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 30
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "attack",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 262,
+        "order": "attack",
+        "cooldown": 0,
+        "fieldAge": 0.3866666666666667,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 977,
+        "calls": 120,
+        "triangles": 448809,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 30
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "focus",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 262,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0.3866666666666667,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 1623,
+        "calls": 120,
+        "triangles": 448809,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 30
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 232,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "duration": 10,
+          "age": 0.8400000000000009,
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.159999999999998,
+        "fieldAge": 1.2266666666666675,
+        "formation": "blades",
+        "tower": "thunder",
+        "impact": {
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "age": 0.17333333333333345
+        },
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 2320,
+        "calls": 131,
+        "triangles": 467309,
+        "points": 112,
+        "lines": 0,
+        "geometries": 110,
+        "textures": 30
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "cooldown",
+      "zone": "mountain",
+      "phase": "paused",
+      "wave": 7,
+      "command": {
+        "souls": 232,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "duration": 10,
+          "age": 0.8400000000000009,
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.159999999999998,
+        "fieldAge": 1.2266666666666675,
+        "formation": "blades",
+        "tower": "thunder",
+        "impact": {
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "age": 0.17333333333333345
+        },
+        "open": true
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 2949,
+        "calls": 119,
+        "triangles": 443465,
+        "points": 112,
+        "lines": 0,
+        "geometries": 110,
+        "textures": 30
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger",
+      "zone": "grove",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 252,
+        "order": "defend",
+        "active": {
+          "id": "tiger",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": -20.331060606060603,
+          "y": 4.1,
+          "z": -78.33333333333333,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "lotus",
+        "tower": "ice",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 36,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 3776,
+        "calls": 75,
+        "triangles": 266689,
+        "points": 520,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 31
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix",
+      "zone": "heaven",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 214,
+        "order": "defend",
+        "active": {
+          "id": "phoenix",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": -41.99114560682958,
+          "y": 26.796528768261254,
+          "z": -83.57894736842105,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "blades",
+        "tower": "flame",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 4620,
+        "calls": 103,
+        "triangles": 221645,
+        "points": 195,
+        "lines": 0,
+        "geometries": 145,
+        "textures": 32
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle",
+      "zone": "coast",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 274,
+        "order": "defend",
+        "active": {
+          "id": "turtle",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": 0,
+          "y": 1.7166325481635976,
+          "z": -73.33333333333337,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "lotus",
+        "tower": "ice",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 36,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 5599,
+        "calls": 161,
+        "triangles": 389675,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 173,
+        "textures": 37
+      }
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal",
+      "zone": "abyss",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 218,
+        "order": "defend",
+        "active": {
+          "id": "immortal",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": -15.4,
+          "y": 8.478405759539218,
+          "z": -32,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 6714,
+        "calls": 102,
+        "triangles": 245465,
+        "points": 620,
+        "lines": 0,
+        "geometries": 193,
+        "textures": 40
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "empty",
+      "zone": "mountain",
+      "phase": "paused",
+      "wave": 1,
+      "command": {
+        "souls": 0,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 90,
+        "calls": 22,
+        "triangles": 111294,
+        "points": 0,
+        "lines": 0,
+        "geometries": 61,
+        "textures": 8
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "construction",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "command": {
+        "souls": 330,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 156,
+        "calls": 0,
+        "triangles": 0,
+        "points": 0,
+        "lines": 0,
+        "geometries": 66,
+        "textures": 12
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "arts",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "command": {
+        "souls": 262,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 156,
+        "calls": 0,
+        "triangles": 0,
+        "points": 0,
+        "lines": 0,
+        "geometries": 66,
+        "textures": 12
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait-arts",
+      "zone": "mountain",
+      "phase": "intermission",
+      "wave": 6,
+      "command": {
+        "souls": 262,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 156,
+        "calls": 0,
+        "triangles": 0,
+        "points": 0,
+        "lines": 0,
+        "geometries": 66,
+        "textures": 12
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "command",
+      "zone": "mountain",
+      "phase": "paused",
+      "wave": 7,
+      "command": {
+        "souls": 262,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0.3866666666666667,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": true
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 192,
+        "calls": 63,
+        "triangles": 220404,
+        "points": 112,
+        "lines": 0,
+        "geometries": 103,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait-command",
+      "zone": "mountain",
+      "phase": "paused",
+      "wave": 7,
+      "command": {
+        "souls": 262,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0.3866666666666667,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": true
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 232,
+        "calls": 63,
+        "triangles": 216868,
+        "points": 112,
+        "lines": 0,
+        "geometries": 103,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "attack",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 262,
+        "order": "attack",
+        "cooldown": 0,
+        "fieldAge": 0.3866666666666667,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 284,
+        "calls": 75,
+        "triangles": 244248,
+        "points": 112,
+        "lines": 0,
+        "geometries": 103,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "focus",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 262,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0.3866666666666667,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 342,
+        "calls": 75,
+        "triangles": 244248,
+        "points": 112,
+        "lines": 0,
+        "geometries": 103,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "zone": "mountain",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 232,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "duration": 10,
+          "age": 0.8400000000000009,
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.159999999999998,
+        "fieldAge": 1.2266666666666675,
+        "formation": "blades",
+        "tower": "thunder",
+        "impact": {
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "age": 0.17333333333333345
+        },
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 410,
+        "calls": 86,
+        "triangles": 257710,
+        "points": 112,
+        "lines": 0,
+        "geometries": 109,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "cooldown",
+      "zone": "mountain",
+      "phase": "paused",
+      "wave": 7,
+      "command": {
+        "souls": 232,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "duration": 10,
+          "age": 0.8400000000000009,
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.159999999999998,
+        "fieldAge": 1.2266666666666675,
+        "formation": "blades",
+        "tower": "thunder",
+        "impact": {
+          "x": 0,
+          "y": 6.159880444444443,
+          "z": -115.13333333333333,
+          "age": 0.17333333333333345
+        },
+        "open": true
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 460,
+        "calls": 74,
+        "triangles": 233866,
+        "points": 112,
+        "lines": 0,
+        "geometries": 109,
+        "textures": 13
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger",
+      "zone": "grove",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 252,
+        "order": "defend",
+        "active": {
+          "id": "tiger",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": -20.331060606060603,
+          "y": 4.1,
+          "z": -78.33333333333333,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "lotus",
+        "tower": "ice",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 36,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 571,
+        "calls": 50,
+        "triangles": 227012,
+        "points": 520,
+        "lines": 0,
+        "geometries": 126,
+        "textures": 14
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "zone": "heaven",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 214,
+        "order": "defend",
+        "active": {
+          "id": "phoenix",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": -41.99114560682958,
+          "y": 26.796528768261254,
+          "z": -83.57894736842105,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "blades",
+        "tower": "flame",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 658,
+        "calls": 74,
+        "triangles": 187066,
+        "points": 195,
+        "lines": 0,
+        "geometries": 144,
+        "textures": 15
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle",
+      "zone": "coast",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 274,
+        "order": "defend",
+        "active": {
+          "id": "turtle",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": 0,
+          "y": 1.7166325481635976,
+          "z": -73.33333333333337,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "lotus",
+        "tower": "ice",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 36,
+        "orders": 0,
+        "shots": 0
+      },
+      "renderer": {
+        "frame": 759,
+        "calls": 97,
+        "triangles": 244146,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 170,
+        "textures": 20
+      }
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal",
+      "zone": "abyss",
+      "phase": "combat",
+      "wave": 7,
+      "command": {
+        "souls": 218,
+        "order": "defend",
+        "active": {
+          "id": "immortal",
+          "duration": 10,
+          "age": 0.8400000000000001,
+          "x": -15.4,
+          "y": 8.478405759539218,
+          "z": -32,
+          "pulse": 0.17333333333333345,
+          "strikes": 1
+        },
+        "cooldown": 15.16,
+        "fieldAge": 0.8066666666666668,
+        "formation": "blades",
+        "tower": "thunder",
+        "open": false
+      },
+      "defence": {
+        "tower": 1,
+        "ward": 1,
+        "shield": 24,
+        "orders": 0,
+        "shots": 1
+      },
+      "renderer": {
+        "frame": 851,
+        "calls": 63,
+        "triangles": 174594,
+        "points": 620,
+        "lines": 0,
+        "geometries": 190,
+        "textures": 23
+      }
+    }
+  ],
+  "errors": [],
+  "video": {
+    "frames": 142,
+    "seconds": 5.6667,
+    "width": 1280,
+    "height": 720
+  }
+}

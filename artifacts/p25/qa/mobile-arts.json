@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "arts",
+  "zone": "mountain",
+  "phase": "intermission",
+  "wave": 6,
+  "command": {
+    "souls": 262,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 156,
+    "calls": 0,
+    "triangles": 0,
+    "points": 0,
+    "lines": 0,
+    "geometries": 66,
+    "textures": 12
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p25/qa/mobile-arts.png",
+  "requestedState": "arts",
+  "appliedState": "arts",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 37.666964899602895,
+      "colorEntropyBits": 5.755390670870838
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

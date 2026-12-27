@@ -1,3 +1,5 @@
+P25.1–P25.7 · Chỉ huy cung thủ và tháp, gọi Tứ Linh và Kiếm Tiên, đổi hệ phòng tuyến bằng Ma Hồn trong năm chiến dịch. Mã `212d341` đạt 483 kiểm thử. [Hướng dẫn P25](p25/README.md) · [Bảng chỉ huy](p25/qa/mobile-command.png) · [Video Kiếm Tiên](p25/qa/guardians.webm). Đã thử hai cách thắng ở cả năm vùng bằng Chrome, gồm cảm ứng giả lập. Chưa thử trên điện thoại thật hoặc phát hành công khai.
+
 P24.1–P24.7 · Thêm chu kỳ ngày đêm và thời tiết ở năm vùng, cung thủ, lệnh xây dựng sau đợt 3/6/9, phá cổng, xâm nhập và cự trảo ba hướng. Cảnh thắng dài 8 giây và cảnh thất thủ dài 6 giây, có thể bỏ qua sau 3 giây. [Cách chơi và kết quả](p24/README.md). Bỏ qua P23 theo yêu cầu. Đã kiểm tra trong Chrome, chưa thử trên điện thoại thật hoặc phát hành công khai.
 
 P22.7 · Cân bằng 10 đợt của năm vùng, thưởng phá Ma Ấn và giảm chi phí vẽ quân. Mã e28350e đạt 423 kiểm thử. Đã chạy 40 trận mô phỏng và 10 lượt kiểm tra chiến dịch trong trình duyệt. [So sánh trước và sau](p22/tuning/README.md). Đã thử trên Chrome với chuột và cảm ứng giả lập. Chưa đo trên điện thoại thật hoặc phát hành công khai.

@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "construction",
+  "zone": "mountain",
+  "phase": "intermission",
+  "wave": 6,
+  "command": {
+    "souls": 330,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "defence": {
+    "tower": 0,
+    "ward": 0,
+    "shield": 0,
+    "orders": 2,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 156,
+    "calls": 0,
+    "triangles": 0,
+    "points": 0,
+    "lines": 0,
+    "geometries": 66,
+    "textures": 12
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p25/qa/mobile-construction.png",
+  "requestedState": "construction",
+  "appliedState": "construction",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 48.52431862866143,
+      "colorEntropyBits": 6.038427295628935
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

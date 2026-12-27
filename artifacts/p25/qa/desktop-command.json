@@ -1,0 +1,49 @@
+{
+  "mode": "desktop",
+  "state": "command",
+  "zone": "mountain",
+  "phase": "paused",
+  "wave": 7,
+  "command": {
+    "souls": 262,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0.3866666666666667,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": true
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 399,
+    "calls": 108,
+    "triangles": 424965,
+    "points": 112,
+    "lines": 0,
+    "geometries": 104,
+    "textures": 30
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-command.png",
+  "requestedState": "command",
+  "appliedState": "command",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 35.622372007944456,
+      "colorEntropyBits": 5.486642323083288
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

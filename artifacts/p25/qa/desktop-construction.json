@@ -1,0 +1,49 @@
+{
+  "mode": "desktop",
+  "state": "construction",
+  "zone": "mountain",
+  "phase": "intermission",
+  "wave": 6,
+  "command": {
+    "souls": 330,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "defence": {
+    "tower": 0,
+    "ward": 0,
+    "shield": 0,
+    "orders": 2,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 224,
+    "calls": 0,
+    "triangles": 0,
+    "points": 0,
+    "lines": 0,
+    "geometries": 67,
+    "textures": 18
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p25/qa/desktop-construction.png",
+  "requestedState": "construction",
+  "appliedState": "construction",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 41.02264654174252,
+      "colorEntropyBits": 5.847408015484689
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

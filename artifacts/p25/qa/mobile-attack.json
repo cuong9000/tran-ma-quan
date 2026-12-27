@@ -1,0 +1,49 @@
+{
+  "mode": "mobile",
+  "state": "attack",
+  "zone": "mountain",
+  "phase": "combat",
+  "wave": 7,
+  "command": {
+    "souls": 262,
+    "order": "attack",
+    "cooldown": 0,
+    "fieldAge": 0.3866666666666667,
+    "formation": "blades",
+    "tower": "thunder",
+    "open": false
+  },
+  "defence": {
+    "tower": 1,
+    "ward": 1,
+    "shield": 24,
+    "orders": 0,
+    "shots": 0
+  },
+  "renderer": {
+    "frame": 284,
+    "calls": 75,
+    "triangles": 244248,
+    "points": 112,
+    "lines": 0,
+    "geometries": 103,
+    "textures": 13
+  },
+  "runId": "summons-1798350602679",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p25/qa/mobile-attack.png",
+  "requestedState": "attack",
+  "appliedState": "attack",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 61.13232685650632,
+      "colorEntropyBits": 7.3632348973769695
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
