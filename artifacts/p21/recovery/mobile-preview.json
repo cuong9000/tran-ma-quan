@@ -1,0 +1,21 @@
+{
+  "runId": "recovery-1798332968550",
+  "mode": "mobile",
+  "state": "preview",
+  "requestedState": "preview",
+  "appliedState": "preview",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p21/recovery/mobile-preview.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 5.407606333792501,
+      "deviation": 40.6658343584951
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

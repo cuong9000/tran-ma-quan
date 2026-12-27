@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "runId": "before-1798332629474",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "grove",
+      "report": "artifacts/p21/profile-before/desktop.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove",
+      "report": "artifacts/p21/profile-before/mobile.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p21/profile-before/results.json"
+  ]
+}

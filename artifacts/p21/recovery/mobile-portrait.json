@@ -1,0 +1,21 @@
+{
+  "runId": "recovery-1798332968550",
+  "mode": "mobile",
+  "state": "portrait",
+  "requestedState": "portrait",
+  "appliedState": "portrait",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screenshotPath": "artifacts/p21/recovery/mobile-portrait.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.540031739939877,
+      "deviation": 66.64287638708389
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

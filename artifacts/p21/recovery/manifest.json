@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "runId": "recovery-1798332968550",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "lost",
+      "report": "artifacts/p21/recovery/desktop-lost.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "restored",
+      "report": "artifacts/p21/recovery/desktop-restored.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait",
+      "report": "artifacts/p21/recovery/mobile-portrait.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "lost",
+      "report": "artifacts/p21/recovery/mobile-lost.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "restored",
+      "report": "artifacts/p21/recovery/mobile-restored.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "preview",
+      "report": "artifacts/p21/recovery/mobile-preview.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p21/recovery/qa.json"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "runId": "spells-1798333492125",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "frost-coast",
+      "report": "artifacts/p21/motion/desktop-frost-coast.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "fire-coast",
+      "report": "artifacts/p21/motion/desktop-fire-coast.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "storm-abyss",
+      "report": "artifacts/p21/motion/desktop-storm-abyss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "rain-abyss",
+      "report": "artifacts/p21/motion/desktop-rain-abyss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "fire-grove",
+      "report": "artifacts/p21/motion/desktop-fire-grove.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "frost-coast",
+      "report": "artifacts/p21/motion/mobile-frost-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "fire-coast",
+      "report": "artifacts/p21/motion/mobile-fire-coast.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "storm-abyss",
+      "report": "artifacts/p21/motion/mobile-storm-abyss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rain-abyss",
+      "report": "artifacts/p21/motion/mobile-rain-abyss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "fire-grove",
+      "report": "artifacts/p21/motion/mobile-fire-grove.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p21/motion/qa.json",
+    "artifacts/p21/motion/phoenix.webm"
+  ]
+}

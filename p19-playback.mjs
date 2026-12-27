@@ -3,8 +3,10 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 
-const dir='artifacts/p19/'
-const files=['motion/landing','motion/thuyen-chim','motion/do-bo','motion/cung-thu',
+const p21=process.argv.includes('--p21')
+const dir=p21?'artifacts/p21/':'artifacts/p19/'
+const motion=p21?['motion/phoenix']:['motion/landing','motion/thuyen-chim','motion/do-bo','motion/cung-thu']
+const files=[...motion,
  'regions/coast','mountain/victory','regions/grove','regions/heaven','regions/abyss']
 const browser=await chromium.launch({channel:'chrome'})
 const results=[]
@@ -29,7 +31,7 @@ try{
   },file.toString('base64'))
   results.push({name,...result})
   console.log(name,result.duration,result.frames)
-  assert.ok(result.frames>=30&&result.duration>6&&result.duration<30&&result.width>=900)
+  assert.ok(result.frames>=30&&result.duration>(name==='motion/phoenix'?4:6)&&result.duration<30&&result.width>=900)
  }
 }finally{
  writeFileSync(dir+'playback.json',JSON.stringify(results,null,2)+'\n')

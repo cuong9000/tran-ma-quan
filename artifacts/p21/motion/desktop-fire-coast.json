@@ -1,0 +1,34 @@
+{
+  "mode": "desktop",
+  "state": "fire-coast",
+  "elapsed": 0.7,
+  "relics": 0,
+  "kills": 0,
+  "renderer": {
+    "frame": 838,
+    "calls": 257,
+    "triangles": 530329,
+    "points": 0,
+    "lines": 0,
+    "geometries": 79,
+    "textures": 32
+  },
+  "cast": true,
+  "runId": "spells-1798333492125",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p21/motion/desktop-fire-coast.png",
+  "requestedState": "fire-coast",
+  "appliedState": "fire-coast",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 70.0080418026008,
+      "colorEntropyBits": 7.781483374761592
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

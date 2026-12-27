@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "runId": "regions-1798333336127",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "coast-open",
+      "report": "artifacts/p21/regions/desktop-coast-open.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-mini",
+      "report": "artifacts/p21/regions/desktop-coast-mini.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-boss",
+      "report": "artifacts/p21/regions/desktop-coast-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-tour",
+      "report": "artifacts/p21/regions/desktop-coast-tour.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-landmark",
+      "report": "artifacts/p21/regions/desktop-coast-landmark.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove-open",
+      "report": "artifacts/p21/regions/desktop-grove-open.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove-mini",
+      "report": "artifacts/p21/regions/desktop-grove-mini.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove-boss",
+      "report": "artifacts/p21/regions/desktop-grove-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove-tour",
+      "report": "artifacts/p21/regions/desktop-grove-tour.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "grove-landmark",
+      "report": "artifacts/p21/regions/desktop-grove-landmark.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven-open",
+      "report": "artifacts/p21/regions/desktop-heaven-open.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven-mini",
+      "report": "artifacts/p21/regions/desktop-heaven-mini.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven-boss",
+      "report": "artifacts/p21/regions/desktop-heaven-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven-tour",
+      "report": "artifacts/p21/regions/desktop-heaven-tour.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "heaven-landmark",
+      "report": "artifacts/p21/regions/desktop-heaven-landmark.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss-open",
+      "report": "artifacts/p21/regions/desktop-abyss-open.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss-mini",
+      "report": "artifacts/p21/regions/desktop-abyss-mini.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss-boss",
+      "report": "artifacts/p21/regions/desktop-abyss-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss-tour",
+      "report": "artifacts/p21/regions/desktop-abyss-tour.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "abyss-landmark",
+      "report": "artifacts/p21/regions/desktop-abyss-landmark.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-camp",
+      "report": "artifacts/p21/regions/mobile-coast-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-boss",
+      "report": "artifacts/p21/regions/mobile-coast-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-result",
+      "report": "artifacts/p21/regions/mobile-coast-result.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove-camp",
+      "report": "artifacts/p21/regions/mobile-grove-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove-boss",
+      "report": "artifacts/p21/regions/mobile-grove-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "grove-result",
+      "report": "artifacts/p21/regions/mobile-grove-result.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven-camp",
+      "report": "artifacts/p21/regions/mobile-heaven-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven-boss",
+      "report": "artifacts/p21/regions/mobile-heaven-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "heaven-result",
+      "report": "artifacts/p21/regions/mobile-heaven-result.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss-camp",
+      "report": "artifacts/p21/regions/mobile-abyss-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss-boss",
+      "report": "artifacts/p21/regions/mobile-abyss-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "abyss-result",
+      "report": "artifacts/p21/regions/mobile-abyss-result.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p21/regions/qa.json",
+    "artifacts/p21/regions/coast.webm",
+    "artifacts/p21/regions/grove.webm",
+    "artifacts/p21/regions/heaven.webm",
+    "artifacts/p21/regions/abyss.webm"
+  ]
+}

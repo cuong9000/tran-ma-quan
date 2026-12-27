@@ -1,5 +1,25 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P21 · Mô hình, phép thuật, tử trận và cân bằng
+
+[Báo cáo](p21/README.md) · [Thiết kế](p21/design.md) · [Ảnh năm trùm](p21/battles.jpg) · [Bốn phép](p21/spells.jpg) · [Video Thiên Hỏa](p21/motion/phoenix.webm) · [Số liệu từng vùng](p21/report.json)
+
+Đồ họa dùng hình học Three.js dựng trong dự án và bộ ảnh PixelFX hiện có. Không thêm công việc tạo tài sản từ dịch vụ ngoài. Đối chiếu hai cấu hình của cùng cảnh đợt 10, cùng trùm và số đơn vị với P20. Các số sau là lượt vẽ của một khung hình trong bản phát triển.
+
+| Đợt cuối | Máy tính P20 → P21 | Cảm ứng giả lập P20 → P21 | Đơn vị máy tính / giả lập |
+| --- | ---: | ---: | ---: |
+| Sơn Môn | 271 → 238 | 152 → 136 | 490 / 292 |
+| Hải Long Quan | 164 → 164 | 103 → 104 | 13 / 13 |
+| U Minh Cốc | 196 → 101 | 109 → 58 | 44 / 44 |
+| Thiên Tiên Đài | 196 → 141 | 107 → 80 | 31 / 31 |
+| Ma Vực | 229 → 198 | 121 → 107 | 74 / 74 |
+
+Giữ hướng mặt đúng ở các khớp cánh đối xứng tốn thêm một lượt vẽ trên cấu hình thấp tại Hải Long Quan so với P20. Ở Sơn Môn, mức cao vẽ 814.258 tam giác ở cảnh trùm. Cần đo thêm thời gian khung hình ở cảnh này trên điện thoại. Số FPS trong báo cáo P21 được đo riêng trên bản web ở đợt 1 U Minh Cốc.
+
+**Đánh giá hình ảnh theo thang 0–3.** Đây là nhận xét khi xem ảnh trong trận và đối chiếu ba ảnh mẫu của dự án. Hướng mỹ thuật 3, vũ khí người chơi 2,5, quân địch 2,5, tương tác và phần thưởng 2, môi trường 2,5, vật liệu 2, ánh sáng 2, hiệu ứng và chuyển động 2,5, giao diện 2,5, bằng chứng hiệu năng 2,5. Trung bình 2,4. Các vùng có bảng màu và hình khối riêng. Vũ khí và điểm yếu rõ. Mặt đất, giáp và cánh ở xa còn lặp họa tiết. Nhiều cảnh báo cạnh nhau có thể che một phần quân bay ở màn hình hẹp.
+
+Đã dùng quy trình Three.js Game Director, Gameplay Systems, AAA Graphics Builder, AAA VFX Builder, PixelFX, Debug Profiler và QA Release. Giữ các kịch bản ảnh có mốc cố định để đối chiếu trùm, phép, điều khiển và hai cách thắng. Dùng video không dừng mô phỏng để xem nhịp triệu hồi, chạm đất và tàn tích. Đã kiểm tra 395 ca trong 46 tệp và đối chiếu gói cục bộ. Còn kiểm thử điện thoại thật và xác minh kiểm thử từ xa trước phát hành.
+
 ## P20 · Hiệu năng Ma Vực và độ ổn định khi chơi
 
 [Báo cáo và cách kiểm tra](p20/README.md) · [Ma Đế](p20/regions/desktop-abyss-boss.png) · [Cảm ứng dọc](p20/recovery/mobile-portrait.png) · [Mất WebGL](p20/recovery/mobile-lost.png) · [Sau khi tải lại](p20/recovery/mobile-restored.png)

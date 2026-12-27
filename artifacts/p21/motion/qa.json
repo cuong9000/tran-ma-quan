@@ -1,0 +1,182 @@
+{
+  "runId": "spells-1798333492125",
+  "results": [
+    {
+      "mode": "desktop",
+      "state": "frost-coast",
+      "elapsed": 0.84,
+      "relics": 0,
+      "kills": 0,
+      "renderer": {
+        "frame": 158,
+        "calls": 256,
+        "triangles": 554075,
+        "points": 0,
+        "lines": 0,
+        "geometries": 73,
+        "textures": 31
+      },
+      "cast": true
+    },
+    {
+      "mode": "desktop",
+      "state": "fire-coast",
+      "elapsed": 0.7,
+      "relics": 0,
+      "kills": 0,
+      "renderer": {
+        "frame": 838,
+        "calls": 257,
+        "triangles": 530329,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 32
+      },
+      "cast": true
+    },
+    {
+      "mode": "desktop",
+      "state": "storm-abyss",
+      "elapsed": 0.55,
+      "relics": 0,
+      "kills": 2,
+      "renderer": {
+        "frame": 1552,
+        "calls": 91,
+        "triangles": 355339,
+        "points": 620,
+        "lines": 0,
+        "geometries": 103,
+        "textures": 33
+      },
+      "cast": true
+    },
+    {
+      "mode": "desktop",
+      "state": "rain-abyss",
+      "elapsed": 0.65,
+      "relics": 0,
+      "kills": 0,
+      "renderer": {
+        "frame": 2334,
+        "calls": 90,
+        "triangles": 370921,
+        "points": 620,
+        "lines": 0,
+        "geometries": 106,
+        "textures": 33
+      },
+      "cast": true
+    },
+    {
+      "mode": "desktop",
+      "state": "fire-grove",
+      "elapsed": 4.32,
+      "relics": 13,
+      "kills": 15,
+      "renderer": {
+        "frame": 3235,
+        "calls": 91,
+        "triangles": 337167,
+        "points": 520,
+        "lines": 0,
+        "geometries": 129,
+        "textures": 34
+      },
+      "cast": true
+    },
+    {
+      "mode": "mobile",
+      "state": "frost-coast",
+      "elapsed": 0.84,
+      "relics": 0,
+      "kills": 0,
+      "renderer": {
+        "frame": 88,
+        "calls": 131,
+        "triangles": 302110,
+        "points": 0,
+        "lines": 0,
+        "geometries": 71,
+        "textures": 14
+      },
+      "cast": true
+    },
+    {
+      "mode": "mobile",
+      "state": "fire-coast",
+      "elapsed": 0.7,
+      "relics": 0,
+      "kills": 0,
+      "renderer": {
+        "frame": 144,
+        "calls": 132,
+        "triangles": 288754,
+        "points": 0,
+        "lines": 0,
+        "geometries": 77,
+        "textures": 15
+      },
+      "cast": true
+    },
+    {
+      "mode": "mobile",
+      "state": "storm-abyss",
+      "elapsed": 0.55,
+      "relics": 0,
+      "kills": 2,
+      "renderer": {
+        "frame": 200,
+        "calls": 51,
+        "triangles": 226514,
+        "points": 620,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 16
+      },
+      "cast": true
+    },
+    {
+      "mode": "mobile",
+      "state": "rain-abyss",
+      "elapsed": 0.65,
+      "relics": 0,
+      "kills": 0,
+      "renderer": {
+        "frame": 256,
+        "calls": 50,
+        "triangles": 233972,
+        "points": 620,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 16
+      },
+      "cast": true
+    },
+    {
+      "mode": "mobile",
+      "state": "fire-grove",
+      "elapsed": 4.32,
+      "relics": 12,
+      "kills": 15,
+      "renderer": {
+        "frame": 324,
+        "calls": 53,
+        "triangles": 254182,
+        "points": 520,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 17
+      },
+      "cast": true
+    }
+  ],
+  "errors": [],
+  "video": {
+    "frames": 126,
+    "seconds": 5.2031,
+    "width": 1280,
+    "height": 720
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "runId": "recovery-1798332968550",
+  "mode": "desktop",
+  "state": "lost",
+  "requestedState": "lost",
+  "appliedState": "lost",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p21/recovery/desktop-lost.png",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 5.166899271622242,
+      "deviation": 28.8813556330378
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,34 @@
+{
+  "mode": "desktop",
+  "state": "fire-grove",
+  "elapsed": 4.32,
+  "relics": 13,
+  "kills": 15,
+  "renderer": {
+    "frame": 3235,
+    "calls": 91,
+    "triangles": 337167,
+    "points": 520,
+    "lines": 0,
+    "geometries": 129,
+    "textures": 34
+  },
+  "cast": true,
+  "runId": "spells-1798333492125",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p21/motion/desktop-fire-grove.png",
+  "requestedState": "fire-grove",
+  "appliedState": "fire-grove",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 69.31711992509514,
+      "colorEntropyBits": 7.6410346127304365
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

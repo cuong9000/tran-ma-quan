@@ -1,0 +1,32 @@
+{
+  "runId": "intercept-1798333428200",
+  "mode": "desktop",
+  "state": "boss",
+  "requestedState": "boss",
+  "appliedState": "boss",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p21/landing/desktop-boss.png",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "colorEntropyBits": 7.24904696563317,
+      "deviation": 62.316721449692736
+    }
+  },
+  "phase": "combat",
+  "wave": 10,
+  "run": {
+    "fromWave": 1,
+    "seconds": 92.15999999999732,
+    "shots": 48,
+    "hits": 48,
+    "weakHits": 0
+  },
+  "fortress": 1403,
+  "target": "Đã chặn 8 lính đổ bộ"
+}

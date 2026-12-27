@@ -1,0 +1,34 @@
+{
+  "mode": "mobile",
+  "state": "fire-grove",
+  "elapsed": 4.32,
+  "relics": 12,
+  "kills": 15,
+  "renderer": {
+    "frame": 324,
+    "calls": 53,
+    "triangles": 254182,
+    "points": 520,
+    "lines": 0,
+    "geometries": 127,
+    "textures": 17
+  },
+  "cast": true,
+  "runId": "spells-1798333492125",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p21/motion/mobile-fire-grove.png",
+  "requestedState": "fire-grove",
+  "appliedState": "fire-grove",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 61.8294331418619,
+      "colorEntropyBits": 7.599382941771182
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,5 +1,15 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P21 · Quân địch, pháp thuật và chiến lợi phẩm
+
+[Chơi chiến dịch](http://127.0.0.1:5190/) · [Thử U Minh Cốc](http://127.0.0.1:5190/?pass=u-minh-coc) · [Xem Thiên Hỏa](artifacts/p21/motion/phoenix.webm) · [Báo cáo P21](artifacts/p21/README.md)
+
+Mở bản đồ để chọn một trong năm vùng. Ngắm lõi vàng lúc trùm chuẩn bị đánh, dùng **Q** đóng băng, **E** gọi sét, **F** triệu hồi Thiên Hỏa hoặc **G** gọi mưa kiếm. Trên màn hình cảm ứng, chạm biểu tượng tương ứng. Khi quét hàng quân gần, bạn sẽ thấy giáp văng ra và vũ khí rơi ngay tại chỗ.
+
+Mỗi vùng có mức thưởng riêng trong chiến dịch 10 đợt. Sơn Môn tăng tiền qua đợt để bù cho đội quân đông với ít chiến lợi phẩm trên từng mục tiêu. Các trại 3, 6, 9 vẫn giữ giá rèn, nâng cấp và sửa thành của phiên bản trước.
+
+![Thiên Hỏa Phượng trên Thiên Tiên Đài](artifacts/p21/regions/desktop-heaven-boss.png)
+
 ## P20 · Ma Vực, điều khiển cảm ứng và khôi phục trận
 
 [Chơi chiến dịch có lưu](http://127.0.0.1:5190/) · [Thử Ma Vực](http://127.0.0.1:5190/?pass=ma-vuc) · [Cảnh Ma Đế](artifacts/p20/regions/desktop-abyss-boss.png) · [Báo cáo P20](artifacts/p20/README.md)
@@ -299,7 +309,7 @@ Nhấn **M** để bật hoặc tắt tiếng. Mở **Thiết lập** từ sản
 
 ## Triển khai game2
 
-Hai nhánh `p19-release` và `p20-release` dùng để kiểm tra trước phát hành. Workflow chạy kiểm thử, build và kiểm tra tài nguyên trên hai nhánh này, trên pull request vào `main` và trên chính `main`. Chỉ `main` được phép cập nhật nhánh bản web. Đã kiểm tra bản P20 cục bộ từ các thư mục mã nguồn của workflow. Chưa xác nhận lần chạy Actions từ xa hoặc lịch đồng bộ trên cPanel.
+Các nhánh `p19-release`, `p20-release` và `p21-release` dùng để kiểm tra trước phát hành. Workflow chạy kiểm thử, build và kiểm tra tài nguyên trên các nhánh này, trên pull request vào `main` và trên chính `main`. Chỉ `main` được phép cập nhật nhánh bản web. Xem [kết quả kiểm tra P21](artifacts/p21/README.md) để biết phạm vi thử trên máy.
 
 Sau khi kích hoạt lại [GitHub Actions](https://github.com/cuong9000/tran-ma-quan/actions/workflows/game2.yml), mỗi lần đẩy lên `main` sẽ chạy kiểm thử và build. Workflow chỉ cập nhật `game2-build` khi thành công. Kế hoạch triển khai dùng [script đồng bộ](ops/game2-sync.sh) ở `~/.game2-release/sync.sh` trên cPanel và deploy key chỉ đọc. Chạy `bash ~/.game2-release/sync.sh` để kiểm tra trước khi đặt cron 5 phút một lần. Đối chiếu [mã phiên bản đang chạy](https://game2.cuongnm.click/game2-version.txt) với commit trên main. Nhật ký dự kiến nằm ở `~/.game2-release/sync.log`.
 

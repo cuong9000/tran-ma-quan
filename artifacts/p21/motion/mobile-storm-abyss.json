@@ -1,0 +1,34 @@
+{
+  "mode": "mobile",
+  "state": "storm-abyss",
+  "elapsed": 0.55,
+  "relics": 0,
+  "kills": 2,
+  "renderer": {
+    "frame": 200,
+    "calls": 51,
+    "triangles": 226514,
+    "points": 620,
+    "lines": 0,
+    "geometries": 101,
+    "textures": 16
+  },
+  "cast": true,
+  "runId": "spells-1798333492125",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p21/motion/mobile-storm-abyss.png",
+  "requestedState": "storm-abyss",
+  "appliedState": "storm-abyss",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.56169096771434,
+      "colorEntropyBits": 7.484311613821774
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

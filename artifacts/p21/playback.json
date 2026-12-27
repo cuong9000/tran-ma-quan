@@ -1,0 +1,44 @@
+[
+  {
+    "name": "motion/phoenix",
+    "duration": 5.2,
+    "width": 1280,
+    "height": 720,
+    "frames": 145
+  },
+  {
+    "name": "regions/coast",
+    "duration": 9.56,
+    "width": 1280,
+    "height": 720,
+    "frames": 198
+  },
+  {
+    "name": "mountain/victory",
+    "duration": 8.71,
+    "width": 1280,
+    "height": 720,
+    "frames": 179
+  },
+  {
+    "name": "regions/grove",
+    "duration": 9.45,
+    "width": 1280,
+    "height": 720,
+    "frames": 219
+  },
+  {
+    "name": "regions/heaven",
+    "duration": 9.62,
+    "width": 1280,
+    "height": 720,
+    "frames": 232
+  },
+  {
+    "name": "regions/abyss",
+    "duration": 9.28,
+    "width": 1280,
+    "height": 720,
+    "frames": 219
+  }
+]

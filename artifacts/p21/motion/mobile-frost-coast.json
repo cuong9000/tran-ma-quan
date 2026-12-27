@@ -1,0 +1,34 @@
+{
+  "mode": "mobile",
+  "state": "frost-coast",
+  "elapsed": 0.84,
+  "relics": 0,
+  "kills": 0,
+  "renderer": {
+    "frame": 88,
+    "calls": 131,
+    "triangles": 302110,
+    "points": 0,
+    "lines": 0,
+    "geometries": 71,
+    "textures": 14
+  },
+  "cast": true,
+  "runId": "spells-1798333492125",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "screenshotPath": "artifacts/p21/motion/mobile-frost-coast.png",
+  "requestedState": "frost-coast",
+  "appliedState": "frost-coast",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.16190439548339,
+      "colorEntropyBits": 7.752893013108405
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

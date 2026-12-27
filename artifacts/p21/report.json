@@ -1,0 +1,160 @@
+{
+  "captures": 81,
+  "regions": [
+    {
+      "id": "mountain",
+      "desktop": {
+        "troops": 490,
+        "draws": [
+          271,
+          238
+        ],
+        "triangles": [
+          806182,
+          814258
+        ]
+      },
+      "mobile": {
+        "troops": 292,
+        "draws": [
+          152,
+          136
+        ],
+        "triangles": [
+          354252,
+          358008
+        ]
+      }
+    },
+    {
+      "id": "coast",
+      "desktop": {
+        "troops": 13,
+        "draws": [
+          164,
+          164
+        ],
+        "triangles": [
+          449399,
+          460231
+        ]
+      },
+      "mobile": {
+        "troops": 13,
+        "draws": [
+          103,
+          104
+        ],
+        "triangles": [
+          311542,
+          318482
+        ]
+      }
+    },
+    {
+      "id": "grove",
+      "desktop": {
+        "troops": 44,
+        "draws": [
+          196,
+          101
+        ],
+        "triangles": [
+          423661,
+          447505
+        ]
+      },
+      "mobile": {
+        "troops": 44,
+        "draws": [
+          109,
+          58
+        ],
+        "triangles": [
+          293076,
+          297986
+        ]
+      }
+    },
+    {
+      "id": "heaven",
+      "desktop": {
+        "troops": 31,
+        "draws": [
+          196,
+          141
+        ],
+        "triangles": [
+          394505,
+          403809
+        ]
+      },
+      "mobile": {
+        "troops": 31,
+        "draws": [
+          107,
+          80
+        ],
+        "triangles": [
+          260233,
+          264973
+        ]
+      }
+    },
+    {
+      "id": "abyss",
+      "desktop": {
+        "troops": 74,
+        "draws": [
+          229,
+          198
+        ],
+        "triangles": [
+          360933,
+          366949
+        ]
+      },
+      "mobile": {
+        "troops": 74,
+        "draws": [
+          121,
+          107
+        ],
+        "triangles": [
+          224526,
+          227526
+        ]
+      }
+    }
+  ],
+  "groups": {
+    "profile-before": {
+      "runId": "before-1798332629474",
+      "captures": 2
+    },
+    "profile-after": {
+      "runId": "after-1798333131256",
+      "captures": 2
+    },
+    "regions": {
+      "runId": "regions-1798333336127",
+      "captures": 32
+    },
+    "mountain": {
+      "runId": "pass-1798333339850",
+      "captures": 24
+    },
+    "recovery": {
+      "runId": "recovery-1798332968550",
+      "captures": 6
+    },
+    "landing": {
+      "runId": "intercept-1798333428200",
+      "captures": 5
+    },
+    "motion": {
+      "runId": "spells-1798333492125",
+      "captures": 10
+    }
+  }
+}

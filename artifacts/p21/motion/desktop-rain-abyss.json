@@ -1,0 +1,34 @@
+{
+  "mode": "desktop",
+  "state": "rain-abyss",
+  "elapsed": 0.65,
+  "relics": 0,
+  "kills": 0,
+  "renderer": {
+    "frame": 2334,
+    "calls": 90,
+    "triangles": 370921,
+    "points": 620,
+    "lines": 0,
+    "geometries": 106,
+    "textures": 33
+  },
+  "cast": true,
+  "runId": "spells-1798333492125",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshotPath": "artifacts/p21/motion/desktop-rain-abyss.png",
+  "requestedState": "rain-abyss",
+  "appliedState": "rain-abyss",
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 69.16256995261263,
+      "colorEntropyBits": 7.71729881833744
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}
