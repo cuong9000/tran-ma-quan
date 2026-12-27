@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import {chromium} from 'playwright'
 import sharp from 'sharp'
 
-const phase=['p24','p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
+const phase=['p25','p24','p22','p21','p20','p19'].find(name=>process.argv.includes('--'+name))
 const dir=phase?'artifacts/'+phase+'/landing':'artifacts/beach-playtest'
 mkdirSync(dir,{recursive:true})
 const save=(name,value)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(value,null,2)+'\n')
@@ -41,9 +41,9 @@ try{
    if(seconds)window.__THREE_GAME_TEST_HOOKS__.advanceForScreenshot(seconds)
    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
    const {phase,run,wave,kills,landing,fortress,pendingCards,cardBreak,bossHp,bossSlain,stars,mana,
-    fireCooldown,swordCooldown,ammo,weapon}=window.__THREE_GAME_DIAGNOSTICS__
+    fireCooldown,swordCooldown,ammo,weapon,command}=window.__THREE_GAME_DIAGNOSTICS__
    return {phase,run,wave,kills,landing,fortress,pendingCards,cardBreak,bossHp,bossSlain,stars,mana,
-    fireCooldown,swordCooldown,ammo,weapon,target:document.querySelector('#target')?.textContent}
+    fireCooldown,swordCooldown,ammo,weapon,command,target:document.querySelector('#target')?.textContent}
   },seconds)
   const aim=async(d,x,y,z)=>{
    const yaw=-Math.atan2(x,-z)*180/Math.PI,pitch=Math.atan2(y-19.5,Math.hypot(x,z))*180/Math.PI
@@ -99,6 +99,9 @@ try{
      for(const id of [1,4,0,3,5,2])if(await button('select-'+id).isVisible()){await click('select-'+id);break}
      await click('claim')
     }
+    if(phase==='p25'&&!slow&&d.wave===3){
+     await click('construct');await click('build-tower');await click('arts');await click('attune-thunder');await click('cards')
+    }
     await click('training')
     if(await button('train-walls').isEnabled())await click('train-walls')
     await click('cards')
@@ -111,6 +114,14 @@ try{
     d=await read()
    }
    if(d.phase!=='combat')break
+   if(phase==='p25'&&!slow&&d.wave===4&&!play.ally&&d.landing.soldiers.length>=3){
+    if(mobile)await click('command')
+    else await p.keyboard.press('c')
+    await click('summon-phoenix')
+    d=await read()
+    assert.equal(d.command.tower,'thunder')
+    play.ally=d.command.active.id
+   }
    if(play.waves.at(-1)?.wave!==d.wave){
     const point={wave:d.wave,kills:d.kills,hp:d.fortress,seconds:Math.round(d.run.seconds)}
     play.waves.push(point)
@@ -154,6 +165,7 @@ try{
    await snap('retry',d)
   }else{
    assert.equal(d.phase,'victory')
+   if(phase==='p25')assert.equal(play.ally,'phoenix')
    if(missEvery)assert.ok(d.run.hits<d.run.shots)
    assert.ok(d.bossSlain||d.kills===200)
    assert.equal(play.waves.length,10)

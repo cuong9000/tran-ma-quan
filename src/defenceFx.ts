@@ -2,16 +2,25 @@ import * as T from 'three'
 import type {Game} from './game'
 import {flightTime} from './garrison'
 import {fortressStage} from './fortressFx'
+import {arrayFx,type DefencePost} from './arrayFx'
+import type {Tower} from './command'
 
 const gold=0xffbc54,brass=0x9d582c,roof=0x196361,ink=0x17233d,jade=0x39ac9f
 const bone=0xffd6a2,armour=0x4d304a,coal=0x21162a,red=0xa12b35
 const tau=Math.PI*2
 const sides=[-1,1]
+const enamel={
+ arrow:{stone:ink,tile:roof,core:0xffb836,edge:0xfff6ba},
+ thunder:{stone:0x231d48,tile:0x513080,core:0xaf6bff,edge:0xe7ebff},
+ ice:{stone:0x0a2845,tile:0x28729b,core:0x4dcdff,edge:0xc0ffff},
+ flame:{stone:0x3e1522,tile:0xb3311c,core:0xff5619,edge:0xffe166}
+}
 
 // All guard parts, opposing limbs and projectiles share the same six batches.
 // Local matrices are composed in world space, so bolts travel from the
 // parapet into the same depth buffer as the approaching creatures.
-export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera){
+export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:DefencePost){
+ const field=arrayFx(scene,post)
  const root=new T.Group()
  scene.add(root)
  const mat=new T.MeshStandardMaterial({roughness:.58,metalness:.39,flatShading:true})
@@ -79,9 +88,19 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera){
   }
   sockets[s<0?0:1].set(-s*.48,1,-.69).applyMatrix4(base.matrixWorld)
  }
- function tower(clock:number,level:number){
-  block(ink,0,.56,0,.76,1.13,.76)
+ function tower(clock:number,level:number,kind:Tower){
+  const dye=enamel[kind]
+  block(dye.stone,0,.56,0,.76,1.13,.76)
   for(let i=0;i<5;i++)block(i===4?gold:brass,0,i*.24+.07,0,.84,.055,.84)
+  if(kind!=='arrow'){
+   for(const a of sides){
+    block(brass,a*.31,.55,.41,.063,.91,.038)
+    block(gold,a*.31,.55,.442,.018,.91,.038)
+   }
+   block(dye.tile,0,.53,.432,.42,.42,.065,Math.PI/4)
+   glow(dye.core,0,.53,.466,.28,.42,.12)
+   glow(dye.edge,0,.53,.53,.12,.27,.08)
+  }
   for(const a of sides)for(const b of sides){
    plate(brass,a*.42,1.49,b*.42,.096,1.16,.096)
    spike(gold,a*.57,2.01,b*.57,.11,.45,.11,-a*.6,b*.4)
@@ -89,12 +108,109 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera){
   for(let i=0;i<=level;i++){
    const r=1.68-.22*i
    plate(gold,0,1.95+i*.23,0,r,.06,r)
-   spike(roof,0,2.19+i*.23,0,r,.48,r)
+   spike(dye.tile,0,2.19+i*.23,0,r,.48,r)
+   if(kind!=='arrow')for(const s of sides){
+    const x=s*r*.401,y=2+i*.23
+    block(brass,x,y,0,r*.33,.089,.18,s*.44)
+    spike(dye.tile,x*1.17,y+.129,0,.18,.37,.15,-s*.48)
+    glow(dye.edge,x,y-.1,0,.069,.177,.069)
+   }
   }
-  spike(gold,0,2.46+level*.23,0,.21,.47,.21)
-  glow(0xffb836,0,1.49,0,.45,.73,.45,0,0,clock)
-  glow(0xfff6ba,0,1.49,.14,.28,.51,.28,0,0,clock)
-  sockets[2].set(0,1.49,0).applyMatrix4(base.matrixWorld)
+  const y=2.28+level*.23
+  spike(gold,0,y+.18,0,.21,.47,.21)
+  glow(dye.core,0,1.49,0,.45,.73,.45,0,0,clock)
+  glow(dye.edge,0,1.49,.14,.28,.51,.28,0,0,clock)
+  if(kind==='ice'){
+   // Branching, split ice fingers around a suspended icicle.
+   for(let i=-2;i<=2;i++){
+    const h=1.21-.28*Math.abs(i),a=-i*.26
+    glow(dye.core,i*.215,y+.23+.15*h,.07,.24,h,.24,a)
+    glow(dye.edge,i*.215-.027,y+.265+.15*h,.139,.103,h*.86,.11,a)
+   }
+  }else if(kind==='flame'){
+   // A gilded flame bowl between two curled tips.
+   plate(brass,0,y+.09,0,.84,.23,.84,Math.PI)
+   plate(gold,0,y+.22,0,.89,.045,.89)
+   for(let i=-2;i<=2;i++){
+    const sway=Math.sin(clock*4.1+i*3)
+    const h=.88+.16*sway-.174*Math.abs(i)
+    glow(dye.core,i*.14,y+.18+.36*h,0,.32,h,.3,i*.22+.1*sway)
+    glow(dye.edge,i*.12,y+.19+.19*h,.15,.17,h*.44,.13,i*.17)
+   }
+  }else if(kind==='thunder'){
+   // Forked lightning collectors and the levitating storm seed.
+   for(const a of sides){
+    block(brass,a*.34,y+.16,0,.119,.63,.14,-a*1.02)
+    spike(gold,a*.52,y+.49,0,.155,.6,.14,a*.45)
+    glow(dye.edge,a*.41,y+.72,0,.07,.21,.09,a*.71)
+    band(dye.core,a*.238,y+.58+.026*Math.sin(clock*7),0,.31,.045,.046,a*.29)
+   }
+   glow(dye.core,0,y+.56,0,.46,.59,.43,.24,0,clock)
+   glow(dye.edge,0,y+.56,.14,.25,.37,.24,-.27)
+  }
+  sockets[2].set(0,kind==='arrow'?1.49:y+.55,0).applyMatrix4(base.matrixWorld)
+ }
+ // Local +Y points along the real projectile path. Use the existing bright
+ // batches for the taper, forks and crystals, even on the mobile render path.
+ function trail(kind:Tower,u:number,low:boolean){
+  const {core,edge}=enamel[kind]
+  const count=low?5:8
+  if(kind==='thunder'){
+   let x=0
+   for(let i=0;i<count;i++){
+    const to=Math.sin(i*4.12+u*7.47)*.19,dx=to-x
+    const length=Math.sqrt(.19+dx*dx)
+    const a=Math.atan2(dx,.43)
+    band(core,.5*(to+x),-.43*(i+.5),0,.092,length,.092,a)
+    band(edge,.5*(to+x),-.43*(i+.5),.045,.046,length,.052,a)
+    if(i===2||i===4)glow(core,to*1.8,-.43*i-.49,.097,.059,.94,.061,to*3.6)
+    x=to
+   }
+  }else if(kind==='flame'){
+   glow(core,0,0,0,.55,.81,.5)
+   for(let i=0;i<count;i++){
+    const r=.33*(1-i/count),a=i*1.37+u*8
+    glow(i%3?core:edge,r*Math.cos(a),-.34*i,r*Math.sin(a),r,1.19,r,.23*Math.sin(a))
+   }
+  }else if(kind==='ice'){
+   for(let i=0;i<count;i++){
+    const x=.2*Math.cos(i*2.4),z=.2*Math.sin(i*2.4)
+    glow(i%2?edge:core,x,-.34*i,z,.14,1.36-.09*i,.13,x*.85)
+   }
+  }
+ }
+ function burst(g:Game,low:boolean){
+  const impact=g.command.towerImpact,kind=g.command.towerType
+  if(!impact||kind==='arrow')return
+  const {x,y,z,age}=impact
+  const u=Math.min(1,age/.85)
+  const out=1-u,reach=1-out*out*out
+  const power=Math.min(1,u*9+.17)*out
+  const {core,edge}=enamel[kind]
+  const count=low?7:13
+  base.position.set(x,y,z)
+  base.scale.setScalar(1)
+  base.quaternion.copy(camera.quaternion)
+  base.updateMatrixWorld()
+  for(let j=0;j<count;j++){
+   const a=tau*j/count
+   const c=Math.cos(a),s=Math.sin(a)
+   const len=.8+.39*Math.cos(11*a)
+   if(kind==='flame'){
+    const r=reach*len*3.73
+    const h=power*1.92*len
+    glow(j%3?core:edge,c*r,h*(.7+u)+s*r*.49,s*r*.7,power*.83,h*2,power*.7,-c*.41)
+   }else if(kind==='ice'){
+    const r=reach*2.12
+    const h=power*2.79*len
+    glow(j%2?core:edge,c*r,h*.5+s*.38,s*r,power*.55,h,power*.54,-c*.42,s*.46)
+   }else{
+    const radius=reach*3.4*len
+    const angle=a-Math.PI/2
+    band(core,c*radius*.64,s*radius*.64,.34,.158*power,radius*.62,.112*power,angle)
+    band(edge,c*radius,s*radius,.38,.131*power,radius*.5,.112*power,angle+.75)
+   }
+  }
  }
  function ward(charge:number,clock:number){
   const c=charge?0x64ffeb:0x528284
@@ -193,8 +309,9 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera){
   }
  }
  return {
-  update(g:Game,clear:boolean,reduced:boolean){
+  update(g:Game,clear:boolean,reduced:boolean,low=false){
    root.visible=!clear&&g.unified&&(g.state==='combat'||g.state==='paused')
+   field.update(g,root.visible,reduced,low)
    if(!root.visible)return
    for(const m of meshes)m.count=0
    const frustum=Math.tan(camera.fov*Math.PI/360),aspect=camera.aspect
@@ -209,7 +326,7 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera){
     let draw=1
     for(const v of d.volleys)if(!v.tower&&v.side===s&&!reduced)draw=v.age/flightTime
     if(s>0&&d.tower){
-     tower(clock,d.tower)
+     tower(clock,d.tower,g.command.towerType)
      sockets[1].copy(sockets[2])
     }else guard(s,clock,draw)
     if(d.ward)ward(d.shield,clock)
@@ -223,9 +340,11 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera){
     base.quaternion.setFromUnitVectors(up,aim.subVectors(tip,start).normalize())
     base.updateMatrixWorld()
     const w=v.tower?.085:.043
-    glow(v.tower?0xffb13c:0x48ffd5,0,-.51,0,w,1.57,w)
+    if(v.tower&&!reduced)trail(g.command.towerType,u,low)
+    glow(v.tower?enamel[g.command.towerType].core:0x48ffd5,0,-.51,0,w,1.57,w)
     band(0xfffed2,0,-.19,0,w*.56,.79,w*.56)
    }
+   if(!reduced)burst(g,low)
    raider(g,reduced)
    for(const m of meshes){
     m.visible=m.count>0
@@ -233,6 +352,7 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera){
    }
   },
   dispose(){
+   field.dispose()
    root.removeFromParent()
    for(const m of meshes){m.geometry.dispose();m.dispose()}
    mat.dispose();lit.dispose()

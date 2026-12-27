@@ -3,10 +3,11 @@ import {Game,type Enemy} from './game'
 import {type Campaign} from './campaigns'
 import {campaigns,finalWave} from './pass'
 import {migrate,restore,snapshot} from './save'
+import {summonsList} from './command'
 
 // Timed combat simulation. The marksman can see every lane, but must
 // still wait for the cannon, its magazine, range and all spell costs.
-function defend(id:Campaign){
+function defend(id:Campaign,commanding=false){
  const g=new Game()
  g.startPass(id)
  g.next(300)
@@ -14,7 +15,7 @@ function defend(id:Campaign){
  let fired=0,lastWave=0,firstBoss=-1,peak=0,finalDamage=0
  const camps:number[]=[]
  const income:number[]=[],health:number[]=[]
- let purse=0
+ let purse=0,calls=0
  const stats:number[]=[]
  const priority=(e:Enemy)=>e.z+(e.id==='abyss_ward'?220:e.def.isBoss?125:0)
  for(let tick=0;tick<4800;tick++){
@@ -27,6 +28,11 @@ function defend(id:Campaign){
     expect(g.pickCard(pick)).toBe(true)
    }
    g.evolve(1)
+   if(commanding){
+    expect(g.garrison.build(g,g.wave===3?'tower':'ward')).toBe(true)
+    if(g.wave===3)expect(g.command.attune(g,'ice')).toBe(true)
+    if(g.wave===6)expect(g.command.attune(g,'blades')).toBe(true)
+   }
    g.train('walls')
    g.upgrade()
    while(g.hp+80<g.maxHp&&g.repair()){ /* pay for repairs with spare gold */ }
@@ -48,6 +54,7 @@ function defend(id:Campaign){
   }
   if(g.state!=='combat')break
   if(lastWave!==g.wave){
+   if(commanding)expect(g.command.issue(g,g.wave%2?'defend':'attack')).toBe(true)
    stats.push(Math.round(g.run.seconds))
    lastWave=g.wave
   }
@@ -63,13 +70,27 @@ function defend(id:Campaign){
    if(!e.hidden&&Math.hypot(e.x,e.z)<range&&(!target||priority(e)>priority(target)))target=e
   }
   if(!target)continue
+  if(commanding&&g.wave>=4&&!g.command.cooldown&&g.command.souls(g)>=68){
+   expect(g.command.summon(g,summonsList[calls%summonsList.length])).toBe(true)
+   calls++
+  }
   if(g.ultimate>=100)g.skill(3)
   else if(g.mana>=65)g.skill(2)
   if(g.fire(true)&&++fired%4)g.hit(target,1,target.weak)
  }
  expect(firstBoss).toBeGreaterThan(0)
- return {camps,income,health,purse,state:g.state,boss:g.bossSlain,elapsed:Math.round(g.run.seconds),bossTime:Math.round(g.run.seconds-firstBoss),peak,kills:g.kills,hp:g.hp,finalDamage,stats}
+ return {camps,income,health,purse,state:g.state,boss:g.bossSlain,elapsed:Math.round(g.run.seconds),bossTime:Math.round(g.run.seconds-firstBoss),peak,kills:g.kills,hp:g.hp,finalDamage,stats,calls}
 }
+
+test.each(Object.keys(campaigns) as Campaign[])('%s · P25 combined arms over ten waves',id=>{
+ const run=defend(id,true)
+ expect(run.camps).toEqual([3,6,9])
+ expect(run.stats).toHaveLength(finalWave)
+ expect(run.calls).toBeGreaterThanOrEqual(5)
+ expect(run.state).toBe('victory')
+ expect(run.hp).toBeGreaterThan(0)
+ expect(run.boss||run.kills>=campaigns[id].totals[finalWave]).toBe(true)
+},20000)
 
 // Isolate pressure by starting fresh without purchases or survivors.
 function pressure(id:Campaign,wave:number){

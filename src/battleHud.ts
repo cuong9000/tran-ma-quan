@@ -1,7 +1,6 @@
 import type {Game} from './game'
 import {icon} from './treasure'
 import {roman} from './workshop'
-import {wardPower} from './garrison'
 import {boltGoal,rapidCount} from './repeater'
 import {finalWave} from './pass'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
@@ -110,7 +109,7 @@ export function battleHud(root:HTMLElement){
   const {shield,ward:level}=game.garrison
   ward.hidden=!level
   if(level){
-   const max=wardPower(level)
+   const max=game.garrison.maxShield
    ward.style.width=100*shield/max+'%'
    bar.setAttribute('aria-valuetext',health+'% · Khiên '+shield+'/'+max)
   }else bar.removeAttribute('aria-valuetext')

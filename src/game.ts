@@ -3,6 +3,7 @@ import {approach,Formation} from './formation'
 import {Warband,type Warrior} from './warband'
 import {Breach} from './breach'
 import {Garrison} from './garrison'
+import {Command} from './command'
 import {Convergence,imprint,launch,stepArc,type Element,type Mark,type LaunchArc} from './convergence'
 import {awaken,counter,unleash,type Awakening} from './ascension'
 import {Assault,countsForVictory,fronts,marchTime,runIn,type Arrival} from './assault'
@@ -210,8 +211,9 @@ export class Game {
   warband=new Warband()
   breach=new Breach()
   garrison=new Garrison()
+  command=new Command()
   private hurt(power:number){
-    this.hp=Math.max(0,this.hp-this.garrison.absorb(power))
+    this.hp=Math.max(0,this.hp-this.garrison.absorb(this.command.protect(power)))
   }
   private static assist(g:Game,e:Enemy,power:number){g.damage(e,power)}
   elements=new Convergence()
@@ -338,7 +340,8 @@ export class Game {
     }
     if(!resume){
       this.breach.reset()
-      this.garrison.depart()
+      this.command.depart()
+      this.garrison.depart(this.command.formation==='lotus')
       this.notify('Đợt '+this.wave+' · '+this.plan.orders[this.wave-1])
       this.update(0)
     }
@@ -1193,6 +1196,8 @@ export class Game {
       }
       if(moving){
         this.warband.update(this,dt)
+        this.command.update(this,dt,Game.assist)
+        if(this.state!=='combat')return
         this.garrison.update(this,dt,Game.assist)
         if(this.state!=='combat')return
         this.hurt(this.breach.update(this,dt))

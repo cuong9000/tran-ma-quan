@@ -61,6 +61,9 @@ import {warbandModels} from './warbandModels'
 import {regalia} from './regalia'
 import {fortressFx} from './fortressFx'
 import {defenceFx} from './defenceFx'
+import {guardianFx} from './guardianFx'
+import {commandPanel,commandHud} from './commandPanel'
+import {summonsList,type Order,type SummonId} from './command'
 import {dayWeather} from './dayWeather'
 import {campaigns} from './pass'
 
@@ -103,7 +106,6 @@ const gateReady=new Promise<void>(resolve=>{
 const assets=new BattleAssets()
 const {animate:animateWorld,prepare,ready}=world(scene,assets)
 const daylight=dayWeather(scene,camera)
-const defence=defenceFx(scene,camera)
 const guns=weapons.map((_,i)=>weaponModel(i))
 const pmrem=new T.PMREMGenerator(renderer)
 const studio=new RoomEnvironment()
@@ -114,6 +116,8 @@ scene.environmentIntensity=.52
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.toneMappingExposure=.94
 const post=createPost(renderer,scene,camera)
+const defence=defenceFx(scene,camera,post)
+const guardians=guardianFx(scene,camera)
 const volleys=broadsideFx(post.root)
 const tour=victoryTour(scene,camera,()=>{post.root.visible=true;show()})
 const effects=createEffects(post)
@@ -129,6 +133,10 @@ const iceFx=frostFx(post.root,post.depth,snowAtlas)
 const tsunami=createTsunami(post.root,post.depth)
 const aura=dragonAura(post.root)
 const drawHud=battleHud(hud)
+const drawCommand=commandHud(hud)
+const lockMark=hud.appendChild(document.createElement('div'))
+lockMark.id='command-mark'
+lockMark.hidden=true
 const drawBoss=bossHud(hud)
 const weather={storm:0,flare:0,rage:0}
 const ambientFX=spindrift(scene)
@@ -264,6 +272,7 @@ function save(){
 }
 
 let yaw=0,pitch=-8,zoom=false,firing=false,tap=false,settings=false,last='',startGold=0
+let commanding=false,commandAim:Enemy|undefined
 const zoomHint=matchMedia('(pointer:coarse)').matches?'Chạm nút ngắm':'Giữ chuột phải'
 function show(){
  if(contextLost)return
@@ -334,6 +343,13 @@ function show(){
   return
  }
  if(s==='paused'){
+  if(commanding){
+   main.className='command-view'
+   section.innerHTML=commandPanel(game,commandAim)
+   section.scrollTop=0
+   section.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true})
+   return
+  }
   main.className='portal overlay paused'+still
   section.innerHTML=pausePanel(game)
  }else{
@@ -410,6 +426,28 @@ async function loadEntry(campaign:Campaign,a:string){
 }
 function action(a:string){
  if(contextLost||tour.active)return
+ if(commanding){
+  const [kind,key]=a.split('-')
+  if(kind!=='summon'&&kind!=='order'&&a!=='command-close'&&a!=='resume')return
+  game.resume()
+  const applied=kind==='summon'?game.command.summon(game,key as SummonId):
+   kind==='order'?game.command.issue(game,key as Order,commandAim):true
+  if(!applied){game.pause();return}
+  commanding=false;commandAim=undefined
+  if(kind==='summon')sound.play('forge')
+  else if(kind==='order')sound.play('draw')
+  a='resume'
+ }
+ if((a==='command'||a==='c')&&game.unified&&game.state==='combat'){
+  ray.setFromCamera(center,camera)
+  const direct=trace(200)?.enemy
+  commandAim=game.command.candidate(game,e=>e===direct?-1:visible(e)?aimDistance(e):Infinity)
+  commanding=true
+  game.pause()
+  sound.play('tap')
+  show()
+  return
+ }
  if(a==='world'&&game.state==='victory'){
   game.start()
   game.state='menu'
@@ -538,7 +576,7 @@ function action(a:string){
    if(sea)sound.play('sea',panOf(sea,yaw))
   }
  }else if(a==='claim'&&(beforeCard!==game.picked||beforePending!==game.pendingCards))sound.play('loot')
- else if((a==='evolve'&&workshop.forged)||((a.startsWith('train-')||a.startsWith('build-'))&&workshop.bought)||a==='repair'||a==='upgrade')sound.play('forge')
+ else if((a==='evolve'&&workshop.forged)||((a.startsWith('train-')||a.startsWith('build-')||a.startsWith('attune-'))&&workshop.bought)||a==='repair'||a==='upgrade')sound.play('forge')
  else if(beforeWeapon!==game.weapon||a.startsWith('weapon-')||a==='equip')sound.play('draw')
  else if(['home','menu','cards','pause'].includes(a)||a==='settings'&&!settings)sound.play('back')
  else if(a==='resume'||game.state!=='combat')sound.play('tap')
@@ -560,6 +598,13 @@ window.onkeydown=e=>{
   return
  }
  if(game.state==='menu')updateSoundButton()
+ if(commanding){
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  if(a==='escape'||a==='c')action('command-close')
+  else if(a==='d'||a==='a'||a==='t')action('order-'+(a==='d'?'defend':a==='a'?'attack':'focus'))
+  else if(summonsList[+a-1])action('summon-'+summonsList[+a-1])
+  return
+ }
  if(settings){if(a==='escape')action('settings');return}
  if(game.state==='menu'){
   if(a==='escape'&&portal.page!=='home')action('home')
@@ -571,7 +616,7 @@ window.onkeydown=e=>{
   }
   return
  }
- if(game.state==='combat')action(a==='escape'?'pause':a)
+ if(game.state==='combat'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)action(a==='escape'?'pause':a)
  else if(game.state==='paused'&&a==='escape')action('resume')
  else if(game.state==='preparation'&&['1','2','3'].includes(a))action(a)
  else if(game.state==='intermission'){
@@ -877,7 +922,8 @@ function sync(forceClear=false,elapsed=0){
  escorts.update(game,forceClear,reduced,low)
  heraldry.update(forceClear?undefined:game.enemies.find(e=>e.awakening),game.campaign,reduced,low)
  walls.update(game,elapsed,forceClear,reduced,low)
- defence.update(game,forceClear,reduced)
+ defence.update(game,forceClear,reduced,low)
+ guardians.update(game,forceClear,reduced,low)
  contact.instanceMatrix.needsUpdate=true
 }
 const arrow=new PiercingLine()
@@ -1240,6 +1286,13 @@ function combat(dt:number){
  const wards=wardCount?'Phá Ma Ấn trên không ×'+wardCount+' để gỡ giáp':''
  write('#alert',muster||game.breach.warning||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||game.warband.warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
  drawHud(game,zoom,prefs.reduced)
+ drawCommand(game)
+ const focus=game.command.focus(game)
+ lockMark.hidden=!focus||!visible(focus)
+ if(!lockMark.hidden){
+  lockMark.style.left=(projected.x+1)*50+'%'
+  lockMark.style.top=(1-projected.y)*50+'%'
+ }
 }
 function beginEnding(lost:boolean){
  if(!lost&&game.unified&&!preview){
@@ -1946,6 +1999,8 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   fortressStage:walls.stage,masonry:walls.masonry,wallChips:walls.chips,bursts:walls.bursts,
   climate:daylight.state,breach:game.breach.target,gateBroken:game.breach.gateBroken,
   defence:{tower:game.garrison.tower,ward:game.garrison.ward,shield:game.garrison.shield,orders:game.garrison.orders(game),shots:game.garrison.volleys.length},
+  command:{souls:game.command.souls(game),order:game.command.order,active:game.command.active,cooldown:game.command.cooldown,
+   fieldAge:game.command.fieldAge,formation:game.command.formation,tower:game.command.towerType,impact:game.command.towerImpact,open:commanding},
   ritual:game.enemies.find(e=>e.awakening)?.awakening,crest:heraldry.count,reaction:game.elements,
   airborne:game.enemies.filter(e=>e.toss).length,squads:game.enemies.flatMap(e=>e.warband?[e.warband.role]:[]),
   coverage,burstInfo,inFlight:shots.filter(s=>s.left>0).length,
@@ -1971,6 +2026,7 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  walls.dispose()
  daylight.dispose()
  defence.dispose()
+ guardians.dispose()
  heraldry.dispose()
  escorts.dispose()
  volleys.dispose()

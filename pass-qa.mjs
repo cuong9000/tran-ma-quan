@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 const url=process.env.TMQ_URL??'http://127.0.0.1:5190/'
-const dir=process.argv.includes('--p24')?'artifacts/p24/mountain':process.argv.includes('--p227')?'artifacts/p22/tuning/mountain':process.argv.includes('--p21')?'artifacts/p21/mountain':process.argv.includes('--p20')?'artifacts/p20/mountain':process.argv.includes('--p19')?'artifacts/p19/mountain':'artifacts/p18'
+const p25=process.argv.includes('--p25')
+const dir=p25?'artifacts/p25/mountain':process.argv.includes('--p24')?'artifacts/p24/mountain':process.argv.includes('--p227')?'artifacts/p22/tuning/mountain':process.argv.includes('--p21')?'artifacts/p21/mountain':process.argv.includes('--p20')?'artifacts/p20/mountain':process.argv.includes('--p19')?'artifacts/p19/mountain':'artifacts/p18'
 mkdirSync(dir,{recursive:true})
 const write=(name,data)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(data,null,2))
 const manifest={version:1,runId:'pass-'+Date.now(),captures:[],artifacts:[dir+'/qa.json',dir+'/victory.webm']}
@@ -120,8 +121,13 @@ try{
   assert.equal(camp.phase,'intermission')
   assert.equal(camp.pendingCards,2)
   await snap('camp')
-  if(process.argv.includes('--p24')){
-   await use('construct');await use('build-ward');await use('cards')
+  if(p25||process.argv.includes('--p24')){
+   await use('construct');await use('build-ward')
+   if(p25){
+    await use('arts');await use('attune-lotus')
+    assert.equal((await read(true)).command.formation,'lotus')
+   }
+   await use('cards')
    assert.deepEqual((await read(true)).fortifications,{tower:0,ward:1})
   }
   await use('claim')
@@ -138,7 +144,8 @@ try{
    const d=await diag()
    assert.equal(d.pendingCards,1)
    assert.deepEqual(d.tiers,save.tiers)
-   if(process.argv.includes('--p24')){
+   if(p25||process.argv.includes('--p24')){
+    if(p25)assert.equal(d.command.formation,'lotus')
     assert.equal(d.defence.ward,1)
     assert.equal(d.defence.orders,0)
    }
@@ -149,11 +156,18 @@ try{
    await snap('defeat')
    await use('continue')
    assert.equal((await diag()).wave,3)
-   if(process.argv.includes('--p24'))assert.equal((await diag()).defence.ward,1)
+   if(p25||process.argv.includes('--p24'))assert.equal((await diag()).defence.ward,1)
+   if(p25)assert.equal((await diag()).command.formation,'lotus')
   }
   await use('next')
   assert.equal((await diag()).muster,0)
+  if(p25){
+   if(mobile)await use('command')
+   else await p.keyboard.press('c')
+   await use('summon-dragon')
+  }
   await step(8)
+  if(p25)assert.equal((await diag()).command.active.id,'dragon')
   await snap('siege')
   assert.equal((await objective()).wave,5)
   await step(7)

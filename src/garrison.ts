@@ -12,6 +12,8 @@ export class Garrison {
  tower=0
  ward=0
  shield=0
+ private lotus=false
+ get maxShield(){return wardPower(this.ward)*(this.lotus?1.5:1)}
  volleys:Volley[]=[]
  private refresh=0
  private bowWait=1
@@ -27,8 +29,9 @@ export class Garrison {
   this.shield=wardPower(this.ward)
   return true
  }
- depart(){
-  this.shield=wardPower(this.ward)
+ depart(lotus=false){
+  this.lotus=lotus
+  this.shield=this.maxShield
   this.refresh=0
   this.volleys.length=0
   this.bowWait=1
@@ -41,10 +44,11 @@ export class Garrison {
   return power-blocked
  }
  private shoot(g:Game,tower:boolean){
-  const threat=g.breach.target
-  let nearest:Enemy|undefined
-  let best=(tower?65:35)**2
-  if(!threat)for(const e of g.enemies){
+  let nearest=g.command.focus(g)
+  const attack=g.command.order==='attack'
+  const threat=!attack&&!nearest?g.breach.target:undefined
+  let best=(attack?(tower?90:70):tower?65:35)**2
+  if(!threat&&!nearest)for(const e of g.enemies){
    if(e.hidden||e.reserve||e.launch||e.hp<=0||e.id==='sky_blade')continue
    const d=e.x**2+e.z**2
    if(d<best){best=d;nearest=e}
@@ -59,9 +63,9 @@ export class Garrison {
  update(g:Game,dt:number,hit:(g:Game,e:Enemy,power:number)=>void){
   if(this.refresh>0&&(this.refresh-=dt)<=1e-8){
    this.refresh=0
-   this.shield=wardPower(this.ward)
+   this.shield=this.maxShield
   }
-  if((this.bowWait-=dt)<=0)this.bowWait=this.shoot(g,false)?2.8:.25
+  if((this.bowWait-=dt)<=0)this.bowWait=this.shoot(g,false)?(g.command.order==='attack'?2.1:2.8):.25
   if(this.tower&&(this.towerWait-=dt)<=0)this.towerWait=this.shoot(g,true)?2:.25
   for(let i=this.volleys.length-1;i>=0;i--){
    const v=this.volleys[i]
@@ -75,8 +79,9 @@ export class Garrison {
    }
    if(v.age<flightTime-1e-8)continue
    this.volleys.splice(i,1)
-   if(t)g.breach.damage(v.damage)
-   if(e)hit(g,e,v.damage)
+   if(v.tower&&(t||e))g.command.impact(g,hit,e,t,v.damage,v)
+   else if(t)g.breach.damage(v.damage)
+   else if(e)hit(g,e,v.damage)
    if(g.state!=='combat')return
   }
  }

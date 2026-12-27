@@ -1,0 +1,62 @@
+import * as T from 'three'
+import {expect,test} from 'vitest'
+import {guardianFx} from './guardianFx'
+import {summonsList} from './command'
+import {Game} from './game'
+import {beachEye} from './shore'
+
+test.each(summonsList)('%s · summoning, impact, pausing and disposal share a bounded set of draws',id=>{
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(52,16/9,.05,550)
+ const g=new Game(),fx=guardianFx(scene,cam)
+ const batches:T.InstancedMesh[]=[]
+ scene.traverse(o=>{if(o instanceof T.InstancedMesh)batches.push(o)})
+ expect(batches).toHaveLength(7)
+ const group=scene.children[0]
+ let disposed=0
+ for(const m of batches)m.geometry.addEventListener('dispose',()=>disposed++)
+ const world=new T.Matrix4(),p=new T.Vector3()
+ for(const zone of ['coast','heaven'] as const){
+  g.startPass(zone)
+  g.next()
+  const active=g.command.active={id,x:4,y:2,z:-40,age:0,pulse:99,duration:10,strikes:0}
+  cam.position.y=g.beach?beachEye:7
+  cam.fov=g.beach?62:55
+  cam.rotation.set(g.beach?-.55:.17,0,0)
+  cam.updateProjectionMatrix()
+  cam.updateMatrixWorld()
+  for(const reduced of [false,true]){
+   for(const low of [true,false]){
+    let previous=NaN
+    for(const age of [.11,.45,.66,.82,1.08,1.91,3.62,9.9]){
+     active.age=age
+     active.pulse=age<.65?99:(age-.65)%1.45
+     fx.update(g,false,reduced,low)
+     expect(group.visible).toBe(true)
+     let triangles=0
+     for(const m of batches){
+      expect(m.count).toBeLessThanOrEqual(m.instanceMatrix.count)
+      expect(m.instanceMatrix.array.every(Number.isFinite)).toBe(true)
+      triangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)*m.count/3
+     }
+     expect(triangles).toBeLessThan(22000)
+     const body=batches[0]
+     body.getMatrixAt(0,world)
+     p.setFromMatrixPosition(world).project(cam)
+     expect(p.x).toBeLessThan(-.12)
+     expect(p.x).toBeGreaterThan(-1.02)
+     if(reduced&&Number.isFinite(previous))expect(p.x).toBe(previous)
+     previous=p.x
+    }
+   }
+  }
+  g.pause()
+  fx.update(g,false,false,false)
+  expect(group.visible).toBe(true)
+  g.command.active=undefined
+  fx.update(g,false,false,false)
+  expect(group.visible).toBe(false)
+ }
+ fx.dispose()
+ expect(scene.children).toHaveLength(0)
+ expect(disposed).toBe(batches.length)
+})

@@ -1,4 +1,5 @@
 import type {Game} from './game'
+import {soulIncome,validCommand,type CommandRecord} from './command'
 import {isCampaign,saveKeys,type Campaign} from './campaigns'
 import {cards,offerIds} from './progression'
 import {campAfter,campaigns} from './pass'
@@ -10,6 +11,7 @@ export type RecordV1=Base & {version:1}
 type RecordV2=Base & {
  unified?:true, kills?:number, run?:Run,
  fortifications?:{tower:number,ward:number},
+ command?:CommandRecord,
  version:2, intermission:boolean, earned:number, weapon:number, tiers:number[],
  ranks:number[], picked:number, cooldowns:number[], ultimate?:number, training?:Training
 }
@@ -19,9 +21,11 @@ export function snapshot(game:Game,earned:number):RecordV2{
  const {wave,hp,gold,gems,level,mana,weapon,tiers,ranks,picked,cooldowns,state}=game
  const intermission=state==='intermission'
  const {tower,ward}=game.garrison
+ const command=game.unified?game.command.record():undefined
  return {version:2,wave,hp,gold,gems,level,mana,weapon,intermission,earned:intermission?earned:0,
   ...(game.unified?{unified:true,kills:game.kills,run:{...game.run}}:{}),
   ...(game.unified&&(tower||ward)?{fortifications:{tower,ward}}:{}),
+  ...(command?{command}:{}),
   tiers:[...tiers],ranks:[...ranks],picked:intermission?picked:-1,cooldowns:[...cooldowns],ultimate:game.ultimate,
   training:{...game.training},...(game.campaign==='coast'?{}:{campaign:game.campaign})}
 }
@@ -32,6 +36,7 @@ export function restore(game:Game,data:CampaignRecord){
  Object.assign(game,{wave,hp,gold,gems,level,mana,campaign:data.campaign??'coast'})
  if(data.version===1)return 0
  if(data.unified)Object.assign(game,{unified:true,assault:true,kills:data.kills,run:restoreRun(data.run,wave)})
+ if(data.command&&data.unified)game.command.restore(data.command,game.run.seconds)
  if(data.unified&&data.fortifications){
   game.garrison.tower=data.fortifications.tower
   game.garrison.ward=data.fortifications.ward
@@ -82,7 +87,10 @@ export function migrate(value:unknown):CampaignRecord|undefined{
     (picked!==-1)!==(taken===wave))return
  }else if((!intermission&&(earned||picked!==-1))||taken>wave-1+Number(picked!==-1))return
  if(picked!==-1&&(!ranks[picked]||!offerIds(wave,ranks,picked).includes(picked)))return
+ const command=v.command
+ if(command!==undefined&&(!v.unified||!validCommand(command,soulIncome(v.campaign??'coast',v.kills!),restoreRun(v.run,wave).seconds,fort)))return
  return {version:2,wave,hp,gold,gems,level,mana,intermission,earned,weapon,tiers:[...tiers],ranks:[...ranks],picked,cooldowns:[...cooldowns],ultimate:v.ultimate??0,training:levels,
+  ...(command?{command:{...command,unlocked:[...command.unlocked],...(command.last?{last:{...command.last}}:{})}}:{}),
   ...(fort?{fortifications:{tower:fort.tower,ward:fort.ward}}:{}),
   ...(v.unified?{unified:true,kills:v.kills,run:restoreRun(v.run,wave)}:{}),...(v.campaign?{campaign:v.campaign}:{})}
 }

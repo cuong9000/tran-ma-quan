@@ -1,0 +1,112 @@
+.soul{display:inline-block;width:1.14em;height:1.22em;flex:none;vertical-align:middle;filter:drop-shadow(0 0 5px #b07aff77)}
+#hud header .command-toggle{
+ position:absolute;top:calc(100% + 5px);right:0;display:flex;gap:.32em;align-items:center;justify-content:center;
+ --tile:linear-gradient(#3f335f,#1a1632 70%);pointer-events:auto;white-space:nowrap;
+ font:700 clamp(12px,1.06vw,19px)/1 system-ui;padding:.5em .88em;min-height:44px
+}
+#hud header:has([data-a=choices]:not([hidden])) .command-toggle{right:clamp(138px,11.5vw,202px)}
+#hud header .command-toggle kbd{position:static;padding:2px 4px}
+#hud .command-toggle b{color:#e6c6ff}
+#hud .command-toggle.ready{--tile:linear-gradient(#654383,#361f4b 70%);color:#ffeca0}
+#hud .command-toggle.ready .soul{filter:drop-shadow(0 0 6px #ddaaff)}
+#hud #command-mark{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:33px;height:33px;border:2px solid #91ffef;box-shadow:0 0 5px #00372c,inset 0 0 5px #00372c;pointer-events:none}
+main.command-view{
+ display:grid;place-items:center;padding:0;background:radial-gradient(ellipse,#0b223f8c,#030713dd);
+ backdrop-filter:blur(4px);font-family:'Segoe UI',system-ui,sans-serif;color:#ffebbf
+}
+main.command-view section{
+ width:min(1040px,95vw);padding:0;max-height:96dvh;overflow:auto;scrollbar-width:thin
+}
+main.command-view section::after{display:none}
+.command-sheet{
+ --rim:#d0a36388;position:relative;padding:clamp(14px,3.4vh,42px) clamp(14px,3vw,50px);
+ text-align:center;font-size:clamp(13px,1.15vw,18px);
+ border:1px solid #d6ae65;box-shadow:inset 0 0 0 4px #071526,inset 0 0 0 5px #d5b57552;
+ background:linear-gradient(#071935dc,#041328ee),url('/bastion.webp') center/cover
+}
+.command-sheet header,.command-sheet header div,.art-bank,.spirits b,.art-set b{display:flex;align-items:center;justify-content:center;gap:.36em}
+.command-sheet header{position:relative;margin-bottom:clamp(10px,2.5vh,25px)}
+.command-sheet header div{position:absolute;right:0;color:#e1beff}
+.command-sheet h2,.command-sheet h3,.art-set h3{margin:0;font:bold clamp(28px,4.6vh,54px)/1.16 'Times New Roman',serif;color:#ffdfa0}
+.command-sheet h3{margin:2.4vh auto 1.55vh;font-size:clamp(21px,3.4vh,32px)}
+.command-sheet h3:before,.command-sheet h3:after{content:'';display:inline-block;width:14%;height:1px;margin:0 12px;vertical-align:middle;background:linear-gradient(90deg,transparent,#e4b769)}
+.command-sheet h3:after{transform:rotate(180deg)}
+.command-sheet button,.art-set button,.plans .craft-tabs button{
+ margin:0;min-height:44px;background:#081a2cd4;border:1px solid #a787556b;color:#ffecbe;border-radius:3px;
+ font:inherit;text-shadow:0 2px 4px #000;cursor:pointer;touch-action:manipulation
+}
+.command-sheet header button{position:absolute;left:0;padding:.4em .9em}
+.command-sheet button:focus-visible,.plans .art-set button:focus-visible{outline:2px solid #affff1;outline-offset:2px}
+.command-sheet button:hover:not(:disabled),.plans button:hover:not(:disabled){border-color:#ffdd92;filter:brightness(1.2)}
+.command-sheet button:disabled,.art-set button:disabled{cursor:default;filter:saturate(.44);opacity:.7}
+.command-sheet kbd{font:600 12px system-ui;color:#e7d0ae;border:1px solid #d6ad685e;padding:1px 5px;margin-right:6px;border-radius:3px}
+.tactics,.spirits,.art-set>div,.craft-tabs{display:flex;gap:clamp(6px,1vw,16px)}
+.tactics button,.spirits button,.art-set button{flex:1;min-width:0;position:relative;padding:1em .4em}
+.tactics button{font-weight:700;font-size:1.11em}
+.tactics button[aria-pressed=true],.plans button[aria-pressed=true]{
+ background:linear-gradient(#154750,#082738);box-shadow:inset 0 0 14px #53ffda24;border-color:#96e3ce;color:#95ffe6
+}
+.tactics small,.spirits small,.art-set small{display:block;font-size:max(12px,.85em);font-weight:500;color:#e3e9f9;margin-top:.4em;line-height:1.38;letter-spacing:normal;text-wrap:balance}
+.spirits button{
+ display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:.45em;padding:1.3em .5em .76em;
+ border-color:color-mix(in srgb,var(--hue) 50%,transparent);border-radius:45% 45% 5px 5px/13% 13% 5px 5px;
+ background:radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--hue) 26%,transparent),transparent 71%),#050e20
+}
+.spirits button kbd{position:absolute;top:11%;left:5%;font-size:10px}
+.seal-icon{display:block;width:min(63%,14vh);color:var(--hue);filter:drop-shadow(0 1px 10px color-mix(in srgb,var(--hue) 45%,transparent))}
+.spirits strong,.art-set strong{color:var(--hue,#ffdfa4);font:700 clamp(17px,1.8vw,30px)/1.1 'Times New Roman',serif}
+.spirits small{flex:1;max-width:16ch;margin:.2em 0}
+.spirits b,.art-set b{font-size:.96em;color:#ebd7ff;border-top:1px solid #c6b1ff2b;padding-top:.48em;width:86%;margin:0 auto}
+.command-sheet footer{margin-top:2.45vh;color:#cae6f6;font-size:.94em}
+.craft-tabs{justify-content:center;margin:1vh auto}
+.plans .craft-tabs button{min-width:9em;padding:0 1em}
+.art-board{margin:auto}
+.art-bank{color:#e7cbff;margin:1.6vh auto}
+.art-set h3{margin:1.6vh 0 .8vh;font-size:clamp(17px,2.7vh,32px)}
+.plans .art-set button{display:flex;flex-direction:column;align-items:center;gap:.4em;padding:1em .4em}
+.art-set small{margin:0 0 .25em;flex:1}
+.art-set button[aria-pressed=true] b{color:#96ffdf}
+@media(max-height:600px),(max-width:920px){
+ #hud header .command-toggle{font-size:12px;padding:5px 9px}
+ #hud header:has([data-a=choices]:not([hidden])) .command-toggle{right:103px}
+ #hud header .command-toggle kbd{display:none}
+ .command-sheet{padding:12px 15px;font-size:12px}
+ .command-sheet header{min-height:44px;margin-bottom:6px}
+ .command-sheet h2{font-size:25px}
+ .command-sheet h3{margin:5px auto;font-size:18px}
+ .command-sheet button{padding:6px 4px}
+ .command-sheet kbd{display:none}
+ .spirits button{gap:4px;padding-block:8px}
+ .spirits strong,.art-set strong{font-size:16px}
+ .spirits small,.tactics small,.art-set small{font-size:11px;margin:0}
+ .command-sheet footer{margin-top:7px}
+ .seal-icon{width:min(55%,12vh)}
+ .plans .art-set button{padding:5px;gap:3px}
+ .plans .art-set strong{font-size:15px}
+ .art-board .art-bank,.art-set h3{margin:5px 0}
+ .plans .art-set b{padding-top:2px}
+ .plans .sites{margin-block:6px}
+}
+@media(orientation:portrait) and (max-width:650px){
+ .command-sheet header div span{display:none}
+ .spirits{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+ .spirits button{grid-column:span 2}
+ .spirits button:nth-child(4){grid-column:2/span 2}
+ .tactics small{font-size:10px}
+ .art-set>div{display:grid;grid-template-columns:1fr 1fr}
+ .art-set:last-child button:last-child{grid-column:span 2}
+ #hud header .command-toggle,#hud header:has([data-a=choices]:not([hidden])) .command-toggle{right:0;top:calc(100% + 49px)}
+ #hud.unified.duel header .command-toggle{top:calc(100% + 120px)}
+ #hud header .command-toggle span{display:none}
+}
+@media(max-width:680px) and (orientation:landscape){
+ #hud header .command-toggle span{display:none}
+ #hud header:has([data-a=choices]:not([hidden])) .command-toggle{right:79px}
+ .command-sheet{font-size:11px;padding:8px 10px}
+ .command-sheet header{margin-bottom:2px}
+ .spirits button{padding:5px 2px}
+ .spirits strong{font-size:14px}
+ .spirits b{padding-top:2px}
+ .command-sheet footer{font-size:11px}
+ .plans .sites article>.relic-icon{display:none}
+}

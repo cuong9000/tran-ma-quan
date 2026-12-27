@@ -5,7 +5,8 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 
 const url=process.env.TMQ_URL??'http://127.0.0.1:5190/'
-const dir=process.argv.includes('--p24')?'artifacts/p24/regions':process.argv.includes('--p227')?'artifacts/p22/tuning/regions':process.argv.includes('--p21')?'artifacts/p21/regions':process.argv.includes('--p20')?'artifacts/p20/regions':process.argv.includes('--p19')?'artifacts/p19/regions':'artifacts/p18-7'
+const p25=process.argv.includes('--p25')
+const dir=p25?'artifacts/p25/regions':process.argv.includes('--p24')?'artifacts/p24/regions':process.argv.includes('--p227')?'artifacts/p22/tuning/regions':process.argv.includes('--p21')?'artifacts/p21/regions':process.argv.includes('--p20')?'artifacts/p20/regions':process.argv.includes('--p19')?'artifacts/p19/regions':'artifacts/p18-7'
 mkdirSync(dir,{recursive:true})
 const write=(file,data)=>writeFileSync(dir+'/'+file+'.json',JSON.stringify(data,null,2))
 const regions=[
@@ -127,6 +128,9 @@ try{
    d=await objective()
    assert.deepEqual([d.phase,d.pendingCards],['intermission',2])
    if(mobile)await snap(id+'-camp')
+   if(p25){
+    await use('construct');await use('build-tower');await use('arts');await use('attune-ice');await use('cards')
+   }
    await use('training');await use('train-walls');await use('cards')
    await use('forge');await use('evolve');await use('cards')
    const camp=await read(id)
@@ -142,6 +146,7 @@ try{
    let d=await diag()
    assert.deepEqual([d.region,d.phase,d.kills,d.pendingCards],[id,'intermission',camp.kills,2])
    assert.deepEqual(d.tiers,camp.tiers)
+   if(p25)assert.equal(d.command.tower,'ice')
    await use('next')
    assert.equal((await diag()).muster,0)
    if(!mobile){
