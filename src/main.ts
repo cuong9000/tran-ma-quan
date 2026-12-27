@@ -766,7 +766,7 @@ const shots=Array.from({length:4},()=>{
 function sync(forceClear=false,elapsed=0){
  lightSpirits(game.campaign)
  targets.length=0
- units.clear()
+ units.clear(camera,renderer.shadowMap.enabled?sunlight:undefined)
  contact.count=0
  const clear=forceClear||prefs.reduced||game.state==='menu'||game.state==='preparation'
  if(game.mountain&&!ranks)ranks=legion(scene)
@@ -1245,6 +1245,34 @@ function beginVictory(){
 let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  setPausedForScreenshot(value:boolean){captureFrozen=value},
+ drawGroups(){
+  const volumes=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+  const buckets:Record<string,{tris:number,hidden:number,calls:number}>={}
+  const groups=new Map<T.BufferGeometry,string>()
+  for(const model of models.values())model.traverse(n=>{
+   if(n instanceof T.Mesh)groups.set(n.geometry,model.name)
+  })
+  const sphere=new T.Sphere(),matrix=new T.Matrix4()
+  scene.traverseVisible(node=>{
+   if(!(node instanceof T.Mesh)||node.frustumCulled&&!volumes.intersectsObject(node))return
+   const g=node.geometry
+   const unit=groups.get(g)??(node.name||'static')
+   const b=buckets[unit]??={tris:0,hidden:0,calls:0}
+   const n=(g.index?.count??g.attributes.position.count)/3
+   const count=node instanceof T.InstancedMesh?node.count:1
+   if(!count)return
+   b.calls++;b.tris+=n*count
+   if(node instanceof T.InstancedMesh){
+    if(!g.boundingSphere)g.computeBoundingSphere()
+    for(let i=0;i<count;i++){
+     node.getMatrixAt(i,matrix)
+     sphere.copy(g.boundingSphere!).applyMatrix4(matrix.premultiply(node.matrixWorld))
+     if(!volumes.intersectsSphere(sphere))b.hidden+=n
+    }
+   }
+  })
+  return buckets
+ },
  async p22Scene({zone,form,integrity}:{zone:Campaign,form:number,integrity:number}){
   if(!captureFrozen||!isCampaign(zone))return
   if(tour.active){tour.reset();post.root.visible=true}

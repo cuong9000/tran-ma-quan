@@ -6,7 +6,7 @@ import type {Enemy} from './game'
 const uniforms=[0xe1d9d2,0xc2cfda,0xffe0bc,0xffffff]
 const shared=new Set(['dread_guard','dread_rider','thorn_imp','shade','cloud_fox','blood_hawk','storm_hawk'])
 export function usesRanks(e:Enemy){
- return !!e.beach||shared.has(e.id)
+ return !!e.beach||shared.has(e.id)||!!e.field&&(e.id==='cavalry'||e.id==='bull_demon'||e.id==='catapult')
 }
 
 export function unitRanks(scene:T.Scene){
@@ -14,8 +14,19 @@ export function unitRanks(scene:T.Scene){
  const right=new Map<T.BufferGeometry,T.InstancedMesh>()
  const mirror=new T.Matrix4().makeScale(-1,1,1),matrix=new T.Matrix4()
  const tint=new T.Color()
+ const view=new T.Frustum(),sun=new T.Frustum(),bounds=new T.Sphere()
+ let culling=false,shadows=false
  return {
-  clear(){
+  clear(camera?:T.PerspectiveCamera,light?:T.DirectionalLight){
+   culling=!!camera
+   shadows=!!light
+   if(camera)view.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+   if(light){
+    light.updateMatrixWorld()
+    light.target.updateMatrixWorld()
+    light.shadow.updateMatrices(light)
+    sun.copy(light.shadow.getFrustum())
+   }
    for(const batch of parts.values()){batch.count=0;batch.visible=false}
    for(const batch of right.values()){batch.count=0;batch.visible=false}
   },
@@ -23,6 +34,13 @@ export function unitRanks(scene:T.Scene){
    if(e.beach)tint.setHex(e.frozen?0x94f1ff:e.id==='cavalry'?0xffffff:uniforms[e.uid%4])
    m.traverseVisible(node=>{
     if(!(node instanceof T.Mesh))return
+    if(culling){
+     // Bounds include morph targets. Keep off-camera casters that can
+     // still project a shadow into the directional light's map.
+     if(!node.geometry.boundingSphere)node.geometry.computeBoundingSphere()
+     bounds.copy(node.geometry.boundingSphere).applyMatrix4(node.matrixWorld)
+     if(!view.intersectsSphere(bounds)&&!(shadows&&(e.beach||node.castShadow)&&sun.intersectsSphere(bounds)))return
+    }
     // A horse is reflected at its root, a hawk at the wing joint. Three
     // selects winding per draw, so each individual instance must be positive.
     const flipped=node.matrixWorld.determinant()<0,batches=flipped?right:parts
@@ -53,6 +71,8 @@ export function unitRanks(scene:T.Scene){
     // Keep the original guard's RGBA emissive mask and rider colours.
     if(e.beach)batch.setColorAt(batch.count,tint)
     if(++batch.count===1){
+     // The previous frame may have a different set of visible instances.
+     batch.boundingSphere=null
      batch.visible=true
      batch.instanceMatrix.needsUpdate=true
      if(batch.instanceColor)batch.instanceColor.needsUpdate=true

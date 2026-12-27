@@ -67,7 +67,8 @@ export function bossHud(hud:HTMLElement){
    (broken?broken+' · Băng ':a&&a.left>0?'Bắn ×'+a.hits+' · Băng ':'Đóng băng · ')+Math.ceil(frozen)+' s':
    ritual?ritual:broken?broken:
    boss.seals?'Phá Ma Ấn ×'+boss.seals+' · '+(critical?'Phá thành sau '+timer:'Giảm '+Math.round(reduction*100)+'% sát thương'):
-   critical?warning(boss,timer):title
+   critical?warning(boss,timer):boss.id==='demon_emperor'&&boss.seals===0&&hud.classList.contains('unified')?
+    title+' · Phá ấn +'+Math.round(100*balance.campaignPressure.abyss.exposedBonus)+'% sát thương':title
   if(phase.textContent!==message)phase.textContent=message
  }
 }

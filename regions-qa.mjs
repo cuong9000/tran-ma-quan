@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 
 const url=process.env.TMQ_URL??'http://127.0.0.1:5190/'
-const dir=process.argv.includes('--p21')?'artifacts/p21/regions':process.argv.includes('--p20')?'artifacts/p20/regions':process.argv.includes('--p19')?'artifacts/p19/regions':'artifacts/p18-7'
+const dir=process.argv.includes('--p227')?'artifacts/p22/tuning/regions':process.argv.includes('--p21')?'artifacts/p21/regions':process.argv.includes('--p20')?'artifacts/p20/regions':process.argv.includes('--p19')?'artifacts/p19/regions':'artifacts/p18-7'
 mkdirSync(dir,{recursive:true})
 const write=(file,data)=>writeFileSync(dir+'/'+file+'.json',JSON.stringify(data,null,2))
 const regions=[

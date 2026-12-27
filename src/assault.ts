@@ -113,6 +113,9 @@ export class Assault{
   const first=!this.deployed
   this.deployed=true
   this.wait=plan.period*(this.boss ? .84 : 1)*(1-.24*this.pressure)*(wave ? .88 : 1)
+  if(wave===finalWave&&(this.campaign==='grove'||this.campaign==='abyss'))
+   this.wait*=campaignPressure[this.campaign].escortDelay
+  if(wave>=4&&this.campaign==='heaven')this.wait*=campaignPressure.heaven.flightInterval
   const packets=first?3:1
   // Keep space for new threats without clearing any survivors at a boundary.
   const late=wave>=7&&this.campaign!=='mountain'&&this.campaign!=='coast'?campaignPressure[this.campaign]:undefined

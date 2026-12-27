@@ -599,6 +599,8 @@ export class Game {
     if(this.state!=='combat'||e.hp<=0)return 0
     if(e.guards)amount=Math.max(1,Math.round(amount*(1-.32*e.guards)))
     if(e.seals)amount=Math.max(1,Math.round(amount*(1-(e.def.isBoss?balance.abyss.bossReduction:balance.abyss.shieldReduction))))
+    else if(this.unified&&e.id==='demon_emperor'&&e.seals===0)
+      amount=Math.round(amount*(1+balance.campaignPressure.abyss.exposedBonus))
     const actual = Math.min(amount, e.hp)
     e.hp -= actual
     if (e.hp === 0) {
@@ -876,7 +878,11 @@ export class Game {
     else sea(e,0,this.beach)
     if(this.assault){
       // The short assault and the longer ten-wave pass use different siege budgets.
-      if(this.abyss&&!def.isBoss)e.hp=e.maxHp=Math.ceil(e.hp*.65)
+      if(this.abyss&&!def.isBoss){
+        const guard=this.unified&&this.wave>=7&&id==='dread_guard'
+        e.hp=e.maxHp=Math.ceil(e.hp*(guard?balance.campaignPressure.abyss.guardHealth:.65))
+      }
+      if(this.unified&&id==='cloud_fox')e.hp=e.maxHp=Math.ceil(e.hp*balance.campaignPressure.heaven.foxHealth)
       const scale=this.unified?this.plan.damage:this.abyss?.5:this.mountain?.31:.75
       // The phoenix deals its damage through launched blades. Its summoned
       // foxes keep ordinary troop damage, as do blades from sword circles.

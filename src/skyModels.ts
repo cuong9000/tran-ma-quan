@@ -58,7 +58,7 @@ function seal(){
 }
 
 function fox(){
- const f=new Forge(),tail=new Forge()
+ const f=new Forge(true),tail=new Forge(true)
  f.oval([0,1.46,-.54],[.74,.76,1.54],pearl)
  f.oval([0,1.96,.68],[.95,.87,.85],pearl)
  f.rod([0,1.97,1.04],[0,1.77,1.95],.51,pearl,.21)

@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {preview} from 'vite'
 
 // Exercise the dist entry point, menu and real inputs with no debug shortcuts.
-const dir='artifacts/p22/production'
+const dir=process.argv.includes('--p227')?'artifacts/p22/tuning/production':'artifacts/p22/production'
 mkdirSync(dir,{recursive:true})
 const server=await preview({preview:{host:'127.0.0.1',port:4190,strictPort:true}})
 const result={profiles:[],errors:[]}

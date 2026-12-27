@@ -6,9 +6,10 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 
 const label=process.argv.includes('--baseline')?'before':'after'
-const grove=process.argv.includes('--p21')
+const siege=process.argv.includes('--p227')
+const grove=siege||process.argv.includes('--p21')
 const abyss=!grove&&process.argv.includes('--p20')
-const dir=grove?'artifacts/p21/profile-'+label:abyss?'artifacts/p20/profile':'artifacts/p19/profile-'+label
+const dir=siege?'artifacts/p22/tuning/profile-'+label:grove?'artifacts/p21/profile-'+label:abyss?'artifacts/p20/profile':'artifacts/p19/profile-'+label
 const state=grove?'grove':abyss?'abyss':'shore'
 const url='http://127.0.0.1:4196/'
 mkdirSync(dir,{recursive:true})

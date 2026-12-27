@@ -13,6 +13,9 @@ const up = new T.Vector3(0,1,0)
 
 // Bake each rigid model once. Only the vulnerable core needs an independent hit mesh.
 export class Forge {
+  // Repeated troop ornaments occupy only a few pixels. Keep the full
+  // tessellation on weak points, weapons, bosses and broad silhouettes.
+  constructor(private readonly troop=false){}
   parts: T.BufferGeometry[][] = [[],[],[],[]]
   weapon=false
   add(geo:T.BufferGeometry,color:number,layer=color===cyan||color===ember?1:0){
@@ -27,16 +30,19 @@ export class Forge {
     this.add(new T.BoxGeometry(...size).rotateX(tilt).rotateZ(roll).translate(...p),c)
   }
   oval(p:Point,size:Point,c:number,layer?:number){
-    this.add(new T.SphereGeometry(1,10,7).scale(...size).translate(...p),c,layer)
+    const small=this.troop&&layer!==2&&Math.max(...size)<1.1
+    this.add(new T.SphereGeometry(1,small?8:10,small?5:7).scale(...size).translate(...p),c,layer)
   }
   rod(a:Point,b:Point,r:number,c:number,end=r,n=8){
     const v = new T.Vector3(...b).sub(new T.Vector3(...a))
     const mid = new T.Vector3(...a).addScaledVector(v,.5)
+    if(this.troop&&Math.max(r,end)<=.22)n=Math.min(n,6)
     const geo = new T.CylinderGeometry(end,r,v.length(),n)
     geo.applyQuaternion(new T.Quaternion().setFromUnitVectors(up,v.normalize()))
     this.add(geo.translate(mid.x,mid.y,mid.z),c)
   }
   curve(points:Point[],r:number,c:number,n=14){
+    if(this.troop&&r<=.09)n=Math.min(n,Math.max(points.length*2,Math.ceil(n*.7)))
     this.add(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),n,r,5),c)
   }
   finish(key?:string){

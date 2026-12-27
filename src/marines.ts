@@ -99,7 +99,7 @@ function rigBow(body:T.Mesh){
  const geo=body.geometry
  stowed=geo.clone()
  for(const pull of [true,false]){
-  const f=new Forge()
+  const f=new Forge(true)
   armour(f,true,true,pull)
   const sample=(f.finish().children[0] as T.Mesh).geometry
   for(const attr of ['position','normal'] as const)
@@ -119,13 +119,13 @@ export function marine(archer:boolean){
  const key=archer?'shore-archer':'shore-guard'
  let m=cache.get(key)
  if(!m){
-  const f=new Forge()
+  const f=new Forge(true)
   armour(f,archer)
   m=f.finish(key)
   if(archer)rigBow(m.children[0] as T.Mesh)
   let bootModel=cache.get('shore-boot')
   if(!bootModel){
-   const leg=new Forge()
+   const leg=new Forge(true)
    boot(leg,0,0)
    bootModel=leg.finish('shore-boot')
   }

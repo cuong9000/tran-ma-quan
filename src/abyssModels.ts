@@ -333,7 +333,7 @@ function arm(id:string,s:number,plate:number,trim:number,boss:boolean){
 
 function demon(id:string){
  const emperor=id==='demon_emperor',boss=id!=='dread_guard'
- const f=new Forge(),plate=emperor?obsidian:boss?wine:iron,trim=boss?gold:edge
+ const f=new Forge(!boss),plate=emperor?obsidian:boss?wine:iron,trim=boss?gold:edge
  torso(f,boss,plate,trim)
  face(f,boss,emperor,plate,trim)
  // Carry the small guard's eye and gem mask in vertex alpha. The opaque

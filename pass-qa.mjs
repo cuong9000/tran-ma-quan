@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import sharp from 'sharp'
 const url=process.env.TMQ_URL??'http://127.0.0.1:5190/'
-const dir=process.argv.includes('--p21')?'artifacts/p21/mountain':process.argv.includes('--p20')?'artifacts/p20/mountain':process.argv.includes('--p19')?'artifacts/p19/mountain':'artifacts/p18'
+const dir=process.argv.includes('--p227')?'artifacts/p22/tuning/mountain':process.argv.includes('--p21')?'artifacts/p21/mountain':process.argv.includes('--p20')?'artifacts/p20/mountain':process.argv.includes('--p19')?'artifacts/p19/mountain':'artifacts/p18'
 mkdirSync(dir,{recursive:true})
 const write=(name,data)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(data,null,2))
 const manifest={version:1,runId:'pass-'+Date.now(),captures:[],artifacts:[dir+'/qa.json',dir+'/victory.webm']}

@@ -149,7 +149,7 @@ function seaDrake(f:Forge){
 // the battlements and for ray hits while banking.
 
 function hawk(id:string){
-  const storm=id==='storm_hawk',f=new Forge()
+  const storm=id==='storm_hawk',f=new Forge(true)
   const base=storm?0x231459:0x490e26,cover=storm?0x5835aa:0xb32220
   const tip=storm?0xa282ff:0xff5920,fire=storm?cyan:ember
   f.oval([0,1.68,-.3],[.94,.97,1.87],base)
@@ -200,7 +200,7 @@ function hawk(id:string){
   const core=model.getObjectByName('weak')!
   core.position.set(0,1.33,1.45)
   core.visible=false
-  const arm=new Forge(),hand=new Forge()
+  const arm=new Forge(true),hand=new Forge(true)
   arm.rod([0,0,0],[2.2,.34,.27],.48,base,.33)
   arm.rod([0,.04,.31],[2.25,.4,.53],.16,gold,.065)
   for(let j=0;j<4;j++){
@@ -674,7 +674,7 @@ function core(f:Forge,y:number,z:number,r:number){
 // Each antler, mask and collar shares the torso mesh. Arms swing at the shoulders.
 function treeSpirit(id:string){
   const boss=id==='grove_lord',shade=id==='shade'
-  const f=new Forge(),bark=shade?0x29163b:0x462431,leaf=shade?0x7036ad:0x136456
+  const f=new Forge(!boss),bark=shade?0x29163b:0x462431,leaf=shade?0x7036ad:0x136456
   const bone=boss?0xffcc90:shade?0xb6a6ed:0xeacab1,glow=shade?0xff48ed:0x82ff65
   const sap=shade?0xd77dfe:0x80d765,wood=shade?0x5b355c:0x995d43
   const dark=0x150f23
@@ -766,7 +766,7 @@ function treeSpirit(id:string){
   }
   const model=f.finish(id)
   for(const s of [-1,1]){
-    const arm=new Forge()
+    const arm=new Forge(!boss)
     arm.oval([0,0,0],[.31,.3,.28],bark)
     arm.rod([0,0,0],[s*.33,-.53,-.08],.21,bark,.165)
     arm.rod([s*.33,-.53,-.08],[s*.27,-.84,.45],.24,bark,.138)

@@ -1,5 +1,6 @@
 import type {Campaign} from './campaigns'
 import type {Enemy} from './game'
+import {finalWave} from './pass'
 
 type Region=Exclude<Campaign,'mountain'>
 type Formation={
@@ -56,7 +57,7 @@ const regions={
    {from:1,ids:['cloud_fox','cloud_fox']},
    {from:2,ids:['blood_hawk','cloud_fox']},
    {from:3,ids:['storm_hawk','cloud_fox']},
-   {from:4,ids:['sword_circle','cloud_fox']},
+   {from:4,ids:['sword_circle','cloud_fox','cloud_fox']},
    {from:6,ids:['storm_hawk','blood_hawk','cloud_fox']},
    {from:7,ids:['sword_circle','blood_hawk','cloud_fox']}
   ],
@@ -80,11 +81,19 @@ const regions={
  }
 } satisfies Record<Region,Formation>
 
+// Split the final escorts across the air and ground so a blast aimed at
+// the core cannot also wipe out a full column of foot troops.
+const bossEscorts:Partial<Record<Region,string[][]>>={
+ grove:[['shade','thorn_imp'],['blood_hawk','venom_bloom'],['thorn_imp','shade','blood_hawk']],
+ abyss:[['dread_rider','dread_guard'],['blood_hawk','dread_guard'],['bull_demon','dread_rider','dread_guard']]
+}
+
 export function regionalWave(region:Region,wave:number){
  const formation=regions[region]
+ const escort=wave===finalWave?bossEscorts[region]:undefined
  return {
   open:formation.open[wave-1],
-  packets:formation.packets.filter(group=>group.from<=wave).map(group=>group.ids),
+  packets:escort??formation.packets.filter(group=>group.from<=wave).map(group=>group.ids),
   mini:wave===5?formation.mini:undefined,
   wards:region!=='abyss'?0:wave===4?1:wave===7||wave===10?2:0
  }

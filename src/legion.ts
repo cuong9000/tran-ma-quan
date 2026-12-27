@@ -126,8 +126,10 @@ export function legion(scene:T.Scene){
    frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
    const resolution=height*camera.projectionMatrix.elements[5]
    const dense=enemies.length>200
-   detailDistance=dense?Math.min(26,resolution/60):resolution/34
-   midDistance=dense?Math.min(56,resolution/29):Math.max(68,detailDistance*1.6)
+   // Reserve articulated claws for the foreground in mass sieges.
+   // The horizon mesh retains paired horns, luminous eyes and the hit box.
+   detailDistance=dense?Math.min(24,resolution/68):resolution/34
+   midDistance=dense?Math.min(50,resolution/35):Math.max(68,detailDistance*1.6)
    for(const b of batches)b.count=0
    live.length=0
    if(clear||reduced){fallen.length=0;falling.clear()}
