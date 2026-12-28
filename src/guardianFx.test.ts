@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {expect,test} from 'vitest'
 import {guardianFx} from './guardianFx'
+import {createGuardian} from './guardianCombat'
 import {summonsList} from './command'
 import {Game} from './game'
 import {beachEye} from './shore'
@@ -13,16 +14,18 @@ test.each(summonsList)('%s · summoning, impact, pausing and disposal share a bo
  expect(batches).toHaveLength(7)
  const group=scene.children[0]
  const mantle=group.getObjectByName('guardian · mantle') as T.Mesh
+ const glints=group.getObjectByName('guardian · glints') as T.Mesh
  const effects=scene.children.slice(1) as T.Mesh[]
  expect(effects).toHaveLength(2)
  let disposed=0
- const all=[...batches,mantle,...effects]
+ const all=[...batches,mantle,glints,...effects]
  for(const m of all)m.geometry.addEventListener('dispose',()=>disposed++)
  const world=new T.Matrix4(),p=new T.Vector3()
  for(const zone of ['coast','heaven'] as const){
   g.startPass(zone)
   g.next()
-  const active=g.command.active={id,x:4,y:2,z:-40,age:0,pulse:99,duration:10,strikes:0}
+  const active=g.command.active=createGuardian(id)
+  active.x=4;active.y=2;active.z=-40
   cam.position.y=g.beach?beachEye:7
   cam.fov=g.beach?62:55
   cam.rotation.set(g.beach?-.55:.17,0,0)
@@ -43,6 +46,8 @@ test.each(summonsList)('%s · summoning, impact, pausing and disposal share a bo
       triangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)*m.count/3
      }
      triangles+=mantle.geometry.drawRange.count/3
+     triangles+=glints.geometry.drawRange.count/3
+     expect(glints.geometry.attributes.radiance.array.every(Number.isFinite)).toBe(true)
      expect(triangles).toBeLessThan(low?20000:32000)
      for(const m of effects)if(m.visible){
       expect(m.geometry.attributes.position.array.every(Number.isFinite)).toBe(true)

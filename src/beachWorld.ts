@@ -159,8 +159,7 @@ const surface=`
 
 // Four exact breakpoints keep the ramp under the feet in the surf. Send
 // most of the triangles to the first few wavelengths of the open water.
-function beachGrid(){
- const columns=104,rows=78
+function beachGrid(columns=104,rows=78){
  const grid=new T.PlaneGeometry(2,2,columns,rows)
  const pos=grid.attributes.position
  for(let i=0;i<pos.count;i++){
@@ -194,14 +193,18 @@ function strand(root:T.Group,noise:T.Texture){
  const plank=new T.BoxGeometry(),post=new T.CylinderGeometry(.5,.5,1,7)
  const tooth=new T.ConeGeometry(.5,1,7)
  const rock=new T.IcosahedronGeometry(.5)
- const cliff=new T.CylinderGeometry(.28,.63,1,12,4).toNonIndexed()
- const vertices=cliff.attributes.position
- for(let i=0;i<vertices.count;i++){
-  const x=vertices.getX(i),y=vertices.getY(i),z=vertices.getZ(i)
-  const r=1+.22*Math.cos(21*x+2*y+11*z)+.13*Math.sin(25*z-6*x-y)
-  vertices.setXYZ(i,x*r+.09*y,y+.052*Math.sin(14*x+9*z+y*5)+.03*Math.cos(x*32-z*7),z*r)
+ function cliffMesh(sides:number,rings:number){
+  const geo=new T.CylinderGeometry(.28,.63,1,sides,rings).toNonIndexed()
+  const vertices=geo.attributes.position
+  for(let i=0;i<vertices.count;i++){
+   const x=vertices.getX(i),y=vertices.getY(i),z=vertices.getZ(i)
+   const r=1+.22*Math.cos(21*x+2*y+11*z)+.13*Math.sin(25*z-6*x-y)
+   vertices.setXYZ(i,x*r+.09*y,y+.052*Math.sin(14*x+9*z+y*5)+.03*Math.cos(x*32-z*7),z*r)
+  }
+  geo.computeVertexNormals()
+  return geo
  }
- cliff.computeVertexNormals()
+ const cliff=cliffMesh(12,4)
  const batches=new Map<T.BufferGeometry,{m:T.Matrix4,c:T.Color}[]>()
  function add(g:T.BufferGeometry,c:number,x:number,y:number,z:number,w:number,h:number,d:number,yaw=0,tilt=0,roll=0){
   obj.position.set(x,y,z)
@@ -333,14 +336,20 @@ function strand(root:T.Group,noise:T.Texture){
     diffuseColor.rgb*=.61+.36*grain+.42*vein;
     diffuseColor.rgb*=.64+.36*smoothstep(.05,.75,point.y);`)
  }
+ const props:{mesh:T.InstancedMesh,full:T.BufferGeometry,coarse:T.BufferGeometry}[]=[]
  for(const [geo,items] of batches){
   const instances=new T.InstancedMesh(geo,mat,items.length)
+  const coarse=geo===rock?new T.OctahedronGeometry(.5):geo===post?new T.CylinderGeometry(.5,.5,1,4):
+   geo===cliff?cliffMesh(6,2):undefined
+  if(coarse)props.push({mesh:instances,full:geo,coarse})
   items.forEach(({m,c},i)=>{instances.setMatrixAt(i,m);instances.setColorAt(i,c)})
   root.add(instances)
  }
  const mask=new T.CanvasTexture(sheet)
  mask.flipY=false
- return mask
+ return {mask,detail(low:boolean){
+  for(const p of props)p.mesh.geometry=low?p.coarse:p.full
+ }}
 }
 
 export function beachWorld(root:T.Group,noise:T.Texture,panorama:T.Texture,night:T.Texture,surfaceLight={value:new T.Vector4()}){
@@ -348,9 +357,10 @@ export function beachWorld(root:T.Group,noise:T.Texture,panorama:T.Texture,night
   texture.colorSpace=T.SRGBColorSpace
   texture.wrapS=T.MirroredRepeatWrapping
  }
+ const shore=strand(root,noise)
  const uniforms={
   surfaceLight,
-  field:{value:noise},shade:{value:strand(root,noise)},time:{value:0},
+  field:{value:noise},shade:{value:shore.mask},time:{value:0},
   front:{value:new T.Vector3()},panorama:{value:panorama},night:{value:night},
   hulls:{value:Array.from({length:8},()=>new T.Vector4())},motion:{value:new Float32Array(8)},count:{value:0}
  }
@@ -421,7 +431,11 @@ export function beachWorld(root:T.Group,noise:T.Texture,panorama:T.Texture,night
   fragmentShader:surface
  }))
  root.add(sky,terrain,pennant)
- return (seconds:number,enemies:Enemy[],weather:Weather)=>{
+ const fine=terrain.geometry
+ let coarse:T.PlaneGeometry|undefined
+ return (seconds:number,enemies:Enemy[],weather:Weather,low=false)=>{
+  terrain.geometry=low?(coarse??=beachGrid(68,52)):fine
+  shore.detail(low)
   uniforms.time.value=seconds
   uniforms.front.value.set(weather.storm,weather.flare,weather.rage)
   let n=0

@@ -37,7 +37,7 @@ function save(file,data){
  renameSync(file+'.tmp',file)
 }
 // All workers use the same frozen bundle even if the working tree changes mid-run.
-async function prepare(){
+export async function coreBundle(){
  const entry='p31-sim-entry.ts'
  const bundle=await build({configFile:false,logLevel:'error',plugins:[{
   name:'campaign-entry',
@@ -51,7 +51,10 @@ async function prepare(){
  }],build:{ssr:entry,write:false,minify:false,copyPublicDir:false,target:'es2022'}})
  const chunks=bundle.output.filter(o=>o.type==='chunk')
  assert.equal(chunks.length,1)
- const code=chunks[0].code
+ return chunks[0].code
+}
+async function prepare(){
+ const code=await coreBundle()
  const key=createHash('sha256').update(code).update(readFileSync(here)).digest('hex').slice(0,20)
  mkdirSync(cache,{recursive:true})
  if(!existsSync(bundleFile(key)))save(bundleFile(key),code)
@@ -66,7 +69,7 @@ function random(seed){
   return ((x^(x>>>14))>>>0)/4294967296
  }
 }
-function battle({Game,centre,shellSpeed,landed,towers,summons},id){
+export function battle({Game,centre,shellSpeed,landed,towers,summons},id,{paced=false,observe,secondsLimit=limit,guardian}={}){
  const {zone,profile,seed}=id
  const novice=profile==='beginner',expert=profile==='commander'
  const gun=novice||profile==='regular'?0:1
@@ -78,13 +81,15 @@ function battle({Game,centre,shellSpeed,landed,towers,summons},id){
  let nextCast=retarget+(novice?10:3),target,targetUid,shell,firstKill=null
  let tier=0,treasure=false,progress=0,lastKill=0,maxGap=0,priorKills=0
  const g=new Game(),adaptations=new Set(),camps=[]
- g.startPass(zone,seed,id.mode)
+ if(paced)g.startCampaign(zone,seed,id.mode)
+ else g.startPass(zone,seed,id.mode)
  if(!baseline)assert.ok(Array.isArray(g.director?.history),'P31 director history missing')
  g.next(300);g.switchWeapon(gun)
  const visible=e=>e.z<0&&Math.abs(e.x)<Math.max(12,-e.z*1.1)
  const focus=e=>(e.x-target.x)**2+(e.y-target.y)**2+(e.z-target.z)**2
  const cast=i=>g.skill(i,visible,focus)
  const record=()=>{
+  observe?.(g)
   const d=g.director
   if(d){
    if(d.adaptation)adaptations.add(d.adaptation)
@@ -98,7 +103,7 @@ function battle({Game,centre,shellSpeed,landed,towers,summons},id){
    priorKills=g.kills
   }
  }
- for(let step=0;step<limit*10;step++){
+ for(let step=0;step<secondsLimit*10;step++){
   record()
   if(g.state==='intermission'){
    assert.equal(g.wave,(camps.length+1)*3)
@@ -142,8 +147,8 @@ function battle({Game,centre,shellSpeed,landed,towers,summons},id){
     if(score>best){best=score;target=e}
    }
    targetUid=target?.uid
-   if(target&&expert&&!g.musterLeft&&!g.command.cooldown){
-    const ally=g.wave===10?'tiger':'phoenix'
+   if(target&&expert&&guardian!==null&&!g.musterLeft&&!g.command.cooldown){
+    const ally=guardian??(g.wave===10?'tiger':'phoenix')
     if(g.command.souls(g)>=summons[ally].cost)g.command.summon(g,ally)
    }
    if(target&&t>=nextCast){
@@ -181,12 +186,13 @@ function battle({Game,centre,shellSpeed,landed,towers,summons},id){
  assert.ok(g.enemies.every(e=>[e.x,e.y,e.z,e.hp].every(Number.isFinite)))
  const outcome=g.state==='victory'?(g.bossSlain?'boss':'quota'):g.state==='defeat'?'loss':'timeout'
  if(outcome==='boss'||outcome==='quota'){
-  assert.ok(g.wave===10&&camps.length===3&&(g.bossSlain||g.kills>=g.quota))
+  assert.ok(g.wave===10&&camps.length===3)
+  assert.ok(g.bossSlain||(paced?g.battle.done&&g.waveKills>=g.waveTarget:g.kills>=g.quota))
  }
  const events=g.director?.history.slice()??[]
  assert.ok(events.every(e=>typeof e==='string'&&e.length>0))
  return {...id,outcome,wave:g.wave,seconds:round(seconds),kills:g.kills,hp:g.hp,shots,hits,
-  ...(p32?{eliteKills:g.challenge.elites,bonus:g.challenge.bonus}:{}),
+  ...(p32||paced?{eliteKills:g.challenge.elites,bonus:g.challenge.bonus}:{}),
   firstKill,maxGap:round(Math.max(maxGap,seconds-lastKill)),tier,treasure,adaptations:[...adaptations],events}
 }
 function stats(rows){
@@ -263,7 +269,9 @@ async function run(){
   process.exitCode=1
  }
 }
-if(shard<0)await run()
+if(shard<0){
+ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)await run()
+}
 else{
  const key=args[shard+2]
  const core=await import(pathToFileURL(bundleFile(key)).href)

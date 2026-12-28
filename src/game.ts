@@ -11,6 +11,7 @@ import {Convergence,imprint,launch,stepArc,type Element,type Mark,type LaunchArc
 import {awaken,counter,unleash,type Awakening} from './ascension'
 import {Assault,countsForVictory,fronts,marchTime,runIn,type Arrival} from './assault'
 import {campAfter,campaigns,crawlerPeriod,finalWave,passGold} from './pass'
+import {BattlePlan} from './battlePlan'
 import {newRun} from './honours'
 import {Grove} from './grove'
 import {advanceReserve,berth,shipX,type Station} from './reserves'
@@ -156,6 +157,7 @@ export class Game {
   campaign:Campaign='coast'
   assault=false
   unified=false
+  battle:BattlePlan|undefined=undefined
   run=newRun()
   cardBreak=false
   canChooseMode=false
@@ -183,8 +185,8 @@ export class Game {
   private get plan(){return campaigns[this.campaign]}
   get quota(){return this.unified?this.plan.totals[finalWave]:fronts[this.campaign].quota}
   get bossAt(){return this.unified?this.plan.totals[finalWave-1]:fronts[this.campaign].bossAt}
-  get waveTarget(){return this.plan.targets[this.wave-1]}
-  get waveKills(){return Math.min(this.waveTarget,Math.max(0,this.kills-this.plan.totals[this.wave-1]))}
+  get waveTarget(){return this.battle?.target??this.plan.targets[this.wave-1]}
+  get waveKills(){return Math.min(this.waveTarget,this.battle?.kills(this.kills)??Math.max(0,this.kills-this.plan.totals[this.wave-1]))}
   private get claimed(){return this.ranks.reduce((sum,n)=>sum+n,0)}
   get pendingCards(){
     if(!this.unified)return 0
@@ -229,6 +231,7 @@ export class Game {
   private hurt(power:number){
     if(!power||this.director.immune)return
     if(this.unified)power=this.challenge.incoming(this,power)
+    if(this.battle)power=this.battle.incoming(power)
     this.hp=Math.max(0,this.hp-this.garrison.absorb(this.command.protect(power)))
   }
   private static assist(g:Game,e:Enemy,power:number){g.damage(e,power)}
@@ -271,6 +274,7 @@ export class Game {
   get rapidLeft(){return this.repeater.left}
 
   get remaining() {
+    if(this.battle)return this.bossSlain?0:Math.max(this.battle.done?0:1,this.waveTarget-this.waveKills)
     if(this.assault)return this.bossSlain?0:Math.max(0,this.quota-this.kills)
     // Restoring a reward screen does not replay its spawn schedule.
     if (this.state === 'intermission' || (this.state === 'paused' && this.previous === 'intermission')) return 0
@@ -330,6 +334,11 @@ export class Game {
     this.state = 'preparation'
   }
 
+  startCampaign(campaign:Campaign,seed=freshSeed(),mode:Trial='normal'){
+    this.startPass(campaign,seed,mode)
+    this.battle=new BattlePlan(campaign)
+  }
+
   startPass(campaign:Campaign='mountain',seed=freshSeed(),mode:Trial='normal'){
     this.start(campaign,true)
     this.unified=true
@@ -383,12 +392,13 @@ export class Game {
       this.musterLeft=this.wave===1?balance.siege.musterSeconds:0
     }
     if(!resume){
+      this.battle?.begin(this)
       this.challenge.depart()
       this.challenge.assess(this)
       this.breach.reset()
       this.command.depart()
       this.garrison.depart(this.command.formation==='lotus')
-      this.notify('Đợt '+this.wave+' · '+this.plan.orders[this.wave-1])
+      this.notify('Đợt '+this.wave+' · '+(this.battle?.objective??this.plan.orders[this.wave-1]))
       this.update(0)
     }
   }
@@ -396,7 +406,8 @@ export class Game {
   // Resolve a whole projectile or spell tick before opening the camp.
   private advancePass(){
     if(!this.unified||this.state!=='combat')return
-    while(this.wave<finalWave&&this.kills>=this.plan.totals[this.wave]){
+    if(this.battle&&this.wave===finalWave){this.checkClear();return}
+    while(this.wave<finalWave&&(this.battle?this.battle.done:this.kills>=this.plan.totals[this.wave])){
       this.gold+=balance.campaignRewards[this.campaign].clear
       this.challenge.reward(this)
       if(campAfter(this.wave)){
@@ -411,7 +422,8 @@ export class Game {
         return
       }
       this.wave++
-      this.notify('Đợt '+this.wave+' · '+this.plan.orders[this.wave-1])
+      this.battle?.begin(this)
+      this.notify('Đợt '+this.wave+' · '+(this.battle?.objective??this.plan.orders[this.wave-1]))
     }
   }
 
@@ -671,6 +683,7 @@ export class Game {
   private damage(e: Enemy, amount: number) {
     if(this.state!=='combat'||e.hp<=0)return 0
     if(e.elite||e.strategy)amount=this.challenge.mitigate(e,amount)
+    if(amount>0&&this.battle?.shielded(e))amount=Math.max(1,Math.round(.8*amount))
     if(e.guards)amount=Math.max(1,Math.round(amount*(1-.32*e.guards)))
     if(e.seals)amount=Math.max(1,Math.round(amount*(1-(e.def.isBoss?balance.abyss.bossReduction:balance.abyss.shieldReduction))))
     else if(this.unified&&e.id==='demon_emperor'&&e.seals===0)
@@ -696,8 +709,17 @@ export class Game {
       this.combo++
       this.comboLeft=4
       const bonus=e.id==='vanguard'||e.launch?0:Math.min(5,this.combo-1)
-      this.comboBonus+=this.unified?passGold(this.campaign,0,bonus):bonus
-      this.gold += this.unified?passGold(this.campaign,e.def.rewardGold,bonus):e.def.rewardGold+bonus
+      const loot=this.unified?passGold(this.campaign,e.def.rewardGold,bonus):e.def.rewardGold+bonus
+      const extra=this.unified?passGold(this.campaign,0,bonus):bonus
+      if(this.battle){
+        const coins=this.battle.gold(loot-extra),streak=this.battle.gold(extra)
+        this.comboBonus+=streak
+        this.gold+=coins+streak
+        this.battle.fallen(e)
+      }else{
+        this.comboBonus+=extra
+        this.gold+=loot
+      }
       if(e.elite){
         this.challenge.elites++
         this.gold+=50
@@ -708,7 +730,8 @@ export class Game {
         this.onFallen?.(e)
         if(this.unified)this.director.fallen(this,e)
       }
-      if (e.def.isBoss || e.miniBoss || e.def.behavior === 'dive_emerge_attack' || e.id==='siege_ram'||e.id==='bull_demon'||e.id==='catapult'||e.id==='venom_bloom'||e.id==='sword_circle'||e.id==='abyss_ward') this.gems++
+      if(e.def.isBoss||e.miniBoss)this.gems++
+      else if(e.def.behavior==='dive_emerge_attack'||e.id==='siege_ram'||e.id==='bull_demon'||e.id==='catapult'||e.id==='venom_bloom'||e.id==='sword_circle'||e.id==='abyss_ward')this.gems+=this.battle?.gem()??1
       if(e.miniBoss&&!this.mountain)this.notify(e.def.name+' đã gục · +1 Linh Thạch')
       // Keep positions, never pooled Enemy references. Retain a sparse
       // footprint for the camera pass through the middle of the field.
@@ -1094,10 +1117,11 @@ export class Game {
 
   private advance(e: Enemy, dt: number, holding:boolean) {
     const frozen = e.frozen > 0
+    const engaged=!holding&&!frozen&&this.command.intercept(e,dt)
     let ready = false
     if (frozen) {
       e.frozen = e.frozen <= dt+1e-9 ? 0 : e.frozen-dt
-    } else if(!holding) {
+    } else if(!holding&&!engaged) {
       e.age += dt
       if(e.id==='vanguard'&&this.invasion)ready=this.invasion.move(e,dt)
       else if(e.landing){
@@ -1123,7 +1147,7 @@ export class Game {
       this.onEffect?.('burn', e, e, amount, burn.weapon)
       if (e.hp === 0) return
     }
-    if (frozen||holding||e.arrival||e.toss) return
+    if (frozen||holding||engaged||e.arrival||e.toss) return
     if(e.def.behavior==='abyss_slam'||e.id==='abyss_ward'){
       if(advanceAbyss(e,dt,ready,id=>this.spawn(id))){
         this.hurt(e.def.fortressDamage)
@@ -1229,9 +1253,10 @@ export class Game {
         this.hurt(this.forest.tick(dt))
         if(!this.hp){this.state='defeat';this.clearSpells();return}
       }
+      this.battle?.update(this,dt)
       if(this.stream){
-        if(this.stream.update(holding?0:dt*this.director.pace,this.kills,this.enemies,this.unified?this.wave:0)){
-          this.notify(this.unified?this.plan.orders[finalWave-1]:this.bossName+' xuất hiện! Hạ trùm hoặc đủ '+this.quota+' mạng')
+        if(!this.battle?.rest&&this.stream.update(holding?0:dt*this.director.pace*(this.battle?.pace??1),this.kills,this.enemies,this.unified?this.wave:0,this.battle?.bossReady??true)){
+          this.notify(this.battle?this.bossName+' xuất trận!':this.unified?this.plan.orders[finalWave-1]:this.bossName+' xuất hiện! Hạ trùm hoặc đủ '+this.quota+' mạng')
         }
       }else while (schedule[this.cursor]?.time <= this.elapsed+1e-9) this.spawn(schedule[this.cursor++].id)
       if(this.storm)this.advanceStorm(dt)

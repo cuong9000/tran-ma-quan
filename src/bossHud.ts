@@ -38,14 +38,17 @@ export function bossHud(hud:HTMLElement){
  const {summonAt,rageAt}=balance.boss
  bar.style.setProperty('--summon',summonAt*100+'%')
  bar.style.setProperty('--rage',rageAt*100+'%')
- return (boss:Enemy|undefined,dying:boolean)=>{
+ return (boss:Enemy|undefined,dying:boolean,locked=false)=>{
   hud.classList.toggle('duel',!!boss)
   bar.hidden=!boss
   if(!boss)return
   const siege=boss.id==='mountain_king'
   bar.classList.toggle('mini',!!boss.miniBoss)
-  if(name.textContent!==boss.def.name.toUpperCase()){
-   name.textContent=boss.def.name.toUpperCase()
+  bar.classList.toggle('locked',locked)
+  const label=(locked?'◎ ':'')+boss.def.name.toUpperCase()
+  if(name.textContent!==label){
+   name.textContent=label
+   name.setAttribute('aria-label',(locked?'Đã khóa · ':'')+boss.def.name)
    life.setAttribute('aria-label','Máu '+boss.def.name)
   }
   const {hp:value,maxHp,attack,critical,frozen}=boss

@@ -22,7 +22,7 @@ const contact=`
 // incoming troops. The top seam stays below the crosshair even when zoomed.
 function waterScreen(depth?:DepthUniforms){
  const material=new T.ShaderMaterial({
-  uniforms:{...depth,beat:{value:new T.Vector4()}},
+  uniforms:{...depth,beat:{value:new T.Vector4()},sinceBlock:{value:2}},
   transparent:true,depthWrite:false,toneMapped:false,
   vertexShader:`
    varying vec2 st;
@@ -35,6 +35,7 @@ function waterScreen(depth?:DepthUniforms){
   fragmentShader:(depth?contact:'float soft(){return 1.;}')+`
    varying vec2 st;
    uniform vec4 beat;
+   uniform float sinceBlock;
    float ink(float x,float w){return 1.-smoothstep(w,w+.018,abs(x));}
    void main(){
     float t=beat.x;
@@ -53,6 +54,8 @@ function waterScreen(depth?:DepthUniforms){
     float hot=ink(line,.004)+.6*exp(-line*21.);
     float veil=(1.-smoothstep(.22,1.,y))*(.23+.09*ripple+.16*flow);
     float glow=(.7*seal+hot)*(1.+beat.z*.45);
+    float wave=length(vec2(x,(y-.35)*.25))-sinceBlock*.9;
+    glow+=ink(wave,.014)*(1.-smoothstep(.04,.84,sinceBlock))*1.34;
     float alpha=(glow+.52*veil)*beat.y*smoothstep(0.,.041,y)
      *(1.-smoothstep(.42,.5,abs(st.x-.5)))*soft();
     vec3 rgb=mix(vec3(.015,.17,.81),vec3(.28,1.17,2.45),min(1.,glow))+hot*vec3(.65,1.,1.);
@@ -68,7 +71,7 @@ function waterScreen(depth?:DepthUniforms){
 
 // All five attacks share one strip buffer. The emissive edge and white-hot
 // filament share the same depth sample, including on the trailing sparks.
-function strokes(depth?:DepthUniforms){
+export function strokes(depth?:DepthUniforms){
  const max=384,g=new T.BufferGeometry()
  const pos=new T.BufferAttribute(new Float32Array(max*4*3),3).setUsage(T.DynamicDrawUsage)
  const light=new T.BufferAttribute(new Float32Array(max*4*4),4).setUsage(T.DynamicDrawUsage)
@@ -183,13 +186,19 @@ export function guardianBattle(scene:T.Scene,camera:T.PerspectiveCamera,post?:Gu
    a.copy(b)
   }
  }
- function rend(){
+ function rend(move:number){
+  // At full extension the emission joint and target coincide. Sweep
+  // diagonally across the struck surface instead of drawing a zero ray.
+  const size=depth(to)*lens
+  from.copy(to).addScaledVector(right,(move===2?.095:-.095)*size).addScaledVector(up,.131*size)
   const n=small?6:13
   for(let i=-1;i<=1;i++){
    for(let j=0;j<=n;j++){
     const t=j/n,f=tail+(1-tail)*t
     const d=(.52+f*.48)*i
-    arc(b,f,d*.034+.052*sin(f*Math.PI),.139*sin(f*Math.PI)+d*.052)
+    const swing=move===2?-1:1
+    if(move===0)arc(b,f,.055+f*.09,.103*i*(1-f))
+    else arc(b,f,swing*(d*.044+.066*sin(f*Math.PI)+f*.044),-.059*f+d*.042)
     if(j>0)line(a,b,weight*.047*sin((t-.6/n)*Math.PI),weight*.047*sin(t*Math.PI),0xff9d21,weight)
     a.copy(b)
    }
@@ -204,12 +213,9 @@ export function guardianBattle(scene:T.Scene,camera:T.PerspectiveCamera,post?:Gu
    a.copy(b)
   }
  }
- function feather(i:number){
-  // One feather lands with the strike. The rest fan out below the wings,
-  // dropping staggered, detached fire trails onto those same impact points.
+ function feather(i:number,tip=1){
   const n=small?6:10
   const x=(i%2?1:-1)*(.054+.058*i)
-  const tip=i?Math.min(1,.27+.105*i+age*2):1
   for(let j=0;j<=n;j++){
    const t=j/n,f=tip*(tail+(1-tail)*t)
    const h=x*(1-f),v=(.06+.026*i)*sin(Math.PI*f)
@@ -225,11 +231,10 @@ export function guardianBattle(scene:T.Scene,camera:T.PerspectiveCamera,post?:Gu
    a.copy(b)
   }
  }
- function blade(i:number){
+ function blade(i:number,t=1){
   const bend=(i%2?1:-1)*(.058+.025*i)
   // Silver tip, central fuller, gold crossguard and a curved vapour wake.
-  const t=Math.min(1,.37+.132*i+age*2.84)
-  const h=Math.max(.03,t-.18)
+  const h=Math.max(0,t-.18)
   const n=small?4:8
   for(let j=0;j<=n;j++){
    const u=h*(tail+(1-tail)*j/n)
@@ -268,14 +273,53 @@ export function guardianBattle(scene:T.Scene,camera:T.PerspectiveCamera,post?:Gu
     shield.matrix.makeScale(d*lens*camera.aspect,d*lens,d).premultiply(camera.matrixWorld)
     shield.matrixWorldNeedsUpdate=true
     shield.material.uniforms.beat.value.set(reduced?0:s.age,entry,release,camera.aspect)
+    shield.material.uniforms.sinceBlock.value=reduced||s.blockedAt===undefined?2:Math.max(0,s.age-s.blockedAt)
    }
    const fresh=previous!==s||beat!==s.strikes
    previous=s;beat=s.strikes
    strip.visible=false
-   if(reduced||age>=.76)return
+   if(reduced)return
+   const lead=s.nextStrike-s.age
+   const casting=s.aim&&lead>0&&lead<.33&&(s.id==='immortal'||s.id==='phoenix')
+   const since=s.age-s.skillAt
+   const counter=s.id==='immortal'&&s.skillAt>=0&&since<.88?s.counter:undefined
+   if(age>=.76&&!casting&&!counter)return
    right.setFromMatrixColumn(camera.matrixWorld,0)
    up.setFromMatrixColumn(camera.matrixWorld,1)
    emitter.copy(source)
+   if(counter){
+    // The enemy pool may have changed since the lethal hit. Draw along
+    // the recorded impact positions, never towards a recycled enemy.
+    const alpha=1-smooth(since,.18,.88)
+    for(let i=0;i<counter.length;i++){
+     const p=counter[i]
+     to.set(p.x,p.y,p.z)
+     const d=depth(to)*lens
+     if(d<.3)continue
+     const u=smooth(since,0,.5)
+     a.copy(to).addScaledVector(up,d*(.38+.1*sin(i))*alpha).addScaledVector(right,d*.12*cos(i)*alpha)
+     b.copy(to).addScaledVector(up,d*.12*u)
+     line(a,b,.028*alpha,.007,0x30cfff,alpha)
+     c.copy(to).addScaledVector(up,-d*.055*u)
+     line(b,c,.016*alpha,0,0xffdf7e,alpha)
+    }
+    if(age>=.76&&!casting){ink.flush();return}
+   }
+   if(casting&&s.aim){
+    from.copy(source);to.set(s.aim.x,s.aim.y,s.aim.z)
+    if(depth(from)<.45||depth(to)<.45){ink.flush();return}
+    const t=1-lead/.33
+    weight=smooth(t,0,.19)
+    tail=0
+    const n=s.id==='immortal'?3:5
+    for(let i=0;i<n;i++){
+     const progress=t**(1+.19*i)
+     if(s.id==='immortal')blade(i,progress)
+     else feather(i,progress)
+    }
+    ink.flush()
+    return
+   }
    main.set(s.x,s.y,s.z)
    const links=s.splashes
    const count=1+(links?.length??0)
@@ -289,7 +333,7 @@ export function guardianBattle(scene:T.Scene,camera:T.PerspectiveCamera,post?:Gu
     from.copy(i&&s.id==='dragon'?main:emitter)
     if(weight>0&&depth(from)>.15){
      if(s.id==='dragon')bolt(i>0)
-     else if(s.id==='tiger')rend()
+     else if(s.id==='tiger')rend(s.strikes%3)
      else if(s.id==='phoenix')feather(i)
      else if(s.id==='immortal')blade(i)
      else{

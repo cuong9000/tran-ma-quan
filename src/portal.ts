@@ -35,7 +35,7 @@ const cta=(a:string,label:string)=>`<button type="button" class="gate-action" da
 const play=(s?:CampaignRecord)=>s?cta('continue','Tiếp tục'):cta('start','Xuất trận')
 function progress(s:CampaignRecord){
  const mode=s.version===2&&s.challenge?.mode
- const prefix=s.version!==2||!s.unified?'Bản cũ · ':mode&&mode!=='normal'?trials[mode].name+' · ':''
+ const prefix=(s.version!==2||!s.battle?'Bản cũ · ':'')+(mode&&mode!=='normal'?trials[mode].name+' · ':'')
  return prefix+(s.version===2&&s.intermission?'Sau đợt ':'Đợt ')+s.wave+' / '+finalWave
 }
 const back=`<button type="button" data-a="home" class="go-back">${icon('back')}Trang chủ</button>`
@@ -59,8 +59,9 @@ function home(s:CampaignRecord|undefined,warning:string,active:Campaign){
 }
 function worldMap(index:number,s?:CampaignRecord){
  const active=mapCampaigns[index]
- const bestMode=active&&[...trialIds].reverse().find(id=>readBest(active,id))||'normal'
- const best=active&&readBest(active,bestMode)
+ const paced=s?.version===2?!!s.battle:!!active&&trialIds.some(id=>readBest(active,id,true))
+ const bestMode=active&&[...trialIds].reverse().find(id=>readBest(active,id,paced))||'normal'
+ const best=active&&readBest(active,bestMode,paced)
  const [name,terrain,summary]=regions[index]
  const completed=s?s.wave-1+Number(s.version===2&&s.intermission):0
  return `<div class="map-head">${back}<h2>Bản đồ thế giới</h2></div>

@@ -1,5 +1,55 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P41 · Khóa trùm và hiệu năng đợt 10
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Xem năm trận trùm và so sánh trước, sau](http://127.0.0.1:5173/artifacts/p41/index.html) · [Báo cáo P41](artifacts/p41/README.md)
+
+Trong Liên chiến, khi trùm xuất hiện trong khung hình, mở **Chỉ huy (C) → Khóa trùm (B)**. Thần thú tập trung vào trùm ngay cả khi có lính đứng chắn. Dấu **◎** cạnh tên trùm xác nhận lệnh. Dùng **T** để chọn địch ở tâm ngắm, **D** để giữ thành, **A** để tiến công hoặc **R** để thu hồi. Khi mục tiêu bị hạ hoặc không còn hợp lệ, lệnh trở về Giữ thành.
+
+## P40 · Chân dung Kiếm Tiên và cân bằng thần thú
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Xoay mặt 3D và so sánh trước, sau](http://127.0.0.1:5173/artifacts/p40/index.html) · [Báo cáo P40](artifacts/p40/README.md)
+
+Mở **C → Kiếm Tiên → Phóng to** để xem cận mặt. Kiếm Tiên né được cả đòn bắn và đòn trên không của quân thường, dùng chung hồi chiêu né 4 giây. Tối đa ba đối thủ bám theo. Huyền Vũ phản 15% sát thương cận chiến, tăng lên 25% trong Kim Cang Bất Hoại. Cấu hình thấp giảm độ chi tiết của quân ở xa và cảnh vật.
+
+## P39 · Tuyệt kỹ và chiến thuật thần thú
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Xem 5 video và 20 ảnh](http://127.0.0.1:5173/artifacts/p39/index.html) · [Báo cáo P39](artifacts/p39/README.md)
+
+Trong trận, nhấn **C** hoặc chạm **Thẻ**, chọn một trong năm thần thú rồi bấm **Xem tuyệt kỹ** bên trái. Bản xem thử không tiêu Ma Hồn. Nút **Xem kỹ năng** bên phải diễn đòn đánh thường. Khi ra trận, mỗi thần thú có cách ưu tiên mục tiêu và hoạt ảnh sinh tồn riêng. Lệnh **Tập trung** vẫn ưu tiên địch do người chơi chọn.
+
+## P38 · Ma Hồn, phép và trại cũ
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Xem màn chuẩn bị và bảng triệu hồi](http://127.0.0.1:5173/artifacts/p38/index.html) · [Báo cáo P38](artifacts/p38/README.md)
+
+Màn chuẩn bị hiển thị đủ 4 phép kể cả khi có trại. Trong Liên chiến, mở bảng **C** để xem số địch cần hạ theo vùng và số Ma Hồn đã chi. Lần gọi đang dở trong bản lưu trước P37 giữ thời gian trợ chiến 10 giây và hồi chiêu 16 giây. Các lần gọi tiếp theo dùng 30 và 45 giây.
+
+## P37 · Thần Thú Tham Chiến
+
+[Vào game](http://127.0.0.1:5173/) · [Ảnh và video cả năm thần thú](http://127.0.0.1:5173/artifacts/p37/index.html) · [Luật chiến đấu và kiểm thử](artifacts/p37/README.md)
+
+Thần thú có HP và giáp riêng, trợ chiến tối đa **30 giây** và có thể bị quái hạ sớm. Hồi chiêu chung **45 giây tính từ lúc gọi**. Trong Liên chiến, nhấn **C** hoặc chạm tinh thể tím. Chọn thẻ để xem tuyệt kỹ sinh tồn, nhấn **Triệu hồi** hoặc **1–5** để gọi. Trong bảng, dùng **D** Giữ thành, **A** Tiến công, **T** Tập trung vào địch gần tâm ngắm hoặc **R** Thu hồi. Thu hồi không hoàn Ma Hồn hay rút ngắn hồi chiêu.
+
+## P36 · Thần Thú Thức Tỉnh
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [So sánh P35, P36 và xem năm video](http://127.0.0.1:5173/artifacts/p36/index.html) · [Báo cáo kiểm thử](artifacts/p36/README.md)
+
+Mở **Thần Thú Hộ Thành** bằng phím **C** trong Liên chiến, chọn thẻ rồi nhấn **Xem kỹ năng**. Mô hình dùng chất liệu theo hướng điện ảnh, trang bị tiên hiệp và trạng thái thức tỉnh theo nhịp ra đòn. Hiệu ứng không tăng sát thương hay chi phí triệu hồi.
+
+## P35 · Thần Thú Điện
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Xem năm đòn đánh](http://127.0.0.1:5173/artifacts/p35/index.html) · [Ảnh, video và kiểm thử](artifacts/p35/README.md)
+
+Khi đang chiến đấu trong Liên chiến, nhấn **C** hoặc chạm tinh thể tím để mở **Thần Thú Hộ Thành**. Chọn thẻ, kéo để xoay hoặc dùng phím mũi tên trên mô hình. Nhấn **Phóng to** để xem chi tiết, **Home** để đặt lại. **Xem kỹ năng** diễn thử miễn phí, không làm đồng hồ trận chạy. **Triệu hồi** hoặc phím **1–5** gọi trợ thủ và trừ Ma Hồn.
+
+## P34 · Đại chiến trường
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Nhịp từng đợt và kiểm thử](artifacts/p34/README.md) · [Giao chiến](artifacts/p34/desktop-second.png) · [Hải Long Vương](artifacts/p34/mobile-boss.png)
+
+Chọn **Chơi mới** hoặc **Xuất trận** để chơi 10 đợt gồm 40 lượt tiến công tại mỗi vùng. Dự kiến 10–12 phút chiến đấu ở mức Thường. Thanh trên cùng hiển thị lượt, thời gian trong đợt và mục tiêu. Hạ địch nhanh hoặc phá đội hình sẽ đẩy nhanh lượt tiếp theo. Trong 3 giây tiếp tế, bạn nhận 8 linh lực và thành chịu ít sát thương hơn. Tranh thủ nạp đạn vì quân còn sống vẫn tấn công.
+
+Sau đợt 3, 6 và 9, vào trại để lưu và nâng cấp. Ở lượt cuối đợt 10, hạ trùm để thắng ngay hoặc trụ hết đợt và hạ đủ chỉ tiêu. **Tiếp tục** từ bản lưu P33 vẫn dùng luật cũ. Hai kiểu chơi có kỷ lục riêng. Trận mới ghi mốc trại vào cùng ô của vùng và độ khó đã chọn.
+
 ## P33 · Thần Thú Hộ Thành
 
 [Chơi bản cục bộ](http://127.0.0.1:5190/) · [Ảnh và video của cả năm trợ thủ](http://127.0.0.1:5190/artifacts/p33/index.html) · [Hướng dẫn và kiểm thử](artifacts/p33/README.md)
@@ -254,7 +304,7 @@ Khi trùm tụ khí, linh quang hội tụ trên tay hoặc vũ khí và pháp t
 
 Xem [cảnh Ma Đế phá thành](artifacts/spirit/emperor.webm), [kỵ thú xung phong](artifacts/spirit/charge.webm) và [kết quả kiểm tra](artifacts/final-evidence.md). Video chỉ ghi lớp 3D trong trận.
 
-Các khung tụ khí, kiếm khí và tán linh lấy từ [pixelfx](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826) theo [giấy phép MIT](public/pixelfx-LICENSE.txt). Game tải [ảnh WebP đã đóng gói](public/spirit.webp) tại máy. Chỉ khi cần tạo lại ảnh, đặt bản mã nguồn pixelfx ở thư mục `../pixelfx` rồi chạy `node pack-spirit.mjs`.
+Các khung tụ khí, kiếm khí và tán linh lấy từ [pixelfx](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826) theo [giấy phép MIT](ops/pixelfx-LICENSE.txt). Vite giữ toàn văn giấy phép trong `index.html` để các bản dựng dùng được với cả hai script đồng bộ hosting. Game tải [ảnh WebP đã đóng gói](public/spirit.webp) tại máy. Chỉ khi cần tạo lại ảnh, đặt bản mã nguồn pixelfx ở thư mục `../pixelfx` rồi chạy `node pack-spirit.mjs`.
 
 Hiệu ứng bông tuyết khi băng vỡ dùng 16 khung của `ice/snowflake-burst` từ cùng bản pixelfx và giấy phép trên. Chạy `node pack-frost.mjs` để tạo lại [ảnh bông tuyết](public/frost.webp).
 
@@ -365,7 +415,11 @@ Nhấn **M** để bật hoặc tắt tiếng. Mở **Thiết lập** từ sản
 
 Các nhánh `p19-release`, `p20-release` và `p21-release` dùng để kiểm tra trước phát hành. Workflow chạy kiểm thử, build và kiểm tra tài nguyên trên các nhánh này, trên pull request vào `main` và trên chính `main`. Chỉ `main` được phép cập nhật nhánh bản web. Xem [kết quả kiểm tra P21](artifacts/p21/README.md) để biết phạm vi thử trên máy.
 
-Sau khi kích hoạt lại [GitHub Actions](https://github.com/cuong9000/tran-ma-quan/actions/workflows/game2.yml), mỗi lần đẩy lên `main` sẽ chạy kiểm thử và build. Workflow chỉ cập nhật `game2-build` khi thành công. Kế hoạch triển khai dùng [script đồng bộ](ops/game2-sync.sh) ở `~/.game2-release/sync.sh` trên cPanel và deploy key chỉ đọc. Chạy `bash ~/.game2-release/sync.sh` để kiểm tra trước khi đặt cron 5 phút một lần. Đối chiếu [mã phiên bản đang chạy](https://game2.cuongnm.click/game2-version.txt) với commit trên main. Nhật ký dự kiến nằm ở `~/.game2-release/sync.log`.
+Hosting dùng [script đồng bộ từ main](ops/game2-main.sh) tại `/home/vietnamv3412/.game2-release/main.sh`. Cron chạy vào phút 01, 06, 11… mỗi giờ. Quy trình đọc trực tiếp nhánh `main` bằng deploy key chỉ đọc. Không cần GitHub Actions hay nhánh `game2-build`. Workflow cũ và script `game2-sync.sh` không tham gia lịch này.
+
+Khi có commit mới, hosting dùng Node 24 để cài phụ thuộc theo lockfile, chạy Vitest, kiểm tra TypeScript và build Vite trong thư mục riêng. Chỉ sau khi các bước thành công và commit vẫn là đầu nhánh, script mới chép tài nguyên tĩnh vào `~/game2`, rồi cập nhật HTML và [mã phiên bản](https://game2.cuongnm.click/game2-version.txt). So sánh mã này với `git rev-parse origin/main` sau khi fetch. Bản build lỗi sẽ được thử lại ở chu kỳ sau.
+
+Trong Terminal cPanel, xem `cat ~/.game2-release/status` và `tail -40 ~/.game2-release/main.log`. Bản dự phòng trước khi bật cron nằm ở `~/.game2-release/backup-before-main`. Nếu cần quay lại bản cũ, revert commit lỗi trên main. Bản script cài đặt nằm ngoài checkout và cần cập nhật riêng khi đổi cách triển khai. Chỉ cấp quyền đẩy main cho người tin cậy vì kiểm thử và build chạy dưới tài khoản hosting.
 
 ## P7 · Chuẩn bị và chiến đấu
 

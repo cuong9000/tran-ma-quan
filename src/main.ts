@@ -114,7 +114,8 @@ const gateReady=new Promise<void>(resolve=>{
 })
 const assets=new BattleAssets()
 const environment=world(scene,assets)
-const {animate:animateWorld,prepare,ready}=environment
+const {animate:animateWorld,ready}=environment
+const prepare=(zone:Campaign)=>environment.prepare(zone,prefs.quality===0)
 const landmarks=fieldRelics(scene)
 const breeze=wind(scene)
 const daylight=dayWeather(scene,camera)
@@ -249,7 +250,7 @@ function demoReward(wave:number){
 function preparePreview(){
  if(!preview)return
  if(assaultPreview){
-  if(unifiedPreview)game.startPass(unifiedPreview,Number(params.get('seed'))||undefined)
+  if(unifiedPreview)game.startCampaign(unifiedPreview,Number(params.get('seed'))||undefined)
   else game.assault=game.canChooseMode=true
   if(game.mountain)game.switchWeapon(1)
   return
@@ -304,7 +305,7 @@ function save(){
 }
 
 let yaw=0,pitch=-8,zoom=false,firing=false,tap=false,settings=false,last='',startGold=0
-let commanding=false,commandAim:Enemy|undefined
+let commanding=false,commandAim:Enemy|undefined,commandBoss:Enemy|undefined
 const zoomHint=matchMedia('(pointer:coarse)').matches?'Chạm nút ngắm':'Giữ chuột phải'
 function show(){
  if(contextLost)return
@@ -378,7 +379,7 @@ function show(){
  if(s==='paused'){
   if(commanding){
    main.className='command-view'+still
-   section.innerHTML=commandPanel(game,commandAim)
+   section.innerHTML=commandPanel(game,commandAim,commandBoss)
    shrine.open(section.querySelector<HTMLElement>('.guardian-stage')!,game.command.active?.id??'dragon')
    section.scrollTop=0
    section.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true})
@@ -462,31 +463,45 @@ function action(a:string){
  if(contextLost||tour.active)return
  if(commanding){
   const [kind,key]=a.split('-')
+  if(a==='guardian-zoom'||a==='guardian-skill'||a==='guardian-art'){
+   if(a==='guardian-zoom')shrine.zoom()
+   else shrine.skill(a==='guardian-art')
+   sound.play('tap')
+   return
+  }
   if(kind==='inspect'&&summonsList.includes(key as SummonId)){
    selectGuardian(main,game,key as SummonId)
    shrine.select(key as SummonId)
    sound.play('tap')
    return
   }
-  if(kind!=='summon'&&kind!=='order'&&a!=='command-close'&&a!=='resume')return
+  if(kind!=='summon'&&kind!=='order'&&a!=='withdraw'&&a!=='command-close'&&a!=='resume')return
   // A quick key that can't summon still shows that ally and why it's unavailable.
   if(kind==='summon'&&summonsList.includes(key as SummonId)){
    const button=selectGuardian(main,game,key as SummonId)
    if(button.disabled){shrine.select(key as SummonId);return}
   }
+  if(a==='order-boss'&&!commandBoss)return
   game.resume()
   const applied=kind==='summon'?game.command.summon(game,key as SummonId):
-   kind==='order'?game.command.issue(game,key as Order,commandAim):true
+   a==='order-boss'?game.command.issue(game,'focus',commandBoss):
+   kind==='order'?game.command.issue(game,key as Order,commandAim):a==='withdraw'?game.command.withdraw(game):true
   if(!applied){game.pause();return}
-  commanding=false;commandAim=undefined
-  if(kind==='summon')sound.play('forge')
-  else if(kind==='order')sound.play('draw')
+  if(a==='order-boss'&&commandBoss)game.announce('Khóa trùm · '+commandBoss.def.name)
+  commanding=false;commandAim=commandBoss=undefined
+  if(kind==='summon'){
+   sound.play('forge')
+   if(key==='tiger')sound.play('boss',-.48,1.39)
+   if(key==='phoenix')sound.play('screech',.58,1.19)
+  }
+  else if(kind==='order'||a==='withdraw')sound.play('draw')
   a='resume'
  }
  if((a==='command'||a==='c')&&game.unified&&game.state==='combat'){
   ray.setFromCamera(center,camera)
   const direct=trace(200)?.enemy
   commandAim=game.command.candidate(game,e=>e===direct?-1:visible(e)?aimDistance(e):Infinity)
+  commandBoss=game.command.visibleBoss(game,visible)
   commanding=true
   game.pause()
   sound.play('tap')
@@ -542,7 +557,7 @@ function action(a:string){
  if(a==='start'||a==='restart'||a==='continue'||a==='raid'){
  const priorMode=game.challenge.mode
  personalBest=false
- if(!preview&&a!=='continue')game.startPass(game.campaign)
+ if(!preview&&a!=='continue')game.startCampaign(game.campaign)
  else game.start(game.campaign)
  earned=0
  if(a==='continue'&&saved)earned=restore(game,saved)
@@ -625,7 +640,7 @@ function action(a:string){
  show()
  if(keyboardSettings)main.querySelector<HTMLElement>(settings?'[data-pref=volume]':'[data-a=settings]')?.focus({preventScroll:true})
  if(a==='next'&&!cardBreak){
-  if(game.wave===10||game.abyss&&game.wave===5)sound.play(game.mountain?'ratchet':game.campaign==='coast'?'boss':'danger')
+  if(game.wave===10&&!game.battle||game.abyss&&game.wave===5)sound.play(game.mountain?'ratchet':game.campaign==='coast'?'boss':'danger')
   else{
    const land=game.enemies.find(e=>e.def.lane==='land')
    const sea=game.enemies.find(e=>e.def.lane==='sea')
@@ -659,6 +674,8 @@ window.onkeydown=e=>{
  if(commanding){
   if(e.ctrlKey||e.altKey||e.metaKey)return
   if(a==='escape'||a==='c')action('command-close')
+  else if(a==='r'&&game.command.active)action('withdraw')
+  else if(a==='b'&&commandBoss)action('order-boss')
   else if(a==='d'||a==='a'||a==='t')action('order-'+(a==='d'?'defend':a==='a'?'attack':'focus'))
   else if(summonsList[+a-1])action('summon-'+summonsList[+a-1])
   return
@@ -772,6 +789,9 @@ game.onSink=e=>{
  if(!hull)return
  pose(hull,e,false)
  models.delete(e.uid)
+ // Live ship batches disappear on the next sync. Keep their own rig in
+ // the scene for the sinking animation, outside the fallen infantry cap.
+ if(!hull.parent)scene.add(hull)
  departures.retire(hull,e.uid,time,true)
 }
 game.onSalvo=(i,targets)=>{
@@ -906,7 +926,7 @@ function sync(forceClear=false,elapsed=0){
   }
   drawnRegion=game.campaign
  }
- units.clear(camera,renderer.shadowMap.enabled?sunlight:undefined,canvas.height)
+ units.clear(camera,renderer.shadowMap.enabled?sunlight:undefined,canvas.height,prefs.quality===0)
  contact.count=0
  const clear=forceClear||prefs.reduced||game.state==='menu'||game.state==='preparation'
  if(game.mountain&&!ranks)ranks=legion(scene)
@@ -919,7 +939,7 @@ function sync(forceClear=false,elapsed=0){
  if(wall)wall.visible=!!army&&!forceClear
  incursion?.update(army?game.enemies:[],army?.gate,time,prefs.reduced||stillMotion.matches)
  const reduced=prefs.reduced||stillMotion.matches,low=prefs.quality===0
- ranks?.update(game.enemies,time,reduced,clear,camera,canvas.height,army?game.scars:undefined)
+ ranks?.update(game.enemies,time,reduced,clear,camera,canvas.height,army?game.scars:undefined,low)
  jolts.update(game.enemies,clear||reduced,low)
  reserves.update(game.enemies,prefs.reduced||stillMotion.matches,time,clear)
  remains.update(time,prefs.quality===0,clear||stillMotion.matches)
@@ -954,7 +974,7 @@ function sync(forceClear=false,elapsed=0){
    continue
   }
   let m=models.get(e.uid)
-  const batched=usesRanks(e)
+  const batched=usesRanks(e)||!!e.landing&&low
   const vessel=e.landing||e.id==='light_warship'
   const lowShip=!!vessel&&prefs.quality===0
   const poolKey=lowShip?kind+'-low':kind
@@ -1387,7 +1407,7 @@ function combat(dt:number){
  const severe=game.breach.target&&game.challenge.intensity==='veteran'&&!game.beach&&!game.mountain
  write('#alert',muster||(severe?'⚠ '+breach:breach)||swords||game.groveWarning||raidThreat||game.invasion?.warning||warning||game.warband.warning||wards||(notice&&notice!=='Đợt '+game.wave?notice:danger))
  drawHud(game,zoom,prefs.reduced)
- drawCommand(game)
+ drawCommand(game,guardians.marker)
  const focus=game.command.focus(game)
  lockMark.hidden=!focus||!visible(focus)
  if(!lockMark.hidden){
@@ -1437,6 +1457,61 @@ function beginEnding(lost:boolean){
 let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  setPausedForScreenshot(value:boolean){captureFrozen=value},
+ // Stress fixture for the last campaign round, never included in the build.
+ // Keep the gate alive while seeding a crowd. Combat after entry is live.
+ async p41Boss(zone:Campaign){
+  if(!captureFrozen||!isCampaign(zone))return
+  if(tour.active){tour.reset();post.root.visible=true}
+  await prepare(zone)
+  zoom=firing=tap=settings=false
+  game.startCampaign(zone,41,'calamity')
+  game.wave=10
+  game.kills=campaigns[zone].totals[9]
+  game.garrison.tower=2;game.garrison.ward=1
+  show();stepFrame(0)
+  game.next(troopLimit())
+  for(let i=0;i<108;i++){
+   game.hp=game.maxHp
+   game.update(1)
+   const e=game.enemies.find(v=>v.def.isBoss)
+   if(e&&!e.arrival)break
+  }
+  const boss=game.enemies.find(e=>e.def.isBoss)
+  if(!boss||game.state!=='combat'||!game.battle?.bossReady)throw Error('Missing boss '+zone)
+  boss.hp=Math.ceil(boss.maxHp*.32)
+  game.update(1.23)
+  game.mana=game.maxMana;game.ultimate=100;game.hp=game.maxHp
+  const v=new T.Vector3(boss.x,boss.y+aimHeight(boss),boss.z).sub(camera.position).normalize()
+  pitch=T.MathUtils.radToDeg(Math.asin(v.y))
+  yaw=T.MathUtils.radToDeg(Math.atan2(-v.x,-v.z))
+  show();stepFrame(0)
+  return {uid:boss.uid,id:boss.id,hp:boss.hp,age:game.battle.elapsed}
+ },
+ p41Sink(){
+  if(!captureFrozen||!game.beach||game.state!=='combat')return
+  const ships=['light_warship','transport_ship'].map(id=>{
+   const e=game.enemies.find(v=>v.id===id&&!v.reserve&&models.has(v.uid))!
+   const uid=e.uid,hull=models.get(uid)!,batched=!hull.parent
+   for(let i=0;e.uid===uid&&e.hp>0&&i<40;i++)game.hit(e,2,true)
+   return {uid,hull,batched}
+  })
+  const snapshot=()=>ships.map(({uid,hull,batched})=>({uid,batched,alive:models.has(uid),
+   visible:hull.visible&&hull.parent===scene,y:hull.position.y,bank:hull.rotation.z}))
+  const start=snapshot()
+  const advance=(frames:number)=>{for(let i=0;i<frames;i++)stepFrame(1/30)}
+  advance(30)
+  const sinking=snapshot()
+  advance(42)
+  return {start,sinking,end:snapshot()}
+ },
+ // Step the simulation between P34 captures without rendering intermediate
+ // frames. Use the regular clock, troop stream and checkpoint path.
+ p34Advance(seconds:number){
+  if(!captureFrozen||!game.battle||!(seconds>0&&seconds<=120))return
+  game.update(seconds)
+  stepFrame(0)
+  return {wave:game.wave,round:game.battle.round,state:game.state,elapsed:game.battle.elapsed,rest:game.battle.rest}
+ },
  async p31Scene(zone:Campaign,wave:number,seed:number,mode='normal'){
   if(!captureFrozen||!isCampaign(zone)||wave<2||wave>10)return
   if(tour.active){tour.reset();post.root.visible=true}
@@ -1461,7 +1536,7 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   }
   stepFrame(.02)
  },
- drawGroups(){
+ drawGroups(byPart=false){
   const volumes=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
   const buckets:Record<string,{tris:number,hidden:number,calls:number}>={}
   const groups=new Map<T.BufferGeometry,string>()
@@ -1472,9 +1547,10 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   scene.traverseVisible(node=>{
    if(!(node instanceof T.Mesh)||node.frustumCulled&&!volumes.intersectsObject(node))return
    const g=node.geometry
-   const unit=groups.get(g)??(node.name||'static')
+   const group=groups.get(g)??(node.name||'static')
+   const unit=byPart?group+' · '+node.name+' '+g.type+' '+g.id:group
    const b=buckets[unit]??={tris:0,hidden:0,calls:0}
-   const n=(g.index?.count??g.attributes.position.count)/3
+   const n=Math.min(g.drawRange.count,(g.index?.count??g.attributes.position.count)-g.drawRange.start)/3
    const count=node instanceof T.InstancedMesh?node.count:1
    if(!count)return
    b.calls++;b.tris+=n*count
@@ -1489,14 +1565,15 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   })
   return buckets
  },
- async p24Scene({zone,wave,seconds,age,aimAt=false,camp=false}:{zone:Campaign,wave:number,seconds:number,age:number,aimAt?:boolean,camp?:boolean}){
+ async p24Scene({zone,wave,seconds,age,aimAt=false,camp=false,trial=false}:{zone:Campaign,wave:number,seconds:number,age:number,aimAt?:boolean,camp?:boolean,trial?:boolean}){
   if(!captureFrozen||!isCampaign(zone))return
   if(tour.active){tour.reset();post.root.visible=true}
   await prepare(zone)
   zoom=firing=tap=settings=false
-  game.startPass(zone)
+  if(trial)game.startCampaign(zone,39)
+  else game.startPass(zone)
   game.wave=wave
-  game.kills=campaigns[zone].totals[camp?wave:wave-1]
+  game.kills=trial?200:campaigns[zone].totals[camp?wave:wave-1]
   show();stepFrame(0)
   if(camp){
    game.state='intermission'
@@ -1507,7 +1584,7 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   if(wave>=7)game.garrison.ward=1
   game.next(troopLimit())
   game.update(age)
-  game.run.seconds=seconds
+  if(!trial)game.run.seconds=seconds
   yaw=0;pitch=game.beach?-28:game.heaven?9:-6
   const t=game.breach.target
   if(aimAt&&t){
@@ -1562,7 +1639,9 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   if(!captureFrozen||!(seconds>0&&seconds<=5))return
   while(seconds>1e-9){
    const delta=Math.min(1/30,seconds)
-   stepFrame(delta);seconds-=delta
+   if(commanding)shrine.render(delta,prefs.reduced||stillMotion.matches,prefs.quality===0)
+   else stepFrame(delta)
+   seconds-=delta
   }
  },
  // Focus a live formation member without changing its path, HP or cooldowns.
@@ -2042,11 +2121,25 @@ function stepFrame(dt:number){
  time+=elapsed
  // Preserve peripheral vision in portrait without moving the aim ray.
  const narrowFov=2*Math.atan(.636/camera.aspect)*180/Math.PI
- const hp=game.hp,loading=game.reloadLeft>0,mustering=game.musterLeft>0
+ const hp=game.hp,loading=game.reloadLeft>0,mustering=game.musterLeft>0,previousRound=game.battle?.round
  const gate=game.invasion?.gate
  const raider=game.breach.target
  const field=game.meteor,age=field?.age??0
+ const ally=game.command.active,lastStrike=ally?.strikes,lastSkill=ally?.skillAt
  game.update(dt)
+ if(active&&ally&&ally.skillAt!==lastSkill){
+  const cue={dragon:'thunder',tiger:'boss',immortal:'draw',phoenix:'blast',turtle:'forge'} as const
+  sound.play(cue[ally.id],panOf(ally.position,yaw),.82)
+ }
+ if(active&&ally&&game.command.departure?.reason==='fallen')sound.play('hit')
+ if(active&&ally&&ally.strikes!==lastStrike&&ally.pulse<.14){
+  const cue={dragon:'thunder',tiger:'critical',immortal:'draw',phoenix:'blast',turtle:'ice'} as const
+  sound.play(cue[ally.id],panOf(ally,yaw),ally.id==='tiger'?.76:1.09)
+ }
+ if(active&&game.battle&&previousRound!==game.battle.round&&game.state==='combat'){
+  if(game.battle.bossReady)sound.play(game.mountain?'ratchet':game.beach?'boss':'danger')
+  else sound.play('march',0,.65)
+ }
  if(active&&game.breach.target&&raider!==game.breach.target)sound.play('danger',game.breach.target.side*.82,.88)
  if(active&&field&&field===game.meteor){
   const at=field.at
@@ -2082,7 +2175,7 @@ function stepFrame(dt:number){
   1-T.MathUtils.smoothstep(Math.abs(dragon.age-.91),.025,.32),
   1-T.MathUtils.smoothstep(Math.abs(dragon.attack-.56),.03,.41),
   1-T.MathUtils.smoothstep(Math.abs(sinking-.32),.02,.15)):0
- animateWorld(time,game.enemies,weather,game.campaign,game.poisoned,prefs.reduced||game.unified&&stillMotion.matches,game)
+ animateWorld(time,game.enemies,weather,game.campaign,game.poisoned,prefs.reduced||game.unified&&stillMotion.matches,game,prefs.quality===0)
  daylight.update(game,clear||game.state==='victory'||game.state==='defeat',prefs.reduced||stillMotion.matches,prefs.quality===0)
  const quiet=prefs.reduced||stillMotion.matches
  const low=prefs.quality===0
@@ -2092,7 +2185,7 @@ function stepFrame(dt:number){
  landmarks.update(game.campaign,game.run.seconds,stage,low,quiet)
  breeze.update(game.campaign,game.run.seconds,stage&&!quiet,low,sky.night,sky.intensity)
  tsunami.update(dragon,sinking,prefs.reduced)
- drawBoss(boss,!!fall.snapshot)
+ drawBoss(boss,!!fall.snapshot,!!boss?.def.isBoss&&!fall.snapshot&&game.command.focusedOn(boss))
  ambientFX(game.enemies,prefs.reduced||stillMotion.matches,prefs.quality===0)
  volleys.update(game.beach&&!clear,game.enemies,prefs.reduced||stillMotion.matches)
  if(game.hp<hp){
@@ -2140,7 +2233,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   if(tour.active){
    const reduced=prefs.reduced||stillMotion.matches
    tour.update(reduced,captureFrozen&&game.state!=='defeat')
-   animateWorld(time+tour.seconds,game.enemies,weather,game.campaign,false,reduced,game)
+   animateWorld(time+tour.seconds,game.enemies,weather,game.campaign,false,reduced,game,prefs.quality===0)
    if(game.unified)film.update(game.campaign,daylight.state,tour.seconds,0,reduced,prefs.quality===0,1)
    post.render(0)
   }else if(!display.render(elapsed,prefs.reduced,captureFrozen)&&game.state!=='intermission')post.render(elapsed)
@@ -2155,6 +2248,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   simTime:time,fortress:game.hp,phase:game.state,
   run:{...game.run},stars:grade(game),personalBest,
   unified:game.unified,wave:game.wave,waveKills:game.waveKills,waveTarget:game.waveTarget,pendingCards:game.pendingCards,cardBreak:game.cardBreak,
+  battle:game.battle&&{round:game.battle.round,rounds:game.battle.rounds,elapsed:game.battle.elapsed,rest:game.battle.rest,objective:game.battle.objective},
   gold:game.gold,gems:game.gems,ranks:game.ranks,tiers:game.tiers,training:game.training,muster:game.musterLeft,
   mini:game.enemies.some(e=>e.miniBoss),bossHp:game.enemies.find(e=>e.def.isBoss)?.hp,
   miniId:game.enemies.find(e=>e.miniBoss)?.id,bossId:game.enemies.find(e=>e.def.isBoss)?.id,bossSlain:game.bossSlain,
@@ -2178,7 +2272,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   climate:daylight.state,breach:game.breach.target,gateBroken:game.breach.gateBroken,
   cinema:{bursts:weaponFx.count,light:film.intensity,sun:post.film.sunScreen.value,grade:post.film.film.value},
   defence:{tower:game.garrison.tower,ward:game.garrison.ward,shield:game.garrison.shield,orders:game.garrison.orders(game),shots:game.garrison.volleys.length},
-  command:{souls:game.command.souls(game),order:game.command.order,active:game.command.active,cooldown:game.command.cooldown,
+  command:{souls:game.command.souls(game),order:game.command.order,active:game.command.active,cooldown:game.command.cooldown,exit:game.command.departure?.reason,
    fieldAge:game.command.fieldAge,formation:game.command.formation,tower:game.command.towerType,impact:game.command.towerImpact,open:commanding},
   ritual:game.enemies.find(e=>e.awakening)?.awakening,crest:heraldry.count,reaction:game.elements,
   airborne:game.enemies.filter(e=>e.toss).length,squads:game.enemies.flatMap(e=>e.warband?[e.warband.role]:[]),

@@ -73,8 +73,22 @@
 }
 .preparation .milestone{font-size:.76em}
 .preparation .orders{line-height:1.38;text-wrap:balance;color:#e0eaf2;font-size:.96em}
-.preparation .cast{padding:.44em .56em}
-.preparation .cast div{display:flex;gap:.6em;align-items:center;min-height:3.08em}
+.preparation .cast{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1.35em;
+ padding:.55em .3em;position:relative
+}
+.preparation .cast:before{
+ content:'';position:absolute;left:50%;top:4%;bottom:21%;width:1px;
+ background:linear-gradient(transparent,#bd924eaa,transparent)
+}
+.preparation .cast div{display:flex;gap:.36em;align-items:center;min-height:2.36em;font-size:.92em}
+.preparation .cast i{display:grid;place-items:center;width:1.92em}
+.preparation [data-spell=q] i{background-position:50% 0}
+.preparation [data-spell=e] i{background-position:100% 0}
+.preparation [data-spell=f] i{background:radial-gradient(ellipse at 40% 68%,#ff9614,#ba2108 35%,#410514 70%,#190422)}
+.preparation [data-spell=g] i{background:radial-gradient(ellipse at 50% 44%,#7effee,#0f7a99 30%,#142957 66%,#100829)}
+.preparation .cast svg{width:96%;height:96%;filter:drop-shadow(0 0 2px #fff9)}
+.preparation .cast small{grid-column:1/-1;font:600 max(11px,.86em)/1.25 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;color:#ffdc91}
 .preparation kbd{
  display:inline-block;min-width:1.77em;
  font:600 .94em/1.55 "Segoe UI",system-ui,sans-serif;
@@ -83,7 +97,7 @@
 }
 .preparation .cast b{margin-left:auto;color:#8beafb}
 .preparation .cast b:before{
- content:'';display:inline-block;width:.56em;height:.56em;margin:0 .52em .08em 0;transform:rotate(45deg);
+ content:'';display:inline-block;width:.5em;height:.5em;margin:0 .28em .08em 0;transform:rotate(45deg);
  border-radius:1px 65% 65%;background:linear-gradient(110deg,#dcffff,#29d5f2 50%,#0f6bb3);box-shadow:0 0 6px #00d6f78c
 }
 .preparation .mouse-help,.preparation .swipe-help{font-size:.87em;color:#cbdde5}
@@ -92,19 +106,21 @@
 .preparation .mouse-help span:first-child{width:100%}
 .preparation .swipe-help{display:none}
 .preparation .recipe .seal{width:92%}
+.preparation .decision:has(.resume-trial){flex-direction:column;gap:.45em}
+.preparation .resume-trial{width:100%}
 .preparation .resume-trial{min-height:44px;padding:.4em;color:#adffec;background:linear-gradient(90deg,transparent,#135750,transparent);border-block:1px solid #75dcc799;font:inherit;font-weight:700}
 .preparation .resume-trial:is(:hover,:focus-visible){color:white;background-color:#135750}
 .preparation .resume-trial:active{filter:brightness(1.25)}
 @media(pointer:coarse){
  .preparation .mouse-help,.preparation .cast kbd{display:none}
  .preparation .swipe-help{display:block}
- .preparation .cast div{gap:1em}
+ .preparation .cast div{gap:.6em}
 }
 @media(max-width:1020px),(max-height:620px){
  .preparation .tabs{margin-top:1vh}
  .preparation .tabs button{padding-inline:.96em;gap:.45em}
  .preparation .recipe{gap:.48em}
- .preparation .cast div{min-height:2.7em}
+ .preparation .cast div{min-height:2.3em}
 }
 @media(min-width:540px) and (max-height:560px) and (min-aspect-ratio:6/5){
  .preparation h2{font-size:clamp(20px,6vh,30px)}
@@ -112,8 +128,8 @@
  .preparation .recipe{padding:1.13em 1.35em;gap:.36em}
  .preparation .recipe h3{margin-top:.15em;font-size:1.39em}
  .preparation .orders{line-height:1.25}
- .preparation .cast{padding:.18em .25em}
- .preparation .cast div{min-height:2.28em}
+ .preparation .cast{padding:.24em .2em;gap:.14em 1.15em}
+ .preparation .cast div{min-height:2.1em}
  .preparation .cast i{width:1.62em}
  .preparation .mouse-help{gap:.25em .75em}
  .preparation .collected{margin:0;gap:2px}
@@ -133,6 +149,21 @@
  .preparation .recipe:has(.many-enemies) .orders{font-size:11px}
  .preparation #note{max-width:19vw}
 }
+@media(min-width:540px) and (max-height:400px) and (min-aspect-ratio:6/5) and (pointer:fine),
+ (min-width:540px) and (max-height:359px) and (min-aspect-ratio:6/5){
+ .preparation .paced-title .milestone{display:flex;font-size:10px;letter-spacing:.08em}
+ .preparation .paced-title+.orders{font-size:11px;line-height:1.2}
+ .preparation .recipe:has(.paced-title){gap:2px;padding:12px 16px}
+ .preparation .paced-title~.mouse-help kbd{
+  border:0;padding:0;background:none;box-shadow:none;min-width:0;line-height:1.05;color:#a8fff1
+ }
+ .preparation .paced-title~.mouse-help span:first-child{width:auto}
+}
+@media(min-width:540px) and (max-height:359px) and (pointer:fine){
+ .preparation .paced-title~.cast div{font-size:11px;min-height:1.54em}
+ .preparation .paced-title~.cast i{display:none}
+ .preparation .paced-title~.cast kbd{line-height:1.14}
+}
 @media(max-width:539px),(max-aspect-ratio:9/10),(max-width:680px) and (min-height:561px),(max-width:680px) and (max-aspect-ratio:6/5){
  .preparation h2{font-size:clamp(22px,6.4vw,42px)}
  .preparation .tabs{width:100%}
@@ -147,7 +178,7 @@
  .preparation .weapon-title{display:block}
  .preparation .recipe h3{margin-top:.18em}
  .preparation .cast{padding:.27em .42em}
- .preparation .cast div{min-height:2.55em}
+ .preparation .cast div{min-height:2.25em}
  .preparation .cast i{width:1.8em}
  .preparation .recipe .seal{width:83%}
 }
@@ -156,7 +187,7 @@
  .preparation .viewer{min-height:161px}
  .preparation .recipe{font-size:13px;gap:.36em;padding:1.15em 1.3em}
  .preparation .mouse-help{gap:.25em .6em}
- .preparation .cast div{min-height:2.35em}
+ .preparation .cast div{min-height:2.15em}
  .preparation .recipe h3{font-size:1.4em}
 }
 @media(max-width:365px){
@@ -170,4 +201,22 @@
  .preparation .recipe{font-size:12px;padding:.95em 1.2em;gap:3px}
  .preparation .recipe h3{font-size:1.3em;column-gap:.58em}
  .preparation .orders{line-height:1.25}
+}
+@media(max-height:660px),(max-width:539px){
+ .preparation .decision:has(.resume-trial){display:grid;grid-template-columns:1.2fr 1fr;gap:.35em}
+ .preparation .resume-trial{padding:.15em .25em;line-height:1.1}
+ .preparation .resume-trial span{display:block;font-size:max(10px,.83em);margin-top:.2em}
+ .preparation .resume-trial+.seal{width:100%;font-size:1.03em;min-height:44px;padding:.3em .4em}
+}
+@media(max-width:1020px),(max-height:620px){
+ .preparation .cast kbd{min-width:1.4em;padding:0 .12em;line-height:1.3}
+ .preparation .cast{column-gap:1em}
+}
+@media(min-width:540px) and (max-height:380px) and (min-aspect-ratio:6/5){
+ .preparation .recipe{gap:2px;padding:11px 15px}
+ .preparation .cast{padding-block:.15em}
+ .preparation .cast div{min-height:1.83em}
+ .preparation .cast i{width:1.45em}
+ .preparation .recipe h3.assault-goal{font-size:1.18em}
+ .preparation .orders{font-size:11px;line-height:1.16}
 }

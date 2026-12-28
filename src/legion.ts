@@ -154,7 +154,7 @@ export function legion(scene:T.Scene){
    fallen.push({e:{...e},start:t})
    falling.add(e.uid)
   },
-  update(enemies:Enemy[],t:number,reduced:boolean,clear:boolean,camera:T.PerspectiveCamera,height:number,scars:readonly Scar[]=[]){
+  update(enemies:Enemy[],t:number,reduced:boolean,clear:boolean,camera:T.PerspectiveCamera,height:number,scars:readonly Scar[]=[],low=false){
    closeCount=midCount=farCount=0
    frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
    const resolution=height*camera.projectionMatrix.elements[5]
@@ -163,6 +163,7 @@ export function legion(scene:T.Scene){
    // The horizon mesh retains paired horns, luminous eyes and the hit box.
    detailDistance=dense?Math.min(21,resolution/78):Math.min(42,resolution/42)
    midDistance=dense?Math.min(49,Math.max(24,resolution/32)):Math.min(72,Math.max(31,detailDistance*1.68))
+   if(dense&&low)midDistance=Math.min(39,Math.max(10,resolution/55))
    for(const b of batches)b.count=0
    live.length=0
    if(clear||reduced){fallen.length=0;falling.clear()}

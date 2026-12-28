@@ -1,11 +1,11 @@
 // Verify the built game without dev hooks, then play back five recorded clips.
 import {preview} from 'vite'
 import {chromium} from 'playwright'
-import {writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
-const dir='artifacts/p33',errors=[]
-const site=await preview({preview:{host:'127.0.0.1',port:4273,open:false}})
+const dir='artifacts/p37',errors=[]
+const site=await preview({build:{outDir:dir+'/dist'},preview:{host:'127.0.0.1',port:4273,open:false}})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
  const p=await browser.newPage({viewport:{width:1280,height:720}})
@@ -32,15 +32,28 @@ try{
  await p.locator('#hud .command-toggle').waitFor({state:'visible'})
  await p.setViewportSize({width:1280,height:720})
  console.log('Build, open, inspect, close OK')
- await p.goto((process.env.TMQ_URL??'http://127.0.0.1:5190/')+'artifacts/p33/index.html')
+ await p.goto((process.env.TMQ_URL??'http://127.0.0.1:5173/')+dir+'/index.html')
  await p.screenshot({path:dir+'/check.png'})
  const count=await p.locator('video').count()
  assert.equal(count,5)
+ for(const section of await p.locator('main section').all()){
+  const id=await section.getAttribute('id')
+  for(const mode of [0,2,1]){
+   const button=section.locator('button').nth(mode)
+   await button.click()
+   assert.equal(await button.getAttribute('aria-pressed'),'true')
+   const file=(mode===0?'../p36/':'')+'desktop-'+id+(mode===2?'-skill.png':'-view.png')
+   assert.equal(await section.locator('img').getAttribute('src'),file)
+   await section.locator('img').evaluate(img=>img.decode())
+  }
+ }
+ await p.evaluate(()=>scrollTo(0,0))
  await p.setViewportSize({width:390,height:844})
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  await p.setViewportSize({width:1050,height:1000})
  // Show three actual playback samples per clip for visual inspection.
- const durations=await p.evaluate(async()=>{
+ const timings=JSON.parse(readFileSync(dir+'/motion/qa.json','utf8')).results
+ const durations=await p.evaluate(async timings=>{
   const original=[...document.querySelectorAll('video')]
   for(const element of document.body.children)element.style.display='none'
   document.body.style='padding:0;display:grid;grid-template-columns:repeat(3,350px);gap:2px 0'
@@ -48,10 +61,26 @@ try{
   for(const v of original){
    const shots=[.23,.45,.90].map(()=>{const canvas=document.createElement('canvas')
     canvas.width=350;canvas.height=197;document.body.append(canvas);return canvas})
-   v.loop=false;v.controls=false
-   const finished=new Promise((resolve,reject)=>{v.onended=resolve;v.onerror=reject})
+   v.loop=false;v.controls=false;v.preload='auto'
+   const ending=()=>new Promise((resolve,reject)=>{v.onended=resolve;v.onerror=reject})
    let captured=0
-   const times=[.31,.75,1.43]
+   const id=v.src.split('/').at(-1).split('.')[0]
+   const {states}=timings.find(row=>row.id===id)
+   // MediaRecorder WebM has no declared duration. Decode to the end to
+   // measure the pre-roll before mapping simulation times to frame times.
+   const measured=ending()
+   v.playbackRate=3
+   await v.play()
+   await measured
+   // The capture loop continues for 1080 ms after a defeated summon
+   // leaves the simulation. Those frames belong to the exit animation.
+   const tail=states.at(-1).age<(id==='phoenix'?18:4.4)?1.08:0
+   const offset=Math.max(0,v.currentTime-tail-states.at(-1).ms/1000)
+   v.playbackRate=1
+   v.currentTime=0
+   const finished=ending()
+   const times=(id==='phoenix'?[3.4,states.find(s=>s.skillAt>=0).age+.12,states.at(-1).age+(tail?.36:-.5)]:[.32,.69,2.6])
+    .map(age=>offset+(states.find(s=>s.age>=age)?.ms??states.at(-1).ms+360)/1000)
    const sample=()=>{
     if(captured<3&&v.currentTime>=times[captured]){
      shots[captured++].getContext('2d').drawImage(v,0,0,350,197)
@@ -64,7 +93,7 @@ try{
    durations.push([v.src.split('/').at(-1),v.currentTime,captured])
   }
   return durations
- })
+ },timings)
  await p.screenshot({path:dir+'/motion/contact.png'})
  console.log(durations,errors)
  writeFileSync(dir+'/production.json',JSON.stringify({hooks:false,durations,errors},null,2))

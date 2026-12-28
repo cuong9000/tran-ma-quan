@@ -65,12 +65,12 @@ export class Assault{
   if(campaign==='mountain')this.invasion=new Invasion(spawn,capacity)
   else this.reserves=new Reserves(campaign,spawn)
  }
- update(dt:number,kills:number,army:Enemy[],wave=0){
+ update(dt:number,kills:number,army:Enemy[],wave=0,bossReady=true){
   this.time+=dt
   const plan=this.front
   const spawn=this.spawn
   let arrived=false
-  if(!this.boss&&(wave?wave===finalWave:kills>=plan.bossAt)){
+  if(bossReady&&!this.boss&&(wave?wave===finalWave:kills>=plan.bossAt)){
    this.boss=arrived=true
    const boss=spawn(plan.boss,this.invasion?{depth:122,from:40,seconds:82/13}:this.approach(plan.boss,0,true))
    // The optional campaign has nine opportunities to level up before a

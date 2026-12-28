@@ -3,7 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import type {Enemy} from './game'
 import balance from './balance.json'
 
-export function buildGrove(group:T.Group,grain:T.Texture,sky:T.Texture,front:T.IUniform<T.Vector4>){
+export function buildGrove(group:T.Group,grain:T.Texture,sky:T.Texture,front:T.IUniform<T.Vector4>,initialLow=false){
  sky.colorSpace=T.SRGBColorSpace
  sky.wrapS=T.MirroredRepeatWrapping
  const dome=new T.Mesh(new T.SphereGeometry(460,48,28),new T.ShaderMaterial({
@@ -72,56 +72,63 @@ export function buildGrove(group:T.Group,grain:T.Texture,sky:T.Texture,front:T.I
  // Keep roots clear of the paths. Bake the forest into two static draw calls.
  let seed=844
  const rand=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
- const parts:T.BufferGeometry[][]=[[],[]]
- function add(g:T.BufferGeometry,c:number,lit=false){
-  const rgb=new T.Color(c),data=new Float32Array(g.attributes.position.count*3)
-  for(let i=0;i<data.length;i+=3)rgb.toArray(data,i)
-  g.setAttribute('color',new T.BufferAttribute(data,3))
-  parts[Number(lit)].push(g)
- }
- const oval=(x:number,y:number,z:number,w:number,h:number,d:number,c:number,lit=false,a=0)=>
-  add(new T.SphereGeometry(1,7,4).scale(w,h,d).rotateZ(a).translate(x,y,z),c,lit)
- const vine=(p:number[][],r:number,c:number)=>
-  add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(v=>new T.Vector3(...v))),10,r,6),c)
- for(const sign of [-1,1]){
-  for(let i=0;i<9;i++){
-   const z=-13-6.2*i-rand()*2,x=sign*(10-z*.42+rand()*2),w=2.2+rand()*2
-   const bark=i%2?0x21223a:0x142832
-   vine([[x,0,z],[x+sign*2,6,z],[x,14,z-2],[x-sign*7,25,z-4]],w,bark)
-   for(let k=0;k<5;k++){
-    const b=x+rand()*w*2-w,r=z+rand()*w*2-w
-    vine([[b-sign*(3+rand()*3),.58,r+rand()*5],[b-sign*2,2,r+1],[b+sign*1.5,7,r],[b,14,r-2]],.28+rand()*.6,k%2?0x293740:bark)
-   }
-   for(let k=0;k<4;k++){
-    const b=x-sign*(rand()*4+w),h=7+rand()*9
-    vine([[b+sign*4,22,z],[b,17,z],[b-.49,h+2,z+.5],[b+.3,h,z]],.06,0x305138)
-    if(k===0||i<3)for(let j=0;j<9;j++){
-     const a=j%2?1:-1
-     oval(b+.28-j*.081+a*.105,h+j*.21,z+j*.05,.081,.29,.06,j%3?0x62bb7d:0x316855,false,a*.51)
+ function canopy(low:boolean){
+  const parts:T.BufferGeometry[][]=[[],[]]
+  function add(g:T.BufferGeometry,c:number,lit=false){
+   const rgb=new T.Color(c),data=new Float32Array(g.attributes.position.count*3)
+   for(let i=0;i<data.length;i+=3)rgb.toArray(data,i)
+   g.setAttribute('color',new T.BufferAttribute(data,3))
+   parts[Number(lit)].push(g)
+  }
+  const oval=(x:number,y:number,z:number,w:number,h:number,d:number,c:number,lit=false,a=0)=>
+   add(new T.SphereGeometry(1,low?5:7,low?(w>.7?3:2):4).scale(w,h,d).rotateZ(a).translate(x,y,z),c,lit)
+  const vine=(p:number[][],r:number,c:number)=>
+   add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(v=>new T.Vector3(...v))),low?7:10,r,low?4:6),c)
+  for(const sign of [-1,1]){
+   for(let i=0;i<9;i++){
+    const z=-13-6.2*i-rand()*2,x=sign*(10-z*.42+rand()*2),w=2.2+rand()*2
+    const bark=i%2?0x21223a:0x142832
+    vine([[x,0,z],[x+sign*2,6,z],[x,14,z-2],[x-sign*7,25,z-4]],w,bark)
+    for(let k=0;k<5;k++){
+     const b=x+rand()*w*2-w,r=z+rand()*w*2-w
+     vine([[b-sign*(3+rand()*3),.58,r+rand()*5],[b-sign*2,2,r+1],[b+sign*1.5,7,r],[b,14,r-2]],.28+rand()*.6,k%2?0x293740:bark)
+    }
+    for(let k=0;k<4;k++){
+     const b=x-sign*(rand()*4+w),h=7+rand()*9
+     vine([[b+sign*4,22,z],[b,17,z],[b-.49,h+2,z+.5],[b+.3,h,z]],.06,0x305138)
+     if(k===0||i<3)for(let j=0;j<9;j++){
+      const a=j%2?1:-1
+      oval(b+.28-j*.081+a*.105,h+j*.21,z+j*.05,.081,.29,.06,j%3?0x62bb7d:0x316855,false,a*.51)
+     }
+    }
+    for(let k=0;k<6;k++){
+     const b=x-sign*(w+rand()*.49),h=2.1+k*.52+rand()*.5,r=.34+rand()*.67
+     oval(b,h,z+w*.76,r,r*.11,r*.79,0xff78d2,true)
+     oval(b,h+r*.097,z+w*.76,r*.962,r*.22,r*.79,0x932661)
     }
    }
-   for(let k=0;k<6;k++){
-    const b=x-sign*(w+rand()*.49),h=2.1+k*.52+rand()*.5,r=.34+rand()*.67
-    oval(b,h,z+w*.76,r,r*.11,r*.79,0xff78d2,true)
-    oval(b,h+r*.097,z+w*.76,r*.962,r*.22,r*.79,0x932661)
+   for(let i=0;i<73;i++){
+    const z=-8-rand()*49,x=sign*(4.9-z*.49+rand()*4),h=rand()**2*1.7
+    oval(x,1,z,1.6,h+.25,1.3,i%2?0x153440:0x146853)
+    for(let j=0;j<3;j++)oval(x-.6+rand()*1.2,1+h,z,.17,.38+rand()*.63,.14,j===0?0x47af64:0x117468,false,rand()*2-1)
+    if(i%3)continue
+    for(let j=0;j<3;j++){
+     const b=x-sign*(1.35+rand()),a=.24+rand()*.56,r=z+rand()
+     oval(b,1+a*.43,r,.06,a*.7,.06,0xdbc9ed)
+     oval(b,1+a,r,a*.63,a*.13,a*.61,0xffaddd,true)
+     oval(b,1+a*1.09,r,a*.59,a*.25,a*.59,0xd82096)
+    }
    }
   }
-  for(let i=0;i<73;i++){
-   const z=-8-rand()*49,x=sign*(4.9-z*.49+rand()*4),h=rand()**2*1.7
-   oval(x,1,z,1.6,h+.25,1.3,i%2?0x153440:0x146853)
-   for(let j=0;j<3;j++)oval(x-.6+rand()*1.2,1+h,z,.17,.38+rand()*.63,.14,j===0?0x47af64:0x117468,false,rand()*2-1)
-   if(i%3)continue
-   for(let j=0;j<3;j++){
-    const b=x-sign*(1.35+rand()),a=.24+rand()*.56,r=z+rand()
-    oval(b,1+a*.43,r,.06,a*.7,.06,0xdbc9ed)
-    oval(b,1+a,r,a*.63,a*.13,a*.61,0xffaddd,true)
-    oval(b,1+a*1.09,r,a*.59,a*.25,a*.59,0xd82096)
-   }
+  for(let i=0;i<400;i++){
+   const z=-6-rand()*44,x=(rand()-.5)*(16-z)
+   oval(x,1.009,z,.04+rand()*.16,.034,.11,i%4===0?0xbc4282:0x2f705b,false,.1)
   }
- }
- for(let i=0;i<400;i++){
-  const z=-6-rand()*44,x=(rand()-.5)*(16-z)
-  oval(x,1.009,z,.04+rand()*.16,.034,.11,i%4===0?0xbc4282:0x2f705b,false,.1)
+  return parts.map(geos=>{
+   const merged=mergeGeometries(geos)
+   geos.forEach(g=>g.dispose())
+   return merged
+  })
  }
  const bark=new T.MeshLambertMaterial({vertexColors:true})
  bark.onBeforeCompile=shader=>{
@@ -139,10 +146,22 @@ export function buildGrove(group:T.Group,grain:T.Texture,sky:T.Texture,front:T.I
    diffuseColor.rgb+=vec3(.012,.096,.046)*smoothstep(.54,.88,moss*grainy+stripe*.26);
    `)
  }
- parts.forEach((geos,i)=>{
-  const mesh=new T.Mesh(mergeGeometries(geos),i?new T.MeshBasicMaterial({vertexColors:true}):bark)
+ // Both tiers consume the same sequence so trunks, vines, blooms and
+ // specks keep their positions when the player changes quality.
+ const tiers=new Map<boolean,T.BufferGeometry[]>()
+ function shapes(low:boolean){
+  let geos=tiers.get(low)
+  if(!geos){
+   seed=844
+   geos=canopy(low)
+   tiers.set(low,geos)
+  }
+  return geos
+ }
+ const forest=shapes(initialLow).map((geo,i)=>{
+  const mesh=new T.Mesh(geo,i?new T.MeshBasicMaterial({vertexColors:true}):bark)
   group.add(mesh)
-  geos.forEach(g=>g.dispose())
+  return mesh
  })
 
  const dust=new T.BufferGeometry()
@@ -198,7 +217,9 @@ export function buildGrove(group:T.Group,grain:T.Texture,sky:T.Texture,front:T.I
     gl_FragColor=vec4(mix(vec3(.54,.03,.98),vec3(1.,.8,1.),a),max(a,.79*(1.-smoothstep(1.,2.8,r))));
    }`
  })
- return (time:number,enemies:Enemy[],toxic:boolean,reduced:boolean)=>{
+ return (time:number,enemies:Enemy[],toxic:boolean,reduced:boolean,low=false)=>{
+  const geos=shapes(low)
+  forest[0].geometry=geos[0];forest[1].geometry=geos[1]
   t.value=reduced?0:time
   poison.value=Number(toxic)
   let i=0

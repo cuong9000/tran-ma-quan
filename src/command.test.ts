@@ -80,7 +80,7 @@ test('Huyền Vũ mitigates repeated low damage and dormant summons do not',()=>
  let total=0
  for(let i=0;i<10;i++)total+=g.command.protect(1)
  expect(total).toBe(6)
- g.update(10)
+ g.update(lifetime)
  expect(g.command.protect(10)).toBe(10)
 })
 test('attunement, recharge and active strikes survive a checkpoint without replay or double payment',()=>{
@@ -98,7 +98,7 @@ test('attunement, recharge and active strikes survive a checkpoint without repla
  restore(copy,migrate(JSON.parse(JSON.stringify(saved)))!)
  expect(copy.command.record()).toEqual(g.command.record())
  expect(copy.command.active?.strikes).toBe(1)
- expect(copy.command.cooldown).toBeCloseTo(15)
+ expect(copy.command.cooldown).toBeCloseTo(recall-1)
  copy.next()
  copy.update(.5)
  expect(copy.command.active?.strikes).toBe(1)

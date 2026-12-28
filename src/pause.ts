@@ -11,7 +11,8 @@ export function pausePanel(game:Game){
    <div class="truce-seal"></div>
    <div class="land-kind">${game.regionName}${game.unified?' · '+game.challenge.rules.name:''}</div>
    <h2>Tạm dừng</h2>
-   <div class="truce-wave">${game.unified?
+   <div class="truce-wave">${game.battle?
+    `Đợt ${game.wave}/${finalWave} <i></i> Lượt ${game.battle.round}/${game.battle.rounds} · Hạ ${game.waveKills}/${game.waveTarget}`:game.unified?
     `Đợt ${game.wave}/${finalWave} <i></i> Hạ ${game.waveKills}/${game.waveTarget}${game.wave===finalWave?' hoặc hạ trùm':''}`:game.assault?
     `Liên chiến <i></i> Đã hạ ${game.kills}/${game.quota}`:
     `Đợt ${game.wave}/10 <i></i> Còn ${game.remaining} địch`}</div>

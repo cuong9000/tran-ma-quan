@@ -44,12 +44,13 @@ export function grade(game:Game){
  return 1+Number(game.hp*2>=game.maxHp)+Number((percent(game.run)??0)>=60)
 }
 
-const key=(id:Campaign,mode:Trial)=>'tmqHonours.v1.'+id+(mode==='normal'?'':'.'+mode)
+// A two-minute P33 victory cannot be compared to a ten-minute defence.
+const key=(id:Campaign,mode:Trial,paced:boolean)=>(paced?'tmqHonours.battle.':'tmqHonours.v1.')+id+(mode==='normal'?'':'.'+mode)
 type Medal={stars:number,seconds:number|null,precision:number|null}
 const validTime=(s:number)=>Number.isFinite(s)&&s>=0&&s<=Number.MAX_SAFE_INTEGER
-export function readBest(id:Campaign,mode:Trial='normal'){
+export function readBest(id:Campaign,mode:Trial='normal',paced=false){
  try{
-  const raw=localStorage.getItem(key(id,mode))
+  const raw=localStorage.getItem(key(id,mode,paced))
   if(!raw)return
   const {stars,seconds,precision}=JSON.parse(raw) as Medal
   if(!Number.isInteger(stars)||stars<1||stars>3||
@@ -63,11 +64,11 @@ export function keepBest(game:Game){
  const stars=grade(game)
  if(!stars)return false
  const {run,campaign}=game
- const old=readBest(campaign,game.challenge.mode)
+ const old=readBest(campaign,game.challenge.mode,!!game.battle)
  const full=run.fromWave===1
  const seconds=full?Math.floor(run.seconds+1e-7):null
  if(old&&(old.stars>stars||old.stars===stars&&(seconds===null||old.seconds!==null&&seconds>=old.seconds)))return false
  const entry:Medal={stars,seconds,precision:full?percent(run):null}
- localStorage.setItem(key(campaign,game.challenge.mode),JSON.stringify(entry))
+ localStorage.setItem(key(campaign,game.challenge.mode,!!game.battle),JSON.stringify(entry))
  return true
 }

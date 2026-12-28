@@ -11,13 +11,17 @@ test('Rotating through all five guardians reuses one valid surface across qualit
  for(const id of summonsList){
   let detailed=0
   for(const low of [false,true])for(const time of [0,1.17,4.35,9.99]){
-   kit.begin()
+   kit.begin(time===0?0:1)
    frame.makeRotationY(time)
    kit.space.copy(frame)
    models[id](kit,time,Math.abs(Math.sin(time)),low)
    // Attack traces may switch to world space before the kit is flushed.
    kit.space.identity()
    kit.end()
+   const light=root.getObjectByName('guardian · glints') as T.Mesh
+   expect(light.visible).toBe(time!==0)
+   expect(light.geometry.drawRange.count).toBeLessThanOrEqual(light.geometry.index!.count)
+   if(light.visible)expect(light.matrix.equals(frame)).toBe(true)
    expect(body.matrix.equals(frame)).toBe(true)
    expect(body.visible).toBe(true)
    const count=g.drawRange.count
@@ -29,7 +33,8 @@ test('Rotating through all five guardians reuses one valid surface across qualit
     expect(used).toBeLessThanOrEqual(attr.count)
     expect(attr.array.subarray(0,used*attr.itemSize).every(Number.isFinite)).toBe(true)
    }
-   expect(g.attributes.position.array.subarray(0,used*3).every(v=>Math.abs(v)<3.6)).toBe(true)
+   const position=g.attributes.position.array.subarray(0,used*3)
+   expect(Math.max(Math.max(...position),-Math.min(...position)),id+' at '+time).toBeLessThan(3.6)
    if(low)expect(count).toBeLessThan(detailed)
    else detailed=count
   }
@@ -37,6 +42,7 @@ test('Rotating through all five guardians reuses one valid surface across qualit
  kit.begin()
  kit.end()
  expect(body.visible).toBe(false)
+ expect(root.getObjectByName('guardian · glints')!.visible).toBe(false)
  kit.dispose()
  expect(root.children).toHaveLength(0)
 })

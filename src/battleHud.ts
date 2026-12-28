@@ -4,25 +4,12 @@ import {roman} from './workshop'
 import {boltGoal,rapidCount} from './repeater'
 import {finalWave} from './pass'
 import {suggestedSpell} from './tutor'
+import {spellKeys,shortNames,spellArt} from './spellDisplay'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {skills} from '../tran-ma-quan-spec/specs/skills.json'
 import './battleHud.css'
 
-const spellKeys=['q','e','f','g']
-const shortNames=['Băng','Lôi','Hỏa','Kiếm']
-const spellArt=['','',
- `<svg viewBox="0 0 64 64" aria-hidden="true">
-  <path fill="#ff5d08" d="M58 4 49 29l8-6C49 44 40 57 23 55A17 17 0 0 1 6 35L26 9l-6 16z"/>
-  <path fill="#ffbe35" d="M52 10 36 37l12-7Q31 62 13 47L6 34l14 6-4-12 8 4z"/>
-  <path fill="#fffbad" d="M42 20 30 40l6-2Q26 56 15 41l8 1-2-7 4 2z"/>
-  <path fill="#fff4a8" d="M3 29 17 11 9 27zM40 52l19-20-8 16z"/>
- </svg>`,
- `<svg viewBox="0 0 64 64" aria-hidden="true">
-  <defs><linearGradient id="jade"><stop stop-color="#089aa3"/><stop offset=".48" stop-color="#eaffff"/><stop offset=".54" stop-color="#9cfff6"/><stop offset="1" stop-color="#08c3e4"/></linearGradient></defs>
-  <g id="immortal-sword"><path fill="url(#jade)" stroke="#c5fffc" d="M32 1 38 14 35 40H29L26 14z"/><path fill="#ffce58" stroke="#fff5aa" d="M18 33 32 39 46 33 43 41 35 44 34 55 37 58 32 63 27 58 30 55 29 44 21 41z"/><path fill="#2485a2" d="m32 37 4 4-4 4-4-4z"/></g>
-  <use href="#immortal-sword" transform="translate(9 10) rotate(-24) scale(.65) translate(-32 0)"/>
-  <use href="#immortal-sword" transform="translate(55 10) rotate(24) scale(.65) translate(-32 0)"/>
- </svg>`]
+const emblems=spellArt('battle')
 const glyph=(shape:string)=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${shape}</svg>`
 
 export function battleHud(root:HTMLElement){
@@ -32,7 +19,11 @@ export function battleHud(root:HTMLElement){
    <div><strong>Hải Long Quan</strong><b id="hp"><span>Thành </span><span></span></b></div>
    <div class="gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Độ bền thành"><i></i><span class="ward-charge" hidden></span></div>
   </div>
-  <div id="wave"><strong></strong> <span></span><i role="meter" aria-label="Tiến độ đợt" aria-valuemin="0" hidden></i></div>
+  <div id="wave">
+   <strong></strong> <b class="sortie"></b> <time role="timer" aria-label="Thời gian trong đợt"></time>
+   <i role="meter" aria-label="Tiến độ đợt" aria-valuemin="0" hidden></i>
+   <div class="objective" aria-live="polite"></div> <span></span>
+  </div>
   <div id="money" class="brass">${icon('coin')}<b title="Kim Nguyên"></b>${icon('gem')}<b title="Linh Thạch"></b></div>
   <button data-a="pause" class="brass" aria-label="Tạm dừng" title="Tạm dừng (Esc)">${glyph('<path fill="currentColor" d="M9 7h3v18H9zm11 0h3v18h-3z"/>')}</button>
   <button type="button" data-a="choices" class="brass" aria-keyshortcuts="U" title="Chọn thẻ (U)" hidden>
@@ -64,7 +55,7 @@ export function battleHud(root:HTMLElement){
   </div>
   <div class="spells">
    <div class="casts">
-    ${spellKeys.map((key,j)=>`<button data-a="${key}" title="${skills[j].name} (${key.toUpperCase()})"><i class="emblem">${spellArt[j]}</i><span></span>
+    ${spellKeys.map((key,j)=>`<button data-a="${key}" title="${skills[j].name} (${key.toUpperCase()})"><i class="emblem">${emblems[j]}</i><span></span>
       <kbd>${key.toUpperCase()}</kbd><b>${shortNames[j]}</b><em>${skills[j].manaCost}</em>
     </button>`).join('')}
    </div>
@@ -85,6 +76,7 @@ export function battleHud(root:HTMLElement){
  const combo=el('#combo'),count=el('#combo strong'),bonus=el('#combo b')
  const repeater=el('#repeater'),mode=el('#repeater strong'),remaining=el('#repeater b'),cross=el('#cross')
  const wave=el('#wave strong'),left=el('#wave span'),gold=el('#money b'),jade=el('#money b:last-child')
+ const banner=el('#wave'),sortie=el('#wave .sortie'),clock=el('#wave time'),objective=el('#wave .objective')
  const progress=el('#wave i'),choices=el('[data-a=choices]'),pending=el('[data-a=choices] b')
  const ammo=el('#ammo'),name=el('#ammo strong'),rounds=el('#ammo b'),reload=el('[data-a=r]'),zoom=el('[data-a=zoom]')
  const slots=weapons.map((_,j)=>el('[data-a="'+(j+1)+'"]'))
@@ -134,10 +126,22 @@ export function battleHud(root:HTMLElement){
   if(choices.hidden!==(cards===0))choices.hidden=cards===0
   if(cards)write(pending,String(cards))
   if(progress.hidden===game.unified)progress.hidden=!game.unified
+  const battle=game.battle
+  banner.classList.toggle('paced',!!battle)
+  banner.classList.toggle('brass',!!battle)
   if(game.unified){
    write(wave,'Đợt '+game.wave+'/'+finalWave)
-   write(left,'Hạ '+game.waveKills+'/'+game.waveTarget+(game.wave===finalWave?' hoặc hạ trùm':''))
-   meter(progress,game.waveKills,game.waveTarget)
+   write(left,'Hạ '+game.waveKills+'/'+game.waveTarget+(!battle&&game.wave===finalWave?' hoặc hạ trùm':''))
+   if(battle){
+    const seconds=Math.floor(battle.elapsed+1e-7)
+    write(sortie,'Lượt '+battle.round+'/'+battle.rounds)
+    write(clock,String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'))
+    banner.classList.toggle('regroup',battle.rest>0)
+    write(objective,battle.rest>0?'Lượt kế sau '+Math.ceil(battle.rest)+'s':battle.objective)
+    if(progress.style.getPropertyValue('--rounds')!==String(battle.rounds))
+     progress.style.setProperty('--rounds',String(battle.rounds))
+    meter(progress,Math.floor(battle.progress*100))
+   }else meter(progress,game.waveKills,game.waveTarget)
   }else if(game.assault){
    write(wave,'Đã hạ '+game.kills+'/'+game.quota)
    write(left,game.kills<game.bossAt?'Trùm sau '+(game.bossAt-game.kills):'Hoặc hạ trùm')

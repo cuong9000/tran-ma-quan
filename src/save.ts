@@ -5,13 +5,14 @@ import {soulIncome,validCommand,type CommandRecord} from './command'
 import {isCampaign,saveKeys,type Campaign} from './campaigns'
 import {cards,offerIds} from './progression'
 import {campAfter,campaigns} from './pass'
+import {BattlePlan} from './battlePlan'
 import {restoreRun,type Run} from './honours'
 import {branches,initialTraining,training,trainingValue,type Training} from './training'
 
 type Base={wave:number,hp:number,gold:number,gems:number,level:number,mana:number,campaign?:Exclude<Campaign,'coast'>}
 export type RecordV1=Base & {version:1}
 type RecordV2=Base & {
- unified?:true, kills?:number, run?:Run,
+ unified?:true, battle?:true, kills?:number, run?:Run,
  fate?:Fate,
  challenge?:ChallengeRecord,
  fortifications?:{tower:number,ward:number},
@@ -28,6 +29,7 @@ export function snapshot(game:Game,earned:number):RecordV2{
  const command=game.unified?game.command.record():undefined
  return {version:2,wave,hp,gold,gems,level,mana,weapon,intermission,earned:intermission?earned:0,
   ...(game.unified?{unified:true,kills:game.kills,run:{...game.run}}:{}),
+  ...(game.battle?{battle:true}:{}),
   ...(game.unified&&game.director.seed?{fate:game.director.record()}:{}),
   ...(game.unified?{challenge:game.challenge.record()}:{}),
   ...(game.unified&&(tower||ward)?{fortifications:{tower,ward}}:{}),
@@ -43,6 +45,7 @@ export function restore(game:Game,data:CampaignRecord){
  if(data.version===1)return 0
  if(data.unified)Object.assign(game,{unified:true,assault:true,kills:data.kills,run:restoreRun(data.run,wave)})
  if(data.unified){
+  game.battle=data.battle?new BattlePlan(game.campaign):undefined
   game.director=new BattleDirector()
   if(data.challenge)Object.assign(game.challenge,data.challenge)
   if(data.fate)game.director.restore(data.fate)
@@ -91,22 +94,27 @@ export function migrate(value:unknown):CampaignRecord|undefined{
    !inRange(v.ultimate??0,100)||!inRange(picked,cards.length-1,-1))return
  const taken=ranks.reduce((a,b)=>a+b,0)
  const fort=v.fortifications
+ if(v.battle!==undefined&&(v.battle!==true||!v.unified))return
  if(fort!==undefined&&(!v.unified||!fort||!inRange(fort.tower,3)||!inRange(fort.ward,3)||fort.tower+fort.ward>wave/3))return
  if(v.unified!==undefined){
   const {totals}=campaigns[v.campaign??'coast']
-  if(v.unified!==true||!intermission||!campAfter(wave)||
-    !inRange(v.kills!,totals[wave+1]-1,totals[wave])||taken>wave||
+  // The old counter had to sit between two quotas. Timed waves allow extra
+  // kills until the final column, and can be defended below the speed target.
+  const validKills=v.battle?inRange(v.kills!,100000):inRange(v.kills!,totals[wave+1]-1,totals[wave])
+  if(v.unified!==true||!intermission||!campAfter(wave)||!validKills||taken>wave||
     (picked!==-1)!==(taken===wave))return
  }else if((!intermission&&(earned||picked!==-1))||taken>wave-1+Number(picked!==-1))return
  if(picked!==-1&&(!ranks[picked]||!offerIds(wave,ranks,picked).includes(picked)))return
  const command=v.command
  if(v.challenge!==undefined&&(!v.unified||!validChallenge(v.challenge)))return
  if(v.fate!==undefined&&(!v.unified||!validFate(v.fate,wave)))return
- if(command!==undefined&&(!v.unified||!validCommand(command,soulIncome(v.campaign??'coast',v.kills!),restoreRun(v.run,wave).seconds,fort)))return
+ if(command!==undefined&&(!v.unified||!validCommand(command,soulIncome(v.campaign??'coast',v.kills!,v.battle),restoreRun(v.run,wave).seconds,fort)))return
  return {version:2,wave,hp,gold,gems,level,mana,intermission,earned,weapon,tiers:[...tiers],ranks:[...ranks],picked,cooldowns:[...cooldowns],ultimate:v.ultimate??0,training:levels,
   ...(v.fate?{fate:copyFate(v.fate)}:{}),
+  ...(v.battle?{battle:true}:{}),
   ...(v.challenge?{challenge:{mode:v.challenge.mode,casts:v.challenge.casts,bonus:v.challenge.bonus,elites:v.challenge.elites}}:{}),
-  ...(command?{command:{...command,unlocked:[...command.unlocked],...(command.last?{last:{...command.last}}:{})}}:{}),
+  ...(command?{command:{...command,unlocked:[...command.unlocked],...(command.last?{last:{...command.last}}:{}),
+   ...(command.vital?{vital:{...command.vital}}:{})}}:{}),
   ...(fort?{fortifications:{tower:fort.tower,ward:fort.ward}}:{}),
   ...(v.unified?{unified:true,kills:v.kills,run:restoreRun(v.run,wave)}:{}),...(v.campaign?{campaign:v.campaign}:{})}
 }

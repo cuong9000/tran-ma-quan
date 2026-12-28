@@ -3,13 +3,13 @@ import * as T from 'three'
 // The source stays intact for targeting, morph targets and the foreground.
 // For distant rigid parts snap the vertices onto a small local grid. Reuse
 // the original normals and vertex colours at seams, and omit collapsed faces.
-export function simplifyRank(source:T.BufferGeometry){
+export function simplifyRank(source:T.BufferGeometry,compact=false,small=false){
  const index=source.index
- if(!index||index.count<2400||source.morphAttributes.position)return source
+ if(!index||index.count<(small?360:2400)||source.morphAttributes.position)return source
  const pos=source.attributes.position
  if(!source.boundingBox)source.computeBoundingBox()
  const box=source.boundingBox!,extent=box.getSize(new T.Vector3())
- const step=Math.max(extent.x,extent.y,extent.z)/22
+ const step=Math.max(extent.x,extent.y,extent.z)/(small?7:compact?14:22)
  if(!(step>0))return source
  const bins=new Uint16Array(pos.count)
  const cells=new Map<number,{x:number,y:number,z:number,n:number}>()
@@ -50,21 +50,21 @@ export function simplifyRank(source:T.BufferGeometry){
  return reduced
 }
 
-export function rankLod(){
+export function rankLod(compact=false,threshold=compact?65:40,small=false){
  const cache=new Map<T.BufferGeometry,T.BufferGeometry>()
  const distant=new WeakSet<T.Mesh>()
  return {
   select(mesh:T.Mesh,pixels:number){
    const geo=mesh.geometry
    if(mesh.name==='weak'||mesh.name==='energy'||mesh.morphTargetInfluences||
-     !geo.index||geo.index.count<2400)return geo
-   if(pixels>(distant.has(mesh)?48:40)){
+     !geo.index||geo.index.count<(small?360:2400))return geo
+   if(pixels>threshold*(distant.has(mesh)?1.2:1)){
     distant.delete(mesh)
     return geo
    }
    distant.add(mesh)
    let low=cache.get(geo)
-   if(!low){low=simplifyRank(geo);cache.set(geo,low)}
+   if(!low){low=simplifyRank(geo,compact,small);cache.set(geo,low)}
    return low
   },
   dispose(alreadyReleased?:Set<T.BufferGeometry>){

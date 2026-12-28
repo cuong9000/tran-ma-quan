@@ -5,14 +5,14 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 
-const out='artifacts/p33',runId='p33-'+Date.now()
+const out='artifacts/p37',runId='p37-'+Date.now()
 const scenes=[['dragon','mountain',32],['tiger','grove',26],['phoenix','coast',30],['turtle','abyss',22],['immortal','heaven',20]]
 const sizes={desktop:[1366,768],mobile:[844,390],portrait:[360,740],small:[640,360],tablet:[768,1024]}
 const report={runId,errors:[],results:[]}
 mkdirSync(out,{recursive:true})
 const save=(name,data)=>writeFileSync(out+'/'+name+'.json',JSON.stringify(data,null,2)+'\n')
 const captures=Object.keys(sizes).flatMap(mode=>['command',...(['desktop','mobile'].includes(mode)?
- ['empty','cooldown',...scenes.flatMap(([id])=>[id+'-view',id])]:[])].map(state=>({mode,state,report:out+'/'+mode+'-'+state+'.json'})))
+ ['empty','rotated','cooldown','reduced','tiger-zoom','wounded','recall','survival','fallen',...scenes.flatMap(([id])=>[id+'-view',id+'-skill',id])]:[])].map(state=>({mode,state,report:out+'/'+mode+'-'+state+'.json'})))
 save('manifest',{version:1,runId,captures,artifacts:[out+'/qa.json']})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
@@ -25,7 +25,7 @@ try{
   page.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.error(m.text())}})
   page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
   await page.addInitScript(m=>localStorage.setItem('tmqSettings',JSON.stringify({quality:m?0:2,muted:true})),mobile)
-  await page.goto((process.env.TMQ_URL??'http://127.0.0.1:5190/')+'?pass=son-mon')
+  await page.goto((process.env.TMQ_URL??'http://127.0.0.1:5173/')+'?pass=son-mon')
   await page.waitForFunction(()=>window.__THREE_GAME_TEST_HOOKS__)
   const hook=(k,v)=>page.evaluate(([key,value])=>window.__THREE_GAME_TEST_HOOKS__[key](value),[k,v])
   const diag=()=>page.evaluate(()=>window.__THREE_GAME_DIAGNOSTICS__)
@@ -41,7 +41,7 @@ try{
   }
   async function capture(state,layout=mode){
    if(state==='empty'){
-    await page.evaluate(()=>Promise.all(['son-mon','guardian-art'].map(name=>{
+    await page.evaluate(()=>Promise.all(['guardian-hall','guardian-portraits','guardian-skin','guardian-fur','guardian-coat'].map(name=>{
      const img=new Image();img.src='/'+name+'.webp';return img.decode()
     })))
    }
@@ -114,6 +114,22 @@ try{
    assert.equal((await diag()).run.seconds,before.run.seconds)
    assert.ok(await page.locator('[data-a="summon-'+id+'"]').isEnabled())
    await capture(id+'-view')
+   if(id==='tiger'){
+    await use('guardian-zoom')
+    assert.equal(await page.locator('[data-a=guardian-zoom]').getAttribute('aria-pressed'),'true')
+    await capture('tiger-zoom')
+    await use('guardian-zoom')
+   }
+   await use('guardian-skill')
+   await hook('advanceForScreenshot',.69)
+   await wait()
+   assert.equal(await page.locator('[data-a=guardian-skill]').getAttribute('aria-pressed'),'true')
+   await capture(id+'-skill')
+   await hook('advanceForScreenshot',1.12)
+   await wait()
+   assert.equal(await page.locator('[data-a=guardian-skill]').getAttribute('aria-pressed'),'false')
+   assert.equal((await diag()).command.souls,before.command.souls)
+   assert.equal((await diag()).run.seconds,before.run.seconds)
    if(!index){
     const stage=page.locator('.guardian-stage')
     const {x,y,width,height}=await stage.boundingBox()
@@ -138,7 +154,7 @@ try{
    if(mobile)await use('summon-'+id)
    else{await page.keyboard.press(String(index+1));await wait()}
    assert.equal((await diag()).command.souls,before.command.souls-price)
-   await hook('advanceForScreenshot',.76);await wait()
+   await hook('advanceForScreenshot',.68);await wait()
    const d=await capture(id)
    assert.equal(d.command.active?.id,id)
    assert.ok(d.command.active.strikes>0)
@@ -148,9 +164,42 @@ try{
     await capture('cooldown')
     await use('inspect-tiger')
     assert.ok(await page.locator('.call-guardian').isDisabled())
-    await use('command-close')
+    await use('order-attack')
+    await hook('advanceForScreenshot',2.4)
+    await wait()
+    assert.equal((await diag()).command.order,'attack')
+    await open()
+    const bank=(await diag()).command.souls
+    if(mobile)await use('withdraw')
+    else{await page.keyboard.press('r');await wait()}
+    await hook('advanceForScreenshot',.32)
+    await wait()
+    const withdrawn=await capture('recall')
+    assert.equal(withdrawn.command.exit,'recalled')
+    assert.ok(!withdrawn.command.active&&withdrawn.command.cooldown>40)
+    assert.equal(withdrawn.command.souls,bank)
    }
   }
+  await prepare('heaven')
+  await open()
+  await use('order-attack')
+  await open()
+  await use('inspect-phoenix')
+  await use('summon-phoenix')
+  const advance=async seconds=>{await hook('advanceForScreenshot',seconds);await wait();return (await diag()).command}
+  const wounded=await advance(3.4)
+  assert.ok(wounded.active.hp>0&&wounded.active.hp<wounded.active.maxHp)
+  await capture('wounded')
+  assert.equal(await page.locator('.ally-health').isVisible(),true)
+  let status=wounded
+  while(status.active&&status.active.skillAt<0&&status.active.age<18)status=await advance(.41)
+  assert.ok(status.active?.skillAt>0&&status.active.hp===490)
+  await capture('survival')
+  while(status.active&&status.active.age<26)status=await advance(.27)
+  assert.equal(status.exit,'fallen')
+  assert.ok(!status.active&&status.cooldown>15)
+  await capture('fallen')
+  assert.equal(await page.locator('.ally-health').isVisible(),false)
   await page.emulateMedia({reducedMotion:'reduce'})
   await prepare('mountain')
   await open()

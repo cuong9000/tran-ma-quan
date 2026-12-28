@@ -3,11 +3,11 @@ import {Game,type Enemy} from './game'
 import {type Campaign} from './campaigns'
 import {campaigns,finalWave} from './pass'
 import {migrate,restore,snapshot} from './save'
-import {summonsList} from './command'
+import {recall,summonsList} from './command'
 
 // Timed combat simulation. The marksman can see every lane, but must
 // still wait for the cannon, its magazine, range and all spell costs.
-function defend(id:Campaign,commanding=false){
+function defend(id:Campaign,commanding=false,firstSummon=0){
  const g=new Game()
  // Fixed event draw for the marksman benchmark. The separate P31 simulation varies seeds.
  g.startPass(id,3107)
@@ -16,7 +16,7 @@ function defend(id:Campaign,commanding=false){
  let fired=0,lastWave=0,firstBoss=-1,peak=0,finalDamage=0
  const camps:number[]=[]
  const income:number[]=[],health:number[]=[]
- let purse=0,calls=0
+ let purse=0,calls=0,calledAt=-Infinity
  const stats:number[]=[]
  const priority=(e:Enemy)=>e.z+(e.id==='abyss_ward'?220:e.def.isBoss?125:0)
  for(let tick=0;tick<4800;tick++){
@@ -72,7 +72,9 @@ function defend(id:Campaign,commanding=false){
   }
   if(!target)continue
   if(commanding&&g.wave>=4&&!g.command.cooldown&&g.command.souls(g)>=68){
-   expect(g.command.summon(g,summonsList[calls%summonsList.length])).toBe(true)
+   expect(g.run.seconds-calledAt).toBeGreaterThanOrEqual(recall-1e-7)
+   expect(g.command.summon(g,summonsList[(firstSummon+calls)%summonsList.length])).toBe(true)
+   calledAt=g.run.seconds
    calls++
   }
   if(g.ultimate>=100)g.skill(3)
@@ -84,13 +86,20 @@ function defend(id:Campaign,commanding=false){
 }
 
 test.each(Object.keys(campaigns) as Campaign[])('%s · P25 combined arms over ten waves',id=>{
- const run=defend(id,true)
- expect(run.camps).toEqual([3,6,9])
- expect(run.stats).toHaveLength(finalWave)
- expect(run.calls).toBeGreaterThanOrEqual(5)
- expect(run.state).toBe('victory')
- expect(run.hp).toBeGreaterThan(0)
- expect(run.boss||run.kills>=campaigns[id].totals[finalWave]).toBe(true)
+ // The 45s cooldown outlasts several short legacy waves. Rotate the
+ // opening summon across complete runs to still exercise all five allies.
+ let covered=0
+ while(covered<summonsList.length){
+  const run=defend(id,true,covered)
+  expect(run.camps).toEqual([3,6,9])
+  expect(run.stats).toHaveLength(finalWave)
+  expect(run.calls).toBeGreaterThanOrEqual(2)
+  expect(run.state).toBe('victory')
+  expect(run.hp).toBeGreaterThan(0)
+  expect(run.boss||run.kills>=campaigns[id].totals[finalWave]).toBe(true)
+  covered+=run.calls
+ }
+ expect(covered).toBeGreaterThanOrEqual(5)
 },20000)
 
 // Isolate pressure by starting fresh without purchases or survivors.

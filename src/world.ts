@@ -303,6 +303,7 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
         diffuseColor.rgb*=.8+.2*smoothstep(.2,1.,abs(abs(lateral)-1.66));
       }`)
   }
+  let passDetail:((low:boolean)=>void)|undefined
   function commit(group:THREE.Object3D,source=batches){
     for(const [geometry,items] of source){
       const mesh=new THREE.InstancedMesh(geometry,geometry===cloth?silk:material,items.length)
@@ -405,14 +406,18 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
     pass.add(field)
     // Broken basalt fins frame the horde. The low centre stays open so
     // the back ranks and the glowing saddle of the mountains read clearly.
-    const spire=new THREE.CylinderGeometry(.094,.56,1,7,6).toNonIndexed()
-    const pos=spire.attributes.position
-    for(let i=0;i<pos.count;i++){
-      const x=pos.getX(i),z=pos.getZ(i),y=pos.getY(i),u=y+.5
-      const seam=.96+.23*Math.sin(19*u+2*x)-.1*Math.cos(z*10-y)
-      pos.setXYZ(i,x*seam+.19*u*u,y+.09*Math.sin(x*9-z*13),z*seam-.13*u)
+    function basaltFin(sides:number,rings:number){
+      const geo=new THREE.CylinderGeometry(.094,.56,1,sides,rings).toNonIndexed()
+      const pos=geo.attributes.position
+      for(let i=0;i<pos.count;i++){
+        const x=pos.getX(i),z=pos.getZ(i),y=pos.getY(i),u=y+.5
+        const seam=.96+.23*Math.sin(19*u+2*x)-.1*Math.cos(z*10-y)
+        pos.setXYZ(i,x*seam+.19*u*u,y+.09*Math.sin(x*9-z*13),z*seam-.13*u)
+      }
+      geo.computeVertexNormals()
+      return geo
     }
-    spire.computeVertexNormals()
+    const spire=basaltFin(7,6)
     const basalt=[0x242438,0x34354a,0x453f52,0x282a3c,0x52475b]
     function cluster(x:number,z:number,h:number,w:number){
       const y=fieldHeight(-z)
@@ -470,11 +475,22 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
     }))
     mistBank.position.set(0,19,-137)
     pass.add(mistBank)
+    // Keep the large rocks along the pass. The sub-pixel gravel is a
+    // separate tail of the same draw, restored when quality increases.
+    const rockCount=batches.get(stone)!.length
     for(let j=0;j<550;j++){
       const x=70*rand()-35,z=-1-71*rand(),r=.035+rand()**4*.15
       add(stone,j%2?0x584655:0x373548,x,1,z,r*1.6,r*.58,r,j)
     }
     commit(pass)
+    const rubble=pass.children.find(m=>m instanceof THREE.InstancedMesh&&m.geometry===stone) as THREE.InstancedMesh
+    const basaltRidge=pass.children.find(m=>m instanceof THREE.InstancedMesh&&m.geometry===spire) as THREE.InstancedMesh
+    const smallStone=new THREE.OctahedronGeometry(.5),lowFin=basaltFin(4,2)
+    passDetail=low=>{
+      rubble.count=low?rockCount:rubble.instanceMatrix.count
+      rubble.geometry=low?smallStone:stone
+      basaltRidge.geometry=low?lowFin:spire
+    }
   }
   const passMist=new THREE.Color(0x80738b)
   const forest=new THREE.Group()
@@ -485,7 +501,7 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
   let animateHeaven:ReturnType<typeof buildHeaven>|undefined
   let animateGrove:ReturnType<typeof buildGrove>|undefined
   const ready=new Set<Campaign>()
-  async function build(campaign:Campaign){
+  async function build(campaign:Campaign,low:boolean){
     switch(campaign){
       case 'coast':{
         const [{bay},{beachWorld}]=await Promise.all([import('./bay'),import('./beachWorld')])
@@ -498,7 +514,7 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
         break
       case 'grove':{
         const {buildGrove}=await import('./groveWorld')
-        animateGrove??=buildGrove(forest,noise,assets.texture('u-minh-coc'),climate.front)
+        animateGrove??=buildGrove(forest,noise,assets.texture('u-minh-coc'),climate.front,low)
         break
       }
       case 'heaven':{
@@ -513,12 +529,12 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
       }
     }
   }
-  async function prepare(campaign:Campaign){
+  async function prepare(campaign:Campaign,low=false){
     if(ready.has(campaign))return
-    await Promise.all([assets.prepare(campaign),build(campaign)])
+    await Promise.all([assets.prepare(campaign),build(campaign,low)])
     ready.add(campaign)
   }
-  function animate(seconds:number,enemies:Enemy[],weather:Weather,campaign:Campaign,toxic=false,reduced=false,game?:Game){
+  function animate(seconds:number,enemies:Enemy[],weather:Weather,campaign:Campaign,toxic=false,reduced=false,game?:Game,low=false){
     time.value=seconds
     const coastalWeather=climate.update(seconds,reduced,weather,game)
     coast.visible=campaign==='coast'
@@ -550,7 +566,7 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
       return
     }
     if(forest.visible){
-      animateGrove!(seconds,enemies,toxic,reduced)
+      animateGrove!(seconds,enemies,toxic,reduced,low)
       fog.color.setHex(0x3dd1c0)
       fog.density=.008
       sun.color.setHex(0xc5ceff);sun.intensity=2.25
@@ -561,6 +577,7 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
       return
     }
     if(pass.visible){
+      passDetail?.(low)
       fog.color.copy(passMist)
       fog.density=.0041
       sun.color.setHex(0xc2cbff);sun.intensity=1.93
@@ -576,7 +593,7 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
     beach.visible=!!game?.unified
     causeway.visible=!beach.visible
     if(beach.visible){
-      tide!(reduced?0:seconds,enemies,coastalWeather)
+      tide!(reduced?0:seconds,enemies,coastalWeather,low)
       fog.color.setHex(0xbacadd).lerp(mist,storm)
       fog.density=.0068-.002*storm
       sun.color.setHex(0xffdfb8).lerp(cold,storm)

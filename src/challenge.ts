@@ -56,15 +56,17 @@ export class Challenge {
  }
  assess(g:Game){
   const {seconds,shots,hits}=g.run
-  const progress=g.kills/g.quota
-  const par=parSeconds[g.campaign]*(.10+.9*progress)
+  // A timed defence can outlast the old quota several times over. Judge
+  // pressure against local kill pace rather than the previous finish line.
+  const par=g.battle?g.kills/g.battle.expectedRate:
+   parSeconds[g.campaign]*(.10+.9*g.kills/g.quota)
   const active=shots>=10&&hits>0
   const struggling=active&&seconds>par*1.24&&g.wave>=2&&(hits/shots<.65||seconds>par*1.48)
   this.recovery=g.director.failures>=2
   const expert=active&&g.wave>=4&&seconds<par*(g.beach||g.mountain?1.20:1.30)&&g.healthPercent>=42&&!this.recovery
   this.intensity=expert?'veteran':struggling&&this.mode==='normal'?'learning':'steady'
   const base=g.wave<=3&&this.mode==='normal'&&(hits||g.kills||this.casts)?.72:1
-  const support=this.intensity==='learning'?noviceWard[g.campaign]:1
+  const support=this.intensity==='learning'?(g.battle&&g.beach?.56:noviceWard[g.campaign]):1
   // A new ship can land a full squad in seconds. Do not amplify the entire
   // landing as much as a longer, staggered march in the inland regions.
   const surge=g.beach?1.08:g.mountain?1.4:g.wave>=7?1.72:1.38
