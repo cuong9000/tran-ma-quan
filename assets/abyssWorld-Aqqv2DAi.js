@@ -1,4 +1,4 @@
-import{Ct as e,M as t,Yn as n,_ as r,at as i,ft as a,kn as o,o as s,wn as p,xn as l,xt as u}from"./three-core-Ce2ipIG_.js";import{c,d,f,n as m,r as h,t as g}from"./meshForge-CjZ3C2iF.js";function _(_,v,y,b){let x={value:0};v.colorSpace=l,v.wrapS=a;let S=new i(new o(470,48,28),new p({uniforms:{sky:{value:v},grain:{value:y},front:b},side:1,depthWrite:!1,vertexShader:`varying vec3 dir;void main(){
+import{An as e,N as t,Sn as n,St as r,Tn as i,Xn as a,o,ot as s,pt as p,v,wt as u}from"./three-core-DOWLEKNo.js";import{c,d,f,n as m,r as h,t as g}from"./meshForge-BULWPbeT.js";function _(_,l,y,b){let x={value:0};l.colorSpace=n,l.wrapS=p;let S=new s(new e(470,48,28),new i({uniforms:{sky:{value:l},grain:{value:y},front:b},side:1,depthWrite:!1,vertexShader:`varying vec3 dir;void main(){
     dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,fragmentShader:`uniform sampler2D sky,grain;uniform vec4 front;varying vec3 dir;
    void main(){
@@ -39,7 +39,7 @@ basalt=position;`),e.fragmentShader=`varying vec3 basalt;uniform sampler2D grain
     float tip=smoothstep(.28,1.42,height);
     transformed.x+=.28*tip*flicker;
     transformed.y+=.34*tip*sin(phase*2.);
-   `)},_.add(S,C);let E=new i(new u(226,212).rotateX(-Math.PI/2),new p({uniforms:{grain:{value:y},t:x,front:b},transparent:!0,vertexShader:`varying vec2 p;void main(){
+   `)},_.add(S,C);let E=new s(new r(226,212).rotateX(-Math.PI/2),new i({uniforms:{grain:{value:y},t:x,front:b},transparent:!0,vertexShader:`varying vec2 p;void main(){
     p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,fragmentShader:`uniform sampler2D grain;uniform float t;uniform vec4 front;varying vec2 p;
    float n(vec2 q){return texture2D(grain,q).r;}
@@ -80,7 +80,7 @@ basalt=position;`),e.fragmentShader=`varying vec3 basalt;uniform sampler2D grain
     floorColor=mix(floorColor,vec3(.17,.057,.083),smoothstep(41.,94.,distance));
     gl_FragColor=vec4(floorColor,1.-smoothstep(84.,103.,distance));
     #include <colorspace_fragment>
-   }`}));E.position.y=1,E.renderOrder=-10,_.add(E);let D=new s,O=Array.from({length:620},(e,t)=>[Math.sin(t*484.21)*36,1.01+t*1.345%16,-6-t*1.78%54]);D.setAttribute(`position`,new t(O.flat(),3)),_.add(new e(D,new p({uniforms:{t:x,front:b},transparent:!0,depthWrite:!1,blending:2,vertexShader:`uniform float t;uniform vec4 front;varying float a;void main(){
+   }`}));E.position.y=1,E.renderOrder=-10,_.add(E);let D=new o,O=Array.from({length:620},(e,t)=>[Math.sin(t*484.21)*36,1.01+t*1.345%16,-6-t*1.78%54]);D.setAttribute(`position`,new t(O.flat(),3)),_.add(new u(D,new i({uniforms:{t:x,front:b},transparent:!0,depthWrite:!1,blending:2,vertexShader:`uniform float t;uniform vec4 front;varying float a;void main(){
    vec3 p=position;
    p.y=1.+mod(p.y+t*(1.3+.45*cos(p.x)),16.);
    p.x+=cos(p.y+p.z+t*.79)*.36;
@@ -91,9 +91,9 @@ basalt=position;`),e.fragmentShader=`varying vec3 basalt;uniform sampler2D grain
   }`,fragmentShader:`varying float a;void main(){
    vec2 d=gl_PointCoord-.5;
    gl_FragColor=vec4(1.,.41,.051,a*(1.-smoothstep(.16,.51,length(d*vec2(1.6,1.)))));
-  }`})));let k=new p({uniforms:{t:x},transparent:!0,depthWrite:!1,blending:2,vertexShader:`varying float v;void main(){
+  }`})));let k=new i({uniforms:{t:x},transparent:!0,depthWrite:!1,blending:2,vertexShader:`varying float v;void main(){
     v=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
    }`,fragmentShader:`uniform float t;varying float v;void main(){
     float a=pow(.5+.5*cos(v*31.+t*6.),6.);
     gl_FragColor=vec4(.59+.34*a,.077+.33*a,1.,.68+.32*a);
-   }`}),A=new r(.073,.073,1,6).rotateX(Math.PI/2),j=[new i(A,k),new i(A,k)];_.add(...j);let M=new n,N=new n;return(e,t,n)=>{x.value=n?0:e;let r=t.find(e=>e.def.isBoss)??t.find(e=>e.miniBoss),i=0;for(let e of t){if(e.id!==`abyss_ward`||i>=j.length)continue;let t=j[i++];M.set(e.x,e.y,e.z),r?N.set(r.x,r.y+(r.id===`demon_emperor`?7.1:5.64),r.z+3.31):N.set(e.track*4,1.12,-35),t.visible=!0,t.position.lerpVectors(M,N,.5),t.lookAt(N),t.scale.z=M.distanceTo(N)}for(;i<j.length;i++)j[i].visible=!1}}export{_ as buildAbyss};
+   }`}),A=new v(.073,.073,1,6).rotateX(Math.PI/2),j=[new s(A,k),new s(A,k)];_.add(...j);let M=new a,N=new a;return(e,t,n)=>{x.value=n?0:e;let r=t.find(e=>e.def.isBoss)??t.find(e=>e.miniBoss),i=0;for(let e of t){if(e.id!==`abyss_ward`||i>=j.length)continue;let t=j[i++];M.set(e.x,e.y,e.z),r?N.set(r.x,r.y+(r.id===`demon_emperor`?7.1:5.64),r.z+3.31):N.set(e.track*4,1.12,-35),t.visible=!0,t.position.lerpVectors(M,N,.5),t.lookAt(N),t.scale.z=M.distanceTo(N)}for(;i<j.length;i++)j[i].visible=!1}}export{_ as buildAbyss};

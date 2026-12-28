@@ -1,4 +1,4 @@
-import{Xn as e,Yn as t,at as n,ft as r,kn as i,wn as a,xn as o,xt as s}from"./three-core-Ce2ipIG_.js";import{f}from"./campaigns-DzLMcLY6.js";var l=`
+import{An as e,Sn as t,St as n,Tn as r,Xn as i,Zn as a,ot as o,pt as s}from"./three-core-DOWLEKNo.js";import{f}from"./campaigns-DzLMcLY6.js";var l=`
  vec2 sightline(vec3 d){
    float a=atan(d.x,-d.z);
    float h=asin(clamp(d.y,-1.,1.));
@@ -6,7 +6,7 @@ import{Xn as e,Yn as t,at as n,ft as r,kn as i,wn as a,xn as o,xt as s}from"./th
    // Damp the longitude towards zenith so the top is continuous.
    float v=.262+h/(1.+max(h-.36,0.)*1.02);
    return vec2(u,v);
- }`;function u(u,d,c,p){p.colorSpace=o,p.wrapS=r,c.colorSpace=o,c.wrapS=r;let m={panorama:{value:c},night:{value:p},weather:{value:new t},t:{value:0},field:{value:d},wakes:{value:Array.from({length:6},()=>new e)},ships:{value:0}},h=new n(new i(460,48,28),new a({uniforms:m,side:1,depthWrite:!1,vertexShader:`varying vec3 dir;
+ }`;function u(u,d,c,p){p.colorSpace=t,p.wrapS=s,c.colorSpace=t,c.wrapS=s;let m={panorama:{value:c},night:{value:p},weather:{value:new i},t:{value:0},field:{value:d},wakes:{value:Array.from({length:6},()=>new a)},ships:{value:0}},h=new o(new e(460,48,28),new r({uniforms:m,side:1,depthWrite:!1,vertexShader:`varying vec3 dir;
   void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform sampler2D panorama,night;uniform vec3 weather;varying vec3 dir;
   ${l}
   void main(){
@@ -26,7 +26,7 @@ import{Xn as e,Yn as t,at as n,ft as r,kn as i,wn as a,xn as o,xt as s}from"./th
     // Opaque custom shaders use alpha zero to flag display-ready color in post.
     gl_FragColor=vec4(c,0.);
     #include <colorspace_fragment>
-  }`}));h.position.y=7,h.renderOrder=-100,u.add(h);let g=new s(200,126,156,113).rotateX(-Math.PI/2),_=g.attributes.position;for(let e=0;e<_.count;e++){let t=_.getX(e)/100,n=(63-_.getZ(e))/126;_.setXYZ(e,t*(42+58*Math.abs(t)),0,20-126*(.45+.55*n)*n)}let v=new n(g,new a({uniforms:m,vertexShader:`
+  }`}));h.position.y=7,h.renderOrder=-100,u.add(h);let g=new n(200,126,156,113).rotateX(-Math.PI/2),_=g.attributes.position;for(let e=0;e<_.count;e++){let t=_.getX(e)/100,n=(63-_.getZ(e))/126;_.setXYZ(e,t*(42+58*Math.abs(t)),0,20-126*(.45+.55*n)*n)}let v=new o(g,new r({uniforms:m,vertexShader:`
    varying vec3 P;
    varying vec2 grad;
    uniform float t;
