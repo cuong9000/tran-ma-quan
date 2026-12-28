@@ -1,0 +1,705 @@
+{
+  "rows": [
+    {
+      "mode": "desktop",
+      "name": "home-vi",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    },
+    {
+      "mode": "desktop",
+      "name": "home-en",
+      "switches": 2,
+      "selected": [
+        "en"
+      ],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "TRẤN MA QUAN\nDEPLOY\nWorld map\nArsenal\nSettings\nVI\nEN",
+      "subtitle": "TRẤN MA QUAN",
+      "logo": "title-en.webp"
+    },
+    {
+      "mode": "desktop",
+      "name": "home-restored",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    },
+    {
+      "mode": "desktop",
+      "name": "reload",
+      "switches": 2,
+      "selected": [
+        "en"
+      ],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "TRẤN MA QUAN\nDEPLOY\nWorld map\nArsenal\nSettings\nVI\nEN",
+      "subtitle": "TRẤN MA QUAN",
+      "logo": "title-en.webp"
+    },
+    {
+      "mode": "desktop",
+      "name": "settings",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Settings\nAudio\nMaster volume\n50%\nMusic\n55%\nEffects\n100%\nMuteM\nTest sound\nControls & graphics\nSensitivity\n1.00×\nInvert Y "
+    },
+    {
+      "mode": "desktop",
+      "name": "settings-locked",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Settings\nAudio\nMaster volume\n50%\nMusic\n55%\nEffects\n100%\nMuteM\nTest sound\nControls & graphics\nSensitivity\n1.00×\nInvert Y "
+    },
+    {
+      "mode": "desktop",
+      "name": "map-0",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nDARK RAVINE\nMountain Gate\n\nStop t"
+    },
+    {
+      "mode": "desktop",
+      "name": "map-1",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nBEACH\nSea Dragon Pass\n\nSink the S"
+    },
+    {
+      "mode": "desktop",
+      "name": "map-2",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nPOISON FOREST\nShadow Vale\n\nDemons"
+    },
+    {
+      "mode": "desktop",
+      "name": "map-3",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nHEAVENS\nCelestial Terrace\n\nBeasts"
+    },
+    {
+      "mode": "desktop",
+      "name": "map-4",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nDEMON STRONGHOLD\nDemon Realm\n\nAn "
+    },
+    {
+      "mode": "desktop",
+      "name": "arsenal-0",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nNew run\nRepeating Crossbow · I\nArsenal\nRepeating Crossbow\nSpirit Cannon\nDragon Bow\nDrag to rotate\n↺\nI\nII\nIII\nIV\nV\nR"
+    },
+    {
+      "mode": "desktop",
+      "name": "arsenal-1",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nNew run\nRepeating Crossbow · I\nArsenal\nRepeating Crossbow\nSpirit Cannon\nDragon Bow\nDrag to rotate\n↺\nI\nII\nIII\nIV\nV\nS"
+    },
+    {
+      "mode": "desktop",
+      "name": "arsenal-2",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nNew run\nRepeating Crossbow · I\nArsenal\nRepeating Crossbow\nSpirit Cannon\nDragon Bow\nDrag to rotate\n↺\nI\nII\nIII\nIV\nV\nD"
+    },
+    {
+      "mode": "desktop",
+      "name": "briefing",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "desktop",
+      "name": "briefing-nightmare",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "desktop",
+      "name": "briefing-calamity",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "desktop",
+      "name": "briefing-normal",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "desktop",
+      "name": "combat",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "SEA DRAGON PASS\nFort\n100%\nWave 1/10\nRound 1/3\n00:00\nStop transports\nKills 0/40\n0\n0\n0\nCommand\nC\nFleet assembling · 8 s un"
+    },
+    {
+      "mode": "desktop",
+      "name": "pause",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "SEA DRAGON PASS · NORMAL\nPause\nWave 1/10\nRound 1/3 · Kills 0/40\n100%\n0\n0\nCONTINUE\nSettings\nRestart\nReturn home"
+    },
+    {
+      "mode": "desktop",
+      "name": "paused-settings",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Settings\nAudio\nMaster volume\n50%\nMusic\n55%\nEffects\n100%\nMuteM\nTest sound\nControls & graphics\nSensitivity\n1.00×\nInvert Y "
+    },
+    {
+      "mode": "desktop",
+      "name": "combat-locked",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "SEA DRAGON PASS\nFort\n100%\nWave 1/10\nRound 1/3\n00:00\nStop transports\nKills 0/40\n0\n0\n0\nCommand\nC\nFleet assembling · 8 s un"
+    },
+    {
+      "mode": "desktop",
+      "name": "inspect-dragon",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nD\nAttack\nA\nFocus\nT\nStorm Shield\nOnce at HP ≤ 30%\n720 HP shield for 6s\nPreview ultimat"
+    },
+    {
+      "mode": "desktop",
+      "name": "inspect-tiger",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nD\nAttack\nA\nFocus\nT\nFury\nOnce at HP ≤ 30%\nAttack speed and life steal for 7s\nPreview u"
+    },
+    {
+      "mode": "desktop",
+      "name": "inspect-phoenix",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nD\nAttack\nA\nFocus\nT\nRebirth\nAt 0 HP\nRevives once at 35% HP\nPreview ultimate\nDrag to ro"
+    },
+    {
+      "mode": "desktop",
+      "name": "inspect-turtle",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nD\nAttack\nA\nFocus\nT\nIron Shell\nOnce at HP ≤ 30%\nBlocks 80% more damage for 5s\nPreview "
+    },
+    {
+      "mode": "desktop",
+      "name": "inspect-immortal",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nD\nAttack\nA\nFocus\nT\nSword Rain\nOnce at HP ≤ 30%\nStrikes back at up to 8 foes\nPreview u"
+    },
+    {
+      "mode": "desktop",
+      "name": "home-return",
+      "switches": 2,
+      "selected": [
+        "en"
+      ],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "TRẤN MA QUAN\nDEPLOY\nWorld map\nArsenal\nSettings\nVI\nEN",
+      "subtitle": "TRẤN MA QUAN",
+      "logo": "title-en.webp"
+    },
+    {
+      "mode": "desktop",
+      "name": "home-return-vi",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    },
+    {
+      "mode": "desktop",
+      "name": "briefing-restored",
+      "switches": 0,
+      "selected": [],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "Trở lại\nThành\n1000 / 1000\nHải Long Quan\n✓ Nỏ Liên Châu I · 18\nPháo Linh Lực I · 140\nCung Thiên Long I · 75\nThường\nÁc Mộn"
+    },
+    {
+      "mode": "desktop",
+      "name": "home-reload-vi",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "home-vi",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "home-en",
+      "switches": 2,
+      "selected": [
+        "en"
+      ],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "TRẤN MA QUAN\nDEPLOY\nWorld map\nArsenal\nSettings\nVI\nEN",
+      "subtitle": "TRẤN MA QUAN",
+      "logo": "title-en.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "home-restored",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "reload",
+      "switches": 2,
+      "selected": [
+        "en"
+      ],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "TRẤN MA QUAN\nDEPLOY\nWorld map\nArsenal\nSettings\nVI\nEN",
+      "subtitle": "TRẤN MA QUAN",
+      "logo": "title-en.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "settings",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Settings\nAudio\nMaster volume\n50%\nMusic\n55%\nEffects\n100%\nMute\nTest sound\nControls & graphics\nSensitivity\n1.00×\nInvert Y a"
+    },
+    {
+      "mode": "mobile",
+      "name": "settings-locked",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Settings\nAudio\nMaster volume\n50%\nMusic\n55%\nEffects\n100%\nMute\nTest sound\nControls & graphics\nSensitivity\n1.00×\nInvert Y a"
+    },
+    {
+      "mode": "mobile",
+      "name": "map-0",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nMountain Gate\n\nStop the Demon Cla"
+    },
+    {
+      "mode": "mobile",
+      "name": "map-1",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nSea Dragon Pass\n\nSink the Sea Dra"
+    },
+    {
+      "mode": "mobile",
+      "name": "map-2",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nShadow Vale\n\nDemons lurk among th"
+    },
+    {
+      "mode": "mobile",
+      "name": "map-3",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nCelestial Terrace\n\nBeasts circle "
+    },
+    {
+      "mode": "mobile",
+      "name": "map-4",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nWorld map\nMountain Gate\nSea Dragon Pass\nShadow Vale\nCelestial Terrace\nDemon Realm\nDemon Realm\n\nAn elite force guard"
+    },
+    {
+      "mode": "mobile",
+      "name": "arsenal-0",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nNew run\nRepeating Crossbow · I\nArsenal\nRepeating Crossbow\nSpirit Cannon\nDragon Bow\nDrag to rotate\n↺\nI\nII\nIII\nIV\nV\nR"
+    },
+    {
+      "mode": "mobile",
+      "name": "arsenal-1",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nNew run\nRepeating Crossbow · I\nArsenal\nRepeating Crossbow\nSpirit Cannon\nDragon Bow\nDrag to rotate\n↺\nI\nII\nIII\nIV\nV\nS"
+    },
+    {
+      "mode": "mobile",
+      "name": "arsenal-2",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Home\nNew run\nRepeating Crossbow · I\nArsenal\nRepeating Crossbow\nSpirit Cannon\nDragon Bow\nDrag to rotate\n↺\nI\nII\nIII\nIV\nV\nD"
+    },
+    {
+      "mode": "mobile",
+      "name": "briefing",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "mobile",
+      "name": "briefing-nightmare",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "mobile",
+      "name": "briefing-calamity",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "mobile",
+      "name": "briefing-normal",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFort\n1000 / 1000\nSea Dragon Pass\n✓ Repeating Crossbow I · 18\nSpirit Cannon I · 140\nDragon Bow I · 75\nNormal\nNightma"
+    },
+    {
+      "mode": "mobile",
+      "name": "combat",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "SEA DRAGON PASS\nFort\n100%\nWave 1/10\nRound 1/3\n00:00\nStop transports\nKills 0/40\n0\n0\n0\nCommand\nFleet assembling · 8 s unti"
+    },
+    {
+      "mode": "mobile",
+      "name": "pause",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "SEA DRAGON PASS · NORMAL\nPause\nWave 1/10\nRound 1/3 · Kills 0/40\n100%\n0\n0\nCONTINUE\nSettings\nRestart\nReturn home"
+    },
+    {
+      "mode": "mobile",
+      "name": "paused-settings",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Settings\nAudio\nMaster volume\n50%\nMusic\n55%\nEffects\n100%\nMute\nTest sound\nControls & graphics\nSensitivity\n1.00×\nInvert Y a"
+    },
+    {
+      "mode": "mobile",
+      "name": "combat-locked",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "SEA DRAGON PASS\nFort\n100%\nWave 1/10\nRound 1/3\n00:00\nStop transports\nKills 0/40\n0\n0\n0\nCommand\nFleet assembling · 8 s unti"
+    },
+    {
+      "mode": "mobile",
+      "name": "inspect-dragon",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nAttack\nFocus\nStorm Shield\nOnce at HP ≤ 30%\n720 HP shield for 6s\nPreview ultimate\nDrag"
+    },
+    {
+      "mode": "mobile",
+      "name": "inspect-tiger",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nAttack\nFocus\nFury\nOnce at HP ≤ 30%\nAttack speed and life steal for 7s\nPreview ultimat"
+    },
+    {
+      "mode": "mobile",
+      "name": "inspect-phoenix",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nAttack\nFocus\nRebirth\nAt 0 HP\nRevives once at 35% HP\nPreview ultimate\nDrag to rotate\nZ"
+    },
+    {
+      "mode": "mobile",
+      "name": "inspect-turtle",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nAttack\nFocus\nIron Shell\nOnce at HP ≤ 30%\nBlocks 80% more damage for 5s\nPreview ultima"
+    },
+    {
+      "mode": "mobile",
+      "name": "inspect-immortal",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Back\nFORT GUARDIANS\n0\nSouls\nDefend\nAttack\nFocus\nSword Rain\nOnce at HP ≤ 30%\nStrikes back at up to 8 foes\nPreview ultimat"
+    },
+    {
+      "mode": "mobile",
+      "name": "home-return",
+      "switches": 2,
+      "selected": [
+        "en"
+      ],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "TRẤN MA QUAN\nDEPLOY\nWorld map\nArsenal\nSettings\nVI\nEN",
+      "subtitle": "TRẤN MA QUAN",
+      "logo": "title-en.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "home-return-vi",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "briefing-restored",
+      "switches": 0,
+      "selected": [],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "Trở lại\nThành\n1000 / 1000\nHải Long Quan\n✓ Nỏ Liên Châu I · 18\nPháo Linh Lực I · 140\nCung Thiên Long I · 75\nThường\nÁc Mộn"
+    },
+    {
+      "mode": "mobile",
+      "name": "home-portrait",
+      "switches": 2,
+      "selected": [
+        "en"
+      ],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "TRẤN MA QUAN\nDEPLOY\nWorld map\nArsenal\nSettings\nVI\nEN",
+      "subtitle": "TRẤN MA QUAN",
+      "logo": "title-en.webp"
+    },
+    {
+      "mode": "mobile",
+      "name": "settings-portrait",
+      "switches": 0,
+      "selected": [],
+      "lang": "en",
+      "title": "Demonhold • Sea Dragon Pass",
+      "remaining": [],
+      "content": "Settings\nAudio\nMaster volume\n50%\nMusic\n55%\nEffects\n100%\nMute\nTest sound\nControls & graphics\nSensitivity\n1.00×\nInvert Y a"
+    },
+    {
+      "mode": "mobile",
+      "name": "home-reload-vi",
+      "switches": 2,
+      "selected": [
+        "vi"
+      ],
+      "lang": "vi",
+      "title": "Trấn Ma Quan • Hải Long Quan",
+      "remaining": [],
+      "content": "DEMONHOLD\nXUẤT TRẬN\nBản đồ thế giới\nKho vũ khí\nThiết lập\nVI\nEN",
+      "subtitle": "DEMONHOLD",
+      "logo": "title.webp"
+    }
+  ],
+  "errors": []
+}

@@ -15,16 +15,17 @@ export default defineConfig({
   codeSplitting:{
    includeDependenciesRecursively:false,
    groups:[
+    {name:'languages',test:/[/\\](locales[/\\][^/\\]+|i18n|languageUI)\.ts$/},
     {name:'omens',test:/[/\\](omenFx|omens|director|battlePlan)\.ts$/},
     {name:'enemy-detail',test:/[/\\](rider|mountGiant|bossRegalia|beastCarving|wound|rankLod)\.ts$/},
     {name:'cinematic',test:/[/\\](cinematic|fieldRelics|weaponLight|wind)\.ts$/},
     {name:'command',test:/[/\\](commandPanel|command|guardianCombat|guardianArts|guardianLight|guardianModels|guardianFaces|immortalHead|guardianTiger|guardianSculpt|guardianPreview|guardianBattle|guardianFx|arrayFx)\.ts$/},
     // Workshop and training read the fortress data at module initialization.
     // Keep them with the entry point to avoid a circular startup dependency.
-    {name:'fortifications',test:/[/\\](defenceFx|dayWeather|regionWeather|passWeather|garrison|tsunami)\.ts$/},
+    {name:'fortifications',test:/[/\\](defenceFx|fortressFx|watchtower|sentry|compactPosts|rampart|dayWeather|regionWeather|passWeather|garrison|tsunami)\.ts$/},
     {name:'after-battle',test:/[/\\](afterFlight|aftermath|ruinSmoke|victoryTour)\.ts$/},
     {name:'three-addons',test:/[/\\]three[/\\]examples[/\\]jsm[/\\]/},
-    {name:'battle-detail',test:/[/\\](p21ModelRelief|p21SpellFx|spiritSurface|relics|regalia|warbandModels|fortressFx|convergence|warband|bossHud)\.ts$/},
+    {name:'battle-detail',test:/[/\\](p21ModelRelief|p21SpellFx|spiritSurface|relics|regalia|warbandModels|convergence|warband|bossHud)\.ts$/},
     {name:'three-core',test:/[/\\]three[/\\]build[/\\]three\.core\.js$/},
     {name:'three-webgl',test:/[/\\]three[/\\]build[/\\]three\.module\.js$/},
    ]

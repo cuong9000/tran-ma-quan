@@ -35,6 +35,10 @@ main.portal{
  clip-path:polygon(0 50%,93% 31%,96% 0,100% 50%,96% 100%,93% 69%)
 }
 .home-menu h1 span:after,.land-kind:after{transform:scaleX(-1)}
+.home-menu h1:lang(vi) img[lang=en],
+.home-menu h1:lang(en) img[lang=vi],
+.home-menu h1:lang(vi) span[lang=vi],
+.home-menu h1:lang(en) span[lang=en]{display:none}
 .portal .gate-action{
  isolation:isolate;position:relative;overflow:visible;width:82%;min-height:clamp(50px,8.6vh,118px);
  color:#fff4c2;text-transform:uppercase;letter-spacing:.055em;padding:.3em 1.2em;

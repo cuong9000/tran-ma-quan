@@ -3,23 +3,26 @@ import type {Game} from './game'
 import {flightTime} from './garrison'
 import {fortressStage} from './fortressFx'
 import {arrayFx,type DefencePost} from './arrayFx'
+import {sentry} from './sentry'
+import {compactPosts} from './compactPosts'
+import {watchtower} from './watchtower'
+import {ramparts,sightWindow} from './rampart'
+import {aimHeight} from './campaigns'
 import type {Tower} from './command'
 
-const gold=0xffbc54,brass=0x9d582c,roof=0x196361,ink=0x17233d,jade=0x39ac9f
+const gold=0xffbc54,brass=0x9d582c,ink=0x17233d
 const bone=0xffd6a2,armour=0x4d304a,coal=0x21162a,red=0xa12b35
 const tau=Math.PI*2
 const sides=[-1,1]
 const enamel={
- arrow:{stone:ink,tile:roof,core:0xffb836,edge:0xfff6ba},
- thunder:{stone:0x231d48,tile:0x513080,core:0xaf6bff,edge:0xe7ebff},
- ice:{stone:0x0a2845,tile:0x28729b,core:0x4dcdff,edge:0xc0ffff},
- flame:{stone:0x3e1522,tile:0xb3311c,core:0xff5619,edge:0xffe166}
+ arrow:{core:0xffb836,edge:0xfff6ba},
+ thunder:{core:0xaf6bff,edge:0xe7ebff},
+ ice:{core:0x4dcdff,edge:0xc0ffff},
+ flame:{core:0xff5619,edge:0xffe166}
 }
 
-// All guard parts, opposing limbs and projectiles share the same six batches.
-// Local matrices are composed in world space, so bolts travel from the
-// parapet into the same depth buffer as the approaching creatures.
-export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:DefencePost){
+// Projectiles, wards and raiders share the same six reusable batches.
+export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:DefencePost,sight?:T.Vector3){
  const field=arrayFx(scene,post)
  const root=new T.Group()
  scene.add(root)
@@ -27,8 +30,9 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
  const lit=new T.MeshBasicMaterial({toneMapped:false})
  const meshes:T.InstancedMesh[]=[]
  const base=new T.Object3D(),part=new T.Object3D(),color=new T.Color()
- function batch(geo:T.BufferGeometry,bright=false){
+ function batch(geo:T.BufferGeometry,bright=false,name=''){
   const mesh=new T.InstancedMesh(geo,bright?lit:mat,128)
+  mesh.name=name
   mesh.frustumCulled=false
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
   meshes.push(mesh)
@@ -46,109 +50,68 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
  const plate=batch(new T.CylinderGeometry(.4,.5,1,8))
  const spike=batch(new T.ConeGeometry(.5,1,7))
  const rock=batch(new T.DodecahedronGeometry(.53))
- const glow=batch(new T.OctahedronGeometry(.55),true)
+ const glow=batch(new T.OctahedronGeometry(.55),true,'garrison-bolts')
  const band=batch(new T.BoxGeometry(),true)
  const start=new T.Vector3(),tip=new T.Vector3(),aim=new T.Vector3(),up=new T.Vector3(0,1,0)
- const sockets=[new T.Vector3(),new T.Vector3(),new T.Vector3()]
- function station(s:number,aspect:number,scale:number,frustum:number,head:number){
-  const depth=2.43
-  base.position.set(s*(aspect-.152*scale),head,0).multiplyScalar(frustum*depth)
-  base.position.z=-depth
-  base.scale.setScalar(.153*scale*depth*frustum)
-  base.rotation.set(0,s*.39,0)
-  base.updateMatrix()
-  base.matrixWorld.multiplyMatrices(camera.matrixWorld,base.matrix)
- }
- function guard(s:number,clock:number,draw:number){
-  // Layered lamellar skirt, greaves, helmet ridge and two trailing ribbons.
-  for(const a of sides){
-   block(ink,a*.16,.24,0,.21,.51,.23,-a*.18)
-   plate(brass,a*.18,.19,0,.242,.08,.245)
-   rock(gold,a*.31,1,0,.36,.25,.42,a*.3)
-   rock(roof,a*.32,.96,0,.37,.24,.44,a*.3)
-  }
-  plate(roof,0,.58,0,.78,.48,.63)
-  plate(gold,0,.46,0,.757,.04,.63)
-  plate(ink,0,.91,0,.64,.52,.52)
-  for(let i=0;i<4;i++)plate(i===0?gold:jade,0,.71+i*.081,0,.66-.014*i,.035,.56)
-  rock(ink,0,1.29,0,.5,.49,.48)
-  plate(brass,0,1.39,0,.68,.081,.64)
-  spike(roof,0,1.51,0,.65,.28,.62)
-  spike(gold,0,1.67,0,.14,.28,.14)
-  for(const a of sides)spike(jade,.04*a,1.57,.21,.13,.66,.14,.16*a,1.93+Math.sin(clock*4+s)*.14)
-  block(brass,s*.27,.93,.21,.26,.84,.29,-s*.23)
-  for(let i=0;i<3;i++)spike(bone,s*(.29+.075*i),1.42+i*.06,.2,.083,.45,.08,-s*.21)
-  // The bow is canted outwards to keep the draw readable in silhouette.
-  block(roof,-s*.32,1,-.29,.19,.2,.69,0,0,s*.24)
-  block(ink,s*.12,1,-.2+.28*draw,.25,.25,.55,0,0,-s*.49)
-  for(const a of sides){
-   block(gold,-s*.48,1+a*.26,-.65,.063,.62,.08,s*.26,a*.42)
-   spike(brass,-s*.48,1+a*.61,-.46,.082,.33,.099,s*.23+(a<0?Math.PI:0),a*.5)
-   band(0xffe8ab,-s*.48,1+a*.36,-.29+.14*draw,.014,.79,.012,s*.17,-a*(.23+draw*.54))
-  }
-  sockets[s<0?0:1].set(-s*.48,1,-.69).applyMatrix4(base.matrixWorld)
- }
- function tower(clock:number,level:number,kind:Tower){
-  const dye=enamel[kind]
-  block(dye.stone,0,.56,0,.76,1.13,.76)
-  for(let i=0;i<5;i++)block(i===4?gold:brass,0,i*.24+.07,0,.84,.055,.84)
-  if(kind!=='arrow'){
-   for(const a of sides){
-    block(brass,a*.31,.55,.41,.063,.91,.038)
-    block(gold,a*.31,.55,.442,.018,.91,.038)
+ const stations=new T.Group()
+ stations.name='watchtowers'
+ scene.add(stations)
+ type Shot=Game['garrison']['volleys'][number]
+ const origins=new WeakMap<Shot,T.Vector3>()
+ const posts=sides.map(s=>{
+  const node=new T.Group(),tower=watchtower(s),guard=sentry(s)
+  node.add(tower.root,guard.root)
+  stations.add(node)
+  return {s,node,tower,guard,direction:new T.Vector3(),fired:-Infinity}
+ })
+ const compact=compactPosts(posts)
+ // Keep the batch alongside its two untransformed skeletons.
+ stations.add(compact.mesh)
+ sightWindow(stations,sight)
+ let previous:Game['garrison']|undefined,lastTime=0,health=0,hit=-Infinity
+ function updatePosts(g:Game,reduced:boolean,low:boolean){
+  const site=ramparts[g.campaign],d=g.garrison,kind=g.command.towerType
+  const stage=fortressStage(g.hp,g.maxHp)
+  const clock=g.run.seconds
+  const reset=previous!==d||lastTime>clock
+  if(reset)hit=-Infinity
+  else if(g.hp<health)hit=clock
+  const ease=reset||reduced?1:1-Math.exp(-12*(clock-lastTime))
+  previous=d;lastTime=clock;health=g.hp
+  const target=d.target(g,!!d.tower)
+  for(const station of posts){
+   const {s,node,tower,guard,direction}=station
+   node.position.set(s*site.x,site.y,site.z)
+   tower.root.rotation.y=-s*site.angle
+   tower.update(g.campaign,d.tower,kind,stage,clock,reduced,low)
+   if(reset)station.fired=-Infinity
+   let shot:Shot|undefined
+   for(const v of d.volleys)if(v.side===s&&(!shot||shot.age>v.age))shot=v
+   if(shot){
+    station.fired=clock-shot.age
+    aim.set(shot.x,shot.y,shot.z)
+   }else if(target){
+    aim.set(target.x,target.y+('uid' in target?aimHeight(target):0),target.z)
+   }else aim.set(0,site.y+.2,site.z-21)
+   aim.sub(node.position)
+   aim.y-=1.08
+   direction.lerp(aim.normalize(),shot&&!origins.has(shot)?1:ease).normalize()
+   guard.update(d.tower,kind,direction,clock-station.fired,clock-hit,clock,reduced,low)
+   // Cache the muzzle once per volley. A moving target may steer the tip,
+   // but neither recoil nor a new target can drag a shot back to the bow.
+   for(const v of d.volleys)if(v.side===s&&!origins.has(v)){
+    origins.set(v,guard.muzzle.getWorldPosition(new T.Vector3()))
    }
-   block(dye.tile,0,.53,.432,.42,.42,.065,Math.PI/4)
-   glow(dye.core,0,.53,.466,.28,.42,.12)
-   glow(dye.edge,0,.53,.53,.12,.27,.08)
-  }
-  for(const a of sides)for(const b of sides){
-   plate(brass,a*.42,1.49,b*.42,.096,1.16,.096)
-   spike(gold,a*.57,2.01,b*.57,.11,.45,.11,-a*.6,b*.4)
-  }
-  for(let i=0;i<=level;i++){
-   const r=1.68-.22*i
-   plate(gold,0,1.95+i*.23,0,r,.06,r)
-   spike(dye.tile,0,2.19+i*.23,0,r,.48,r)
-   if(kind!=='arrow')for(const s of sides){
-    const x=s*r*.401,y=2+i*.23
-    block(brass,x,y,0,r*.33,.089,.18,s*.44)
-    spike(dye.tile,x*1.17,y+.129,0,.18,.37,.15,-s*.48)
-    glow(dye.edge,x,y-.1,0,.069,.177,.069)
+   if(d.ward){
+    base.position.copy(node.position)
+    base.position.y-=1.8
+    base.rotation.set(0,-s*(site.angle+Math.PI/2),0)
+    base.scale.setScalar(.67)
+    base.translateZ(1.55)
+    base.updateMatrixWorld()
+    ward(d.shield,reduced?0:clock)
    }
   }
-  const y=2.28+level*.23
-  spike(gold,0,y+.18,0,.21,.47,.21)
-  glow(dye.core,0,1.49,0,.45,.73,.45,0,0,clock)
-  glow(dye.edge,0,1.49,.14,.28,.51,.28,0,0,clock)
-  if(kind==='ice'){
-   // Branching, split ice fingers around a suspended icicle.
-   for(let i=-2;i<=2;i++){
-    const h=1.21-.28*Math.abs(i),a=-i*.26
-    glow(dye.core,i*.215,y+.23+.15*h,.07,.24,h,.24,a)
-    glow(dye.edge,i*.215-.027,y+.265+.15*h,.139,.103,h*.86,.11,a)
-   }
-  }else if(kind==='flame'){
-   // A gilded flame bowl between two curled tips.
-   plate(brass,0,y+.09,0,.84,.23,.84,Math.PI)
-   plate(gold,0,y+.22,0,.89,.045,.89)
-   for(let i=-2;i<=2;i++){
-    const sway=Math.sin(clock*4.1+i*3)
-    const h=.88+.16*sway-.174*Math.abs(i)
-    glow(dye.core,i*.14,y+.18+.36*h,0,.32,h,.3,i*.22+.1*sway)
-    glow(dye.edge,i*.12,y+.19+.19*h,.15,.17,h*.44,.13,i*.17)
-   }
-  }else if(kind==='thunder'){
-   // Forked lightning collectors and the levitating storm seed.
-   for(const a of sides){
-    block(brass,a*.34,y+.16,0,.119,.63,.14,-a*1.02)
-    spike(gold,a*.52,y+.49,0,.155,.6,.14,a*.45)
-    glow(dye.edge,a*.41,y+.72,0,.07,.21,.09,a*.71)
-    band(dye.core,a*.238,y+.58+.026*Math.sin(clock*7),0,.31,.045,.046,a*.29)
-   }
-   glow(dye.core,0,y+.56,0,.46,.59,.43,.24,0,clock)
-   glow(dye.edge,0,y+.56,.14,.25,.37,.24,-.27)
-  }
-  sockets[2].set(0,kind==='arrow'?1.49:y+.55,0).applyMatrix4(base.matrixWorld)
  }
  // Local +Y points along the real projectile path. Use the existing bright
  // batches for the taper, forks and crystals, even on the mobile render path.
@@ -310,33 +273,19 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
  }
  return {
   update(g:Game,clear:boolean,reduced:boolean,low=false){
-   root.visible=!clear&&g.unified&&(g.state==='combat'||g.state==='paused')
+   stations.visible=root.visible=!clear&&g.unified&&(g.state==='combat'||g.state==='paused')
    field.update(g,root.visible,reduced,low)
-   if(!root.visible)return
+   if(!root.visible){previous=undefined;return}
    for(const m of meshes)m.count=0
-   const frustum=Math.tan(camera.fov*Math.PI/360),aspect=camera.aspect
-   const scale=Math.min(1,aspect*.76,.82/Math.max(.1,frustum))
-   const stage=fortressStage(g.hp,g.maxHp)
-   const clock=reduced?0:g.run.seconds
-   const d=g.garrison
-   for(const s of sides){
-    const broken=stage>=(s>0?2:3)
-    const head=-.154+T.MathUtils.clamp(-camera.rotation.x*.085,-.045,.058)+(broken?-.118:.067)*scale
-    station(s,aspect,scale,frustum,head)
-    let draw=1
-    for(const v of d.volleys)if(!v.tower&&v.side===s&&!reduced)draw=v.age/flightTime
-    if(s>0&&d.tower){
-     tower(clock,d.tower,g.command.towerType)
-     sockets[1].copy(sockets[2])
-    }else guard(s,clock,draw)
-    if(d.ward)ward(d.shield,clock)
-   }
-   for(const v of d.volleys){
+   updatePosts(g,reduced,low)
+   compact.update(low)
+   for(const v of g.garrison.volleys){
     const u=v.age/flightTime
-    start.copy(sockets[v.tower?2:v.side<0?0:1])
+    start.copy(origins.get(v)!)
     tip.set(v.x,v.y,v.z)
     base.position.lerpVectors(start,tip,u)
-    base.scale.setScalar(1)
+    const travel=start.distanceTo(tip)*u
+    base.scale.set(1,Math.min(1,travel/(v.tower?3.7:1.32)),1)
     base.quaternion.setFromUnitVectors(up,aim.subVectors(tip,start).normalize())
     base.updateMatrixWorld()
     const w=v.tower?.085:.043
@@ -353,6 +302,9 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
   },
   dispose(){
    field.dispose()
+   stations.removeFromParent()
+   compact.dispose()
+   for(const {tower,guard} of posts){tower.dispose();guard.dispose()}
    root.removeFromParent()
    for(const m of meshes){m.geometry.dispose();m.dispose()}
    mat.dispose();lit.dispose()

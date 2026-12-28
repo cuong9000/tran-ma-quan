@@ -131,6 +131,14 @@ dist/
 /artifacts/p40/dist/
 /artifacts/p40/checks/
 !/artifacts/p41/
+!/artifacts/p42/
+/artifacts/p42/dist/
+/artifacts/p42/checks/
+/artifacts/p42/pilot.json
+!/artifacts/p43/
+/artifacts/p43/checks/
+/artifacts/p43/*.png
+!/artifacts/p43/*-before.png
 /artifacts/p41/dist/
 /artifacts/p41/checks/
 /artifacts/p41/*-detail.json

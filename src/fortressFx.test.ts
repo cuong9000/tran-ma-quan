@@ -11,7 +11,7 @@ function setup(){
  scene.add(camera)
  camera.updateMatrixWorld()
  const root=new T.Group()
- const fx=fortressFx(scene,camera,{root,depth:{
+ const fx=fortressFx(scene,{root,depth:{
   uScreen:{value:new T.Vector2(1280,720)},uHasDepth:{value:0},
   uNear:{value:camera.near},uFar:{value:camera.far},uDepth:{value:null}
  }})
@@ -83,29 +83,32 @@ test.each([false,true])('saturated hits are bounded, deterministic when paused a
  expect(scene.children).toEqual([camera])
 })
 
-test('stone battlements leave the central sightline clear in both orientations and when zoomed',()=>{
- const {camera,fx,game,frame}=setup()
- const mesh=camera.children[0] as T.InstancedMesh
- const matrix=new T.Matrix4(),v=new T.Vector3()
+test('stone courses stay in world space across turns and zoom, leaving the gate clear',()=>{
+ const {camera,fx,frame,scene}=setup()
+ frame()
+ const mesh=scene.children.find(o=>o instanceof T.InstancedMesh) as T.InstancedMesh
+ expect(camera.children).toHaveLength(0)
+ expect(mesh.count).toBeLessThanOrEqual(mesh.instanceMatrix.count)
+ const matrix=new T.Matrix4(),v=new T.Vector3(),before=mesh.instanceMatrix.array.slice()
  let closest=1
+ for(let i=0;i<mesh.count;i++){
+  mesh.getMatrixAt(i,matrix)
+  const p=mesh.geometry.attributes.position
+  for(let j=0;j<p.count;j++){
+   v.fromBufferAttribute(p,j).applyMatrix4(matrix).project(camera)
+   if(v.z<1&&v.z>0&&Math.abs(v.y)<1)closest=Math.min(closest,Math.abs(v.x))
+  }
+ }
+ expect(closest).toBe(1)
  for(const aspect of [390/844,16/9,844/390])for(const fov of [29,58,96]){
   camera.aspect=aspect
   camera.fov=fov
+  camera.rotation.y+=.25
   camera.updateProjectionMatrix()
-  for(const hp of [1000,440,200,0]){
-   game.hp=hp
-   frame(.91)
-   for(let i=0;i<mesh.count;i++){
-    mesh.getMatrixAt(i,matrix)
-    const p=mesh.geometry.attributes.position
-    for(let j=0;j<p.count;j++){
-     v.fromBufferAttribute(p,j).applyMatrix4(matrix).applyMatrix4(mesh.matrix).applyMatrix4(camera.projectionMatrix)
-     closest=Math.min(closest,Math.abs(v.x))
-    }
-   }
-  }
+  camera.updateMatrixWorld()
+  frame(.2)
+  expect(mesh.instanceMatrix.array).toEqual(before)
+  expect(mesh.matrixWorld.equals(new T.Matrix4())).toBe(true)
  }
- expect(closest).toBeGreaterThan(.77)
- expect(closest).toBeLessThan(.98)
  fx.dispose()
 })

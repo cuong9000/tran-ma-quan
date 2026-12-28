@@ -1,3 +1,4 @@
+import {displayed} from './i18n'
 import type {Enemy,Game} from './game'
 import {traits,empowered,survivalThreshold} from './guardianCombat'
 import {summons,summonsList,orders,arts,towers,formations,lifetime,recall,type SummonId,type Art,type Order} from './command'
@@ -127,7 +128,7 @@ export function commandHud(root:HTMLElement){
   const label=s?summons[s.id].name+' · '+Math.ceil(s.duration-s.age)+'s':exit?
    (exit.reason==='fallen'?'Đã bị hạ':exit.reason==='recalled'?'Đã thu hồi':'Hết thời gian')+' · '+Math.ceil(c.cooldown)+'s':
    c.cooldown?'Hồi · '+Math.ceil(c.cooldown)+'s':c.order==='defend'?'Chỉ huy':orders[c.order]
-  if(caption.textContent!==label||count.textContent!==String(n)){
+  if(caption.textContent!==displayed(label)||count.textContent!==String(n)){
    caption.textContent=label
    count.textContent=String(n)
    btn.title=`Chỉ huy · ${n} Ma Hồn · ${label} (C)`
@@ -144,8 +145,8 @@ export function commandHud(root:HTMLElement){
    const tone=fraction<=.3?'#ff5142':fraction<=.6?'#ffca52':'#4af6a5'
    const hp=s.hp+'/'+s.maxHp+' HP'+(s.shield?' +'+s.shield:'')
    const text=summons[s.id].name+' · '+Math.ceil(s.duration-s.age)+'s'
-   if(name.textContent!==text)name.textContent=text
-   if(health.textContent!==hp){
+   if(name.textContent!==displayed(text))name.textContent=text
+   if(health.textContent!==displayed(hp)){
     health.textContent=hp
     for(const el of [panel,mark]){
      el.style.setProperty('--life',fraction*100+'%')
@@ -154,7 +155,7 @@ export function commandHud(root:HTMLElement){
    }
    const state=empowered(s)?traits[s.id].skill:orders[c.order]
    const title=text+' · '+hp+' · '+state+(s.target?' · '+s.target:'')+' (C)'
-   if(btn.title!==title){btn.title=title;btn.setAttribute('aria-label',title)}
+   if(btn.title!==displayed(title)){btn.title=title;btn.setAttribute('aria-label',title)}
    mark.hidden=point.z>1||point.z< -1||Math.abs(point.x)>.9||Math.abs(point.y)>.87||s.age<.2
    if(!mark.hidden){
     mark.style.left=(point.x+1)*50+'%'
@@ -162,7 +163,7 @@ export function commandHud(root:HTMLElement){
     mark.classList.toggle('tight',point.y>.35)
     const message=s.age-s.evadedAt<.55?'Né':s.skillAt>=0&&s.age-s.skillAt<1.55?traits[s.id].skill:
      s.age-s.hurtAt<.52?(s.loss?'−'+s.loss:'Chặn'):s.shield?'Khiên '+s.shield:''
-    if(loss.textContent!==message)loss.textContent=message
+    if(loss.textContent!==displayed(message))loss.textContent=message
     loss.classList.toggle('damaged',message.startsWith('−'))
    }
    const remaining=Math.ceil((s.duration-s.age)*100/s.duration)

@@ -45,30 +45,6 @@ class Carver extends Forge {
  }
 }
 
-// The roof pitch flattens near the edge, then sweeps back up at the four tips.
-function eaves(f:Carver,y:number,r:number){
- for(let j=0;j<4;j++){
-  const a=PI*j/2
-  const sample=(u:number,t:number):Point=>{
-   const z=(.135+.865*t)*r,x=z*u
-   return [x*cos(a)+z*sin(a),y+r*(.46*(1-t)**2+.23*u**4*t*t),z*cos(a)-x*sin(a)]
-  }
-  const p=new T.PlaneGeometry(2,1,f.low?6:12,4)
-  const v=p.attributes.position
-  for(let i=0;i<v.count;i++)v.setXYZ(i,...sample(v.getX(i),.5-v.getY(i)))
-  p.computeVertexNormals()
-  f.add(p,tile)
-  f.curve([-1,-.76,-.45,0,.45,.76,1].map(u=>sample(u,1)),.026*r,bronze,10)
-  f.curve([0,.25,.55,.9,1,1.13].map(t=>sample(1,t)),.035*r,brass,7)
-  if(!f.low)for(let i=-3;i<=3;i++){
-   f.curve([0,.32,.71,1].map(t=>sample(i/4,t)),.012*r,0x366367,4)
-  }
- }
- f.box([0,y-.04*r,0],[1.94*r,.12*r,1.94*r],teak)
- f.course(0,y+.39*r,0,.28*r,.45*r,bronze,.018*r)
- f.course(0,y+.51*r,0,.17*r,.085*r,brass,.11*r)
-}
-
 function lamp(f:Carver,x:number,y:number,z:number,r:number,c:number){
  f.oval([x,y,z],[.71*r,1.07*r,.71*r],c)
  for(const sign of [-1,1]){
@@ -116,52 +92,24 @@ function dragon(f:Carver){
 }
 
 function beacon(f:Carver){
- // The platform sits just outboard of the pier. Break the water line with
- // staggered piles, braces and a salt-stained stone apron.
- f.course(0,-1.2,0,3.1,2.48,slate,2.58)
- f.course(0,1.28,0,2.68,.28,granite,2.84)
- for(const i of [-1,1])for(const j of [-1,1]){
-  f.rod([i*1.63,.76,j*1.63],[i*.97,6.16,j*.97],.24,teak,.18)
-  f.rod([i*1.52,1.7,j*1.52],[i*1.06,5.31,-j*1.06],.14,0x7d4431)
-  f.rod([i*.92,6.38,j*.92],[i*.92,9.35,j*.92],.138,teak)
-  f.rod([i*.92,8.44,j*.92],[i*1.9,9.62,j*1.9],.118,teak)
-  for(const h of [6.8,8.76])f.course(i*.92,h,j*.92,.164,.13,brass)
-  if(!f.low)f.course(i*2.03,-.67,j*2.03,.18,3.1,teak)
- }
- f.box([0,6.12,0],[4.15,.44,4.15],teak)
- f.box([0,6.4,0],[4.27,.14,4.27],bronze)
- for(const s of [-1,1]){
-  for(const y of [6.75,7.42]){
-   f.box([0,y,s*1.86],[3.99,.092,.12],teak)
-   f.box([s*1.86,y,0],[.12,.092,3.99],teak)
-  }
-  for(let i=-2;i<=2;i++){
-   f.course(i*.94,6.39,s*1.86,.08,1.25,teak)
-   if(Math.abs(i)<2)f.course(s*1.86,6.39,i*.94,.08,1.25,teak)
-  }
- }
- f.course(0,6.48,0,1.07,.66,teak,.67)
- lamp(f,0,7.94,0,1.12,pearl)
+ // Low harbour lamps mark the outer edges of the landing piers. Keep the
+ // pagoda silhouette exclusive to the playable ramparts on the flanks.
+ f.course(0,-1.2,0,2.28,2.08,slate,1.95)
+ f.course(0,.88,0,2.08,.29,granite,2.21)
+ f.course(0,1.17,0,1.78,.13,bronze,1.84)
+ f.course(0,1.3,0,1.16,.31,teak,.84)
+ f.course(0,1.61,0,.84,.42,bronze,1.49)
+ f.course(0,2.03,0,1.5,.1,brass)
+ f.oval([0,2.22,0],[1.19,.58,1.19],amber)
+ f.oval([0,2.48,0],[.67,.41,.67],pearl)
  for(let i=0;i<8;i++){
-  const a=i*PI*.25
-  f.course(.8*sin(a),7,.8*cos(a),.049,1.82,bronze)
- }
- eaves(f,9.4,2.26)
- // Fishtail pennant on a short cantilever, cut from a curved cloth strip.
- f.rod([-3.89,7.19,0],[-1.7,7.19,0],.067,bronze)
- for(const sign of [-1,1]){
-  const pennant=new T.PlaneGeometry(1,1,3,9)
-  const p=pennant.attributes.position
-  for(let i=0;i<p.count;i++){
-   const u=p.getX(i)+.5,v=.5-p.getY(i)
-   p.setXYZ(i,-3+sign*.69*u-v*v*.35,7.19-3.94*v+1.09*(1-u)*v**6,v*.26*sin(9*v-u))
+  const a=PI*.25*i,x=sin(a),z=cos(a)
+  f.rod([x*1.39,2.07,z*1.39],[x*1.19,2.68,z*1.19],.08,bronze,.036)
+  if(!f.low){
+   f.course(x*1.87,.5,z*1.87,.17,.87,teak,.14)
+   f.course(x*1.87,1.19,z*1.87,.21,.15,brass)
   }
-  if(sign<0)reverseFace(pennant)
-  pennant.computeVertexNormals()
-  f.add(pennant,0xb63022)
  }
- f.box([-3.01,6.21,.26],[.59,.59,.052],brass,0,PI/4)
- f.box([-3.01,6.21,.31],[.35,.35,.046],teak,0,PI/4)
 }
 
 function shrine(f:Carver){

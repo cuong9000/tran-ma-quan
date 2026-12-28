@@ -100,9 +100,12 @@ export class Command {
  focusedOn(enemy:Enemy){
   return this.order==='focus'&&this.focusUid===enemy.uid
  }
+ peekFocus(g:Game){
+  if(this.order==='focus')return g.enemies.find(e=>this.focusedOn(e)&&eligible(e))
+ }
  focus(g:Game){
   if(this.order!=='focus')return
-  const e=g.enemies.find(e=>this.focusedOn(e)&&eligible(e))
+  const e=this.peekFocus(g)
   if(!e){
    this.order='defend';this.focusUid=undefined
    if(this.active)limitThreats(this.active,this.order)

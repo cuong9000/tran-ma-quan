@@ -1,3 +1,7 @@
+P43 · Chọn VI hoặc EN tại trang chủ. Đã kiểm tra cả hai chiều chuyển đổi, lưu ngôn ngữ sau khi tải lại và các màn chơi trên Chrome máy tính và cảm ứng giả lập. Đạt 695 kiểm thử. [Báo cáo](p43/README.md).
+
+P42 · Vọng lâu nằm ngoài góc nhìn thẳng ở năm chiến trường. Quay trái hoặc phải sẽ thấy tháp phía đó. Nỏ quay theo địch, tên rời đầu nỏ, tường thành nứt và cháy theo máu chung. Đạt 690 kiểm thử. Đã kiểm tra bản dựng cục bộ và so sánh 45 mốc đợt 10 với P41. Chưa đo trên điện thoại thật hoặc phát hành. [Báo cáo](p42/README.md) · [Ảnh trong trận](p42/index.html).
+
 P41 · Thêm Khóa trùm bằng B trong Chỉ huy, giữ T để chọn địch theo tâm ngắm. Tối ưu chiến thuyền, kỵ thú, quái ở xa và cảnh vật. Đã thử 240 chiến dịch Thiên Kiếp và năm trùm đợt 10. Đạt 669 kiểm thử. Cần theo dõi đợt 6 và 9, đo trên thiết bị thật. [Báo cáo](p41/README.md) · [So sánh năm trận](p41/index.html).
 
 P40 · Dựng lại mặt và tóc Kiếm Tiên, thêm góc cận, chỉnh né đòn và sát thương phản lại của Huyền Vũ. Đã chạy 720 lượt đợt 6 và 180 chiến dịch ở mỗi phiên bản, dựng thành công và đạt 664 kiểm thử. Năm ảnh cấu hình thấp dưới 300.000 tam giác. Chưa đo trên điện thoại thật hoặc phát hành. [Kết quả](p40/README.md) · [Xoay mô hình](p40/index.html).

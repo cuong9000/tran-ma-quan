@@ -1,3 +1,4 @@
+import {displayed} from './i18n'
 import type {Enemy} from './game'
 import balance from './balance.json'
 import {ritualName} from './ascension'
@@ -46,7 +47,7 @@ export function bossHud(hud:HTMLElement){
   bar.classList.toggle('mini',!!boss.miniBoss)
   bar.classList.toggle('locked',locked)
   const label=(locked?'◎ ':'')+boss.def.name.toUpperCase()
-  if(name.textContent!==label){
+  if(name.textContent!==displayed(label)){
    name.textContent=label
    name.setAttribute('aria-label',(locked?'Đã khóa · ':'')+boss.def.name)
    life.setAttribute('aria-label','Máu '+boss.def.name)
@@ -54,7 +55,7 @@ export function bossHud(hud:HTMLElement){
   const {hp:value,maxHp,attack,critical,frozen}=boss
   if(value<0||!maxHp)return
   const text=value+' / '+maxHp
-  if(hp.textContent!==text){
+  if(hp.textContent!==displayed(text)){
    hp.textContent=text
    life.setAttribute('aria-valuemax',String(maxHp))
    life.setAttribute('aria-valuenow',String(value))
@@ -74,6 +75,6 @@ export function bossHud(hud:HTMLElement){
    boss.seals?'Phá Ma Ấn ×'+boss.seals+' · '+(critical?'Phá thành sau '+timer:'Giảm '+Math.round(reduction*100)+'% sát thương'):
    critical?warning(boss,timer):boss.id==='demon_emperor'&&boss.seals===0&&hud.classList.contains('unified')?
     title+' · Phá ấn +'+Math.round(100*balance.campaignPressure.abyss.exposedBonus)+'% sát thương':title
-  if(phase.textContent!==message)phase.textContent=message
+  if(phase.textContent!==displayed(message))phase.textContent=message
  }
 }

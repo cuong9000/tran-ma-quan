@@ -1,3 +1,4 @@
+import {displayed} from './i18n'
 import type {PerspectiveCamera,Scene} from 'three'
 import {aftermath} from './aftermath'
 import {duration,unlock,defeatDuration} from './afterFlight'
@@ -64,7 +65,7 @@ export function victoryTour(scene:Scene,camera:PerspectiveCamera,onFinish:()=>vo
    overlay.style.setProperty('--progress',String(reduced?0:elapsed/length))
    const locked=elapsed<unlock
    const label=locked?'Bỏ qua sau '+Math.ceil(unlock-elapsed)+' giây':'Chạm để bỏ qua  ›'
-   if(hint.textContent!==label){
+   if(hint.textContent!==displayed(label)){
     hint.textContent=label
     overlay.setAttribute('aria-disabled',String(locked))
    }

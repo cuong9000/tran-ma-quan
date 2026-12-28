@@ -1,3 +1,5 @@
+import {installLanguage} from './languageUI'
+import {displayed} from './i18n'
 import {pose,Departures,DragonFall} from './actors'
 import {adornBoss,animateBoss} from './bossRegalia'
 import {applyImpulse,shockMarks} from './wound'
@@ -78,6 +80,7 @@ import {campaigns} from './pass'
 
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),hud=$('#hud'),canvas=document.querySelector('canvas')!
+installLanguage()
 await bootGame()
 
 async function bootGame(){
@@ -131,7 +134,8 @@ renderer.toneMappingExposure=.94
 const post=createPost(renderer,scene,camera)
 const weaponFx=weaponLight(post.root,post.depth)
 const film=cinematic(scene,camera,environment,post.film)
-const defence=defenceFx(scene,camera,post)
+const sight=new T.Vector3()
+const defence=defenceFx(scene,camera,post,sight)
 const guardians=guardianFx(scene,camera,post)
 const shrine=guardianPreview(renderer,scene.environment)
 const volleys=broadsideFx(post.root)
@@ -654,6 +658,15 @@ function action(a:string){
  else if(['home','menu','cards','pause'].includes(a)||a==='settings'&&!settings)sound.play('back')
  else if(a==='resume'||game.state!=='combat')sound.play('tap')
 }
+// After a fast swipe Chrome may consume the next synthetic click. Commit a
+// completed tap directly and cancel its mouse fallback to avoid double zoom.
+const touchZoom=hud.querySelector<HTMLButtonElement>('button[data-a="zoom"]')!
+touchZoom.addEventListener('touchend',e=>{
+ if(game.state!=='combat'||!e.cancelable)return
+ e.preventDefault()
+ const finger=e.changedTouches[0]
+ if(finger&&touchZoom.contains(document.elementFromPoint(finger.clientX,finger.clientY)))action('zoom')
+},{passive:false})
 document.onclick=e=>{
  const a=(e.target as Element).closest<HTMLElement>('[data-a]')?.dataset.a
  if(a&&a!=='fire')action(a)
@@ -749,7 +762,7 @@ const fall=new DragonFall(recycle)
 const remains=relics(scene)
 const escorts=warbandModels(scene,models)
 const heraldry=regalia(scene)
-const walls=fortressFx(scene,camera,post)
+const walls=fortressFx(scene,post,sight)
 let reactionAt=-1,reactionBursts=0
 game.onRitual=(e,action)=>{
  sound.play(action==='begin'?'danger':action==='break'?'critical':'blast',panOf(e,yaw))
@@ -1175,7 +1188,7 @@ function feedback(dt:number,clear:boolean){
 }
 function write(id:string,value:string){
  const element=$(id)
- if(element.textContent!==value)element.textContent=value
+ if(element.textContent!==displayed(value))element.textContent=value
 }
 function drawThreat(id:string,enemy:Enemy|undefined,arrow:string){
  const el=$(id)
@@ -1184,7 +1197,7 @@ function drawThreat(id:string,enemy:Enemy|undefined,arrow:string){
   game.grove&&enemy.def.lane==='land'?(enemy.def.isBoss?'Mộc Yêu':enemy.def.name):
   enemy.id==='naval_shell'?'Hỏa Châu':enemy.launch?'Đá':enemy.id==='bull_demon'?'Ngưu Ma':enemy.def.behavior==='siege_ram'||enemy.id==='catapult'?'Xe':enemy.def.isBoss?'Rồng':enemy.def.lane==='sky'?'Ưng':enemy.def.lane==='sea'?'Biển':enemy.field?(enemy.id==='cavalry'?'Kỵ thú':'Quái'):'Bộ'
  const direction=id==='#left'?arrow+' '+label:label+' '+arrow
- if(el.textContent!==direction)el.textContent=direction
+ if(el.textContent!==displayed(direction))el.textContent=direction
  el.classList.toggle('sea',enemy.def.lane==='sea')
  el.classList.toggle('sky',enemy.def.lane==='sky')
  el.classList.toggle('urgent',enemy.critical)
@@ -1208,9 +1221,16 @@ function combat(dt:number){
   front.splice(n,0,e)
   if(front.length>3)front.pop()
  }
- let count=0
+ let count=0,nearSight=Infinity
  for(const e of game.enemies){
   if(e.hidden||e.reserve)continue
+  // Include the back ranks even when their health markers are suppressed.
+  // A small margin exposes targets just before the reticle lands on them.
+  const onScreen=visible(e)
+  if(game.unified&&onScreen&&(projected.x*camera.aspect)**2+projected.y**2<.01){
+   const projection=camera.projectionMatrix.elements
+   nearSight=Math.min(nearSight,projection[14]/(projected.z+projection[10]))
+  }
   if(game.invasion&&e.id==='vanguard'&&!e.route&&!e.guardFor&&!front.includes(e))continue
   if(e.id==='abyss_ward')wardCount++
   else if(e.id==='sky_blade'){
@@ -1234,7 +1254,7 @@ function combat(dt:number){
    else if(game.beach&&e.id==='light_warship')danger='Chiến thuyền bên '+(e.x<0?'trái':'phải')+' sắp bắn!'
    else if(!danger&&e.id!=='cavalry')danger='⚠ '+e.def.name+' sắp tấn công'
   }
-  if(visible(e)){
+  if(onScreen){
    if(e.def.isBoss)continue
    const ground=(game.mountain||game.beach)&&e.def.lane==='land'
    if(game.beach&&e.def.lane==='sea'&&!e.frozen&&e.hp===e.maxHp&&!e.miniBoss)continue
@@ -1284,6 +1304,8 @@ function combat(dt:number){
  let h=trace(w.range,piercing?arrow:undefined)
  const near=game.breach.trace(ray.ray,h?camera.position.distanceTo(h.point):w.range)
  if(near!==undefined){h=undefined;arrow.reset(0)}
+ const screen=post.depth.uScreen.value
+ sight.set(screen.x,screen.y,near??(h?camera.position.distanceTo(h.point):isFinite(nearSight)?nearSight:0))
  const aligned=arrow.hits.length
  cross.classList.toggle('dragon',piercing)
  cross.classList.toggle('aligned',aligned>1)
@@ -1457,6 +1479,24 @@ function beginEnding(lost:boolean){
 let previous=performance.now(),time=0,captureFrozen=false
 if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
  setPausedForScreenshot(value:boolean){captureFrozen=value},
+ p42View(view:{yaw?:number,pitch?:number,zoom?:boolean,level?:number,kind?:typeof game.command.towerType,hp?:number}={}){
+  if(!captureFrozen||!game.unified)return
+  yaw=T.MathUtils.clamp(view.yaw??yaw,cfg.yawMin,cfg.yawMax)
+  pitch=T.MathUtils.clamp(view.pitch??pitch,game.beach?-68:game.invasion?-36:cfg.pitchMin,cfg.pitchMax)
+  zoom=view.zoom??zoom
+  game.garrison.tower=view.level??game.garrison.tower
+  game.command.towerType=view.kind??game.command.towerType
+  if(view.hp!==undefined)game.hp=Math.ceil(game.maxHp*view.hp)
+  stepFrame(0)
+  const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+  const posts=scene.getObjectByName('watchtowers')!.children.filter(node=>node instanceof T.Group).map(node=>{
+   const muzzle=node.getObjectByName('muzzle')!.getWorldPosition(new T.Vector3())
+   const visible=frustum.intersectsBox(new T.Box3().setFromObject(node,true))
+   return {visible,floor:node.position.toArray(),muzzle:muzzle.toArray(),ndc:node.position.clone().project(camera).toArray()}
+  })
+  return {posts,yaw,pitch,zoom,stage:walls.stage,masonry:walls.masonry,sight:sight.z,
+   shots:game.garrison.volleys.map(({age,x,y,z,tower,side})=>({age,x,y,z,tower,side}))}
+ },
  // Stress fixture for the last campaign round, never included in the build.
  // Keep the gate alive while seeding a crowd. Combat after entry is live.
  async p41Boss(zone:Campaign){

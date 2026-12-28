@@ -11,6 +11,7 @@ import {finalWave} from './pass'
 import {clockText,readBest} from './honours'
 import {trials,trialIds} from './challenge'
 import './portal.css'
+import {languageSwitch} from './languageUI'
 
 const glyphs={
  map:`<path d="M3 11l13-6 16 6 13-6v32l-13 6-16-6-13 6zM16 5v32m16-26v32"/>
@@ -23,7 +24,12 @@ const glyphs={
 }
 export const hallLink=(key:keyof typeof glyphs,title:string)=>`<button type="button" data-a="${key}" class="hall-link">
  <svg viewBox="0 0 48 48" fill="#aa63231f" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[key]}</svg>${title}</button>`
-const title=`<h1><img src="${import.meta.env.BASE_URL}title.webp" alt="Trấn Ma Quan" width="2172" height="724"><span>Immortal Siege</span></h1>`
+const title=`<h1 translate="no">
+ <img lang="vi" src="${import.meta.env.BASE_URL}title.webp" alt="Trấn Ma Quan" width="2172" height="724">
+ <img lang="en" src="${import.meta.env.BASE_URL}title-en.webp" alt="Demonhold" width="2172" height="724">
+ <span lang="en">Demonhold</span>
+ <span lang="vi">TRẤN MA QUAN</span>
+</h1>`
 const regions=[
  ['Sơn Môn','Khe núi âm u','Chặn Ma Trảo, kỵ binh cưỡi sói và Ngưu Ma tràn xuống từ khe núi.'],
  ['Hải Long Quan','Bãi biển','Đánh chìm thuyền vận binh của Hải Long Vương. Chặn quân đổ bộ vượt bãi cát tiến vào thành.'],
@@ -49,6 +55,7 @@ function home(s:CampaignRecord|undefined,warning:string,active:Campaign){
  ${hallLink('map','Bản đồ thế giới')}${hallLink('arsenal','Kho vũ khí')}${hallLink('settings','Thiết lập')}${s?hallLink('new','Chơi mới'):''}
  </nav>
  </div>
+ ${languageSwitch()}
  <button class="sound-switch" type="button" aria-keyshortcuts="M">
   <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
    <path d="M3 12h5l9-7v22l-9-7H3z" fill="#ffc76533"/>

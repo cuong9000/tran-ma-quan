@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P42 · Vọng lâu hộ thành</title>
+<style>
+ *{box-sizing:border-box}body{margin:auto;max-width:1460px;padding:22px clamp(12px,3vw,44px) 36px;background:#0b1522;color:#f3efe2;font:16px/1.45 system-ui}
+ h1{margin:0;font:600 clamp(24px,3vw,38px)/1.25 Georgia,serif}small{color:#cdb47d;letter-spacing:2px;font-weight:650}
+ header,nav,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}
+ nav{gap:6px;margin-bottom:10px}button,select,a{font:inherit;font-size:14px;min-height:44px;padding:9px 14px;border:1px solid #445165;background:#142438;color:inherit;border-radius:7px;cursor:pointer}
+ button[aria-pressed=true],button:hover,select:hover,a:hover{color:#ffe6a8;background:#283848;border-color:#deb971}
+ a{text-decoration:none;display:inline-grid;place-items:center}figure{margin:0;position:relative}img{width:100%;display:block;object-fit:contain;max-height:66vh;background:#060c15;border:1px solid #35465b;border-radius:6px}
+ footer{justify-content:space-between;margin-top:12px;color:#a8bbcf;font-size:14px}figcaption{margin:10px 0;font-size:16px;color:#eee0bd}
+ @media(max-width:680px){header{gap:14px}nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}nav button{flex-shrink:0}select{max-width:100%}footer{font-size:13px}img{max-height:70vh}}
+</style>
+<header>
+ <div><small>TRẤN MA QUAN　/　P42</small><h1>Vọng lâu hộ thành</h1></div>
+ <div><select id="device" aria-label="Màn hình"><option value="desktop">Máy tính · 1440 × 810</option><option value="mobile">Cảm ứng giả lập</option></select> <a href="../../">Chơi game</a></div>
+</header>
+<nav id="groups" aria-label="Nhóm cảnh"></nav>
+<nav id="choices" aria-label="Góc nhìn"></nav>
+<figure>
+ <img id="photo" alt="Góc nhìn thẳng từ cổng Hải Long Quan">
+ <figcaption id="detail" aria-live="polite"></figcaption>
+</figure>
+<footer><span>Ảnh chụp trong trận · Dùng phím ← → để chuyển ảnh.</span><a id="open" target="_blank" rel="noopener">Xem ảnh gốc ↗</a></footer>
+<script>
+ const sets=[
+  ['Từ cổng thành',[
+   ['coast','Nhìn thẳng','Hai vọng lâu nằm ngoài khung hình. Hai đèn báo thấp đánh dấu cầu tàu ở hai bên bãi đổ bộ.'],
+   ['coast-left','Quay trái','Quay trái 63° thấy vọng lâu bên trái và lối đi trên tường đá.'],
+   ['right','Quay phải','Quay phải 50° chỉ thấy vọng lâu bên phải.'],
+   ['zoom','Ngắm gần','Nỏ Băng Phong cấp II dưới mái hai tầng.'],
+   ['damage','Thành còn 20%','Tháp Hỏa Diệm cấp III. Đá bị nứt, lỗ châu mai vỡ và lửa bốc lên dọc hai lối đi.'],
+   ['coast-right','Góc phải 63°','Vọng lâu bên phải đi vào gần giữa khung khi tiếp tục quay.']
+  ]],
+  ...[['coast','Hải Long Quan'],['mountain','Sơn Môn'],['grove','U Minh Cốc'],['heaven','Thiên Tiên Đài'],['abyss','Ma Vực']].map(([zone,name])=>[name,[
+   [zone,'Nhìn thẳng',name+' · Tầm nhìn chính diện không có vọng lâu.'],
+   [zone+'-left','Quay trái',name+' · Chỉ nhìn thấy vọng lâu trái.'],
+   [zone+'-right','Quay phải',name+' · Chỉ nhìn thấy vọng lâu phải.']
+  ]]),
+  ['Hai lượt bắn',[
+   ['ready','Chờ địch','Đợt 4 ở Sơn Môn, với nỏ Lôi Điện cấp I.'],
+   ['release','Khai hỏa','Nỏ đầu tiên xoay về phía quỷ leo thành và nhả tên.'],
+   ['flight','Tên bay','Vệt sét trên đường bay xuất phát từ đầu nỏ.'],
+   ['mid-turn','Xoay và zoom','Người chơi đổi góc ngắm giữa lúc tên đang bay.'],
+   ['reload','Nạp lại','Sau đòn đầu tiên, cung thủ kéo lại dây nỏ.'],
+   ['opposite','Đổi bên','Nỏ bên kia đón lượt bắn tiếp theo.']
+  ]],
+  ['Góc giới hạn',[
+   ['left-limit','Trái 85°','Hải Long Quan nhìn về phía trái.'],
+   ['right-limit','Phải 85°','Hải Long Quan nhìn về phía phải.'],
+   ['beach','Bãi đổ bộ','Nhìn xuống bãi đổ bộ ở góc 60°.'],
+   ['sky','Trên không','Tầm nhìn chính diện khi ngắm lên trời.']
+  ]]
+ ]
+ const byId=id=>document.getElementById(id)
+ const photo=byId('photo'),device=byId('device')
+ let group=0,slide=0
+ function selectRow(container,items,callback){
+  container.replaceChildren(...items.map((title,i)=>{
+   const button=document.createElement('button')
+   button.textContent=title
+   button.onclick=()=>callback(i)
+   return button
+  }))
+ }
+ function highlight(row,index){
+  Array.from(row.children).forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+ }
+ function show(i){
+  const items=sets[group][1]
+  slide=(i+items.length)%items.length
+  const [file,name,detail]=items[slide]
+  photo.alt=name+' · '+detail
+  photo.src=device.value+'-'+file+'.jpg'
+  byId('open').href=photo.src
+  byId('detail').textContent=detail
+  highlight(byId('choices'),slide)
+ }
+ function switchGroup(i){
+  group=i
+  highlight(byId('groups'),i)
+  selectRow(byId('choices'),sets[i][1].map(v=>v[1]),show)
+  show(0)
+ }
+ selectRow(byId('groups'),sets.map(v=>v[0]),switchGroup)
+ device.onchange=()=>show(slide)
+ addEventListener('keydown',e=>{
+  if(e.target===device)return
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   show(slide+(e.key==='ArrowRight'?1:-1))
+   byId('choices').children[slide].scrollIntoView({block:'nearest',inline:'nearest'})
+  }
+ })
+ switchGroup(0)
+</script>
+</html>

@@ -1,5 +1,13 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P43 · Chọn ngôn ngữ ở trang chủ
+
+[Báo cáo](p43/README.md) · [Tiếng Việt](p43/desktop-home-vi.jpg) · [Tiếng Anh](p43/desktop-home-en.jpg) · [Màn hình dọc](p43/mobile-home-portrait.jpg) · [Thiết lập](p43/mobile-settings.jpg) · [Tạm dừng](p43/mobile-pause.jpg) · [Bản dựng](p43/release.json)
+
+## P42 · Tường đá và hai vọng lâu
+
+[Báo cáo](p42/README.md) · [Trang xem ảnh](p42/index.html) · [Góc chính diện](p42/desktop-coast.jpg) · [Quay trái](p42/desktop-coast-left.jpg) · [Quay phải](p42/desktop-coast-right.jpg) · [Hai lượt bắn](p42/qa.json) · [So sánh 45 mốc](p42/profile.json) · [Bản dựng](p42/production.json)
+
 ## P41 · Khóa trùm và hiệu năng đợt 10
 
 [Báo cáo](p41/README.md) · [Trang so sánh](p41/index.html) · [Bảng Chỉ huy](p41/lock-desktop-mountain.png) · [Dấu khóa trên trùm](p41/target-mobile-mountain.png) · [240 chiến dịch](p41/summary.json) · [Mốc cố định](p41/profile-after.json) · [Chạy liên tục](p41/profile-live.json) · [Kiểm tra tàu chìm](p41/convoy.json) · [Bản dựng](p41/production.json)

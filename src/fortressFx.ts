@@ -2,9 +2,9 @@ import * as T from 'three'
 import type {Game,Enemy} from './game'
 import type {DepthUniforms} from './post'
 import {aimHeight} from './campaigns'
+import {ramparts,sightWindow} from './rampart'
 
-// The two stone cheeks flank the player's weapon. Damage is derived from
-// current health, so loading a camp or repairing a wall needs no FX save data.
+// Derive all damage from health so repairs and camp saves need no FX data.
 export function fortressStage(hp:number,max:number){
  const ratio=hp/Math.max(1,max)
  return ratio<=0?4:ratio<=.25?3:ratio<=.5?2:ratio<=.75?1:0
@@ -17,7 +17,7 @@ const colors={
 type Impact=keyof typeof colors
 const sides=[-1,1]
 const smooth=T.MathUtils.smoothstep
-const stone=0x474860,cap=0x5c657c,brass=0xb06b2d,gold=0xffcf6f,black=0x191728
+const cap=0x5c657c,brass=0xb06b2d,gold=0xffcf6f,black=0x191728
 const acceleration=15
 const slots=10
 const noise=`
@@ -38,24 +38,39 @@ function stoneSurface(){
   uniforms:{damage:{value:0}},
   vertexShader:`
    attribute vec2 patina;
-   varying vec2 st,wear;
+   varying vec2 st,wear,span;
    varying vec3 dye;
    void main(){
     st=uv;wear=patina;
+    vec3 dims=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+    span=vec2(abs(normal.x)>.5?dims.z:dims.x,abs(normal.y)>.5?dims.z:dims.y);
     dye=instanceColor*(.8+.6*normal.y+.18*normal.z+.09*normal.x);
     gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
    }`,
   fragmentShader:noise+`
-   varying vec2 st,wear;
+   varying vec2 st,wear,span;
    varying vec3 dye;
    uniform float damage;
    void main(){
-    vec2 q=st+wear.y;
-    vec2 d=min(st,1.-st);
-    float lip=smoothstep(.0,.04,min(d.x,d.y));
-    float rough=(grain(q*6.)-.5)*.26+(grain(q*31.)-.5)*.27;
-    vec3 rgb=dye*(.74+lip*.26+rough);
-    rgb+=.084*vec3(1.,.88,.73)*(smoothstep(.937,.96,st.y)-smoothstep(.968,1.,st.y));
+    vec2 tile=st;
+    vec2 unit=span;
+    if(max(span.x,span.y)>2.1){
+     vec2 count=max(vec2(1.),floor(span/vec2(1.03,.49)+.5));
+     unit/=count;
+     tile*=count;
+     tile.x+=.5*mod(floor(tile.y)+floor(wear.y),2.);
+    }
+    vec2 seed=floor(tile)+wear.y;
+    vec2 q=st*span+wear.y;
+    vec2 d=min(fract(tile),1.-fract(tile))*unit;
+    float grainA=grain(q*5.);
+    float a=min(d.x,d.y)+.018*(grainA-.5);
+    float lip=smoothstep(.0,.028,a);
+    float bevel=(1.-smoothstep(.012,.042,d.y))*step(.5,fract(tile.y))*lip;
+    float rough=(grainA-.5)*.28+(grain(q*32.)-.5)*.25;
+    float tone=.81+hash(seed)*.32;
+    vec3 rgb=dye*(.32+.68*lip+rough)*tone;
+    rgb+=.15*vec3(1.,.88,.73)*bevel;
     if(wear.x>.5 && damage>.5){
      // Bifurcating fault across each damaged block with an incandescent seam.
      float x=st.x-.51+.31*(grain(vec2(wear.y,st.y*4.))-.5)+.06*(grain(q*22.)-.5);
@@ -124,12 +139,12 @@ function cinderSurface(depth?:DepthUniforms){
  })
 }
 
-export function fortressFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:{root:T.Group,depth:DepthUniforms}){
- const blocks=new T.InstancedMesh(new T.BoxGeometry(),stoneSurface(),96)
+export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms},sight?:T.Vector3){
+ const blocks=new T.InstancedMesh(new T.BoxGeometry(),stoneSurface(),384)
  const chips=new T.InstancedMesh(new T.OctahedronGeometry(1),
   new T.MeshBasicMaterial({toneMapped:false}),slots*18+48)
  const flames=new T.InstancedMesh(new T.PlaneGeometry(),cinderSurface(post?.depth),slots+6)
- const patina=new T.InstancedBufferAttribute(new Float32Array(96*2),2)
+ const patina=new T.InstancedBufferAttribute(new Float32Array(blocks.instanceMatrix.count*2),2)
  const pulse=new T.InstancedBufferAttribute(new Float32Array((slots+6)*2),2)
  blocks.geometry.setAttribute('patina',patina.setUsage(T.DynamicDrawUsage))
  flames.geometry.setAttribute('pulse',pulse.setUsage(T.DynamicDrawUsage))
@@ -142,8 +157,8 @@ export function fortressFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:{root:
   b.instanceColor!.setUsage(T.DynamicDrawUsage)
   b.count=0
  }
- camera.add(blocks)
- scene.add(chips)
+ scene.add(blocks,chips)
+ sightWindow(blocks,sight)
  ;(post?.root??scene).add(flames)
  const particles=Array.from({length:slots},()=>({
   age:1,power:0,x:0,y:0,z:0,id:0,kind:'cannon' as Impact
@@ -152,13 +167,13 @@ export function fortressFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:{root:
  const wallMatrix=new T.Matrix4()
  let current=0,clock=0,stage=0,previous=-1,thresholdAge=1,transition=0,active=0
  let previousArea:Game['campaign']|undefined
- let half=1,k=1
- function block(x:number,y:number,z:number,w:number,h:number,d:number,hue:number,lean=0,crack=false){
+ let coarse=false
+ function block(x:number,y:number,z:number,w:number,h:number,d:number,hue:number,lean=0,crack=false,yaw=0){
   o.position.set(x,y,z)
   o.scale.set(w,h,d)
-  o.rotation.set(0,0,lean)
+  o.rotation.set(0,yaw,lean,'YXZ')
   o.updateMatrix()
-  blocks.setMatrixAt(blocks.count,o.matrix)
+  blocks.setMatrixAt(blocks.count,o.matrix.premultiply(wallMatrix))
   blocks.setColorAt(blocks.count,color.setHex(hue))
   patina.setXY(blocks.count++,crack?1:0,Math.abs(x*63.1+y*12.4))
  }
@@ -179,62 +194,90 @@ export function fortressFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:{root:
   chips.setColorAt(chips.count,color.setHex(hue).multiplyScalar(light))
   chips.setMatrixAt(chips.count++,o.matrix)
  }
- function side(s:number,reduced:boolean,low:boolean){
+ // Rebuild only when the actual masonry changes. The cap slabs sit flush
+ // with the four posts of the pavilion. Local +Z runs back to the gate.
+ function side(s:number,site:typeof ramparts.coast,rebuild:boolean,reduced:boolean,low:boolean){
+  const {x,y,z,stone,cap}=site
   const first=s>0,fractured=stage>=1,broken=stage>=(first?2:3)
-  const base=half-.081*k
-  const missing=broken?stage===4?2:1:0
-  const head=-.154+T.MathUtils.clamp(-camera.rotation.x*.085,-.045,.058)
-  const top=head-.118*missing*k
-  const x=base*s
-   // Stepped stone courses and a bronze-bound glazed cap. All damage
-  // remains in the outer 11% of the view even on portrait screens.
-   const foot=head-6*.118*k
-   block(x,foot-.61,-.06*k,.24*k,1.22,.154*k,stone)
-   block(x,foot,-.061*k,.262*k,.036*k,.185*k,black)
-   block(x,foot-.028*k,-.064*k,.262*k,.013*k,.18*k,brass)
-  for(let j=missing;j<6;j++){
-   const f=j===missing&&broken
-   const row=head-(j+.5)*.118*k
-   const gap=f?.054:0
-   block(x+s*k*(gap*.5-.009*(j%2)),row,-.06*k,(.24-gap)*k,.112*k,.154*k,j%2?stone:cap,
-    f?.054*s:0,fractured&&j<4)
-   if(!low&&j>missing)block(x,row+.053*k,.018*k,.235*k,.009*k,.006*k,black)
+  const angle=-s*site.angle
+  wallMatrix.makeRotationY(angle).setPosition(s*x,y,z)
+  if(rebuild){
+   block(0,-8,0,3.28,15.65,3.28,stone)
+   for(let j=0;j<(low?2:7);j++){
+    const row=-.52-.45*j
+    // Offset joints, deep embrasures and overhanging corbels.
+    const cols=3+j%2
+    for(let i=0;i<cols;i++){
+     const w=3.36/cols,notch=j===3&&i===1
+     block((i+.5-cols/2)*w,row,0,w-.012,.44,notch?2.91:3.36,notch?black:stone,0,fractured&&j<3&&i%2===0)
+    }
+   }
+   block(0,-.35,0,3.51,.17,3.51,black)
+   block(0,-.276,0,3.54,.05,3.54,brass)
+   block(0,-.144,0,3.63,.2,3.63,cap)
+   block(0,-.04,0,3.55,.08,3.55,0x643a2a)
+   if(!low)for(const a of sides){
+    block(a*1.52,-1.31,1.6,.32,1.87,.32,stone)
+    block(a*1.52,-.55,1.6,.39,.32,.39,cap)
+    block(a*1.52,-.68,1.6,.41,.074,.41,brass)
+   }
+   const inward=-s*Math.PI/2
+   for(const [offset,width,dye] of [[1.7,.66,brass],[1.75,.5,black],[1.8,.29,fractured?0xff8132:0x42d8bc]]){
+    block(-s*offset,-1.33,0,width,width,.07,dye,.785,false,inward)
+   }
+   block(0,-2.01,0,3.49,.18,3.49,cap)
+   block(0,-2.13,0,3.46,.064,3.46,brass)
   }
-  if(!broken){
-   block(x,top+.016*k,-.053*k,.279*k,.049*k,.201*k,black)
-   block(x,top+.029*k,-.044*k,.282*k,.016*k,.197*k,brass)
-   block(x,top+.054*k,-.051*k,.262*k,.034*k,.181*k,cap)
-   block(x,top+.036*k,.056*k,.282*k,.006*k,.008*k,gold)
-   const h=top-.074*k
-   const gem=x-s*.059*k
-   block(gem,h,.023*k,.091*k,.091*k,.019*k,brass,.785)
-   block(gem,h,.035*k,.072*k,.072*k,.013*k,black,.785)
-   block(gem,h,.045*k,.045*k,.045*k,.013*k,fractured?0xff9539:0x39dcbb,.785)
-   for(const sign of sides)block(gem+sign*.072*k,h,.026*k,.011*k,.17*k,.021*k,brass)
-  }else{
-   for(let j=0;j<5;j++)block(x+s*k*(j*.044-.072),top,-.031*k,
-    k*.047,k*(.032+(j%3)*.031),k*.12,j%2?black:stone,.34*j)
-   if(!reduced){
-    const count=low?2:3
-    for(let j=0;j<count;j++){
-     const rise=(.31+.077*Math.sin(clock*7+2.4*j+s)+.092*(j%2))*k
-     pos.set(x+s*k*(j*.062-.104),top+rise*.32,.044*k).applyMatrix4(wallMatrix)
-     flame(pos,.19*k,rise,.86,3*j+s,0xff5412)
+  wallMatrix.setPosition(s*x+Math.sin(angle)*1.81,y,z+Math.cos(angle)*1.81)
+  const length=(x-3.85)/Math.sin(site.angle)-1.81
+  const slab=length/12
+  if(rebuild){
+   block(0,-8.29,length/2,2.16,16,length,stone)
+   for(const a of sides){
+    block(a*1.04,-.43,length/2,.25,.13,length,black)
+    block(a*1.04,-.35,length/2,.24,.043,length,brass)
+   }
+   if(low){
+    block(0,-.21,length/2,2.36,.236,length,cap)
+    for(const a of sides)block(a*1.01,.03,length/2,.36,.26,length,stone)
+   }
+   for(let i=0;i<12;i++){
+    const d=(i+.5)*slab
+    if(!low)block(0,-.21,d,2.36,.236,slab-.009,cap,0,fractured&&i%3===1)
+    for(const a of sides){
+     const u=a*1.01
+     if(!low)block(u,.03,d,.36,.26,slab-.013,stone,0,fractured&&i%2===0)
+     if(broken&&a===-s&&(i===1||stage===4&&i===2))continue
+     if(low){block(u,.42,d,.41,.56,.85,cap,0,fractured&&i%2===1);continue}
+     block(u,.38,d,.38,.47,.81,stone,0,fractured&&i%2===1)
+     block(u,.64,d,.45,.1,.91,cap)
+     block(u,.56,d,.41,.06,.86,brass)
+     if(i<6){
+      block(u,.36,d+.412,.18,.18,.029,black,.785)
+      block(u,.36,d+.43,.112,.112,.023,brass,.785)
+     }
     }
-    for(let j=0;j<(low?4:10);j++){
-     const u=(clock*(.82+.12*(j%4))+j*.383)%1
-     const px=x+s*k*(.064*Math.cos(4.2*j)-u*u*.128-.074)
-     chip(px,top+u*k*.42,.079*k,.006*k*(1-u),.014*k*(1-u),s*u,0xffb232,3*(1-u),true)
-    }
+   }
+  }
+  if(reduced)return
+  if(broken){
+   for(let j=0;j<(low?2:3);j++){
+    const rise=1.48+.35*Math.sin(clock*7+2.4*j+s)+.44*(j%2)
+    pos.set(-s,.16+rise*.32,(1.25+j*.25)*slab).applyMatrix4(wallMatrix)
+    flame(pos,.85,rise,.86,3*j+s,0xff5412)
+   }
+   for(let j=0;j<(low?4:10);j++){
+    const u=(clock*(.82+.12*(j%4))+j*.383)%1
+    chip(-s*(1+.27*Math.cos(4.2*j)+u*u*.54),.17+u*2,(1.25+j*.052)*slab,.026*(1-u),.061*(1-u),s*u,0xffb232,3*(1-u),true)
    }
   }
   const u=thresholdAge
   if(u<1&&(transition===1||transition===4||transition===(first?2:3))){
    for(let j=0;j<(low?6:12);j++){
-    const a=j*2.4+s,d=.024*k*(1-u)*(1+j%4*.38)
-    const dx=k*(.12*Math.cos(a)+u*.28*Math.sin(a))
-    const y=head+k*(u*(.5+.33*Math.sin(a))-.98*u*u)
-    chip(x+dx,y,.13*k,d,d*1.7,a+u*6,j%3?cap:gold,.98,true)
+    const a=j*2.4+s,d=.092*(1-u)*(1+j%4*.38)
+    const dx=-s*(1.1+u*(1+.62*Math.cos(a)))
+    const h=.6+u*(1.8+1.4*Math.sin(a))-5*u*u
+    chip(dx,h,1.5*slab+.45*Math.sin(a)+u*.61,d,d*1.7,a+u*6,j%3?cap:gold,.98,true)
    }
   }
  }
@@ -254,9 +297,10 @@ export function fortressFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:{root:
    p.id=e.uid;p.kind=kind;p.x=e.x;p.y=e.y+aimHeight(e)*.61;p.z=e.z
   },
   update(game:Game,dt:number,clear:boolean,reduced:boolean,low:boolean){
-   for(const b of batches){b.count=0;b.visible=false}
+   chips.count=flames.count=0
+   for(const b of batches)b.visible=false
    if(clear||!game.unified||game.state==='victory'||game.state==='menu'||game.state==='preparation'){
-    reset();stage=0;previous=-1;previousArea=undefined;return
+    reset();blocks.count=stage=0;previous=-1;previousArea=undefined;return
    }
    if(game.state==='paused'||game.state==='intermission')dt=0
    if(reduced||previousArea&&previousArea!==game.campaign)reset()
@@ -265,19 +309,14 @@ export function fortressFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:{root:
     thresholdAge=0;transition=stage
    }
    if(stage<previous)thresholdAge=1
-   previous=stage;previousArea=game.campaign
+   const rebuild=previous!==stage||previousArea!==game.campaign||coarse!==low
+   if(rebuild)blocks.count=0
+   previous=stage;previousArea=game.campaign;coarse=low
    clock+=dt
    thresholdAge=Math.min(1,thresholdAge+dt/.7)
-   const frustum=Math.tan(camera.fov*Math.PI/360)
-   half=camera.aspect
-   k=Math.min(1,half*.76,.82/Math.max(.1,frustum))
-   blocks.position.set(0,0,-2.42)
-   blocks.scale.setScalar(2.42*frustum)
    blocks.material.uniforms.damage.value=stage
-   blocks.updateMatrix()
-   wallMatrix.multiplyMatrices(camera.matrixWorld,blocks.matrix)
    flames.material.uniforms.clock.value=clock
-   for(const sign of sides)side(sign,reduced,low)
+   for(const sign of sides)side(sign,ramparts[game.campaign],rebuild,reduced,low)
    active=0
    for(const p of particles){
     if(p.age>=1)continue
@@ -304,9 +343,10 @@ export function fortressFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:{root:
    }
    for(const b of batches)if(b.count){
     b.visible=true
-    b.instanceMatrix.needsUpdate=b.instanceColor!.needsUpdate=true
+    if(b!==blocks||rebuild)b.instanceMatrix.needsUpdate=b.instanceColor!.needsUpdate=true
    }
-   patina.needsUpdate=pulse.needsUpdate=true
+   if(rebuild)patina.needsUpdate=true
+   pulse.needsUpdate=true
   },
   dispose(){
    reset()

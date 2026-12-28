@@ -1,5 +1,19 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P43 · Ngôn ngữ
+
+Chọn **VI** hoặc **EN** ở góc trên bên phải [trang chủ game](http://127.0.0.1:5173/). Để đổi lại, về trang chủ. Lựa chọn áp dụng cho tất cả chiến trường, menu, thông báo và hướng dẫn. Trình duyệt lưu lựa chọn riêng với tiến độ chiến dịch.
+
+Ở bản VI, dòng chữ DEMONHOLD nằm dưới logo Trấn Ma Quan. Ở bản EN, dòng chữ TRẤN MA QUAN nằm dưới logo Demonhold.
+
+[Trang chủ VI](artifacts/p43/desktop-home-vi.jpg) · [Trang chủ EN](artifacts/p43/desktop-home-en.jpg) · [Kiểm tra giao diện](artifacts/p43/README.md)
+
+## P42 · Vọng lâu hộ thành
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Xem góc quay và hai lượt bắn](http://127.0.0.1:5173/artifacts/p42/index.html) · [Kiểm tra năm chiến trường](artifacts/p42/README.md)
+
+Trong Liên chiến, khi nhìn thẳng bạn thấy trọn chiến trường. Rê chuột hoặc vuốt sang trái để thấy vọng lâu trái, sang phải để thấy vọng lâu phải. Cả hai tháp đứng cố định trên tường thành và tiếp tục bắn khi ở ngoài khung hình. Sau đợt 3, 6 và 9, chọn xây tháp để nâng cấp chung cho cả hai bên. Hai nỏ luân phiên khai hỏa và cùng dùng máu thành.
+
 ## P41 · Khóa trùm và hiệu năng đợt 10
 
 [Chơi trên máy](http://127.0.0.1:5173/) · [Xem năm trận trùm và so sánh trước, sau](http://127.0.0.1:5173/artifacts/p41/index.html) · [Báo cáo P41](artifacts/p41/README.md)

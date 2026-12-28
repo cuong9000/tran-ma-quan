@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 
 const hosted=process.argv.includes('--hosted'),release=process.argv.includes('--release')
-const dir='artifacts/p41'+(hosted?'/checks/hosted':release?'/checks/release':''),errors=[],runs=[]
+const dir=(process.argv.includes('--p42')?'artifacts/p42':'artifacts/p41')+(hosted?'/checks/hosted':release?'/checks/release':''),errors=[],runs=[]
 mkdirSync(dir,{recursive:true})
 const site=hosted?null:await preview({build:{outDir:release?'dist':dir+'/dist'},preview:{host:'127.0.0.1',port:4275,open:false}})
 const url=hosted?'https://game2.cuongnm.click/':site.resolvedUrls.local[0]
@@ -35,6 +35,16 @@ try{
   if(mobile)await use('fire')
   else await p.mouse.click(viewport.width/2,viewport.height/2)
   await ammo(29)
+  if(process.argv.includes('--p42')){
+   const zoom=p.locator('#hud button[data-a="zoom"]')
+   if(mobile)await use('zoom')
+   else await p.mouse.down({button:'right'})
+   await p.waitForFunction(()=>document.querySelector('#hud button[data-a="zoom"]')?.ariaPressed==='true')
+   if(mobile)await use('zoom')
+   else await p.mouse.up({button:'right'})
+   await p.waitForFunction(()=>document.querySelector('#hud button[data-a="zoom"]')?.ariaPressed==='false')
+   assert.equal(await zoom.count(),1)
+  }
   await p.waitForTimeout(2000)
   const timing=await p.evaluate(async()=>{
    const marks=[]

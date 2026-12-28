@@ -1,3 +1,4 @@
+import {displayed} from './i18n'
 import type {Game} from './game'
 import {icon} from './treasure'
 import {roman} from './workshop'
@@ -82,7 +83,7 @@ export function battleHud(root:HTMLElement){
  const slots=weapons.map((_,j)=>el('[data-a="'+(j+1)+'"]'))
  const casts=spellKeys.map(k=>({button:el('[data-a='+k+']'),timer:el('[data-a='+k+'] span'),cost:el('[data-a='+k+'] em')}))
  function write(node:HTMLElement,value:string){
-  if(node.textContent!==value)node.textContent=value
+  if(node.textContent!==displayed(value))node.textContent=value
  }
  function meter(node:HTMLElement,value:number,max=100){
   if(node.getAttribute('aria-valuenow')===String(value)&&node.getAttribute('aria-valuemax')===String(max))return
@@ -104,7 +105,8 @@ export function battleHud(root:HTMLElement){
   if(level){
    const max=game.garrison.maxShield
    ward.style.width=100*shield/max+'%'
-   bar.setAttribute('aria-valuetext',health+'% · Khiên '+shield+'/'+max)
+   const shieldText=health+'% · Khiên '+shield+'/'+max
+   if(bar.getAttribute('aria-valuetext')!==displayed(shieldText))bar.setAttribute('aria-valuetext',shieldText)
   }else bar.removeAttribute('aria-valuetext')
   root.classList.toggle('wounded',health<=30)
   root.classList.toggle('still',quiet)
@@ -158,7 +160,7 @@ export function battleHud(root:HTMLElement){
   if(!hideRepeater){
    const value=rapid?game.rapidLeft:game.boltCharge,max=rapid?rapidCount:boltGoal
    const label=rapid?'Số phát Liên Xạ còn lại':'Số lần bắn trúng để kích hoạt Liên Xạ'
-   if(repeater.ariaLabel!==label){
+   if(repeater.ariaLabel!==displayed(label)){
     repeater.classList.toggle('rapid',rapid)
     repeater.style.setProperty('--steps',String(max))
     repeater.ariaLabel=label
@@ -188,7 +190,7 @@ export function battleHud(root:HTMLElement){
    write(timer,time)
    const label=s.name+', '+(free?'miễn phí':s.manaCost+' linh lực')+(cd?', hồi sau '+time:dry?', thiếu linh lực':'')
    button.classList.toggle('charged',free&&!cd)
-   if(button.ariaLabel!==label)button.ariaLabel=label
+   if(button.ariaLabel!==displayed(label))button.ariaLabel=label
    button.classList.toggle('dry',dry&&!cd)
    const cover=Math.min(100,Math.ceil(cd/game.cooldown(j)*100))+'%'
    if(button.style.getPropertyValue('--cool')!==cover)button.style.setProperty('--cool',cover)

@@ -4,13 +4,14 @@ import {chromium} from 'playwright'
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
-const dir='artifacts/p41',baseline=process.argv.includes('--before'),live=process.argv.includes('--live')
+const towers=process.argv.includes('--p42')
+const dir=towers?'artifacts/p42/checks/stress':'artifacts/p41',baseline=process.argv.includes('--before'),live=process.argv.includes('--live')
 const zones=['coast','mountain','grove','heaven','abyss']
-const pilot=process.argv.includes('--pilot')
+const pilot=towers||process.argv.includes('--pilot')
 const pass=live?'live':baseline?'before':pilot?'pilot':'after'
 const modes=baseline||pilot||live?['mobile']:['mobile','desktop']
 const times=[0,.38,.68,.96,1.24,1.69,2.12,2.53,3.15]
-const rows=[],errors=[],runId='p41-'+Date.now()
+const rows=[],errors=[],runId=(towers?'p42-':'p41-')+Date.now()
 mkdirSync(dir,{recursive:true})
 const save=(name,data)=>writeFileSync(dir+'/'+name+'.json',JSON.stringify(data,null,1)+'\n')
 const captures=modes.flatMap(mode=>zones.map(zone=>({mode,state:zone,report:dir+'/'+pass+'-'+mode+'-'+zone+'.json'})))
@@ -188,8 +189,9 @@ try{
   await p.close()
  }
  assert.equal(rows.length,captures.length)
- if(pass==='after'){
-  const reference=JSON.parse(readFileSync(dir+'/profile-before.json','utf8')).rows
+ if(pass==='after'||towers){
+  const source=towers?'artifacts/p41/profile-after.json':dir+'/profile-before.json'
+  const reference=JSON.parse(readFileSync(source,'utf8')).rows.filter(r=>r.mode==='mobile')
   for(const {state,frames} of reference){
    const row=rows.find(r=>r.state===state&&r.mode==='mobile')
    assert.ok(row.peak<300000&&row.calls<=150,state+' exceeds low quality budget')
@@ -201,4 +203,5 @@ try{
   }
  }
  assert.deepEqual(errors,[])
+ if(towers)writeFileSync('artifacts/p42/profile.json',JSON.stringify({runId,rows,errors},null,1)+'\n')
 }finally{save('profile-'+pass,{runId,rows,errors});await browser.close()}

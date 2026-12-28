@@ -1,0 +1,2071 @@
+{
+ "runId": "p42-1798447562275",
+ "rows": [
+  {
+   "runId": "p42-1798447562275",
+   "mode": "mobile",
+   "state": "coast",
+   "boss": {
+    "uid": 111,
+    "id": "hai_long_vuong",
+    "hp": 1302,
+    "age": 88.22999999999756
+   },
+   "focus": "Hải Long Vương (T)",
+   "peak": 279764,
+   "calls": 134,
+   "channels": [
+    66,
+    58,
+    49
+   ],
+   "frames": [
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "boss": "hai_long_vuong",
+     "hpBoss": 1302,
+     "round": 5,
+     "troops": 61,
+     "meteor": 32,
+     "swords": 45,
+     "blades": 0,
+     "embers": 13,
+     "renderer": {
+      "frame": 193,
+      "calls": 130,
+      "triangles": 272872,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 134,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.37999999999998124,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 1302,
+     "round": 5,
+     "troops": 61,
+     "meteor": 31.619999999999983,
+     "swords": 44.62000000000002,
+     "blades": 120,
+     "embers": 13,
+     "renderer": {
+      "frame": 199,
+      "calls": 133,
+      "triangles": 276578,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 139,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.6799999999999642,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 1167,
+     "round": 5,
+     "troops": 61,
+     "meteor": 31.31999999999997,
+     "swords": 44.320000000000036,
+     "blades": 120,
+     "embers": 99,
+     "renderer": {
+      "frame": 205,
+      "calls": 134,
+      "triangles": 279764,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 140,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.9599999999999511,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 906,
+     "round": 5,
+     "troops": 63,
+     "meteor": 31.039999999999957,
+     "swords": 44.04000000000005,
+     "blades": 83,
+     "embers": 99,
+     "renderer": {
+      "frame": 227,
+      "calls": 132,
+      "triangles": 273005,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 142,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.239999999999938,
+     "hp": 1145,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 884,
+     "round": 5,
+     "troops": 63,
+     "meteor": 30.759999999999945,
+     "swords": 43.76000000000006,
+     "blades": 76,
+     "embers": 63,
+     "renderer": {
+      "frame": 233,
+      "calls": 134,
+      "triangles": 271451,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 144,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.6899999999999125,
+     "hp": 1145,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 884,
+     "round": 5,
+     "troops": 65,
+     "meteor": 30.309999999999924,
+     "swords": 43.31000000000009,
+     "blades": 29,
+     "embers": 27,
+     "renderer": {
+      "frame": 257,
+      "calls": 130,
+      "triangles": 273040,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 147,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.119999999999891,
+     "hp": 1145,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 832,
+     "round": 5,
+     "troops": 64,
+     "meteor": 29.879999999999903,
+     "swords": 42.88000000000011,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 263,
+      "calls": 130,
+      "triangles": 272870,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 147,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.5299999999998732,
+     "hp": 1145,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 810,
+     "round": 5,
+     "troops": 66,
+     "meteor": 29.469999999999885,
+     "swords": 42.470000000000134,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 269,
+      "calls": 131,
+      "triangles": 272770,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 147,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 3.149999999999835,
+     "hp": 1145,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 111,
+     "name": "Hải Long Vương",
+     "boss": "hai_long_vuong",
+     "hpBoss": 788,
+     "round": 5,
+     "troops": 66,
+     "meteor": 28.849999999999856,
+     "swords": 41.850000000000165,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 275,
+      "calls": 130,
+      "triangles": 270241,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 147,
+      "textures": 22
+     }
+    }
+   ],
+   "groups": {
+    "gilt": {
+     "tris": 16836,
+     "hidden": 0,
+     "calls": 3
+    },
+    "lacquer": {
+     "tris": 240,
+     "hidden": 0,
+     "calls": 1
+    },
+    "steel": {
+     "tris": 1452,
+     "hidden": 0,
+     "calls": 1
+    },
+    "grips": {
+     "tris": 2792,
+     "hidden": 0,
+     "calls": 1
+    },
+    "jade": {
+     "tris": 992,
+     "hidden": 0,
+     "calls": 2
+    },
+    "energy": {
+     "tris": 1836,
+     "hidden": 0,
+     "calls": 3
+    },
+    "static": {
+     "tris": 112533,
+     "hidden": 4770,
+     "calls": 43
+    },
+    "garrison-bolts": {
+     "tris": 184,
+     "hidden": 128,
+     "calls": 1
+    },
+    "compact-watchtowers": {
+     "tris": 5062,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian": {
+     "tris": 3548,
+     "hidden": 0,
+     "calls": 5
+    },
+    "guardian · mantle": {
+     "tris": 5508,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian · glints": {
+     "tris": 10,
+     "hidden": 0,
+     "calls": 1
+    },
+    "Kiếm Tiên · đầu": {
+     "tris": 1760,
+     "hidden": 0,
+     "calls": 1
+    },
+    "spindrift": {
+     "tris": 2,
+     "hidden": 0,
+     "calls": 1
+    },
+    "stagger-shards": {
+     "tris": 24,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fallen-armour": {
+     "tris": 440,
+     "hidden": 320,
+     "calls": 1
+    },
+    "warband-blade": {
+     "tris": 1056,
+     "hidden": 528,
+     "calls": 1
+    },
+    "warband-guard": {
+     "tris": 2176,
+     "hidden": 2176,
+     "calls": 1
+    },
+    "ascendant-crest": {
+     "tris": 1200,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fortress": {
+     "tris": 1176,
+     "hidden": 960,
+     "calls": 1
+    },
+    "body": {
+     "tris": 192,
+     "hidden": 0,
+     "calls": 1
+    },
+    "metal": {
+     "tris": 576,
+     "hidden": 0,
+     "calls": 1
+    },
+    "wind-coast": {
+     "tris": 12,
+     "hidden": 0,
+     "calls": 1
+    },
+    "reserve-light_warship": {
+     "tris": 4308,
+     "hidden": 0,
+     "calls": 2
+    },
+    "light_warship-low": {
+     "tris": 1536,
+     "hidden": 0,
+     "calls": 1
+    },
+    "blood_hawk": {
+     "tris": 1120,
+     "hidden": 0,
+     "calls": 3
+    },
+    "marine-archer": {
+     "tris": 4056,
+     "hidden": 0,
+     "calls": 1
+    },
+    "marine-infantry": {
+     "tris": 4800,
+     "hidden": 0,
+     "calls": 1
+    },
+    "carrier-low": {
+     "tris": 16144,
+     "hidden": 0,
+     "calls": 5
+    },
+    "cavalry": {
+     "tris": 1472,
+     "hidden": 0,
+     "calls": 4
+    },
+    "sea_drake": {
+     "tris": 1208,
+     "hidden": 0,
+     "calls": 2
+    },
+    "hai_long_vuong": {
+     "tris": 46876,
+     "hidden": 0,
+     "calls": 18
+    },
+    "storm_hawk": {
+     "tris": 448,
+     "hidden": 0,
+     "calls": 3
+    },
+    "naval_shell": {
+     "tris": 2480,
+     "hidden": 0,
+     "calls": 1
+    }
+   }
+  },
+  {
+   "runId": "p42-1798447562275",
+   "mode": "mobile",
+   "state": "mountain",
+   "boss": {
+    "uid": 509,
+    "id": "mountain_king",
+    "hp": 1383,
+    "age": 91.22999999999739
+   },
+   "focus": "Ngưu Ma (T)",
+   "peak": 296533,
+   "calls": 150,
+   "channels": [
+    74,
+    62,
+    50
+   ],
+   "frames": [
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "boss": "mountain_king",
+     "hpBoss": 1383,
+     "round": 5,
+     "troops": 289,
+     "meteor": 32,
+     "swords": 45,
+     "blades": 0,
+     "embers": 13,
+     "renderer": {
+      "frame": 408,
+      "calls": 137,
+      "triangles": 254805,
+      "points": 112,
+      "lines": 0,
+      "geometries": 181,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.37999999999998124,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 1383,
+     "round": 5,
+     "troops": 288,
+     "meteor": 31.619999999999983,
+     "swords": 44.62000000000002,
+     "blades": 120,
+     "embers": 13,
+     "renderer": {
+      "frame": 414,
+      "calls": 147,
+      "triangles": 265597,
+      "points": 112,
+      "lines": 0,
+      "geometries": 183,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.6799999999999642,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 1248,
+     "round": 5,
+     "troops": 280,
+     "meteor": 31.31999999999997,
+     "swords": 44.320000000000036,
+     "blades": 120,
+     "embers": 86,
+     "renderer": {
+      "frame": 420,
+      "calls": 149,
+      "triangles": 269265,
+      "points": 112,
+      "lines": 0,
+      "geometries": 183,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.9599999999999511,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 987,
+     "round": 5,
+     "troops": 271,
+     "meteor": 31.039999999999957,
+     "swords": 44.04000000000005,
+     "blades": 83,
+     "embers": 86,
+     "renderer": {
+      "frame": 446,
+      "calls": 148,
+      "triangles": 289705,
+      "points": 112,
+      "lines": 0,
+      "geometries": 183,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.239999999999938,
+     "hp": 1136,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 987,
+     "round": 5,
+     "troops": 285,
+     "meteor": 30.759999999999945,
+     "swords": 43.76000000000006,
+     "blades": 76,
+     "embers": 50,
+     "renderer": {
+      "frame": 452,
+      "calls": 150,
+      "triangles": 289741,
+      "points": 112,
+      "lines": 0,
+      "geometries": 185,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.6899999999999125,
+     "hp": 1136,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 987,
+     "round": 5,
+     "troops": 283,
+     "meteor": 30.309999999999924,
+     "swords": 43.31000000000009,
+     "blades": 31,
+     "embers": 14,
+     "renderer": {
+      "frame": 472,
+      "calls": 143,
+      "triangles": 296533,
+      "points": 112,
+      "lines": 0,
+      "geometries": 185,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.119999999999891,
+     "hp": 1028,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 957,
+     "round": 5,
+     "troops": 283,
+     "meteor": 29.879999999999903,
+     "swords": 42.88000000000011,
+     "blades": 0,
+     "embers": 14,
+     "renderer": {
+      "frame": 478,
+      "calls": 144,
+      "triangles": 294603,
+      "points": 112,
+      "lines": 0,
+      "geometries": 186,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.5299999999998732,
+     "hp": 1028,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 957,
+     "round": 5,
+     "troops": 283,
+     "meteor": 29.469999999999885,
+     "swords": 42.470000000000134,
+     "blades": 0,
+     "embers": 14,
+     "renderer": {
+      "frame": 484,
+      "calls": 133,
+      "triangles": 286661,
+      "points": 112,
+      "lines": 0,
+      "geometries": 186,
+      "textures": 21
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 3.149999999999835,
+     "hp": 920,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 509,
+     "name": "Thiết Giáp Vương",
+     "boss": "mountain_king",
+     "hpBoss": 957,
+     "round": 5,
+     "troops": 284,
+     "meteor": 28.849999999999856,
+     "swords": 41.850000000000165,
+     "blades": 0,
+     "embers": 14,
+     "renderer": {
+      "frame": 490,
+      "calls": 132,
+      "triangles": 284355,
+      "points": 112,
+      "lines": 0,
+      "geometries": 187,
+      "textures": 21
+     }
+    }
+   ],
+   "groups": {
+    "gilt": {
+     "tris": 16836,
+     "hidden": 0,
+     "calls": 3
+    },
+    "lacquer": {
+     "tris": 240,
+     "hidden": 0,
+     "calls": 1
+    },
+    "steel": {
+     "tris": 1452,
+     "hidden": 0,
+     "calls": 1
+    },
+    "grips": {
+     "tris": 2792,
+     "hidden": 0,
+     "calls": 1
+    },
+    "jade": {
+     "tris": 992,
+     "hidden": 0,
+     "calls": 2
+    },
+    "energy": {
+     "tris": 2572,
+     "hidden": 0,
+     "calls": 4
+    },
+    "static": {
+     "tris": 184893,
+     "hidden": 7842,
+     "calls": 60
+    },
+    "garrison-bolts": {
+     "tris": 128,
+     "hidden": 128,
+     "calls": 1
+    },
+    "compact-watchtowers": {
+     "tris": 5062,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian": {
+     "tris": 3548,
+     "hidden": 0,
+     "calls": 5
+    },
+    "guardian · mantle": {
+     "tris": 5508,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian · glints": {
+     "tris": 10,
+     "hidden": 0,
+     "calls": 1
+    },
+    "Kiếm Tiên · đầu": {
+     "tris": 1760,
+     "hidden": 0,
+     "calls": 1
+    },
+    "spindrift": {
+     "tris": 2,
+     "hidden": 0,
+     "calls": 1
+    },
+    "stagger-shards": {
+     "tris": 48,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fallen-armour": {
+     "tris": 440,
+     "hidden": 120,
+     "calls": 1
+    },
+    "warband-blade": {
+     "tris": 1056,
+     "hidden": 0,
+     "calls": 1
+    },
+    "warband-guard": {
+     "tris": 2176,
+     "hidden": 0,
+     "calls": 1
+    },
+    "ascendant-crest": {
+     "tris": 1200,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fortress": {
+     "tris": 1176,
+     "hidden": 960,
+     "calls": 1
+    },
+    "body": {
+     "tris": 4044,
+     "hidden": 0,
+     "calls": 2
+    },
+    "metal": {
+     "tris": 2120,
+     "hidden": 0,
+     "calls": 1
+    },
+    "wind-mountain": {
+     "tris": 12,
+     "hidden": 0,
+     "calls": 1
+    },
+    "wolf": {
+     "tris": 21050,
+     "hidden": 0,
+     "calls": 5
+    },
+    "bull_demon": {
+     "tris": 7312,
+     "hidden": 0,
+     "calls": 7
+    },
+    "blood_hawk": {
+     "tris": 416,
+     "hidden": 0,
+     "calls": 3
+    },
+    "catapult": {
+     "tris": 528,
+     "hidden": 0,
+     "calls": 1
+    },
+    "mountain_king": {
+     "tris": 14148,
+     "hidden": 0,
+     "calls": 8
+    },
+    "firestone": {
+     "tris": 600,
+     "hidden": 0,
+     "calls": 4
+    }
+   }
+  },
+  {
+   "runId": "p42-1798447562275",
+   "mode": "mobile",
+   "state": "grove",
+   "boss": {
+    "uid": 665,
+    "id": "grove_lord",
+    "hp": 1557,
+    "age": 88.22999999999756
+   },
+   "focus": "Mộc Yêu Vương (T)",
+   "peak": 259056,
+   "calls": 98,
+   "channels": [
+    76,
+    67,
+    52
+   ],
+   "frames": [
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "boss": "grove_lord",
+     "hpBoss": 1557,
+     "round": 5,
+     "troops": 95,
+     "meteor": 32,
+     "swords": 45,
+     "blades": 0,
+     "embers": 13,
+     "renderer": {
+      "frame": 612,
+      "calls": 94,
+      "triangles": 247548,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.37999999999998124,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1557,
+     "round": 5,
+     "troops": 95,
+     "meteor": 31.619999999999983,
+     "swords": 44.62000000000002,
+     "blades": 120,
+     "embers": 13,
+     "renderer": {
+      "frame": 620,
+      "calls": 98,
+      "triangles": 252718,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.6799999999999642,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1422,
+     "round": 5,
+     "troops": 94,
+     "meteor": 31.31999999999997,
+     "swords": 44.320000000000036,
+     "blades": 120,
+     "embers": 99,
+     "renderer": {
+      "frame": 626,
+      "calls": 97,
+      "triangles": 254146,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.9599999999999511,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1161,
+     "round": 5,
+     "troops": 94,
+     "meteor": 31.039999999999957,
+     "swords": 44.04000000000005,
+     "blades": 83,
+     "embers": 99,
+     "renderer": {
+      "frame": 650,
+      "calls": 97,
+      "triangles": 258124,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.239999999999938,
+     "hp": 1141,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1139,
+     "round": 5,
+     "troops": 94,
+     "meteor": 30.759999999999945,
+     "swords": 43.76000000000006,
+     "blades": 76,
+     "embers": 63,
+     "renderer": {
+      "frame": 656,
+      "calls": 97,
+      "triangles": 257068,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.6899999999999125,
+     "hp": 1141,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1139,
+     "round": 5,
+     "troops": 92,
+     "meteor": 30.309999999999924,
+     "swords": 43.31000000000009,
+     "blades": 29,
+     "embers": 27,
+     "renderer": {
+      "frame": 680,
+      "calls": 93,
+      "triangles": 259056,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.119999999999891,
+     "hp": 1141,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1087,
+     "round": 5,
+     "troops": 93,
+     "meteor": 29.879999999999903,
+     "swords": 42.88000000000011,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 686,
+      "calls": 94,
+      "triangles": 257256,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.5299999999998732,
+     "hp": 1141,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1065,
+     "round": 5,
+     "troops": 93,
+     "meteor": 29.469999999999885,
+     "swords": 42.470000000000134,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 692,
+      "calls": 92,
+      "triangles": 250982,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 3.149999999999835,
+     "hp": 1049,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 665,
+     "name": "Mộc Yêu Vương",
+     "boss": "grove_lord",
+     "hpBoss": 1043,
+     "round": 5,
+     "troops": 92,
+     "meteor": 28.849999999999856,
+     "swords": 41.850000000000165,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 698,
+      "calls": 91,
+      "triangles": 251484,
+      "points": 520,
+      "lines": 0,
+      "geometries": 148,
+      "textures": 22
+     }
+    }
+   ],
+   "groups": {
+    "gilt": {
+     "tris": 16836,
+     "hidden": 0,
+     "calls": 3
+    },
+    "lacquer": {
+     "tris": 240,
+     "hidden": 0,
+     "calls": 1
+    },
+    "steel": {
+     "tris": 1452,
+     "hidden": 0,
+     "calls": 1
+    },
+    "grips": {
+     "tris": 2792,
+     "hidden": 0,
+     "calls": 1
+    },
+    "jade": {
+     "tris": 992,
+     "hidden": 0,
+     "calls": 2
+    },
+    "energy": {
+     "tris": 1852,
+     "hidden": 0,
+     "calls": 3
+    },
+    "static": {
+     "tris": 90730,
+     "hidden": 1656,
+     "calls": 28
+    },
+    "garrison-bolts": {
+     "tris": 192,
+     "hidden": 136,
+     "calls": 1
+    },
+    "compact-watchtowers": {
+     "tris": 5062,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian": {
+     "tris": 3548,
+     "hidden": 0,
+     "calls": 5
+    },
+    "guardian · mantle": {
+     "tris": 5508,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian · glints": {
+     "tris": 10,
+     "hidden": 0,
+     "calls": 1
+    },
+    "Kiếm Tiên · đầu": {
+     "tris": 1760,
+     "hidden": 0,
+     "calls": 1
+    },
+    "stagger-shards": {
+     "tris": 24,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fallen-armour": {
+     "tris": 280,
+     "hidden": 0,
+     "calls": 1
+    },
+    "warband-blade": {
+     "tris": 528,
+     "hidden": 0,
+     "calls": 1
+    },
+    "warband-guard": {
+     "tris": 1088,
+     "hidden": 0,
+     "calls": 1
+    },
+    "ascendant-crest": {
+     "tris": 1200,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fortress": {
+     "tris": 1176,
+     "hidden": 960,
+     "calls": 1
+    },
+    "body": {
+     "tris": 2872,
+     "hidden": 0,
+     "calls": 1
+    },
+    "metal": {
+     "tris": 1336,
+     "hidden": 0,
+     "calls": 1
+    },
+    "wind-grove": {
+     "tris": 14,
+     "hidden": 0,
+     "calls": 1
+    },
+    "reserve-thorn_imp": {
+     "tris": 39744,
+     "hidden": 0,
+     "calls": 2
+    },
+    "venom_bloom": {
+     "tris": 22608,
+     "hidden": 0,
+     "calls": 7
+    },
+    "blood_hawk": {
+     "tris": 2560,
+     "hidden": 0,
+     "calls": 4
+    },
+    "thorn_imp": {
+     "tris": 13320,
+     "hidden": 0,
+     "calls": 3
+    },
+    "shade": {
+     "tris": 8232,
+     "hidden": 0,
+     "calls": 3
+    },
+    "grove_lord": {
+     "tris": 24770,
+     "hidden": 0,
+     "calls": 6
+    }
+   }
+  },
+  {
+   "runId": "p42-1798447562275",
+   "mode": "mobile",
+   "state": "heaven",
+   "boss": {
+    "uid": 760,
+    "id": "sky_phoenix",
+    "hp": 1703,
+    "age": 89.2299999999975
+   },
+   "focus": "Thiên Hỏa Phượng (T)",
+   "peak": 285811,
+   "calls": 122,
+   "channels": [
+    79,
+    61,
+    58
+   ],
+   "frames": [
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "boss": "sky_phoenix",
+     "hpBoss": 1703,
+     "round": 5,
+     "troops": 42,
+     "meteor": 32,
+     "swords": 45,
+     "blades": 0,
+     "embers": 13,
+     "renderer": {
+      "frame": 863,
+      "calls": 114,
+      "triangles": 265967,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.37999999999998124,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1703,
+     "round": 5,
+     "troops": 42,
+     "meteor": 31.619999999999983,
+     "swords": 44.62000000000002,
+     "blades": 120,
+     "embers": 13,
+     "renderer": {
+      "frame": 869,
+      "calls": 118,
+      "triangles": 273297,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.6799999999999642,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1568,
+     "round": 5,
+     "troops": 42,
+     "meteor": 31.31999999999997,
+     "swords": 44.320000000000036,
+     "blades": 120,
+     "embers": 99,
+     "renderer": {
+      "frame": 875,
+      "calls": 117,
+      "triangles": 275035,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.9599999999999511,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1307,
+     "round": 5,
+     "troops": 42,
+     "meteor": 31.039999999999957,
+     "swords": 44.04000000000005,
+     "blades": 83,
+     "embers": 99,
+     "renderer": {
+      "frame": 907,
+      "calls": 119,
+      "triangles": 285811,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.239999999999938,
+     "hp": 1164,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1285,
+     "round": 5,
+     "troops": 42,
+     "meteor": 30.759999999999945,
+     "swords": 43.76000000000006,
+     "blades": 76,
+     "embers": 63,
+     "renderer": {
+      "frame": 913,
+      "calls": 122,
+      "triangles": 285493,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.6899999999999125,
+     "hp": 1164,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1285,
+     "round": 5,
+     "troops": 39,
+     "meteor": 30.309999999999924,
+     "swords": 43.31000000000009,
+     "blades": 29,
+     "embers": 27,
+     "renderer": {
+      "frame": 937,
+      "calls": 115,
+      "triangles": 280033,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.119999999999891,
+     "hp": 1164,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1233,
+     "round": 5,
+     "troops": 38,
+     "meteor": 29.879999999999903,
+     "swords": 42.88000000000011,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 943,
+      "calls": 115,
+      "triangles": 277089,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.5299999999998732,
+     "hp": 1027,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1211,
+     "round": 5,
+     "troops": 41,
+     "meteor": 29.469999999999885,
+     "swords": 42.470000000000134,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 949,
+      "calls": 112,
+      "triangles": 273605,
+      "points": 195,
+      "lines": 0,
+      "geometries": 162,
+      "textures": 23
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 3.149999999999835,
+     "hp": 1027,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 760,
+     "name": "Thiên Hỏa Phượng",
+     "boss": "sky_phoenix",
+     "hpBoss": 1202,
+     "round": 5,
+     "troops": 41,
+     "meteor": 28.849999999999856,
+     "swords": 41.850000000000165,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 955,
+      "calls": 112,
+      "triangles": 264999,
+      "points": 195,
+      "lines": 0,
+      "geometries": 163,
+      "textures": 23
+     }
+    }
+   ],
+   "groups": {
+    "gilt": {
+     "tris": 16836,
+     "hidden": 0,
+     "calls": 3
+    },
+    "lacquer": {
+     "tris": 240,
+     "hidden": 0,
+     "calls": 1
+    },
+    "steel": {
+     "tris": 1452,
+     "hidden": 0,
+     "calls": 1
+    },
+    "grips": {
+     "tris": 2792,
+     "hidden": 0,
+     "calls": 1
+    },
+    "jade": {
+     "tris": 992,
+     "hidden": 0,
+     "calls": 2
+    },
+    "energy": {
+     "tris": 5532,
+     "hidden": 0,
+     "calls": 7
+    },
+    "static": {
+     "tris": 61342,
+     "hidden": 1884,
+     "calls": 29
+    },
+    "body": {
+     "tris": 73552,
+     "hidden": 0,
+     "calls": 5
+    },
+    "garrison-bolts": {
+     "tris": 184,
+     "hidden": 128,
+     "calls": 1
+    },
+    "compact-watchtowers": {
+     "tris": 5062,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian": {
+     "tris": 3548,
+     "hidden": 0,
+     "calls": 5
+    },
+    "guardian · mantle": {
+     "tris": 5508,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian · glints": {
+     "tris": 10,
+     "hidden": 0,
+     "calls": 1
+    },
+    "Kiếm Tiên · đầu": {
+     "tris": 1760,
+     "hidden": 0,
+     "calls": 1
+    },
+    "spindrift": {
+     "tris": 2,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fallen-armour": {
+     "tris": 440,
+     "hidden": 0,
+     "calls": 1
+    },
+    "warband-blade": {
+     "tris": 528,
+     "hidden": 0,
+     "calls": 1
+    },
+    "warband-guard": {
+     "tris": 544,
+     "hidden": 0,
+     "calls": 1
+    },
+    "ascendant-crest": {
+     "tris": 1200,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fortress": {
+     "tris": 1176,
+     "hidden": 960,
+     "calls": 1
+    },
+    "metal": {
+     "tris": 2888,
+     "hidden": 0,
+     "calls": 1
+    },
+    "wind-heaven": {
+     "tris": 10,
+     "hidden": 0,
+     "calls": 1
+    },
+    "reserve-cloud_fox": {
+     "tris": 24768,
+     "hidden": 0,
+     "calls": 2
+    },
+    "blood_hawk": {
+     "tris": 896,
+     "hidden": 0,
+     "calls": 3
+    },
+    "cloud_fox": {
+     "tris": 2112,
+     "hidden": 0,
+     "calls": 2
+    },
+    "sword_circle": {
+     "tris": 12032,
+     "hidden": 0,
+     "calls": 5
+    },
+    "sky_blade": {
+     "tris": 5136,
+     "hidden": 0,
+     "calls": 12
+    },
+    "storm_hawk": {
+     "tris": 1392,
+     "hidden": 0,
+     "calls": 4
+    },
+    "sky_phoenix": {
+     "tris": 31829,
+     "hidden": 0,
+     "calls": 10
+    }
+   }
+  },
+  {
+   "runId": "p42-1798447562275",
+   "mode": "mobile",
+   "state": "abyss",
+   "boss": {
+    "uid": 875,
+    "id": "demon_emperor",
+    "hp": 2043,
+    "age": 89.2299999999975
+   },
+   "focus": "Ma Đế (T)",
+   "peak": 277220,
+   "calls": 138,
+   "channels": [
+    78,
+    62,
+    49
+   ],
+   "frames": [
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "boss": "demon_emperor",
+     "hpBoss": 2043,
+     "round": 5,
+     "troops": 106,
+     "meteor": 32,
+     "swords": 45,
+     "blades": 0,
+     "embers": 13,
+     "renderer": {
+      "frame": 1117,
+      "calls": 126,
+      "triangles": 266384,
+      "points": 620,
+      "lines": 0,
+      "geometries": 201,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.37999999999998124,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 0,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 2043,
+     "round": 5,
+     "troops": 106,
+     "meteor": 31.619999999999983,
+     "swords": 44.62000000000002,
+     "blades": 120,
+     "embers": 13,
+     "renderer": {
+      "frame": 1123,
+      "calls": 132,
+      "triangles": 275008,
+      "points": 620,
+      "lines": 0,
+      "geometries": 202,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.6799999999999642,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 2016,
+     "round": 5,
+     "troops": 106,
+     "meteor": 31.31999999999997,
+     "swords": 44.320000000000036,
+     "blades": 120,
+     "embers": 99,
+     "renderer": {
+      "frame": 1129,
+      "calls": 134,
+      "triangles": 277220,
+      "points": 620,
+      "lines": 0,
+      "geometries": 202,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 0.9599999999999511,
+     "hp": 1600,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 1964,
+     "round": 5,
+     "troops": 106,
+     "meteor": 31.039999999999957,
+     "swords": 44.04000000000005,
+     "blades": 83,
+     "embers": 99,
+     "renderer": {
+      "frame": 1155,
+      "calls": 135,
+      "triangles": 273846,
+      "points": 620,
+      "lines": 0,
+      "geometries": 203,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.239999999999938,
+     "hp": 1087,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 1960,
+     "round": 5,
+     "troops": 106,
+     "meteor": 30.759999999999945,
+     "swords": 43.76000000000006,
+     "blades": 76,
+     "embers": 63,
+     "renderer": {
+      "frame": 1161,
+      "calls": 138,
+      "triangles": 273548,
+      "points": 620,
+      "lines": 0,
+      "geometries": 203,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 1.6899999999999125,
+     "hp": 1087,
+     "id": "immortal",
+     "strikes": 1,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 1960,
+     "round": 5,
+     "troops": 105,
+     "meteor": 30.309999999999924,
+     "swords": 43.31000000000009,
+     "blades": 29,
+     "embers": 27,
+     "renderer": {
+      "frame": 1189,
+      "calls": 132,
+      "triangles": 269864,
+      "points": 620,
+      "lines": 0,
+      "geometries": 203,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.119999999999891,
+     "hp": 1087,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 1950,
+     "round": 5,
+     "troops": 104,
+     "meteor": 29.879999999999903,
+     "swords": 42.88000000000011,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 1195,
+      "calls": 132,
+      "triangles": 265956,
+      "points": 620,
+      "lines": 0,
+      "geometries": 204,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 2.5299999999998732,
+     "hp": 1087,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 1946,
+     "round": 5,
+     "troops": 104,
+     "meteor": 29.469999999999885,
+     "swords": 42.470000000000134,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 1201,
+      "calls": 129,
+      "triangles": 264778,
+      "points": 620,
+      "lines": 0,
+      "geometries": 204,
+      "textures": 24
+     }
+    },
+    {
+     "phase": "combat",
+     "order": "attack",
+     "age": 3.149999999999835,
+     "hp": 1087,
+     "id": "immortal",
+     "strikes": 2,
+     "lock": 875,
+     "name": "Ma Đế",
+     "boss": "demon_emperor",
+     "hpBoss": 1942,
+     "round": 5,
+     "troops": 104,
+     "meteor": 28.849999999999856,
+     "swords": 41.850000000000165,
+     "blades": 0,
+     "embers": 27,
+     "renderer": {
+      "frame": 1207,
+      "calls": 128,
+      "triangles": 264878,
+      "points": 620,
+      "lines": 0,
+      "geometries": 204,
+      "textures": 24
+     }
+    }
+   ],
+   "groups": {
+    "gilt": {
+     "tris": 16836,
+     "hidden": 0,
+     "calls": 3
+    },
+    "lacquer": {
+     "tris": 240,
+     "hidden": 0,
+     "calls": 1
+    },
+    "steel": {
+     "tris": 1452,
+     "hidden": 0,
+     "calls": 1
+    },
+    "grips": {
+     "tris": 2792,
+     "hidden": 0,
+     "calls": 1
+    },
+    "jade": {
+     "tris": 992,
+     "hidden": 0,
+     "calls": 2
+    },
+    "energy": {
+     "tris": 4756,
+     "hidden": 0,
+     "calls": 4
+    },
+    "static": {
+     "tris": 98516,
+     "hidden": 1728,
+     "calls": 34
+    },
+    "body": {
+     "tris": 29004,
+     "hidden": 0,
+     "calls": 2
+    },
+    "garrison-bolts": {
+     "tris": 184,
+     "hidden": 136,
+     "calls": 1
+    },
+    "compact-watchtowers": {
+     "tris": 5062,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian": {
+     "tris": 3520,
+     "hidden": 0,
+     "calls": 5
+    },
+    "guardian · mantle": {
+     "tris": 5508,
+     "hidden": 0,
+     "calls": 1
+    },
+    "guardian · glints": {
+     "tris": 10,
+     "hidden": 0,
+     "calls": 1
+    },
+    "Kiếm Tiên · đầu": {
+     "tris": 1760,
+     "hidden": 0,
+     "calls": 1
+    },
+    "spindrift": {
+     "tris": 2,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fallen-armour": {
+     "tris": 200,
+     "hidden": 0,
+     "calls": 1
+    },
+    "warband-blade": {
+     "tris": 528,
+     "hidden": 0,
+     "calls": 1
+    },
+    "warband-guard": {
+     "tris": 1088,
+     "hidden": 0,
+     "calls": 1
+    },
+    "ascendant-crest": {
+     "tris": 1200,
+     "hidden": 0,
+     "calls": 1
+    },
+    "fortress": {
+     "tris": 1176,
+     "hidden": 960,
+     "calls": 1
+    },
+    "metal": {
+     "tris": 608,
+     "hidden": 0,
+     "calls": 1
+    },
+    "wind-abyss": {
+     "tris": 6,
+     "hidden": 0,
+     "calls": 1
+    },
+    "reserve-dread_guard": {
+     "tris": 39984,
+     "hidden": 0,
+     "calls": 2
+    },
+    "dread_guard": {
+     "tris": 11840,
+     "hidden": 0,
+     "calls": 6
+    },
+    "abyss_ward": {
+     "tris": 5952,
+     "hidden": 0,
+     "calls": 9
+    },
+    "blood_hawk": {
+     "tris": 896,
+     "hidden": 0,
+     "calls": 3
+    },
+    "dread_rider": {
+     "tris": 9370,
+     "hidden": 0,
+     "calls": 3
+    },
+    "bull_demon": {
+     "tris": 4880,
+     "hidden": 0,
+     "calls": 7
+    },
+    "demon_emperor": {
+     "tris": 15044,
+     "hidden": 0,
+     "calls": 23
+    }
+   }
+  }
+ ],
+ "errors": []
+}

@@ -1,3 +1,4 @@
+import {displayed} from './i18n'
 import * as T from 'three'
 import {aimHeight, type Campaign} from './campaigns'
 import type {Enemy,Game} from './game'
@@ -152,9 +153,9 @@ export class OmenFx {
   const node=this.ribbon
   node.hidden=false
   if(node.dataset.kind!==kind)node.dataset.kind=kind
-  if(this.title.textContent!==title)this.title.textContent=title
-  if(this.hint.textContent!==hint)this.hint.textContent=hint
-  if(this.clock.textContent!==clock)this.clock.textContent=clock
+  if(this.title.textContent!==displayed(title))this.title.textContent=title
+  if(this.hint.textContent!==displayed(hint))this.hint.textContent=hint
+  if(this.clock.textContent!==displayed(clock))this.clock.textContent=clock
   this.meter.style.transform='scaleX('+T.MathUtils.clamp(remaining,0,1).toFixed(3)+')'
  }
  private renderHud(g:Game,a?:Event){

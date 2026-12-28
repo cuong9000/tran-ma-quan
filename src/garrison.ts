@@ -19,6 +19,7 @@ export class Garrison {
  private bowWait=1
  private towerWait=.7
  private side=1
+ private towerSide=-1
  orders(g:Game){
   if(!g.unified||g.cardBreak||g.state!=='intermission'||![3,6,9].includes(g.wave))return 0
   return Math.max(0,g.wave/3-this.tower-this.ward)
@@ -43,8 +44,9 @@ export class Garrison {
   if(blocked&&!this.refresh)this.refresh=14
   return power-blocked
  }
- private shoot(g:Game,tower:boolean){
-  let nearest=g.command.focus(g)
+ // The idle gunners can preview the same target without cancelling commands.
+ target(g:Game,tower:boolean,commit=false){
+  let nearest=commit?g.command.focus(g):g.command.peekFocus(g)
   const attack=g.command.order==='attack'
   const threat=!attack&&!nearest?g.breach.target:undefined
   let best=(attack?(tower?90:70):tower?65:35)**2
@@ -53,11 +55,16 @@ export class Garrison {
    const d=e.x**2+e.z**2
    if(d<best){best=d;nearest=e}
   }
-  const t=threat??nearest
+  return threat??nearest
+ }
+ private shoot(g:Game,tower:boolean){
+  const t=this.target(g,tower,true)
   if(!t)return false
-  if(!tower)this.side*=-1
-  this.volleys.push({age:0,x:t.x,y:t.y+(nearest?aimHeight(nearest):0),z:t.z,uid:nearest?.uid,threat,
-   side:tower?1:this.side,tower,damage:tower?towerPower(this.tower):9})
+  if(tower)this.towerSide*=-1
+  else this.side*=-1
+  this.volleys.push({age:0,x:t.x,y:t.y+('uid' in t?aimHeight(t):0),z:t.z,
+   uid:'uid' in t?t.uid:undefined,threat:'uid' in t?undefined:t,
+   side:tower?this.towerSide:this.side,tower,damage:tower?towerPower(this.tower):9})
   return true
  }
  update(g:Game,dt:number,hit:(g:Game,e:Enemy,power:number)=>void){
