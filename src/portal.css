@@ -20,9 +20,13 @@ main.portal{
 .portal.still *{transition:none!important;animation:none!important}
 .portal.home section{
  display:grid;place-items:center start;padding:clamp(24px,10vh,110px) var(--safe) 1vh;
- background:linear-gradient(90deg,#020c1822,transparent 52%),linear-gradient(0deg,#00092033,transparent 19%)
+ background:linear-gradient(90deg,#030c19c9,#0413279c 22%,#0008193d 37%,transparent 50%),linear-gradient(0deg,#0009204d,transparent 19%)
 }
 .home-menu{width:min(39vw,70vh,900px);padding:0 0 1.8vh;display:flex;flex-direction:column;align-items:center}
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .portal.home:not(.still) section{cursor:grab}
+ .portal.home:not(.still) section:active{cursor:grabbing}
+}
 .home-menu h1{width:100%;position:relative;margin:0 0 4.7vh;filter:drop-shadow(0 3px 3px #020406) drop-shadow(0 0 20px #090d18)}
 .home-menu h1 img{width:100%;height:auto;display:block}
 .home-menu h1 span,.land-kind,.saved-at{

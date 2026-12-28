@@ -1,5 +1,11 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P44 · Bình minh ở Hải Long Quan
+
+Trên trang chủ, kéo ngang vùng cảnh hoặc vuốt để nhìn qua cầu đá về phía thành. Thả tay để trở về góc mặc định. Bật **Giảm hiệu ứng** trong Thiết lập để giữ cảnh đứng yên. Trang chủ vẫn giữ lựa chọn VI/EN.
+
+[Chơi trên máy](http://127.0.0.1:5173/) · [Video](artifacts/p44/dawn.webm) · [Máy tính](artifacts/p44/desktop-home.jpg) · [Màn hình dọc](artifacts/p44/portrait-home.jpg) · [Kiểm tra P44](artifacts/p44/README.md)
+
 ## P43 · Ngôn ngữ
 
 Chọn **VI** hoặc **EN** ở góc trên bên phải [trang chủ game](http://127.0.0.1:5173/). Để đổi lại, về trang chủ. Lựa chọn áp dụng cho tất cả chiến trường, menu, thông báo và hướng dẫn. Trình duyệt lưu lựa chọn riêng với tiến độ chiến dịch.

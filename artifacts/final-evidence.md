@@ -1,5 +1,9 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P44 · Trang chủ 3D
+
+[Xem chuyển động](p44/dawn.webm) · [Cảnh bình minh](p44/desktop-home.jpg) · [Khi kéo camera](p44/desktop-drag.jpg) · [Màn hình dọc](p44/portrait-home.jpg) · [Từ menu vào trận](p44/mobile-combat.jpg) · [Kiểm tra và giới hạn](p44/README.md)
+
 ## P43 · Chọn ngôn ngữ ở trang chủ
 
 [Báo cáo](p43/README.md) · [Tiếng Việt](p43/desktop-home-vi.jpg) · [Tiếng Anh](p43/desktop-home-en.jpg) · [Màn hình dọc](p43/mobile-home-portrait.jpg) · [Thiết lập](p43/mobile-settings.jpg) · [Tạm dừng](p43/mobile-pause.jpg) · [Bản dựng](p43/release.json)

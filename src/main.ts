@@ -111,7 +111,7 @@ canvas.addEventListener('webglcontextlost',e=>{
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(cfg.defaultFov,1,.05,550)
 camera.position.set(0,7,0)
 scene.add(camera)
-// Only the gate backdrop is needed for the home screen.
+// Wait for the horizon, silk and stone textures before revealing the home scene.
 const gateReady=new Promise<void>(resolve=>{
  T.DefaultLoadingManager.onLoad=()=>{T.DefaultLoadingManager.onLoad=undefined;resolve()}
 })
@@ -2265,7 +2265,7 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
  if(commanding){
   shrine.render(dt,prefs.reduced||stillMotion.matches,prefs.quality===0)
  }else if(game.state==='menu'){
-  if(!display.render(dt,prefs.reduced,captureFrozen))portal.render(renderer,dt,prefs.reduced||captureFrozen)
+  if(!display.render(dt,prefs.reduced,captureFrozen))portal.render(renderer,dt,prefs.reduced||captureFrozen,prefs.quality)
  }else{
   const resting=game.state==='intermission'&&last==='intermission'
   if(resting)game.update(dt)

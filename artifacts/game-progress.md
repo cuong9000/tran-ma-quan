@@ -1,3 +1,5 @@
+P44 · Thay ảnh nền trang chủ bằng cảnh vịnh 3D với thành, cầu, thuyền, cờ và phản chiếu chuyển động. Giữ bố cục VI/EN, cho phép kéo ngang và hỗ trợ giảm chuyển động. Đã chạy 698 kiểm thử và kiểm tra bằng Chrome trên năm cỡ màn hình. Chưa thử điện thoại thật. [Bản công khai](https://game2.cuongnm.click/) · [Mã phiên bản](https://game2.cuongnm.click/game2-version.txt). [Video](p44/dawn.webm) · [Báo cáo](p44/README.md).
+
 P43 · Chọn VI hoặc EN tại trang chủ. Đã kiểm tra cả hai chiều chuyển đổi, lưu ngôn ngữ sau khi tải lại và các màn chơi trên Chrome máy tính và cảm ứng giả lập. Đạt 695 kiểm thử. [Báo cáo](p43/README.md).
 
 P42 · Vọng lâu nằm ngoài góc nhìn thẳng ở năm chiến trường. Quay trái hoặc phải sẽ thấy tháp phía đó. Nỏ quay theo địch, tên rời đầu nỏ, tường thành nứt và cháy theo máu chung. Đạt 690 kiểm thử. Đã kiểm tra bản dựng cục bộ và so sánh 45 mốc đợt 10 với P41. Chưa đo trên điện thoại thật hoặc phát hành. [Báo cáo](p42/README.md) · [Ảnh trong trận](p42/index.html).

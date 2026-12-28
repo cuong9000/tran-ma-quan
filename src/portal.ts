@@ -167,12 +167,12 @@ export class Portal{
   }
  }
 
- render(renderer:T.WebGLRenderer,dt:number,still:boolean){
+ render(renderer:T.WebGLRenderer,dt:number,still:boolean,quality:number){
   const quiet=still||this.reduced.matches
   if(!quiet)this.elapsed+=dt
   const time=quiet?0:this.elapsed
   renderer.info.reset()
-  if(!this.panel||!this.atlas){this.gate.render(renderer,time,quiet);return}
+  if(!this.panel||!this.atlas){this.gate.render(renderer,time,quiet,quality);return}
   const {width,height,left,bottom}=this.panel.getBoundingClientRect()
   if(width<1||height<1)return
   renderer.setViewport(left,innerHeight-bottom,width,height)

@@ -15,6 +15,7 @@ export default defineConfig({
   codeSplitting:{
    includeDependenciesRecursively:false,
    groups:[
+    {name:'harbour',test:/[/\\]gate(?:Air|Citadel|Bridge|Ship|Land|Water)?\.ts$/},
     {name:'languages',test:/[/\\](locales[/\\][^/\\]+|i18n|languageUI)\.ts$/},
     {name:'omens',test:/[/\\](omenFx|omens|director|battlePlan)\.ts$/},
     {name:'enemy-detail',test:/[/\\](rider|mountGiant|bossRegalia|beastCarving|wound|rankLod)\.ts$/},
