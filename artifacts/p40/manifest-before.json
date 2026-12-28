@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "runId": "p40-1798437313506",
+  "captures": [
+    {
+      "mode": "mobile",
+      "state": "inspect",
+      "report": "artifacts/p40/before-mobile-inspect.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait",
+      "report": "artifacts/p40/before-mobile-portrait.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "report": "artifacts/p40/before-mobile-dragon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger",
+      "report": "artifacts/p40/before-mobile-tiger.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "report": "artifacts/p40/before-mobile-phoenix.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle",
+      "report": "artifacts/p40/before-mobile-turtle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal",
+      "report": "artifacts/p40/before-mobile-immortal.json"
+    }
+  ]
+}

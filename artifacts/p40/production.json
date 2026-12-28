@@ -1,0 +1,69 @@
+{
+  "runs": [
+    {
+      "revision": "p39",
+      "mode": "mobile",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "timing": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 206,
+        "elapsedMs": 3013,
+        "fps": 68.4,
+        "p95Ms": 15.2,
+        "heapMB": 42
+      }
+    },
+    {
+      "revision": "p39",
+      "mode": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "timing": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 203,
+        "elapsedMs": 3005,
+        "fps": 67.6,
+        "p95Ms": 15.4,
+        "heapMB": 43
+      }
+    },
+    {
+      "revision": "p40",
+      "mode": "mobile",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "timing": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 205,
+        "elapsedMs": 3008,
+        "fps": 68.2,
+        "p95Ms": 15.2,
+        "heapMB": 43
+      }
+    },
+    {
+      "revision": "p40",
+      "mode": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "timing": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 204,
+        "elapsedMs": 3004,
+        "fps": 67.9,
+        "p95Ms": 15.2,
+        "heapMB": 43
+      }
+    }
+  ],
+  "errors": []
+}

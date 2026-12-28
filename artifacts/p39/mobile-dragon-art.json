@@ -1,0 +1,36 @@
+{
+  "runId": "p39-1798436489531",
+  "mode": "mobile",
+  "state": "dragon-art",
+  "phase": "paused",
+  "command": {
+    "souls": 240,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "zone": "coast",
+  "renderer": {
+    "frame": 127,
+    "calls": 12,
+    "triangles": 13360,
+    "points": 0,
+    "lines": 0,
+    "geometries": 92,
+    "textures": 17
+  },
+  "channels": [
+    66,
+    60,
+    53
+  ],
+  "control": {
+    "height": 76.640625,
+    "width": 113.65625,
+    "overflow": 0,
+    "overlap": 0
+  }
+}

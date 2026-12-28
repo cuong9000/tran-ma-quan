@@ -1,0 +1,42 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "mobile",
+  "state": "rotated",
+  "requestedState": "rotated",
+  "appliedState": "rotated",
+  "screenshotPath": "artifacts/p35/mobile-rotated.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 468,
+    "calls": 9,
+    "triangles": 11534,
+    "points": 0,
+    "lines": 0,
+    "geometries": 113,
+    "textures": 13
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.9573517881906,
+      "colorEntropyBits": 7.3384151019272394
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

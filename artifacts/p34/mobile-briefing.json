@@ -1,0 +1,27 @@
+{
+  "runId": "p34-1798424516318",
+  "mode": "mobile",
+  "state": "briefing",
+  "phase": "preparation",
+  "wave": 1,
+  "battle": {
+    "round": 1,
+    "rounds": 3,
+    "elapsed": 0,
+    "rest": 0,
+    "objective": "Chặn thuyền vận binh"
+  },
+  "seconds": 0,
+  "ammo": 30,
+  "width": 844,
+  "height": 390,
+  "text": "\n     \n   \n    \n  ",
+  "body": "Trở lại\nThành\n1000 / 1000\nHải Long Quan\n✓ Nỏ Liên Châu I · 18\nPháo Linh Lực I · 140\nCung Thiên Long I · 75\nThường\nÁc Mộng\nThiên Kiếp\n↺\n10 ĐỢT · 10–12 PHÚT\n3–5 lượt mỗi đợt\nBa đợt đầu giảm sát thương lên thành. Bắn chìm thuyền trước khi lính đổ bộ. Hạ địch nhanh để rút ngắn đợt. Lưu sau đợt 3, 6, 9.\nBăng Phong Trận\n35\nThiên Lôi Giáng Thế\n50\nVuốt để ngắm · Giữ BẮN để tấn công\nVào trận",
+  "overflow": 0,
+  "hooks": true,
+  "channels": [
+    59,
+    49,
+    38
+  ]
+}

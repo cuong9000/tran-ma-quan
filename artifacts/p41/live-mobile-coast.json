@@ -1,0 +1,20 @@
+{
+ "runId": "p41-1798438794655",
+ "mode": "mobile",
+ "state": "coast",
+ "boss": {
+  "uid": 111,
+  "id": "hai_long_vuong",
+  "hp": 1302,
+  "age": 88.22999999999756
+ },
+ "focus": "Hải Long Vương (T)",
+ "peak": 279578,
+ "calls": 138,
+ "seen": true,
+ "strikes": 2,
+ "elapsedMs": 3157,
+ "frames": 141,
+ "fps": 44.7,
+ "p95Ms": 30.1
+}

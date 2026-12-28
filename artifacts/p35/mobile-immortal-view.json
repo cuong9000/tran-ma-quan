@@ -1,0 +1,42 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "mobile",
+  "state": "immortal-view",
+  "requestedState": "immortal-view",
+  "appliedState": "immortal-view",
+  "screenshotPath": "artifacts/p35/mobile-immortal-view.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "heaven",
+  "phase": "paused",
+  "command": {
+    "souls": 240,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 1161,
+    "calls": 11,
+    "triangles": 11244,
+    "points": 0,
+    "lines": 0,
+    "geometries": 133,
+    "textures": 24
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.83154379193695,
+      "colorEntropyBits": 7.341823299218959
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

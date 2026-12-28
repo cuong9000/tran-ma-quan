@@ -1,0 +1,118 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "mobile",
+  "state": "survival",
+  "requestedState": "survival",
+  "appliedState": "survival",
+  "screenshotPath": "artifacts/p37/mobile-survival.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "heaven",
+  "phase": "combat",
+  "command": {
+    "souls": 222,
+    "order": "attack",
+    "active": {
+      "id": "phoenix",
+      "age": 7.4999999999995595,
+      "duration": 30,
+      "hp": 490,
+      "maxHp": 1400,
+      "skillAt": 7.256666666666241,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "shield": 0,
+      "strikes": 5,
+      "nextStrike": 7.9,
+      "dodge": 1,
+      "pulse": 1.03,
+      "x": 9.555095064313749,
+      "y": 13.000000000046507,
+      "z": -15.05329320768989,
+      "position": {
+        "x": 5.640451124664782,
+        "y": 11.4,
+        "z": -17.857090695271808
+      },
+      "threats": [
+        {
+          "uid": 802,
+          "x": 8.514068803025197,
+          "y": 13.000000000000561,
+          "z": -16.63531165646146,
+          "kind": "air",
+          "damage": 145,
+          "period": 1.84,
+          "left": 1.5689999999999924
+        },
+        {
+          "uid": 832,
+          "x": 8.515392137791697,
+          "y": 13.000000000006606,
+          "z": -16.638329742311228,
+          "kind": "air",
+          "damage": 145,
+          "period": 1.84,
+          "left": 0.9623333333333263
+        },
+        {
+          "uid": 833,
+          "x": -16.320722936991416,
+          "y": 16.901029871897403,
+          "z": -34,
+          "kind": "shot",
+          "damage": 107,
+          "period": 2.08,
+          "left": 0.7559999999999973
+        }
+      ],
+      "scan": 0.2066666666666666,
+      "hurtAt": 7.256666666666241,
+      "loss": 56,
+      "target": "Lôi Ưng",
+      "aim": {
+        "x": 8.514068803025197,
+        "y": 13.000000000000561,
+        "z": -16.63531165646146
+      },
+      "splashes": [
+        {
+          "x": 9.561398321881725,
+          "y": 13.000000000546502,
+          "z": -15.051519134160733
+        }
+      ],
+      "source": {
+        "x": 9.048769689433136,
+        "y": 13.000000000001595,
+        "z": -16.30328893979759
+      }
+    },
+    "cooldown": 37.50000000000044,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 1236,
+    "calls": 76,
+    "triangles": 210554,
+    "points": 195,
+    "lines": 0,
+    "geometries": 144,
+    "textures": 25
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.30071792417776,
+      "colorEntropyBits": 7.608550215853029
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,64 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "desktop",
+  "state": "dragon",
+  "requestedState": "dragon",
+  "appliedState": "dragon",
+  "screenshotPath": "artifacts/p35/desktop-dragon.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "mountain",
+  "phase": "combat",
+  "command": {
+    "souls": 221,
+    "order": "focus",
+    "active": {
+      "id": "dragon",
+      "duration": 10,
+      "age": 0.6799999999999642,
+      "x": 0,
+      "y": 3.54,
+      "z": -26,
+      "pulse": 0.013333333333333516,
+      "strikes": 1,
+      "splashes": [
+        {
+          "x": -0.18754357775339686,
+          "y": 1.8900000000000001,
+          "z": -25.57412423909957
+        },
+        {
+          "x": -0.2588697942097982,
+          "y": 1.8900000000000001,
+          "z": -28.240341186523438
+        }
+      ]
+    },
+    "cooldown": 15.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 706,
+    "calls": 151,
+    "triangles": 594499,
+    "points": 112,
+    "lines": 0,
+    "geometries": 120,
+    "textures": 30
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.18098928381751,
+      "colorEntropyBits": 7.657009637696319
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

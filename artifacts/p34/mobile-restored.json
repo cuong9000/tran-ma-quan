@@ -1,0 +1,27 @@
+{
+  "runId": "p34-1798424516318",
+  "mode": "mobile",
+  "state": "restored",
+  "phase": "combat",
+  "wave": 4,
+  "battle": {
+    "round": 1,
+    "rounds": 4,
+    "elapsed": 0.6602,
+    "rest": 0,
+    "objective": "Chặn thuyền vận binh"
+  },
+  "seconds": 115.6601999999961,
+  "ammo": 30,
+  "width": 844,
+  "height": 390,
+  "text": "Đợt 4/10\nLượt 1/4\n00:00\nChặn thuyền vận binh\nHạ 0/68",
+  "body": "HẢI LONG QUAN\nThành\n89%\nĐợt 4/10\nLượt 1/4\n00:00\nChặn thuyền vận binh\nHạ 0/68\n141\n1\nThẻ\n3\nChạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n4\nChỉ huy\nĐợt 4 · Chặn thuyền vận binh\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN",
+  "overflow": 0,
+  "hooks": true,
+  "channels": [
+    59,
+    52,
+    47
+  ]
+}

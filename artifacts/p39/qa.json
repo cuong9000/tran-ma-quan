@@ -1,0 +1,1628 @@
+{
+  "runId": "p39-1798436489531",
+  "results": [
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "dragon-art",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "coast",
+      "renderer": {
+        "frame": 114,
+        "calls": 12,
+        "triangles": 27288,
+        "points": 0,
+        "lines": 0,
+        "geometries": 95,
+        "textures": 31
+      },
+      "channels": [
+        66,
+        62,
+        55
+      ],
+      "control": {
+        "height": 87.25,
+        "width": 166.015625,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "dragon-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 212,
+        "order": "attack",
+        "active": {
+          "id": "dragon",
+          "age": 7.833333333334089,
+          "duration": 30,
+          "hp": 540,
+          "maxHp": 1800,
+          "skillAt": 7.416666666667403,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 7.646666666667403,
+          "shield": 630,
+          "strikes": 5,
+          "nextStrike": 7.9,
+          "dodge": 0,
+          "pulse": 1.3666666666666678,
+          "x": -5.773403390916573,
+          "y": 11.883950608020369,
+          "z": -16.567901216040738,
+          "position": {
+            "x": -5.124659261861861,
+            "y": 8.7,
+            "z": -22.71120046599711
+          },
+          "threats": [
+            {
+              "uid": 115,
+              "x": -7.635789473684211,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.4766666666662756
+            },
+            {
+              "uid": 119,
+              "x": -6.735557395310444e-17,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.649666666666276
+            },
+            {
+              "uid": 121,
+              "x": -15.271578947368422,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.995666666666277
+            },
+            {
+              "uid": 139,
+              "x": -16.28757894736842,
+              "y": 1.495,
+              "z": -26.9,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.5556666666662826
+            }
+          ],
+          "scan": 0.05000000000000004,
+          "hurtAt": 7.766666666667419,
+          "loss": 0,
+          "targetUid": 89,
+          "target": "Lôi Ưng",
+          "aim": {
+            "x": -10.435523562986901,
+            "y": 22.188477363784564,
+            "z": -31.382716045676844
+          },
+          "splashes": [
+            {
+              "x": -6.085657894736842,
+              "y": 2.1075,
+              "z": -14.65
+            },
+            {
+              "x": -4.182789473684211,
+              "y": 1.9749999999999999,
+              "z": -17.3
+            }
+          ],
+          "source": {
+            "x": -15.271578947368422,
+            "y": 1.5899999999999999,
+            "z": -25
+          }
+        },
+        "cooldown": 37.16666666666591,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "coast",
+      "renderer": {
+        "frame": 7725,
+        "calls": 157,
+        "triangles": 483203,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 118,
+        "textures": 32
+      },
+      "channels": [
+        61,
+        55,
+        50
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "tiger-art",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "grove",
+      "renderer": {
+        "frame": 8000,
+        "calls": 13,
+        "triangles": 31883,
+        "points": 0,
+        "lines": 0,
+        "geometries": 105,
+        "textures": 32
+      },
+      "channels": [
+        75,
+        63,
+        53
+      ],
+      "control": {
+        "height": 102.25,
+        "width": 191.59375,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "tiger-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 256,
+        "order": "attack",
+        "active": {
+          "id": "tiger",
+          "age": 14.766666666667497,
+          "duration": 30,
+          "hp": 708,
+          "maxHp": 2500,
+          "skillAt": 14.383333333334146,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 14.880000000000821,
+          "shield": 0,
+          "strikes": 10,
+          "nextStrike": 15.149999999999997,
+          "dodge": 0,
+          "pulse": 1.0666666666666669,
+          "x": -5.6000000000000005,
+          "y": 2.6,
+          "z": -12,
+          "position": {
+            "x": -8.16,
+            "y": 2.9,
+            "z": -16
+          },
+          "threats": [
+            {
+              "uid": 273,
+              "x": -5.09064953483829,
+              "y": 2.6,
+              "z": -16.02997431024016,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 1.1299999999995578
+            },
+            {
+              "uid": 276,
+              "x": -5.229555102669461,
+              "y": 2.6,
+              "z": -16.02942388568613,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.14933333333289417
+            },
+            {
+              "uid": 353,
+              "x": -10.327999999999996,
+              "y": 4.1,
+              "z": -37.93333333333331,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.302333333332884
+            },
+            {
+              "uid": 284,
+              "x": -5.229312737743446,
+              "y": 2.6,
+              "z": -16.027187603201497,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.6523333333328921
+            }
+          ],
+          "scan": 0.05000000000000004,
+          "hurtAt": 14.383333333334146,
+          "loss": 59,
+          "targetUid": 279,
+          "target": "Thiết Thụ",
+          "aim": {
+            "x": -6.45255152417691,
+            "y": 2.6,
+            "z": -13
+          },
+          "splashes": [],
+          "source": {
+            "x": -5.09064953483829,
+            "y": 2.6,
+            "z": -16.02997431024016
+          }
+        },
+        "cooldown": 30.233333333332503,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "grove",
+      "renderer": {
+        "frame": 15807,
+        "calls": 88,
+        "triangles": 376364,
+        "points": 520,
+        "lines": 0,
+        "geometries": 111,
+        "textures": 34
+      },
+      "channels": [
+        61,
+        55,
+        54
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "phoenix-art",
+      "phase": "paused",
+      "command": {
+        "souls": 360,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "heaven",
+      "renderer": {
+        "frame": 16257,
+        "calls": 10,
+        "triangles": 23404,
+        "points": 0,
+        "lines": 0,
+        "geometries": 122,
+        "textures": 35
+      },
+      "channels": [
+        74,
+        59,
+        51
+      ],
+      "control": {
+        "height": 87.25,
+        "width": 179.15625,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "phoenix-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 340,
+        "order": "attack",
+        "active": {
+          "id": "phoenix",
+          "age": 8.17333333333347,
+          "duration": 30,
+          "hp": 490,
+          "maxHp": 1400,
+          "skillAt": 7.550000000000107,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 8.213333333333457,
+          "shield": 0,
+          "strikes": 6,
+          "nextStrike": 9.35,
+          "dodge": 1,
+          "pulse": 0.2733333333333335,
+          "x": 7.815890776077707,
+          "y": 13.000000000079675,
+          "z": -16.660324718839345,
+          "position": {
+            "x": 4.585957499122704,
+            "y": 11.4,
+            "z": -15.688337719752857
+          },
+          "threats": [
+            {
+              "uid": 411,
+              "x": 7.495386459179358,
+              "y": 12.99999999461414,
+              "z": -16.771610831200753,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 0.7823333333332615
+            },
+            {
+              "uid": 441,
+              "x": -16.33600338579158,
+              "y": 17.134788400786896,
+              "z": -34,
+              "kind": "shot",
+              "damage": 107,
+              "period": 2.08,
+              "left": 1.5489999999999986
+            },
+            {
+              "uid": 414,
+              "x": -17.572837951386845,
+              "y": 10.855004049385366,
+              "z": -37.35836495034753,
+              "kind": "air",
+              "damage": 126,
+              "period": 1.84,
+              "left": 0.9359999999999999
+            }
+          ],
+          "scan": 0.24333333333333318,
+          "hurtAt": 7.550000000000107,
+          "loss": 34,
+          "targetUid": 411,
+          "target": "Huyết Ưng",
+          "splashes": [
+            {
+              "x": 7.810720877770233,
+              "y": 13.0000000000001,
+              "z": -16.555537156406753
+            },
+            {
+              "x": 7.816719900592349,
+              "y": 12.999999982614911,
+              "z": -16.83088293939013
+            }
+          ],
+          "source": {
+            "x": 8.40242375093991,
+            "y": 13.000000000357081,
+            "z": -16.527027147206166
+          }
+        },
+        "cooldown": 36.826666666666526,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "heaven",
+      "renderer": {
+        "frame": 20706,
+        "calls": 92,
+        "triangles": 251901,
+        "points": 2595,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 35
+      },
+      "channels": [
+        77,
+        60,
+        65
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "turtle-art",
+      "phase": "paused",
+      "command": {
+        "souls": 290,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "abyss",
+      "renderer": {
+        "frame": 21168,
+        "calls": 12,
+        "triangles": 22462,
+        "points": 0,
+        "lines": 0,
+        "geometries": 140,
+        "textures": 36
+      },
+      "channels": [
+        67,
+        61,
+        57
+      ],
+      "control": {
+        "height": 102.25,
+        "width": 191.59375,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "turtle-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 295,
+        "order": "attack",
+        "active": {
+          "id": "turtle",
+          "age": 24.066666666667725,
+          "duration": 30,
+          "hp": 1325,
+          "maxHp": 4500,
+          "skillAt": 23.650000000001082,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 24.18000000000107,
+          "shield": 0,
+          "strikes": 17,
+          "nextStrike": 25.299999999999994,
+          "dodge": 0,
+          "pulse": 0.19999999999999998,
+          "x": -6.95798717447938,
+          "y": 4.500000050715664,
+          "z": -18.85747531350385,
+          "position": {
+            "x": -8.16,
+            "y": 2.9,
+            "z": -16
+          },
+          "threats": [
+            {
+              "uid": 569,
+              "x": -7.388409282791622,
+              "y": 6.72,
+              "z": -18.183020892683277,
+              "kind": "melee",
+              "damage": 120,
+              "period": 1.53,
+              "left": 1.0249999999995816
+            },
+            {
+              "uid": 672,
+              "x": -9.53624493928086,
+              "y": 4.500000000000002,
+              "z": -18.77775986490982,
+              "kind": "air",
+              "damage": 121,
+              "period": 1.84,
+              "left": 1.4883333333329174
+            },
+            {
+              "uid": 673,
+              "x": -6.95798717447938,
+              "y": 4.500000021490903,
+              "z": -18.85747531350385,
+              "kind": "air",
+              "damage": 121,
+              "period": 1.84,
+              "left": 0.8016666666662566
+            },
+            {
+              "uid": 605,
+              "x": -4.060494123828313,
+              "y": 2.6,
+              "z": -17.23630557335737,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 0.5516666666662597
+            },
+            {
+              "uid": 619,
+              "x": -0.6424987062351315,
+              "y": 2.6,
+              "z": -17.09628946524913,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.455
+            },
+            {
+              "uid": 667,
+              "x": 6.311328117349217,
+              "y": 2.6,
+              "z": -13.190578893933369,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.455
+            }
+          ],
+          "scan": 0.08333333333333337,
+          "hurtAt": 23.716666666667745,
+          "loss": 12,
+          "targetUid": 673,
+          "target": "Huyết Ưng",
+          "blockedAt": 24.066666666667725,
+          "splashes": [],
+          "source": {
+            "x": -9.53624493928086,
+            "y": 4.500000000000002,
+            "z": -18.77775986490982
+          }
+        },
+        "cooldown": 20.933333333332275,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "abyss",
+      "renderer": {
+        "frame": 28027,
+        "calls": 105,
+        "triangles": 281177,
+        "points": 3020,
+        "lines": 0,
+        "geometries": 149,
+        "textures": 37
+      },
+      "channels": [
+        70,
+        58,
+        55
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "immortal-art",
+      "phase": "paused",
+      "command": {
+        "souls": 70,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "mountain",
+      "renderer": {
+        "frame": 28307,
+        "calls": 13,
+        "triangles": 20632,
+        "points": 0,
+        "lines": 0,
+        "geometries": 170,
+        "textures": 40
+      },
+      "channels": [
+        69,
+        62,
+        56
+      ],
+      "control": {
+        "height": 87.25,
+        "width": 171.703125,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "desktop",
+      "state": "immortal-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 60,
+        "order": "attack",
+        "active": {
+          "id": "immortal",
+          "age": 11.333333333333808,
+          "duration": 30,
+          "hp": 424,
+          "maxHp": 1600,
+          "skillAt": 10.950000000000458,
+          "blinkAt": 10.916666666667123,
+          "evadedAt": 10.916666666667123,
+          "searchAt": 11.413333333333798,
+          "shield": 0,
+          "strikes": 8,
+          "nextStrike": 12.249999999999998,
+          "dodge": 0,
+          "pulse": 0.5333333333333333,
+          "x": -7.273944195649951,
+          "y": 14.905555548331145,
+          "z": -22.61111109666229,
+          "position": {
+            "x": 9.718413335877882,
+            "y": 5.6,
+            "z": -26.83756705036542
+          },
+          "threats": [
+            {
+              "uid": 1327,
+              "x": 9.257119705200196,
+              "y": 1.8900000000000001,
+              "z": -29.919998168945312,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.32333333333333336
+            },
+            {
+              "uid": 1329,
+              "x": 11.951655364036561,
+              "y": 1.8900000000000001,
+              "z": -28.836599349975586,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.4963333333333333
+            },
+            {
+              "uid": 1350,
+              "x": 11.837243320149438,
+              "y": 1.8900000000000001,
+              "z": -30.593882391436622,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.6693333333333333
+            },
+            {
+              "uid": 1348,
+              "x": 9.713159638046248,
+              "y": 1.8900000000000001,
+              "z": -31.4096238049816,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.842333333333333
+            }
+          ],
+          "scan": 0.016666666666666705,
+          "hurtAt": 10.950000000000458,
+          "loss": 98,
+          "targetUid": 1139,
+          "target": "Huyết Ưng",
+          "splashes": [
+            {
+              "x": -7.735226632754007,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            },
+            {
+              "x": -5.061679978370666,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            }
+          ],
+          "source": {
+            "x": 1.1286505102455973,
+            "y": 1.8900000000000001,
+            "z": -22.7542850202022
+          },
+          "counter": [
+            {
+              "x": 2.3473599910736085,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            },
+            {
+              "x": 1.1454342274165887,
+              "y": 1.8900000000000001,
+              "z": -22.741545688563647
+            },
+            {
+              "x": 1.144320966095094,
+              "y": 1.8900000000000001,
+              "z": -22.742397074370192
+            },
+            {
+              "x": 1.1286505102455973,
+              "y": 1.8900000000000001,
+              "z": -22.7542850202022
+            },
+            {
+              "x": 1.1268279787190325,
+              "y": 1.8900000000000001,
+              "z": -22.755656034131764
+            },
+            {
+              "x": 4.8985866467158,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            },
+            {
+              "x": 2.401733304977417,
+              "y": 1.8900000000000001,
+              "z": -24.799999237060547
+            },
+            {
+              "x": 2.2836000124613447,
+              "y": 1.8900000000000001,
+              "z": -19.68000030517578
+            }
+          ]
+        },
+        "cooldown": 33.66666666666619,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "mountain",
+      "renderer": {
+        "frame": 32260,
+        "calls": 122,
+        "triangles": 466473,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 177,
+        "textures": 41
+      },
+      "channels": [
+        73,
+        61,
+        55
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "dragon-art",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "coast",
+      "renderer": {
+        "frame": 127,
+        "calls": 12,
+        "triangles": 13360,
+        "points": 0,
+        "lines": 0,
+        "geometries": 92,
+        "textures": 17
+      },
+      "channels": [
+        66,
+        60,
+        53
+      ],
+      "control": {
+        "height": 76.640625,
+        "width": 113.65625,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "dragon-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 211,
+        "order": "attack",
+        "active": {
+          "id": "dragon",
+          "age": 7.833333333334089,
+          "duration": 30,
+          "hp": 540,
+          "maxHp": 1800,
+          "skillAt": 7.416666666667403,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 7.646666666667403,
+          "shield": 630,
+          "strikes": 5,
+          "nextStrike": 7.9,
+          "dodge": 0,
+          "pulse": 1.3666666666666678,
+          "x": -5.773403390916573,
+          "y": 11.883950608020369,
+          "z": -16.567901216040738,
+          "position": {
+            "x": -5.124659261861861,
+            "y": 8.7,
+            "z": -22.71120046599711
+          },
+          "threats": [
+            {
+              "uid": 27,
+              "x": -7.635789473684211,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.4766666666662756
+            },
+            {
+              "uid": 31,
+              "x": -6.735557395310444e-17,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.649666666666276
+            },
+            {
+              "uid": 33,
+              "x": -15.271578947368422,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.995666666666277
+            },
+            {
+              "uid": 51,
+              "x": -16.28757894736842,
+              "y": 1.495,
+              "z": -26.9,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.5556666666662826
+            }
+          ],
+          "scan": 0.05000000000000004,
+          "hurtAt": 7.766666666667419,
+          "loss": 0,
+          "targetUid": 1,
+          "target": "Lôi Ưng",
+          "aim": {
+            "x": -10.435523562986901,
+            "y": 22.188477363784564,
+            "z": -31.382716045676844
+          },
+          "splashes": [
+            {
+              "x": -6.085657894736842,
+              "y": 2.1075,
+              "z": -14.65
+            },
+            {
+              "x": -4.182789473684211,
+              "y": 1.9749999999999999,
+              "z": -17.3
+            }
+          ],
+          "source": {
+            "x": -15.271578947368422,
+            "y": 1.5899999999999999,
+            "z": -25
+          }
+        },
+        "cooldown": 37.16666666666591,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "coast",
+      "renderer": {
+        "frame": 365,
+        "calls": 137,
+        "triangles": 333175,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 115,
+        "textures": 17
+      },
+      "channels": [
+        63,
+        57,
+        52
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "tiger-art",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "grove",
+      "renderer": {
+        "frame": 449,
+        "calls": 13,
+        "triangles": 17088,
+        "points": 0,
+        "lines": 0,
+        "geometries": 105,
+        "textures": 17
+      },
+      "channels": [
+        70,
+        60,
+        52
+      ],
+      "control": {
+        "height": 75.52731323242188,
+        "width": 112.0052490234375,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "tiger-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 256,
+        "order": "attack",
+        "active": {
+          "id": "tiger",
+          "age": 14.766666666667497,
+          "duration": 30,
+          "hp": 708,
+          "maxHp": 2500,
+          "skillAt": 14.383333333334146,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 14.880000000000821,
+          "shield": 0,
+          "strikes": 10,
+          "nextStrike": 15.149999999999997,
+          "dodge": 0,
+          "pulse": 1.0666666666666669,
+          "x": -5.6000000000000005,
+          "y": 2.6,
+          "z": -12,
+          "position": {
+            "x": -8.16,
+            "y": 2.9,
+            "z": -16
+          },
+          "threats": [
+            {
+              "uid": 83,
+              "x": -5.09064953483829,
+              "y": 2.6,
+              "z": -16.02997431024016,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 1.1299999999995578
+            },
+            {
+              "uid": 86,
+              "x": -5.229555102669461,
+              "y": 2.6,
+              "z": -16.02942388568613,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.14933333333289417
+            },
+            {
+              "uid": 163,
+              "x": -10.327999999999996,
+              "y": 4.1,
+              "z": -37.93333333333331,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 1.302333333332884
+            },
+            {
+              "uid": 94,
+              "x": -5.229312737743446,
+              "y": 2.6,
+              "z": -16.027187603201497,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.6523333333328921
+            }
+          ],
+          "scan": 0.05000000000000004,
+          "hurtAt": 14.383333333334146,
+          "loss": 59,
+          "targetUid": 89,
+          "target": "Thiết Thụ",
+          "aim": {
+            "x": -6.45255152417691,
+            "y": 2.6,
+            "z": -13
+          },
+          "splashes": [],
+          "source": {
+            "x": -5.09064953483829,
+            "y": 2.6,
+            "z": -16.02997431024016
+          }
+        },
+        "cooldown": 30.233333333332503,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "grove",
+      "renderer": {
+        "frame": 682,
+        "calls": 75,
+        "triangles": 316654,
+        "points": 520,
+        "lines": 0,
+        "geometries": 110,
+        "textures": 19
+      },
+      "channels": [
+        63,
+        57,
+        53
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "phoenix-art",
+      "phase": "paused",
+      "command": {
+        "souls": 360,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "heaven",
+      "renderer": {
+        "frame": 763,
+        "calls": 10,
+        "triangles": 9230,
+        "points": 0,
+        "lines": 0,
+        "geometries": 119,
+        "textures": 20
+      },
+      "channels": [
+        69,
+        58,
+        51
+      ],
+      "control": {
+        "height": 76.640625,
+        "width": 113.65625,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "phoenix-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 340,
+        "order": "attack",
+        "active": {
+          "id": "phoenix",
+          "age": 8.17333333333347,
+          "duration": 30,
+          "hp": 490,
+          "maxHp": 1400,
+          "skillAt": 7.550000000000107,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 8.213333333333457,
+          "shield": 0,
+          "strikes": 6,
+          "nextStrike": 9.35,
+          "dodge": 1,
+          "pulse": 0.2733333333333335,
+          "x": 7.815890776077707,
+          "y": 13.000000000079675,
+          "z": -16.660324718839345,
+          "position": {
+            "x": 4.585957499122704,
+            "y": 11.4,
+            "z": -15.688337719752857
+          },
+          "threats": [
+            {
+              "uid": 178,
+              "x": 7.495386459179358,
+              "y": 12.99999999461414,
+              "z": -16.771610831200753,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 0.7823333333332615
+            },
+            {
+              "uid": 208,
+              "x": -16.33600338579158,
+              "y": 17.134788400786896,
+              "z": -34,
+              "kind": "shot",
+              "damage": 107,
+              "period": 2.08,
+              "left": 1.5489999999999986
+            },
+            {
+              "uid": 181,
+              "x": -17.572837951386845,
+              "y": 10.855004049385366,
+              "z": -37.35836495034753,
+              "kind": "air",
+              "damage": 126,
+              "period": 1.84,
+              "left": 0.9359999999999999
+            }
+          ],
+          "scan": 0.24333333333333318,
+          "hurtAt": 7.550000000000107,
+          "loss": 34,
+          "targetUid": 178,
+          "target": "Huyết Ưng",
+          "splashes": [
+            {
+              "x": 7.810720877770233,
+              "y": 13.0000000000001,
+              "z": -16.555537156406753
+            },
+            {
+              "x": 7.816719900592349,
+              "y": 12.999999982614911,
+              "z": -16.83088293939013
+            }
+          ],
+          "source": {
+            "x": 8.40242375093991,
+            "y": 13.000000000357081,
+            "z": -16.527027147206166
+          }
+        },
+        "cooldown": 36.826666666666526,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "heaven",
+      "renderer": {
+        "frame": 989,
+        "calls": 81,
+        "triangles": 221352,
+        "points": 995,
+        "lines": 0,
+        "geometries": 126,
+        "textures": 20
+      },
+      "channels": [
+        74,
+        58,
+        64
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "turtle-art",
+      "phase": "paused",
+      "command": {
+        "souls": 290,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "abyss",
+      "renderer": {
+        "frame": 1086,
+        "calls": 12,
+        "triangles": 13818,
+        "points": 0,
+        "lines": 0,
+        "geometries": 140,
+        "textures": 21
+      },
+      "channels": [
+        66,
+        59,
+        53
+      ],
+      "control": {
+        "height": 76.640625,
+        "width": 123.8125,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "turtle-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 295,
+        "order": "attack",
+        "active": {
+          "id": "turtle",
+          "age": 24.066666666667725,
+          "duration": 30,
+          "hp": 1325,
+          "maxHp": 4500,
+          "skillAt": 23.650000000001082,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "searchAt": 24.18000000000107,
+          "shield": 0,
+          "strikes": 17,
+          "nextStrike": 25.299999999999994,
+          "dodge": 0,
+          "pulse": 0.19999999999999998,
+          "x": -6.95798717447938,
+          "y": 4.500000050715664,
+          "z": -18.85747531350385,
+          "position": {
+            "x": -8.16,
+            "y": 2.9,
+            "z": -16
+          },
+          "threats": [
+            {
+              "uid": 218,
+              "x": -7.388409282791622,
+              "y": 6.72,
+              "z": -18.183020892683277,
+              "kind": "melee",
+              "damage": 120,
+              "period": 1.53,
+              "left": 1.0249999999995816
+            },
+            {
+              "uid": 321,
+              "x": -9.53624493928086,
+              "y": 4.500000000000002,
+              "z": -18.77775986490982,
+              "kind": "air",
+              "damage": 121,
+              "period": 1.84,
+              "left": 1.4883333333329174
+            },
+            {
+              "uid": 322,
+              "x": -6.95798717447938,
+              "y": 4.500000021490903,
+              "z": -18.85747531350385,
+              "kind": "air",
+              "damage": 121,
+              "period": 1.84,
+              "left": 0.8016666666662566
+            },
+            {
+              "uid": 254,
+              "x": -4.060494123828313,
+              "y": 2.6,
+              "z": -17.23630557335737,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 0.5516666666662597
+            },
+            {
+              "uid": 268,
+              "x": -0.6424987062351315,
+              "y": 2.6,
+              "z": -17.09628946524913,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.455
+            },
+            {
+              "uid": 316,
+              "x": 6.311328117349217,
+              "y": 2.6,
+              "z": -13.190578893933369,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.455
+            }
+          ],
+          "scan": 0.08333333333333337,
+          "hurtAt": 23.716666666667745,
+          "loss": 12,
+          "targetUid": 322,
+          "target": "Huyết Ưng",
+          "blockedAt": 24.066666666667725,
+          "splashes": [],
+          "source": {
+            "x": -9.53624493928086,
+            "y": 4.500000000000002,
+            "z": -18.77775986490982
+          }
+        },
+        "cooldown": 20.933333333332275,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "abyss",
+      "renderer": {
+        "frame": 1325,
+        "calls": 93,
+        "triangles": 240974,
+        "points": 1420,
+        "lines": 0,
+        "geometries": 148,
+        "textures": 22
+      },
+      "channels": [
+        71,
+        57,
+        48
+      ]
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "immortal-art",
+      "phase": "paused",
+      "command": {
+        "souls": 70,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "zone": "mountain",
+      "renderer": {
+        "frame": 1400,
+        "calls": 13,
+        "triangles": 12944,
+        "points": 0,
+        "lines": 0,
+        "geometries": 172,
+        "textures": 25
+      },
+      "channels": [
+        66,
+        60,
+        53
+      ],
+      "control": {
+        "height": 76.640625,
+        "width": 129.359375,
+        "overflow": 0,
+        "overlap": 0
+      }
+    },
+    {
+      "runId": "p39-1798436489531",
+      "mode": "mobile",
+      "state": "immortal-battle",
+      "phase": "combat",
+      "command": {
+        "souls": 60,
+        "order": "attack",
+        "active": {
+          "id": "immortal",
+          "age": 11.333333333333808,
+          "duration": 30,
+          "hp": 424,
+          "maxHp": 1600,
+          "skillAt": 10.950000000000458,
+          "blinkAt": 10.916666666667123,
+          "evadedAt": 10.916666666667123,
+          "searchAt": 11.413333333333798,
+          "shield": 0,
+          "strikes": 8,
+          "nextStrike": 12.249999999999998,
+          "dodge": 0,
+          "pulse": 0.5333333333333333,
+          "x": -7.273944195649951,
+          "y": 14.905555548331145,
+          "z": -22.61111109666229,
+          "position": {
+            "x": 9.718413335877882,
+            "y": 5.6,
+            "z": -26.83756705036542
+          },
+          "threats": [
+            {
+              "uid": 557,
+              "x": 9.257119705200196,
+              "y": 1.8900000000000001,
+              "z": -29.919998168945312,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.32333333333333336
+            },
+            {
+              "uid": 559,
+              "x": 11.951655364036561,
+              "y": 1.8900000000000001,
+              "z": -28.836599349975586,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.4963333333333333
+            },
+            {
+              "uid": 580,
+              "x": 11.837243320149438,
+              "y": 1.8900000000000001,
+              "z": -30.593882391436622,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.6693333333333333
+            },
+            {
+              "uid": 578,
+              "x": 9.713159638046248,
+              "y": 1.8900000000000001,
+              "z": -31.4096238049816,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.842333333333333
+            }
+          ],
+          "scan": 0.016666666666666705,
+          "hurtAt": 10.950000000000458,
+          "loss": 98,
+          "targetUid": 369,
+          "target": "Huyết Ưng",
+          "splashes": [
+            {
+              "x": -7.735226632754007,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            },
+            {
+              "x": -5.061679978370666,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            }
+          ],
+          "source": {
+            "x": 1.1286505102455973,
+            "y": 1.8900000000000001,
+            "z": -22.7542850202022
+          },
+          "counter": [
+            {
+              "x": 2.3473599910736085,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            },
+            {
+              "x": 1.1454342274165887,
+              "y": 1.8900000000000001,
+              "z": -22.741545688563647
+            },
+            {
+              "x": 1.144320966095094,
+              "y": 1.8900000000000001,
+              "z": -22.742397074370192
+            },
+            {
+              "x": 1.1286505102455973,
+              "y": 1.8900000000000001,
+              "z": -22.7542850202022
+            },
+            {
+              "x": 1.1268279787190325,
+              "y": 1.8900000000000001,
+              "z": -22.755656034131764
+            },
+            {
+              "x": 4.8985866467158,
+              "y": 1.8900000000000001,
+              "z": -22.239999771118164
+            },
+            {
+              "x": 2.401733304977417,
+              "y": 1.8900000000000001,
+              "z": -24.799999237060547
+            },
+            {
+              "x": 2.2836000124613447,
+              "y": 1.8900000000000001,
+              "z": -19.68000030517578
+            }
+          ]
+        },
+        "cooldown": 33.66666666666619,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "zone": "mountain",
+      "renderer": {
+        "frame": 1643,
+        "calls": 105,
+        "triangles": 356778,
+        "points": 912,
+        "lines": 0,
+        "geometries": 178,
+        "textures": 26
+      },
+      "channels": [
+        72,
+        60,
+        53
+      ]
+    }
+  ],
+  "errors": []
+}

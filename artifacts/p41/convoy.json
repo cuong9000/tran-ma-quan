@@ -1,0 +1,56 @@
+{
+ "start": [
+  {
+   "uid": 879,
+   "batched": true,
+   "alive": false,
+   "visible": true,
+   "y": 0.17985612766924777,
+   "bank": 0.01721193068631844
+  },
+  {
+   "uid": 927,
+   "batched": true,
+   "alive": false,
+   "visible": true,
+   "y": 0,
+   "bank": 0
+  }
+ ],
+ "sinking": [
+  {
+   "uid": 879,
+   "batched": true,
+   "alive": false,
+   "visible": true,
+   "y": -2.3880451068988817,
+   "bank": 0.4348812052963954
+  },
+  {
+   "uid": 927,
+   "batched": true,
+   "alive": false,
+   "visible": true,
+   "y": -2.5679012345681294,
+   "bank": 0.4348812052963954
+  }
+ ],
+ "end": [
+  {
+   "uid": 879,
+   "batched": true,
+   "alive": false,
+   "visible": false,
+   "y": -12.628264585637861,
+   "bank": 0.8
+  },
+  {
+   "uid": 927,
+   "batched": true,
+   "alive": false,
+   "visible": false,
+   "y": -12.80812071330711,
+   "bank": 0.8
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "desktop",
+  "state": "immortal",
+  "requestedState": "immortal",
+  "appliedState": "immortal",
+  "screenshotPath": "artifacts/p37/desktop-immortal.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "heaven",
+  "phase": "combat",
+  "command": {
+    "souls": 224,
+    "order": "defend",
+    "active": {
+      "id": "immortal",
+      "age": 0.6799999999999642,
+      "duration": 30,
+      "hp": 1600,
+      "maxHp": 1600,
+      "skillAt": -1,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "shield": 0,
+      "strikes": 1,
+      "nextStrike": 2.1,
+      "dodge": 0,
+      "pulse": 0.013333333333333516,
+      "x": 8.80758455707315,
+      "y": 14.289222521652277,
+      "z": -28.06804484863153,
+      "position": {
+        "x": 7.6,
+        "y": 9.8,
+        "z": -19
+      },
+      "threats": [
+        {
+          "uid": 1183,
+          "x": 8.777663674620188,
+          "y": 14.13513065383082,
+          "z": -27.84336169712476,
+          "kind": "air",
+          "damage": 131,
+          "period": 1.84,
+          "left": 0.59
+        },
+        {
+          "uid": 1181,
+          "x": 14.83829820718792,
+          "y": 10.868379638813362,
+          "z": -28.21321591387037,
+          "kind": "air",
+          "damage": 126,
+          "period": 1.84,
+          "left": 0.9359999999999999
+        }
+      ],
+      "scan": 0.0033333333333331883,
+      "hurtAt": -10,
+      "loss": 0,
+      "target": "Huyết Ưng",
+      "splashes": [
+        {
+          "x": 14.281260251728657,
+          "y": 11.023829553265337,
+          "z": -28.085900688048724
+        },
+        {
+          "x": 14.93566020863847,
+          "y": 10.838429195929608,
+          "z": -28.417906945553057
+        }
+      ]
+    },
+    "cooldown": 44.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 3292,
+    "calls": 136,
+    "triangles": 338679,
+    "points": 195,
+    "lines": 0,
+    "geometries": 138,
+    "textures": 42
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 69.69121698685598,
+      "colorEntropyBits": 7.685685682547046
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

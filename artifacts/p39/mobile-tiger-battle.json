@@ -1,0 +1,112 @@
+{
+  "runId": "p39-1798436489531",
+  "mode": "mobile",
+  "state": "tiger-battle",
+  "phase": "combat",
+  "command": {
+    "souls": 256,
+    "order": "attack",
+    "active": {
+      "id": "tiger",
+      "age": 14.766666666667497,
+      "duration": 30,
+      "hp": 708,
+      "maxHp": 2500,
+      "skillAt": 14.383333333334146,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "searchAt": 14.880000000000821,
+      "shield": 0,
+      "strikes": 10,
+      "nextStrike": 15.149999999999997,
+      "dodge": 0,
+      "pulse": 1.0666666666666669,
+      "x": -5.6000000000000005,
+      "y": 2.6,
+      "z": -12,
+      "position": {
+        "x": -8.16,
+        "y": 2.9,
+        "z": -16
+      },
+      "threats": [
+        {
+          "uid": 83,
+          "x": -5.09064953483829,
+          "y": 2.6,
+          "z": -16.02997431024016,
+          "kind": "melee",
+          "damage": 85,
+          "period": 1.53,
+          "left": 1.1299999999995578
+        },
+        {
+          "uid": 86,
+          "x": -5.229555102669461,
+          "y": 2.6,
+          "z": -16.02942388568613,
+          "kind": "melee",
+          "damage": 85,
+          "period": 1.53,
+          "left": 0.14933333333289417
+        },
+        {
+          "uid": 163,
+          "x": -10.327999999999996,
+          "y": 4.1,
+          "z": -37.93333333333331,
+          "kind": "shot",
+          "damage": 113,
+          "period": 2.08,
+          "left": 1.302333333332884
+        },
+        {
+          "uid": 94,
+          "x": -5.229312737743446,
+          "y": 2.6,
+          "z": -16.027187603201497,
+          "kind": "melee",
+          "damage": 85,
+          "period": 1.53,
+          "left": 0.6523333333328921
+        }
+      ],
+      "scan": 0.05000000000000004,
+      "hurtAt": 14.383333333334146,
+      "loss": 59,
+      "targetUid": 89,
+      "target": "Thiết Thụ",
+      "aim": {
+        "x": -6.45255152417691,
+        "y": 2.6,
+        "z": -13
+      },
+      "splashes": [],
+      "source": {
+        "x": -5.09064953483829,
+        "y": 2.6,
+        "z": -16.02997431024016
+      }
+    },
+    "cooldown": 30.233333333332503,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "zone": "grove",
+  "renderer": {
+    "frame": 682,
+    "calls": 75,
+    "triangles": 316654,
+    "points": 520,
+    "lines": 0,
+    "geometries": 110,
+    "textures": 19
+  },
+  "channels": [
+    63,
+    57,
+    53
+  ]
+}

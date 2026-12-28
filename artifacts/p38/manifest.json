@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "runId": "p38-1798435560666",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "briefing",
+      "report": "artifacts/p38/desktop-briefing.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "camp",
+      "report": "artifacts/p38/desktop-camp.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "command",
+      "report": "artifacts/p38/desktop-command.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "revived",
+      "report": "artifacts/p38/desktop-revived.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "combat",
+      "report": "artifacts/p38/desktop-combat.json"
+    },
+    {
+      "mode": "laptop",
+      "state": "briefing",
+      "report": "artifacts/p38/laptop-briefing.json"
+    },
+    {
+      "mode": "laptop",
+      "state": "camp",
+      "report": "artifacts/p38/laptop-camp.json"
+    },
+    {
+      "mode": "compact",
+      "state": "briefing",
+      "report": "artifacts/p38/compact-briefing.json"
+    },
+    {
+      "mode": "compact",
+      "state": "camp",
+      "report": "artifacts/p38/compact-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "briefing",
+      "report": "artifacts/p38/mobile-briefing.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "camp",
+      "report": "artifacts/p38/mobile-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "command",
+      "report": "artifacts/p38/mobile-command.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "revived",
+      "report": "artifacts/p38/mobile-revived.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "combat",
+      "report": "artifacts/p38/mobile-combat.json"
+    },
+    {
+      "mode": "small",
+      "state": "briefing",
+      "report": "artifacts/p38/small-briefing.json"
+    },
+    {
+      "mode": "small",
+      "state": "camp",
+      "report": "artifacts/p38/small-camp.json"
+    },
+    {
+      "mode": "small",
+      "state": "command",
+      "report": "artifacts/p38/small-command.json"
+    },
+    {
+      "mode": "small",
+      "state": "revived",
+      "report": "artifacts/p38/small-revived.json"
+    },
+    {
+      "mode": "small",
+      "state": "combat",
+      "report": "artifacts/p38/small-combat.json"
+    },
+    {
+      "mode": "portrait",
+      "state": "briefing",
+      "report": "artifacts/p38/portrait-briefing.json"
+    },
+    {
+      "mode": "portrait",
+      "state": "camp",
+      "report": "artifacts/p38/portrait-camp.json"
+    },
+    {
+      "mode": "mini",
+      "state": "briefing",
+      "report": "artifacts/p38/mini-briefing.json"
+    },
+    {
+      "mode": "mini",
+      "state": "camp",
+      "report": "artifacts/p38/mini-camp.json"
+    },
+    {
+      "mode": "tablet",
+      "state": "briefing",
+      "report": "artifacts/p38/tablet-briefing.json"
+    },
+    {
+      "mode": "tablet",
+      "state": "camp",
+      "report": "artifacts/p38/tablet-camp.json"
+    }
+  ]
+}

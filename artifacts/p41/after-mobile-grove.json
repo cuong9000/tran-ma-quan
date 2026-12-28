@@ -1,0 +1,458 @@
+{
+ "runId": "p41-1798439970580",
+ "mode": "mobile",
+ "state": "grove",
+ "boss": {
+  "uid": 668,
+  "id": "grove_lord",
+  "hp": 1557,
+  "age": 88.22999999999756
+ },
+ "focus": "Mộc Yêu Vương (T)",
+ "peak": 254408,
+ "calls": 101,
+ "channels": [
+  76,
+  66,
+  52
+ ],
+ "frames": [
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "boss": "grove_lord",
+   "hpBoss": 1557,
+   "round": 5,
+   "troops": 95,
+   "meteor": 32,
+   "swords": 45,
+   "blades": 0,
+   "embers": 13,
+   "renderer": {
+    "frame": 1027,
+    "calls": 97,
+    "triangles": 242900,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.37999999999998124,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1557,
+   "round": 5,
+   "troops": 95,
+   "meteor": 31.619999999999983,
+   "swords": 44.62000000000002,
+   "blades": 120,
+   "embers": 13,
+   "renderer": {
+    "frame": 1035,
+    "calls": 101,
+    "triangles": 248070,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.6799999999999642,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1422,
+   "round": 5,
+   "troops": 94,
+   "meteor": 31.31999999999997,
+   "swords": 44.320000000000036,
+   "blades": 120,
+   "embers": 99,
+   "renderer": {
+    "frame": 1041,
+    "calls": 100,
+    "triangles": 249498,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.9599999999999511,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1161,
+   "round": 5,
+   "troops": 94,
+   "meteor": 31.039999999999957,
+   "swords": 44.04000000000005,
+   "blades": 83,
+   "embers": 99,
+   "renderer": {
+    "frame": 1067,
+    "calls": 100,
+    "triangles": 253476,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.239999999999938,
+   "hp": 1141,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1139,
+   "round": 5,
+   "troops": 94,
+   "meteor": 30.759999999999945,
+   "swords": 43.76000000000006,
+   "blades": 76,
+   "embers": 63,
+   "renderer": {
+    "frame": 1073,
+    "calls": 100,
+    "triangles": 252420,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.6899999999999125,
+   "hp": 1141,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1139,
+   "round": 5,
+   "troops": 92,
+   "meteor": 30.309999999999924,
+   "swords": 43.31000000000009,
+   "blades": 29,
+   "embers": 27,
+   "renderer": {
+    "frame": 1097,
+    "calls": 93,
+    "triangles": 254408,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.119999999999891,
+   "hp": 1141,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1087,
+   "round": 5,
+   "troops": 93,
+   "meteor": 29.879999999999903,
+   "swords": 42.88000000000011,
+   "blades": 0,
+   "embers": 27,
+   "renderer": {
+    "frame": 1105,
+    "calls": 94,
+    "triangles": 252608,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.5299999999998732,
+   "hp": 1141,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1065,
+   "round": 5,
+   "troops": 93,
+   "meteor": 29.469999999999885,
+   "swords": 42.470000000000134,
+   "blades": 0,
+   "embers": 27,
+   "renderer": {
+    "frame": 1111,
+    "calls": 92,
+    "triangles": 246334,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 3.149999999999835,
+   "hp": 1049,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 668,
+   "name": "Mộc Yêu Vương",
+   "boss": "grove_lord",
+   "hpBoss": 1043,
+   "round": 5,
+   "troops": 92,
+   "meteor": 28.849999999999856,
+   "swords": 41.850000000000165,
+   "blades": 0,
+   "embers": 27,
+   "renderer": {
+    "frame": 1117,
+    "calls": 91,
+    "triangles": 246836,
+    "points": 520,
+    "lines": 0,
+    "geometries": 148,
+    "textures": 21
+   }
+  }
+ ],
+ "groups": {
+  "gilt": {
+   "tris": 16836,
+   "hidden": 0,
+   "calls": 3
+  },
+  "lacquer": {
+   "tris": 240,
+   "hidden": 0,
+   "calls": 1
+  },
+  "steel": {
+   "tris": 1452,
+   "hidden": 0,
+   "calls": 1
+  },
+  "grips": {
+   "tris": 2792,
+   "hidden": 0,
+   "calls": 1
+  },
+  "jade": {
+   "tris": 992,
+   "hidden": 0,
+   "calls": 2
+  },
+  "energy": {
+   "tris": 1852,
+   "hidden": 0,
+   "calls": 3
+  },
+  "static": {
+   "tris": 92080,
+   "hidden": 1088,
+   "calls": 30
+  },
+  "fortress": {
+   "tris": 432,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian": {
+   "tris": 3548,
+   "hidden": 0,
+   "calls": 5
+  },
+  "guardian · mantle": {
+   "tris": 5508,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian · glints": {
+   "tris": 10,
+   "hidden": 0,
+   "calls": 1
+  },
+  "Kiếm Tiên · đầu": {
+   "tris": 1760,
+   "hidden": 0,
+   "calls": 1
+  },
+  "stagger-shards": {
+   "tris": 24,
+   "hidden": 0,
+   "calls": 1
+  },
+  "fallen-armour": {
+   "tris": 280,
+   "hidden": 0,
+   "calls": 1
+  },
+  "warband-blade": {
+   "tris": 528,
+   "hidden": 0,
+   "calls": 1
+  },
+  "warband-guard": {
+   "tris": 1088,
+   "hidden": 0,
+   "calls": 1
+  },
+  "ascendant-crest": {
+   "tris": 1200,
+   "hidden": 0,
+   "calls": 1
+  },
+  "body": {
+   "tris": 2872,
+   "hidden": 0,
+   "calls": 1
+  },
+  "metal": {
+   "tris": 1336,
+   "hidden": 0,
+   "calls": 1
+  },
+  "wind-grove": {
+   "tris": 14,
+   "hidden": 0,
+   "calls": 1
+  },
+  "reserve-thorn_imp": {
+   "tris": 39744,
+   "hidden": 0,
+   "calls": 2
+  },
+  "venom_bloom": {
+   "tris": 22608,
+   "hidden": 0,
+   "calls": 7
+  },
+  "blood_hawk": {
+   "tris": 2560,
+   "hidden": 0,
+   "calls": 4
+  },
+  "thorn_imp": {
+   "tris": 13320,
+   "hidden": 0,
+   "calls": 3
+  },
+  "shade": {
+   "tris": 8232,
+   "hidden": 0,
+   "calls": 3
+  },
+  "grove_lord": {
+   "tris": 24770,
+   "hidden": 0,
+   "calls": 6
+  }
+ },
+ "lock": {
+  "order": "focus",
+  "uid": 668,
+  "target": "Mộc Yêu Vương",
+  "strikes": 3,
+  "label": "◎ MỘC YÊU VƯƠNG"
+ },
+ "bar": [
+  {
+   "a": "order-defend",
+   "x": 12.359375,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 173.8125,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-attack",
+   "x": 176.8125,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 338.265625,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-focus",
+   "x": 341.265625,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 502.71875,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-boss",
+   "x": 505.71875,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 667.171875,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "true"
+  },
+  {
+   "a": "withdraw",
+   "x": 670.171875,
+   "y": 53,
+   "width": 161.46875,
+   "height": 44,
+   "right": 831.640625,
+   "bottom": 97,
+   "fits": true,
+   "pressed": null
+  }
+ ]
+}

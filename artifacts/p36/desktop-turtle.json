@@ -1,0 +1,53 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "desktop",
+  "state": "turtle",
+  "requestedState": "turtle",
+  "appliedState": "turtle",
+  "screenshotPath": "artifacts/p36/desktop-turtle.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "abyss",
+  "phase": "combat",
+  "command": {
+    "souls": 218,
+    "order": "defend",
+    "active": {
+      "id": "turtle",
+      "duration": 10,
+      "age": 0.6799999999999642,
+      "x": -7.8676,
+      "y": 3.54,
+      "z": -12,
+      "pulse": 0.013333333333333516,
+      "strikes": 1,
+      "splashes": []
+    },
+    "cooldown": 15.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 2715,
+    "calls": 140,
+    "triangles": 337323,
+    "points": 3020,
+    "lines": 0,
+    "geometries": 140,
+    "textures": 40
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.10384699644631,
+      "colorEntropyBits": 7.648276304724277
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

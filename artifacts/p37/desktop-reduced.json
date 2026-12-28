@@ -1,0 +1,132 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "desktop",
+  "state": "reduced",
+  "requestedState": "reduced",
+  "appliedState": "reduced",
+  "screenshotPath": "artifacts/p37/desktop-reduced.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "mountain",
+  "phase": "combat",
+  "command": {
+    "souls": 230,
+    "order": "defend",
+    "active": {
+      "id": "turtle",
+      "age": 0.7999999999999545,
+      "duration": 30,
+      "hp": 4500,
+      "maxHp": 4500,
+      "skillAt": -1,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "shield": 0,
+      "strikes": 1,
+      "nextStrike": 2.1,
+      "dodge": 0,
+      "pulse": 0.13333333333333333,
+      "x": -6.346412799999994,
+      "y": 3.54,
+      "z": -20.27626666666663,
+      "position": {
+        "x": -7.6,
+        "y": 2.9,
+        "z": -19
+      },
+      "threats": [
+        {
+          "uid": 1268,
+          "x": -6.948009996790129,
+          "y": 1.8900000000000001,
+          "z": -18.28439851851856,
+          "kind": "melee",
+          "damage": 115,
+          "period": 1.53,
+          "left": 0.19000000000000006
+        },
+        {
+          "uid": 1259,
+          "x": -6.346412799999994,
+          "y": 3.54,
+          "z": -20.27626666666663,
+          "kind": "melee",
+          "damage": 117,
+          "period": 1.53,
+          "left": 0.363
+        },
+        {
+          "uid": 1289,
+          "x": -7.352135752476825,
+          "y": 1.8900000000000001,
+          "z": -20.950616924293705,
+          "kind": "melee",
+          "damage": 115,
+          "period": 1.53,
+          "left": 0.536
+        },
+        {
+          "uid": 1270,
+          "x": -9.645429231999994,
+          "y": 1.8900000000000001,
+          "z": -19.711265777777747,
+          "kind": "melee",
+          "damage": 115,
+          "period": 1.53,
+          "left": 0.7089999999999997
+        },
+        {
+          "uid": 1266,
+          "x": -5.234991324685635,
+          "y": 1.8900000000000001,
+          "z": -17.77861782005425,
+          "kind": "melee",
+          "damage": 115,
+          "period": 1.53,
+          "left": 0.8819999999999992
+        },
+        {
+          "uid": 1287,
+          "x": -4.785010837854963,
+          "y": 1.8900000000000001,
+          "z": -20.298397480360304,
+          "kind": "melee",
+          "damage": 115,
+          "period": 1.53,
+          "left": 1.0549999999999988
+        }
+      ],
+      "scan": 0.15000000000000002,
+      "hurtAt": -10,
+      "loss": 0,
+      "target": "Lang Kỵ",
+      "splashes": []
+    },
+    "cooldown": 44.200000000000045,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 5909,
+    "calls": 150,
+    "triangles": 589419,
+    "points": 112,
+    "lines": 0,
+    "geometries": 165,
+    "textures": 42
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 66.5603675606985,
+      "colorEntropyBits": 7.660661160029122
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

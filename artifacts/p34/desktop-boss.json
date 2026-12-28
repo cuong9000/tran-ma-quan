@@ -1,0 +1,27 @@
+{
+  "runId": "p34-1798424516318",
+  "mode": "desktop",
+  "state": "boss",
+  "phase": "combat",
+  "wave": 10,
+  "battle": {
+    "round": 5,
+    "rounds": 5,
+    "elapsed": 87.99999999999757,
+    "rest": 0,
+    "objective": "Hạ trùm hoặc trụ vững"
+  },
+  "seconds": 607.99999999992,
+  "ammo": 30,
+  "width": 1280,
+  "height": 720,
+  "text": "Đợt 10/10\nLượt 5/5\n01:28\nHạ trùm hoặc trụ vững\nHạ 2/36",
+  "body": "HẢI LONG QUAN\nThành\n79%\nĐợt 10/10\nLượt 5/5\n01:28\nHạ trùm hoặc trụ vững\nHạ 2/36\n146\n1\nThẻ\n9\nU\nThiết giáp\nPhá chiêu để gỡ giáp\n530\nChỉ huy\nC\nCự trảo ◀ trái · Bắn lõi · 2s\n▼ Bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nHẢI LONG VƯƠNG\n3200 / 3200\nI · Thiết giáp\n!\n◆\n◆\n◆",
+  "overflow": 0,
+  "hooks": true,
+  "channels": [
+    58,
+    52,
+    51
+  ]
+}

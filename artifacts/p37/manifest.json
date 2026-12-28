@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "runId": "p37-1798431892293",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "command",
+      "report": "artifacts/p37/desktop-command.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "empty",
+      "report": "artifacts/p37/desktop-empty.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "rotated",
+      "report": "artifacts/p37/desktop-rotated.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cooldown",
+      "report": "artifacts/p37/desktop-cooldown.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "reduced",
+      "report": "artifacts/p37/desktop-reduced.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-zoom",
+      "report": "artifacts/p37/desktop-tiger-zoom.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "wounded",
+      "report": "artifacts/p37/desktop-wounded.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "recall",
+      "report": "artifacts/p37/desktop-recall.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "survival",
+      "report": "artifacts/p37/desktop-survival.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "fallen",
+      "report": "artifacts/p37/desktop-fallen.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon-view",
+      "report": "artifacts/p37/desktop-dragon-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon-skill",
+      "report": "artifacts/p37/desktop-dragon-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon",
+      "report": "artifacts/p37/desktop-dragon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-view",
+      "report": "artifacts/p37/desktop-tiger-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-skill",
+      "report": "artifacts/p37/desktop-tiger-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger",
+      "report": "artifacts/p37/desktop-tiger.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix-view",
+      "report": "artifacts/p37/desktop-phoenix-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix-skill",
+      "report": "artifacts/p37/desktop-phoenix-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix",
+      "report": "artifacts/p37/desktop-phoenix.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle-view",
+      "report": "artifacts/p37/desktop-turtle-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle-skill",
+      "report": "artifacts/p37/desktop-turtle-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle",
+      "report": "artifacts/p37/desktop-turtle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal-view",
+      "report": "artifacts/p37/desktop-immortal-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal-skill",
+      "report": "artifacts/p37/desktop-immortal-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal",
+      "report": "artifacts/p37/desktop-immortal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "command",
+      "report": "artifacts/p37/mobile-command.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "empty",
+      "report": "artifacts/p37/mobile-empty.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rotated",
+      "report": "artifacts/p37/mobile-rotated.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cooldown",
+      "report": "artifacts/p37/mobile-cooldown.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "reduced",
+      "report": "artifacts/p37/mobile-reduced.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-zoom",
+      "report": "artifacts/p37/mobile-tiger-zoom.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "wounded",
+      "report": "artifacts/p37/mobile-wounded.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "recall",
+      "report": "artifacts/p37/mobile-recall.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "survival",
+      "report": "artifacts/p37/mobile-survival.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "fallen",
+      "report": "artifacts/p37/mobile-fallen.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon-view",
+      "report": "artifacts/p37/mobile-dragon-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon-skill",
+      "report": "artifacts/p37/mobile-dragon-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "report": "artifacts/p37/mobile-dragon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-view",
+      "report": "artifacts/p37/mobile-tiger-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-skill",
+      "report": "artifacts/p37/mobile-tiger-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger",
+      "report": "artifacts/p37/mobile-tiger.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix-view",
+      "report": "artifacts/p37/mobile-phoenix-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix-skill",
+      "report": "artifacts/p37/mobile-phoenix-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "report": "artifacts/p37/mobile-phoenix.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle-view",
+      "report": "artifacts/p37/mobile-turtle-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle-skill",
+      "report": "artifacts/p37/mobile-turtle-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle",
+      "report": "artifacts/p37/mobile-turtle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal-view",
+      "report": "artifacts/p37/mobile-immortal-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal-skill",
+      "report": "artifacts/p37/mobile-immortal-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal",
+      "report": "artifacts/p37/mobile-immortal.json"
+    },
+    {
+      "mode": "portrait",
+      "state": "command",
+      "report": "artifacts/p37/portrait-command.json"
+    },
+    {
+      "mode": "small",
+      "state": "command",
+      "report": "artifacts/p37/small-command.json"
+    },
+    {
+      "mode": "tablet",
+      "state": "command",
+      "report": "artifacts/p37/tablet-command.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p37/qa.json"
+  ]
+}

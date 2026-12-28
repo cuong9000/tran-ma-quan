@@ -1,0 +1,42 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "mobile",
+  "state": "tiger-view",
+  "requestedState": "tiger-view",
+  "appliedState": "tiger-view",
+  "screenshotPath": "artifacts/p35/mobile-tiger-view.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "grove",
+  "phase": "paused",
+  "command": {
+    "souls": 270,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 643,
+    "calls": 10,
+    "triangles": 14080,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 16
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 66.64043956106404,
+      "colorEntropyBits": 7.342580634089245
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

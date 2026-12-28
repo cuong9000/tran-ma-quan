@@ -1,0 +1,27 @@
+{
+  "runId": "p34-1798424516318",
+  "mode": "desktop",
+  "state": "camp",
+  "phase": "intermission",
+  "wave": 3,
+  "battle": {
+    "round": 3,
+    "rounds": 3,
+    "elapsed": 45.00000000000001,
+    "rest": 0,
+    "objective": "Đánh chìm hộ tống"
+  },
+  "seconds": 114.99999999999605,
+  "ammo": 30,
+  "width": 1280,
+  "height": 720,
+  "text": "\n   Đợt 2/10 Lượt 1/3 00:04\n   \n   Chặn thuyền vận binh Hạ 1/54\n  ",
+  "body": "Trang chủ\n141\n1\nĐỢT 3 HOÀN THÀNH\n+141 KIM NGUYÊN\nChọn nâng cấp\nChọn 1 trong 3 thẻ · Còn 3 lượt\nBẬC I\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nBẬC I\nLôi Điện\nSét lan qua 1 mục tiêu, mỗi lần gây 50%.\nBẬC I\nHỏa Tiễn\nGây 24 sát thương lửa trong 2 giây.\nXác nhận\nGiữ thẻ · Vào đợt 4\nXây dựng · 1\nTiến hóa vũ khí\nThành & Phép\nSửa thành\n889/1000 +111\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100",
+  "overflow": 0,
+  "hooks": true,
+  "channels": [
+    67,
+    54,
+    55
+  ]
+}

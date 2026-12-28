@@ -1,0 +1,845 @@
+{
+  "seed": 37,
+  "duels": [
+    {
+      "zone": "mountain",
+      "id": "dragon",
+      "age": 30,
+      "hp": 1037,
+      "max": 2,
+      "first": 1.77,
+      "skill": -1,
+      "end": "expired"
+    },
+    {
+      "zone": "mountain",
+      "id": "tiger",
+      "age": 12.97,
+      "hp": 0,
+      "max": 4,
+      "first": 1,
+      "skill": 8.83,
+      "end": "fallen"
+    },
+    {
+      "zone": "mountain",
+      "id": "phoenix",
+      "age": 28.2,
+      "hp": 245,
+      "max": 2,
+      "first": 2.13,
+      "skill": -1,
+      "end": "intermission"
+    },
+    {
+      "zone": "mountain",
+      "id": "turtle",
+      "age": 21.13,
+      "hp": 806,
+      "max": 6,
+      "first": 1,
+      "skill": 15,
+      "end": "intermission"
+    },
+    {
+      "zone": "mountain",
+      "id": "immortal",
+      "age": 8.3,
+      "hp": 0,
+      "max": 4,
+      "first": 1.37,
+      "skill": 5.93,
+      "end": "fallen"
+    },
+    {
+      "zone": "coast",
+      "id": "dragon",
+      "age": 14,
+      "hp": 0,
+      "max": 4,
+      "first": 1,
+      "skill": 7.43,
+      "end": "fallen"
+    },
+    {
+      "zone": "coast",
+      "id": "tiger",
+      "age": 19.53,
+      "hp": 0,
+      "max": 4,
+      "first": 1,
+      "skill": 12.07,
+      "end": "fallen"
+    },
+    {
+      "zone": "coast",
+      "id": "phoenix",
+      "age": 13.67,
+      "hp": 0,
+      "max": 4,
+      "first": 1,
+      "skill": 9.5,
+      "end": "fallen"
+    },
+    {
+      "zone": "coast",
+      "id": "turtle",
+      "age": 24.17,
+      "hp": 1233,
+      "max": 6,
+      "first": 1,
+      "skill": 20.3,
+      "end": "intermission"
+    },
+    {
+      "zone": "coast",
+      "id": "immortal",
+      "age": 10.93,
+      "hp": 0,
+      "max": 4,
+      "first": 1.17,
+      "skill": 7.57,
+      "end": "fallen"
+    },
+    {
+      "zone": "grove",
+      "id": "dragon",
+      "age": 27.7,
+      "hp": 0,
+      "max": 3,
+      "first": 1.17,
+      "skill": 17.3,
+      "end": "fallen"
+    },
+    {
+      "zone": "grove",
+      "id": "tiger",
+      "age": 19.47,
+      "hp": 0,
+      "max": 4,
+      "first": 1,
+      "skill": 13,
+      "end": "fallen"
+    },
+    {
+      "zone": "grove",
+      "id": "phoenix",
+      "age": 25.63,
+      "hp": 0,
+      "max": 3,
+      "first": 1.17,
+      "skill": 19.9,
+      "end": "fallen"
+    },
+    {
+      "zone": "grove",
+      "id": "turtle",
+      "age": 29.13,
+      "hp": 833,
+      "max": 6,
+      "first": 1,
+      "skill": 22.3,
+      "end": "intermission"
+    },
+    {
+      "zone": "grove",
+      "id": "immortal",
+      "age": 16.4,
+      "hp": 0,
+      "max": 4,
+      "first": 2.13,
+      "skill": 9.47,
+      "end": "fallen"
+    },
+    {
+      "zone": "heaven",
+      "id": "dragon",
+      "age": 14.5,
+      "hp": 0,
+      "max": 4,
+      "first": 1.6,
+      "skill": 7.13,
+      "end": "fallen"
+    },
+    {
+      "zone": "heaven",
+      "id": "tiger",
+      "age": 18.8,
+      "hp": 0,
+      "max": 4,
+      "first": 1.47,
+      "skill": 10.5,
+      "end": "fallen"
+    },
+    {
+      "zone": "heaven",
+      "id": "phoenix",
+      "age": 12.23,
+      "hp": 0,
+      "max": 4,
+      "first": 1.53,
+      "skill": 8.23,
+      "end": "fallen"
+    },
+    {
+      "zone": "heaven",
+      "id": "turtle",
+      "age": 28.53,
+      "hp": 0,
+      "max": 6,
+      "first": 1.6,
+      "skill": 17.9,
+      "end": "fallen"
+    },
+    {
+      "zone": "heaven",
+      "id": "immortal",
+      "age": 10.47,
+      "hp": 0,
+      "max": 4,
+      "first": 1.17,
+      "skill": 5.4,
+      "end": "fallen"
+    },
+    {
+      "zone": "abyss",
+      "id": "dragon",
+      "age": 23.87,
+      "hp": 1509,
+      "max": 1,
+      "first": 1.73,
+      "skill": -1,
+      "end": "intermission"
+    },
+    {
+      "zone": "abyss",
+      "id": "tiger",
+      "age": 19.9,
+      "hp": 0,
+      "max": 4,
+      "first": 1,
+      "skill": 12.27,
+      "end": "fallen"
+    },
+    {
+      "zone": "abyss",
+      "id": "phoenix",
+      "age": 19.5,
+      "hp": 1073,
+      "max": 1,
+      "first": 1.93,
+      "skill": -1,
+      "end": "intermission"
+    },
+    {
+      "zone": "abyss",
+      "id": "turtle",
+      "age": 25.23,
+      "hp": 1387,
+      "max": 6,
+      "first": 1,
+      "skill": -1,
+      "end": "intermission"
+    },
+    {
+      "zone": "abyss",
+      "id": "immortal",
+      "age": 14.13,
+      "hp": 0,
+      "max": 4,
+      "first": 2.77,
+      "skill": 8.9,
+      "end": "fallen"
+    }
+  ],
+  "campaigns": [
+    {
+      "zone": "mountain",
+      "outcome": "quota",
+      "seconds": 614.5,
+      "hp": 719,
+      "calls": [
+        {
+          "at": 46.5,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 1400,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 91.5,
+          "id": "phoenix",
+          "age": 12.9,
+          "hp": 66,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 136.5,
+          "id": "phoenix",
+          "age": 14.9,
+          "hp": 20,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 181.5,
+          "id": "phoenix",
+          "age": 14.7,
+          "hp": 106,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 226.6,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 508,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 271.7,
+          "id": "phoenix",
+          "age": 22.37,
+          "hp": 90,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 317.17,
+          "id": "phoenix",
+          "age": 16.9,
+          "hp": 12,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 362.57,
+          "id": "phoenix",
+          "age": 19.9,
+          "hp": 62,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 407.87,
+          "id": "phoenix",
+          "age": 12.5,
+          "hp": 62,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 452.97,
+          "id": "phoenix",
+          "age": 10.7,
+          "hp": 95,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 498.17,
+          "id": "phoenix",
+          "age": 20.53,
+          "hp": 52,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 543.5,
+          "id": "tiger",
+          "age": 22.4,
+          "hp": 12,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 588.9,
+          "id": "tiger",
+          "age": 11.5,
+          "hp": 2,
+          "skill": true,
+          "end": "fallen"
+        }
+      ]
+    },
+    {
+      "zone": "coast",
+      "outcome": "quota",
+      "seconds": 621,
+      "hp": 910,
+      "calls": [
+        {
+          "at": 27.2,
+          "id": "phoenix",
+          "age": 18.4,
+          "hp": 19,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 72.4,
+          "id": "phoenix",
+          "age": 23.1,
+          "hp": 35,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 117.6,
+          "id": "phoenix",
+          "age": 19.8,
+          "hp": 15,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 162.8,
+          "id": "phoenix",
+          "age": 17.7,
+          "hp": 98,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 207.8,
+          "id": "phoenix",
+          "age": 17.9,
+          "hp": 98,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 253.1,
+          "id": "phoenix",
+          "age": 11.6,
+          "hp": 388,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 298.5,
+          "id": "phoenix",
+          "age": 15.7,
+          "hp": 70,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 343.7,
+          "id": "phoenix",
+          "age": 10.4,
+          "hp": 381,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 388.8,
+          "id": "phoenix",
+          "age": 7,
+          "hp": 45,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 434,
+          "id": "phoenix",
+          "age": 12,
+          "hp": 98,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 479,
+          "id": "phoenix",
+          "age": 9.3,
+          "hp": 30,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 524.17,
+          "id": "tiger",
+          "age": 16.1,
+          "hp": 53,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 569.17,
+          "id": "tiger",
+          "age": 17.8,
+          "hp": 29,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 614.17,
+          "id": "tiger",
+          "age": 6.83,
+          "hp": 551,
+          "skill": true
+        }
+      ]
+    },
+    {
+      "zone": "grove",
+      "outcome": "quota",
+      "seconds": 611.7,
+      "hp": 1110,
+      "calls": [
+        {
+          "at": 23.4,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 1400,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 68.5,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 350,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 114.03,
+          "id": "phoenix",
+          "age": 26,
+          "hp": 15,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 159.13,
+          "id": "phoenix",
+          "age": 15.2,
+          "hp": 53,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 204.53,
+          "id": "phoenix",
+          "age": 8.9,
+          "hp": 377,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 249.63,
+          "id": "phoenix",
+          "age": 22.2,
+          "hp": 68,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 294.73,
+          "id": "phoenix",
+          "age": 14.8,
+          "hp": 40,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 339.83,
+          "id": "phoenix",
+          "age": 28.8,
+          "hp": 54,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 384.83,
+          "id": "phoenix",
+          "age": 17.9,
+          "hp": 26,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 430.03,
+          "id": "phoenix",
+          "age": 24,
+          "hp": 10,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 475.23,
+          "id": "phoenix",
+          "age": 15.8,
+          "hp": 24,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 520.27,
+          "id": "tiger",
+          "age": 29.9,
+          "hp": 766,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 565.47,
+          "id": "tiger",
+          "age": 21.8,
+          "hp": 280,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 610.77,
+          "id": "tiger",
+          "age": 0.93,
+          "hp": 2500,
+          "skill": false
+        }
+      ]
+    },
+    {
+      "zone": "heaven",
+      "outcome": "quota",
+      "seconds": 612.9,
+      "hp": 1161,
+      "calls": [
+        {
+          "at": 20.1,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 290,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 65.1,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 100,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 110.53,
+          "id": "phoenix",
+          "age": 28.5,
+          "hp": 78,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 155.83,
+          "id": "phoenix",
+          "age": 9.1,
+          "hp": 68,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 201.13,
+          "id": "phoenix",
+          "age": 12.5,
+          "hp": 67,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 246.13,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 263,
+          "skill": true,
+          "end": "expired"
+        },
+        {
+          "at": 291.3,
+          "id": "phoenix",
+          "age": 18.3,
+          "hp": 10,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 336.5,
+          "id": "phoenix",
+          "age": 22.8,
+          "hp": 43,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 381.6,
+          "id": "phoenix",
+          "age": 25,
+          "hp": 57,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 426.6,
+          "id": "phoenix",
+          "age": 23.2,
+          "hp": 101,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 471.7,
+          "id": "phoenix",
+          "age": 18.2,
+          "hp": 31,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 516.97,
+          "id": "tiger",
+          "age": 29.9,
+          "hp": 682,
+          "skill": true,
+          "end": "expired"
+        },
+        {
+          "at": 562.27,
+          "id": "tiger",
+          "age": 22.6,
+          "hp": 223,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 607.47,
+          "id": "tiger",
+          "age": 5.43,
+          "hp": 1782,
+          "skill": false
+        }
+      ]
+    },
+    {
+      "zone": "abyss",
+      "outcome": "quota",
+      "seconds": 613.6,
+      "hp": 1041,
+      "calls": [
+        {
+          "at": 25,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 1400,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 70.1,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 812,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 115.33,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 380,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 160.33,
+          "id": "phoenix",
+          "age": 11.5,
+          "hp": 385,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 205.53,
+          "id": "phoenix",
+          "age": 8.9,
+          "hp": 280,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 250.73,
+          "id": "phoenix",
+          "age": 8.9,
+          "hp": 381,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 295.8,
+          "id": "phoenix",
+          "age": 8.9,
+          "hp": 377,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 341.1,
+          "id": "phoenix",
+          "age": 19.8,
+          "hp": 26,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 386.1,
+          "id": "phoenix",
+          "age": 20.6,
+          "hp": 26,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 431.2,
+          "id": "phoenix",
+          "age": 29.9,
+          "hp": 1160,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 476.4,
+          "id": "phoenix",
+          "age": 29.97,
+          "hp": 803,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 521.77,
+          "id": "tiger",
+          "age": 29.9,
+          "hp": 2500,
+          "skill": false,
+          "end": "expired"
+        },
+        {
+          "at": 566.77,
+          "id": "tiger",
+          "age": 25.4,
+          "hp": 6,
+          "skill": true,
+          "end": "fallen"
+        },
+        {
+          "at": 612.17,
+          "id": "tiger",
+          "age": 1.43,
+          "hp": 2002,
+          "skill": false
+        }
+      ]
+    }
+  ]
+}

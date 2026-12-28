@@ -1,0 +1,64 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "mobile",
+  "state": "cooldown",
+  "requestedState": "cooldown",
+  "appliedState": "cooldown",
+  "screenshotPath": "artifacts/p36/mobile-cooldown.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 221,
+    "order": "focus",
+    "active": {
+      "id": "dragon",
+      "duration": 10,
+      "age": 0.6799999999999642,
+      "x": 0,
+      "y": 3.54,
+      "z": -26,
+      "pulse": 0.013333333333333516,
+      "strikes": 1,
+      "splashes": [
+        {
+          "x": -0.18754357775339686,
+          "y": 1.8900000000000001,
+          "z": -25.57412423909957
+        },
+        {
+          "x": -0.2588697942097982,
+          "y": 1.8900000000000001,
+          "z": -28.240341186523438
+        }
+      ]
+    },
+    "cooldown": 15.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 487,
+    "calls": 9,
+    "triangles": 11910,
+    "points": 0,
+    "lines": 0,
+    "geometries": 122,
+    "textures": 13
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.55579941508378,
+      "colorEntropyBits": 7.306074073079799
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

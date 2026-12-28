@@ -1,0 +1,2764 @@
+{
+  "seed": 39,
+  "results": [
+    {
+      "zone": "mountain",
+      "id": "dragon",
+      "first": 0.9999999999999964,
+      "at": 22.86666666666739,
+      "health": 531,
+      "shield": 720,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 7,
+          "name": "Lang Kỵ",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 52,
+          "name": "Ma Trảo",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 76,
+          "name": "Ma Trảo",
+          "age": 9.366666666666813,
+          "splashes": 2
+        },
+        {
+          "uid": 388,
+          "name": "Lang Kỵ",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 118,
+          "name": "Ma Trảo",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 8,
+          "name": "Lang Kỵ",
+          "age": 13.700000000000362,
+          "splashes": 2
+        },
+        {
+          "uid": 8,
+          "name": "Lang Kỵ",
+          "age": 15.166666666667101,
+          "splashes": 2
+        },
+        {
+          "uid": 390,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 2
+        },
+        {
+          "uid": 390,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 2
+        },
+        {
+          "uid": 390,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 2
+        },
+        {
+          "uid": 407,
+          "name": "Huyết Ưng",
+          "age": 20.96666666666739,
+          "splashes": 2
+        },
+        {
+          "uid": 407,
+          "name": "Huyết Ưng",
+          "age": 22.400000000000748,
+          "splashes": 2
+        },
+        {
+          "uid": 407,
+          "name": "Huyết Ưng",
+          "age": 23.86666666666733,
+          "splashes": 2
+        },
+        {
+          "uid": 74,
+          "name": "Ma Trảo",
+          "age": 25.300000000000583,
+          "splashes": 2
+        },
+        {
+          "uid": 8,
+          "name": "Lang Kỵ",
+          "age": 26.766666666667167,
+          "splashes": 2
+        },
+        {
+          "uid": 75,
+          "name": "Ma Trảo",
+          "age": 28.20000000000042,
+          "splashes": 2
+        },
+        {
+          "uid": 389,
+          "name": "Lang Kỵ",
+          "age": 29.666666666667002,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "mountain",
+      "id": "tiger",
+      "first": 0.9999999999999964,
+      "at": 12.133333333333617,
+      "health": 713,
+      "shield": 0,
+      "end": "fallen",
+      "age": 17.36666666666721,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Lang Kỵ",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Lang Kỵ",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 52,
+          "name": "Ma Trảo",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 387,
+          "name": "Lang Kỵ",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 388,
+          "name": "Lang Kỵ",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 388,
+          "name": "Lang Kỵ",
+          "age": 13.133333333333667,
+          "splashes": 0
+        },
+        {
+          "uid": 8,
+          "name": "Lang Kỵ",
+          "age": 14.000000000000377,
+          "splashes": 0
+        },
+        {
+          "uid": 8,
+          "name": "Lang Kỵ",
+          "age": 14.833333333333751,
+          "splashes": 0
+        },
+        {
+          "uid": 14,
+          "name": "Liêm Trảo",
+          "age": 15.700000000000461,
+          "splashes": 0
+        },
+        {
+          "uid": 19,
+          "name": "Ma Trảo",
+          "age": 16.56666666666717,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "mountain",
+      "id": "phoenix",
+      "first": 1.7666666666666604,
+      "at": 20.10000000000068,
+      "health": 490,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 4
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 4
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 4
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 4
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666669,
+          "splashes": 4
+        },
+        {
+          "uid": 14,
+          "name": "Liêm Trảo",
+          "age": 7.900000000000073,
+          "splashes": 4
+        },
+        {
+          "uid": 22,
+          "name": "Giáp Trảo",
+          "age": 9.366666666666813,
+          "splashes": 4
+        },
+        {
+          "uid": 75,
+          "name": "Ma Trảo",
+          "age": 10.800000000000217,
+          "splashes": 4
+        },
+        {
+          "uid": 34,
+          "name": "Ma Trảo",
+          "age": 12.266666666666957,
+          "splashes": 4
+        },
+        {
+          "uid": 117,
+          "name": "Ma Trảo",
+          "age": 13.700000000000362,
+          "splashes": 4
+        },
+        {
+          "uid": 8,
+          "name": "Lang Kỵ",
+          "age": 15.166666666667101,
+          "splashes": 4
+        },
+        {
+          "uid": 412,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 4
+        },
+        {
+          "uid": 412,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 4
+        },
+        {
+          "uid": 412,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 4
+        },
+        {
+          "uid": 412,
+          "name": "Huyết Ưng",
+          "age": 20.96666666666739,
+          "splashes": 4
+        },
+        {
+          "uid": 401,
+          "name": "Huyết Ưng",
+          "age": 22.400000000000748,
+          "splashes": 4
+        },
+        {
+          "uid": 390,
+          "name": "Lang Kỵ",
+          "age": 23.86666666666733,
+          "splashes": 4
+        },
+        {
+          "uid": 180,
+          "name": "Ma Trảo",
+          "age": 25.300000000000583,
+          "splashes": 4
+        },
+        {
+          "uid": 7,
+          "name": "Lang Kỵ",
+          "age": 26.766666666667167,
+          "splashes": 4
+        },
+        {
+          "uid": 7,
+          "name": "Lang Kỵ",
+          "age": 28.20000000000042,
+          "splashes": 4
+        },
+        {
+          "uid": 121,
+          "name": "Ma Trảo",
+          "age": 29.666666666667002,
+          "splashes": 4
+        }
+      ]
+    },
+    {
+      "zone": "mountain",
+      "id": "turtle",
+      "first": 0.9999999999999964,
+      "at": 15.200000000000436,
+      "health": 1303,
+      "shield": 0,
+      "end": "fallen",
+      "age": 25.333333333333915,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 7,
+          "name": "Lang Kỵ",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Lang Kỵ",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Lang Kỵ",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Lang Kỵ",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 13.700000000000362,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667101,
+          "splashes": 0
+        },
+        {
+          "uid": 412,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 0
+        },
+        {
+          "uid": 412,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 0
+        },
+        {
+          "uid": 413,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 20.96666666666739,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 22.400000000000748,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 23.86666666666733,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 25.300000000000583,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "mountain",
+      "id": "immortal",
+      "first": 5.533333333333314,
+      "at": 10.933333333333557,
+      "health": 424,
+      "shield": 0,
+      "counter": 8,
+      "end": "fallen",
+      "age": 13.366666666667012,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 36,
+          "name": "Ma Trảo",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 32,
+          "name": "Ma Trảo",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 16,
+          "name": "Liêm Trảo",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 9.366666666666813,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 38,
+          "name": "Ma Trảo",
+          "age": 12.266666666666957,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "coast",
+      "id": "dragon",
+      "first": 1.0000000000000497,
+      "at": 7.433333333333703,
+      "health": 540,
+      "shield": 720,
+      "end": "fallen",
+      "age": 14.633333333334061,
+      "strikes": [
+        {
+          "uid": 23,
+          "name": "Ma Kỵ Binh",
+          "age": 0.6666666666666998,
+          "splashes": 2
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 2.1000000000001044,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666844,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 5.000000000000249,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666988,
+          "splashes": 2
+        },
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 7.900000000000393,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 9.366666666667133,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 10.800000000000537,
+          "splashes": 2
+        },
+        {
+          "uid": 16,
+          "name": "Giao Long Đô Úy",
+          "age": 12.266666666667277,
+          "splashes": 2
+        },
+        {
+          "uid": 21,
+          "name": "Giao Đao",
+          "age": 13.700000000000681,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "coast",
+      "id": "tiger",
+      "first": 1.0000000000000497,
+      "at": 18.50000000000065,
+      "health": 676,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 23,
+          "name": "Ma Kỵ Binh",
+          "age": 0.6666666666666998,
+          "splashes": 0
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 2.1000000000001044,
+          "splashes": 0
+        },
+        {
+          "uid": 28,
+          "name": "Bộ Binh Ma Quân",
+          "age": 3.566666666666844,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 5.000000000000249,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666988,
+          "splashes": 0
+        },
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 7.900000000000393,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 9.366666666667133,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 10.800000000000537,
+          "splashes": 0
+        },
+        {
+          "uid": 16,
+          "name": "Giao Long Đô Úy",
+          "age": 12.266666666667277,
+          "splashes": 0
+        },
+        {
+          "uid": 19,
+          "name": "Ma Kỵ Binh",
+          "age": 13.700000000000681,
+          "splashes": 0
+        },
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667421,
+          "splashes": 0
+        },
+        {
+          "uid": 21,
+          "name": "Giao Đao",
+          "age": 16.600000000000758,
+          "splashes": 0
+        },
+        {
+          "uid": 19,
+          "name": "Ma Kỵ Binh",
+          "age": 18.06666666666734,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 19.366666666667268,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 20.233333333333885,
+          "splashes": 0
+        },
+        {
+          "uid": 84,
+          "name": "Tế Sư",
+          "age": 21.100000000000502,
+          "splashes": 0
+        },
+        {
+          "uid": 84,
+          "name": "Tế Sư",
+          "age": 21.96666666666712,
+          "splashes": 0
+        },
+        {
+          "uid": 84,
+          "name": "Tế Sư",
+          "age": 22.800000000000406,
+          "splashes": 0
+        },
+        {
+          "uid": 90,
+          "name": "Huyết Ưng",
+          "age": 23.666666666667023,
+          "splashes": 0
+        },
+        {
+          "uid": 90,
+          "name": "Huyết Ưng",
+          "age": 24.53333333333364,
+          "splashes": 0
+        },
+        {
+          "uid": 89,
+          "name": "Lôi Ưng",
+          "age": 25.400000000000258,
+          "splashes": 0
+        },
+        {
+          "uid": 89,
+          "name": "Lôi Ưng",
+          "age": 26.266666666666875,
+          "splashes": 0
+        },
+        {
+          "uid": 88,
+          "name": "Lôi Ưng",
+          "age": 27.700000000000127,
+          "splashes": 0
+        },
+        {
+          "uid": 89,
+          "name": "Lôi Ưng",
+          "age": 29.16666666666671,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "coast",
+      "id": "phoenix",
+      "first": 1.0000000000000497,
+      "at": 9.500000000000473,
+      "health": 490,
+      "shield": 0,
+      "end": "fallen",
+      "age": 13.666666666667346,
+      "strikes": [
+        {
+          "uid": 23,
+          "name": "Ma Kỵ Binh",
+          "age": 0.6666666666666998,
+          "splashes": 4
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 2.1000000000001044,
+          "splashes": 4
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 3.566666666666844,
+          "splashes": 4
+        },
+        {
+          "uid": 16,
+          "name": "Giao Long Đô Úy",
+          "age": 5.000000000000249,
+          "splashes": 4
+        },
+        {
+          "uid": 21,
+          "name": "Giao Đao",
+          "age": 6.466666666666988,
+          "splashes": 4
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 7.900000000000393,
+          "splashes": 1
+        },
+        {
+          "uid": 16,
+          "name": "Giao Long Đô Úy",
+          "age": 9.366666666667133,
+          "splashes": 4
+        },
+        {
+          "uid": 19,
+          "name": "Ma Kỵ Binh",
+          "age": 10.800000000000537,
+          "splashes": 4
+        },
+        {
+          "uid": 32,
+          "name": "Bộ Binh Ma Quân",
+          "age": 12.266666666667277,
+          "splashes": 4
+        }
+      ]
+    },
+    {
+      "zone": "coast",
+      "id": "turtle",
+      "first": 1.0000000000000497,
+      "at": 20.000000000000565,
+      "health": 1325,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 23,
+          "name": "Ma Kỵ Binh",
+          "age": 0.6666666666666998,
+          "splashes": 0
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 2.1000000000001044,
+          "splashes": 0
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 3.566666666666844,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 5.000000000000249,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666988,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 7.900000000000393,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 9.366666666667133,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 10.800000000000537,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 12.266666666667277,
+          "splashes": 0
+        },
+        {
+          "uid": 23,
+          "name": "Ma Kỵ Binh",
+          "age": 13.700000000000681,
+          "splashes": 0
+        },
+        {
+          "uid": 24,
+          "name": "Bộ Binh Ma Quân",
+          "age": 15.166666666667421,
+          "splashes": 0
+        },
+        {
+          "uid": 24,
+          "name": "Bộ Binh Ma Quân",
+          "age": 16.600000000000758,
+          "splashes": 0
+        },
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 18.06666666666734,
+          "splashes": 0
+        },
+        {
+          "uid": 85,
+          "name": "Lôi Ưng",
+          "age": 19.500000000000593,
+          "splashes": 0
+        },
+        {
+          "uid": 85,
+          "name": "Lôi Ưng",
+          "age": 20.966666666667177,
+          "splashes": 0
+        },
+        {
+          "uid": 85,
+          "name": "Lôi Ưng",
+          "age": 22.40000000000043,
+          "splashes": 0
+        },
+        {
+          "uid": 90,
+          "name": "Tế Sư",
+          "age": 23.86666666666701,
+          "splashes": 0
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 25.300000000000264,
+          "splashes": 0
+        },
+        {
+          "uid": 17,
+          "name": "Hải Giáp",
+          "age": 26.766666666666847,
+          "splashes": 0
+        },
+        {
+          "uid": 17,
+          "name": "Hải Giáp",
+          "age": 28.2000000000001,
+          "splashes": 0
+        },
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 29.666666666666682,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "coast",
+      "id": "immortal",
+      "first": 1.8000000000000895,
+      "at": 11.633333333333912,
+      "health": 480,
+      "shield": 0,
+      "counter": 8,
+      "end": "fallen",
+      "age": 16.20000000000078,
+      "strikes": [
+        {
+          "uid": 23,
+          "name": "Ma Kỵ Binh",
+          "age": 0.6666666666666998,
+          "splashes": 2
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 2.1000000000001044,
+          "splashes": 2
+        },
+        {
+          "uid": 18,
+          "name": "Giao Đao",
+          "age": 3.566666666666844,
+          "splashes": 2
+        },
+        {
+          "uid": 17,
+          "name": "Hải Giáp",
+          "age": 5.000000000000249,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666988,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 7.900000000000393,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 9.366666666667133,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 10.800000000000537,
+          "splashes": 2
+        },
+        {
+          "uid": 24,
+          "name": "Hải Giáp",
+          "age": 12.266666666667277,
+          "splashes": 2
+        },
+        {
+          "uid": 21,
+          "name": "Giao Đao",
+          "age": 13.700000000000681,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667421,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "grove",
+      "id": "dragon",
+      "first": 1.1666666666666625,
+      "at": 18.666666666667275,
+      "health": 475,
+      "shield": 720,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 9,
+          "name": "Thích Mộc",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 3,
+          "name": "Ảnh Quỷ",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ảnh Quỷ",
+          "age": 9.366666666666813,
+          "splashes": 2
+        },
+        {
+          "uid": 4,
+          "name": "Thiết Thụ",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ảnh Quỷ",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 14,
+          "name": "Thích Mộc",
+          "age": 13.700000000000362,
+          "splashes": 2
+        },
+        {
+          "uid": 17,
+          "name": "Thích Mộc",
+          "age": 15.166666666667101,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 2
+        },
+        {
+          "uid": 97,
+          "name": "Huyết Ưng",
+          "age": 20.96666666666739,
+          "splashes": 2
+        },
+        {
+          "uid": 97,
+          "name": "Huyết Ưng",
+          "age": 22.400000000000748,
+          "splashes": 2
+        },
+        {
+          "uid": 31,
+          "name": "Thích Mộc",
+          "age": 23.86666666666733,
+          "splashes": 2
+        },
+        {
+          "uid": 31,
+          "name": "Thích Mộc",
+          "age": 25.300000000000583,
+          "splashes": 2
+        },
+        {
+          "uid": 26,
+          "name": "Thích Mộc",
+          "age": 26.766666666667167,
+          "splashes": 2
+        },
+        {
+          "uid": 26,
+          "name": "Thích Mộc",
+          "age": 28.20000000000042,
+          "splashes": 2
+        },
+        {
+          "uid": 43,
+          "name": "Thiết Thụ",
+          "age": 29.666666666667002,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "grove",
+      "id": "tiger",
+      "first": 1.4333333333333282,
+      "at": 14.366666666667061,
+      "health": 708,
+      "shield": 0,
+      "end": "fallen",
+      "age": 24.400000000000635,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 3,
+          "name": "Ảnh Quỷ",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Thích Mộc",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 19,
+          "name": "Thích Mộc",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 14,
+          "name": "Thích Mộc",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 4,
+          "name": "Thiết Thụ",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Thích Mộc",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Ảnh Quỷ",
+          "age": 13.700000000000362,
+          "splashes": 0
+        },
+        {
+          "uid": 11,
+          "name": "Thiết Thụ",
+          "age": 15.166666666667101,
+          "splashes": 0
+        },
+        {
+          "uid": 7,
+          "name": "Ảnh Quỷ",
+          "age": 16.03333333333381,
+          "splashes": 0
+        },
+        {
+          "uid": 90,
+          "name": "Mộc Quỷ",
+          "age": 16.90000000000052,
+          "splashes": 0
+        },
+        {
+          "uid": 93,
+          "name": "Huyết Ưng",
+          "age": 17.733333333333896,
+          "splashes": 0
+        },
+        {
+          "uid": 93,
+          "name": "Huyết Ưng",
+          "age": 18.600000000000605,
+          "splashes": 0
+        },
+        {
+          "uid": 96,
+          "name": "Huyết Ưng",
+          "age": 19.466666666667315,
+          "splashes": 0
+        },
+        {
+          "uid": 96,
+          "name": "Huyết Ưng",
+          "age": 20.333333333334025,
+          "splashes": 0
+        },
+        {
+          "uid": 95,
+          "name": "Huyết Ưng",
+          "age": 21.200000000000735,
+          "splashes": 0
+        },
+        {
+          "uid": 95,
+          "name": "Huyết Ưng",
+          "age": 22.033333333334102,
+          "splashes": 0
+        },
+        {
+          "uid": 17,
+          "name": "Thiết Thụ",
+          "age": 23.500000000000686,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "grove",
+      "id": "phoenix",
+      "first": 1.3666666666666618,
+      "at": 16.70000000000051,
+      "health": 490,
+      "shield": 0,
+      "end": "fallen",
+      "age": 20.066666666667345,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 4
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 4
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 4
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666669,
+          "splashes": 4
+        },
+        {
+          "uid": 8,
+          "name": "Thích Mộc",
+          "age": 7.900000000000073,
+          "splashes": 4
+        },
+        {
+          "uid": 2,
+          "name": "Ảnh Quỷ",
+          "age": 9.366666666666813,
+          "splashes": 4
+        },
+        {
+          "uid": 4,
+          "name": "Thiết Thụ",
+          "age": 10.800000000000217,
+          "splashes": 4
+        },
+        {
+          "uid": 5,
+          "name": "Lộc Giác Tướng",
+          "age": 12.266666666666957,
+          "splashes": 4
+        },
+        {
+          "uid": 11,
+          "name": "Thiết Thụ",
+          "age": 13.700000000000362,
+          "splashes": 3
+        },
+        {
+          "uid": 35,
+          "name": "Thiết Thụ",
+          "age": 15.166666666667101,
+          "splashes": 4
+        },
+        {
+          "uid": 93,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 2
+        },
+        {
+          "uid": 93,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 3
+        },
+        {
+          "uid": 93,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 3
+        }
+      ]
+    },
+    {
+      "zone": "grove",
+      "id": "turtle",
+      "first": 1.1666666666666625,
+      "at": 22.86666666666739,
+      "health": 1329,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Thích Mộc",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 3,
+          "name": "Ảnh Quỷ",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Thích Mộc",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 4,
+          "name": "Thiết Thụ",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 4,
+          "name": "Thiết Thụ",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Thích Mộc",
+          "age": 13.700000000000362,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667101,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 0
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 0
+        },
+        {
+          "uid": 97,
+          "name": "Huyết Ưng",
+          "age": 20.96666666666739,
+          "splashes": 0
+        },
+        {
+          "uid": 97,
+          "name": "Huyết Ưng",
+          "age": 22.400000000000748,
+          "splashes": 0
+        },
+        {
+          "uid": 98,
+          "name": "Huyết Ưng",
+          "age": 23.86666666666733,
+          "splashes": 0
+        },
+        {
+          "uid": 92,
+          "name": "Ảnh Quỷ",
+          "age": 25.300000000000583,
+          "splashes": 0
+        },
+        {
+          "uid": 59,
+          "name": "Thích Mộc",
+          "age": 26.766666666667167,
+          "splashes": 0
+        },
+        {
+          "uid": 26,
+          "name": "Thích Mộc",
+          "age": 28.20000000000042,
+          "splashes": 0
+        },
+        {
+          "uid": 93,
+          "name": "Huyết Ưng",
+          "age": 29.666666666667002,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "grove",
+      "id": "immortal",
+      "first": 1.8999999999999932,
+      "at": 7.700000000000063,
+      "health": 440,
+      "shield": 0,
+      "counter": 8,
+      "end": "fallen",
+      "age": 14.700000000000411,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 82,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 11,
+          "name": "Thiết Thụ",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ảnh Quỷ",
+          "age": 9.366666666666813,
+          "splashes": 2
+        },
+        {
+          "uid": 11,
+          "name": "Thiết Thụ",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 7,
+          "name": "Ảnh Quỷ",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 5,
+          "name": "Lộc Giác Tướng",
+          "age": 13.700000000000362,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "heaven",
+      "id": "dragon",
+      "first": 1.4666666666666615,
+      "at": 7.766666666666733,
+      "health": 494,
+      "shield": 720,
+      "end": "fallen",
+      "age": 17.866666666667236,
+      "strikes": [
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 8,
+          "name": "Ảnh Hồ",
+          "age": 9.366666666666813,
+          "splashes": 1
+        },
+        {
+          "uid": 32,
+          "name": "Kiếm Trận",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 34,
+          "name": "Huyết Ưng",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 13.700000000000362,
+          "splashes": 2
+        },
+        {
+          "uid": 36,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667101,
+          "splashes": 2
+        },
+        {
+          "uid": 36,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "heaven",
+      "id": "tiger",
+      "first": 1.3333333333333286,
+      "at": 12.766666666666982,
+      "health": 680,
+      "shield": 0,
+      "end": "fallen",
+      "age": 18.600000000000605,
+      "strikes": [
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 7,
+          "name": "Ảnh Hồ",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 5,
+          "name": "Cửu Vĩ Hộ Pháp",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 5,
+          "name": "Cửu Vĩ Hộ Pháp",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 35,
+          "name": "Huyết Ưng",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 35,
+          "name": "Huyết Ưng",
+          "age": 13.633333333333692,
+          "splashes": 0
+        },
+        {
+          "uid": 36,
+          "name": "Huyết Ưng",
+          "age": 14.500000000000401,
+          "splashes": 0
+        },
+        {
+          "uid": 36,
+          "name": "Huyết Ưng",
+          "age": 15.366666666667111,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Lôi Ưng",
+          "age": 16.23333333333382,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Ảnh Hồ",
+          "age": 17.066666666667196,
+          "splashes": 0
+        },
+        {
+          "uid": 4,
+          "name": "Ngọc Hồ",
+          "age": 17.933333333333906,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "heaven",
+      "id": "phoenix",
+      "first": 1.399999999999995,
+      "at": 7.533333333333388,
+      "health": 490,
+      "shield": 0,
+      "end": "fallen",
+      "age": 12.233333333333622,
+      "strikes": [
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 3
+        },
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 3
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 4
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 3
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 5,
+          "name": "Cửu Vĩ Hộ Pháp",
+          "age": 10.800000000000217,
+          "splashes": 1
+        }
+      ]
+    },
+    {
+      "zone": "heaven",
+      "id": "turtle",
+      "first": 1.3333333333333286,
+      "at": 20.10000000000068,
+      "health": 1304,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 13.700000000000362,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 15.166666666667101,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 16.600000000000506,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 18.066666666667246,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 19.50000000000065,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 20.96666666666739,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 22.400000000000748,
+          "splashes": 0
+        },
+        {
+          "uid": 35,
+          "name": "Huyết Ưng",
+          "age": 23.86666666666733,
+          "splashes": 0
+        },
+        {
+          "uid": 35,
+          "name": "Huyết Ưng",
+          "age": 25.300000000000583,
+          "splashes": 0
+        },
+        {
+          "uid": 35,
+          "name": "Huyết Ưng",
+          "age": 26.766666666667167,
+          "splashes": 0
+        },
+        {
+          "uid": 35,
+          "name": "Huyết Ưng",
+          "age": 28.20000000000042,
+          "splashes": 0
+        },
+        {
+          "uid": 35,
+          "name": "Huyết Ưng",
+          "age": 29.666666666667002,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "heaven",
+      "id": "immortal",
+      "first": 1.1666666666666625,
+      "at": 7.666666666666728,
+      "health": 470,
+      "shield": 0,
+      "counter": 8,
+      "end": "fallen",
+      "age": 18.066666666667246,
+      "strikes": [
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 3,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 4,
+          "name": "Ngọc Hồ",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 6,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 8,
+          "name": "Ảnh Hồ",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 32,
+          "name": "Kiếm Trận",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 32,
+          "name": "Kiếm Trận",
+          "age": 9.366666666666813,
+          "splashes": 2
+        },
+        {
+          "uid": 37,
+          "name": "Huyết Ưng",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Lôi Ưng",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 10,
+          "name": "Ngọc Hồ",
+          "age": 13.700000000000362,
+          "splashes": 2
+        },
+        {
+          "uid": 32,
+          "name": "Kiếm Trận",
+          "age": 15.166666666667101,
+          "splashes": 2
+        },
+        {
+          "uid": 17,
+          "name": "Ảnh Hồ",
+          "age": 16.600000000000506,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "abyss",
+      "id": "dragon",
+      "first": 0.9999999999999964,
+      "at": -1,
+      "health": 0,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 5,
+          "name": "Ám Đao",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 3,
+          "name": "La Sát Thống Lĩnh",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 6,
+          "name": "Ám Đao",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 3,
+          "name": "La Sát Thống Lĩnh",
+          "age": 9.366666666666813,
+          "splashes": 2
+        },
+        {
+          "uid": 9,
+          "name": "Ám Đao",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 9,
+          "name": "Ám Đao",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 13.700000000000362,
+          "splashes": 2
+        },
+        {
+          "uid": 103,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667101,
+          "splashes": 2
+        },
+        {
+          "uid": 103,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 2
+        },
+        {
+          "uid": 104,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 2
+        },
+        {
+          "uid": 104,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 2
+        },
+        {
+          "uid": 38,
+          "name": "Ám Đao",
+          "age": 20.96666666666739,
+          "splashes": 2
+        },
+        {
+          "uid": 102,
+          "name": "Ma Thú Kỵ",
+          "age": 22.400000000000748,
+          "splashes": 2
+        },
+        {
+          "uid": 52,
+          "name": "Ám Đao",
+          "age": 23.86666666666733,
+          "splashes": 2
+        },
+        {
+          "uid": 53,
+          "name": "Ám Đao",
+          "age": 25.300000000000583,
+          "splashes": 2
+        },
+        {
+          "uid": 110,
+          "name": "Ma Thú Kỵ",
+          "age": 26.766666666667167,
+          "splashes": 2
+        },
+        {
+          "uid": 110,
+          "name": "Ma Thú Kỵ",
+          "age": 28.20000000000042,
+          "splashes": 2
+        },
+        {
+          "uid": 112,
+          "name": "Tế Sư",
+          "age": 29.666666666667002,
+          "splashes": 2
+        }
+      ]
+    },
+    {
+      "zone": "abyss",
+      "id": "tiger",
+      "first": 0.9999999999999964,
+      "at": 14.366666666667061,
+      "health": 704,
+      "shield": 0,
+      "end": "fallen",
+      "age": 24.900000000000606,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 6,
+          "name": "Ám Đao",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 4,
+          "name": "Huyền Giáp",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 10,
+          "name": "Ám Đao",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 12,
+          "name": "Huyền Giáp",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 8,
+          "name": "Huyền Giáp",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Ám Đao",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 13.700000000000362,
+          "splashes": 0
+        },
+        {
+          "uid": 103,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667101,
+          "splashes": 0
+        },
+        {
+          "uid": 104,
+          "name": "Huyết Ưng",
+          "age": 16.03333333333381,
+          "splashes": 0
+        },
+        {
+          "uid": 104,
+          "name": "Huyết Ưng",
+          "age": 16.90000000000052,
+          "splashes": 0
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 17.733333333333896,
+          "splashes": 0
+        },
+        {
+          "uid": 13,
+          "name": "Huyền Giáp",
+          "age": 18.600000000000605,
+          "splashes": 0
+        },
+        {
+          "uid": 24,
+          "name": "Ám Đao",
+          "age": 19.466666666667315,
+          "splashes": 0
+        },
+        {
+          "uid": 100,
+          "name": "Hắc Vệ",
+          "age": 20.333333333334025,
+          "splashes": 0
+        },
+        {
+          "uid": 25,
+          "name": "Huyền Giáp",
+          "age": 21.200000000000735,
+          "splashes": 0
+        },
+        {
+          "uid": 102,
+          "name": "Ma Thú Kỵ",
+          "age": 22.033333333334102,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 23.500000000000686,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "abyss",
+      "id": "phoenix",
+      "first": 1.7666666666666604,
+      "at": -1,
+      "health": 0,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 4
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 4
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 4
+        },
+        {
+          "uid": 3,
+          "name": "La Sát Thống Lĩnh",
+          "age": 6.466666666666669,
+          "splashes": 4
+        },
+        {
+          "uid": 6,
+          "name": "Ám Đao",
+          "age": 7.900000000000073,
+          "splashes": 4
+        },
+        {
+          "uid": 8,
+          "name": "Huyền Giáp",
+          "age": 9.366666666666813,
+          "splashes": 1
+        },
+        {
+          "uid": 100,
+          "name": "Hắc Vệ",
+          "age": 10.800000000000217,
+          "splashes": 3
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 13.700000000000362,
+          "splashes": 2
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667101,
+          "splashes": 4
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 4
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 4
+        },
+        {
+          "uid": 25,
+          "name": "Ám Đao",
+          "age": 19.50000000000065,
+          "splashes": 3
+        },
+        {
+          "uid": 39,
+          "name": "Huyền Giáp",
+          "age": 20.96666666666739,
+          "splashes": 3
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 22.400000000000748,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 23.86666666666733,
+          "splashes": 1
+        },
+        {
+          "uid": 67,
+          "name": "Ám Đao",
+          "age": 25.300000000000583,
+          "splashes": 1
+        },
+        {
+          "uid": 116,
+          "name": "Huyết Ưng",
+          "age": 26.766666666667167,
+          "splashes": 1
+        },
+        {
+          "uid": 116,
+          "name": "Huyết Ưng",
+          "age": 28.20000000000042,
+          "splashes": 2
+        },
+        {
+          "uid": 116,
+          "name": "Huyết Ưng",
+          "age": 29.666666666667002,
+          "splashes": 3
+        }
+      ]
+    },
+    {
+      "zone": "abyss",
+      "id": "turtle",
+      "first": 0.9999999999999964,
+      "at": 23.666666666667343,
+      "health": 1337,
+      "shield": 0,
+      "end": "expired",
+      "age": 30,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 0
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 0
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 0
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 6.466666666666669,
+          "splashes": 0
+        },
+        {
+          "uid": 4,
+          "name": "Huyền Giáp",
+          "age": 7.900000000000073,
+          "splashes": 0
+        },
+        {
+          "uid": 9,
+          "name": "Ám Đao",
+          "age": 9.366666666666813,
+          "splashes": 0
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 10.800000000000217,
+          "splashes": 0
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 12.266666666666957,
+          "splashes": 0
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 13.700000000000362,
+          "splashes": 0
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 15.166666666667101,
+          "splashes": 0
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 16.600000000000506,
+          "splashes": 0
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 18.066666666667246,
+          "splashes": 0
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 0
+        },
+        {
+          "uid": 106,
+          "name": "Huyết Ưng",
+          "age": 20.96666666666739,
+          "splashes": 0
+        },
+        {
+          "uid": 106,
+          "name": "Huyết Ưng",
+          "age": 22.400000000000748,
+          "splashes": 0
+        },
+        {
+          "uid": 106,
+          "name": "Huyết Ưng",
+          "age": 23.86666666666733,
+          "splashes": 0
+        },
+        {
+          "uid": 106,
+          "name": "Huyết Ưng",
+          "age": 25.300000000000583,
+          "splashes": 0
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 26.766666666667167,
+          "splashes": 0
+        },
+        {
+          "uid": 104,
+          "name": "Ma Thú Kỵ",
+          "age": 28.20000000000042,
+          "splashes": 0
+        },
+        {
+          "uid": 112,
+          "name": "Tế Sư",
+          "age": 29.666666666667002,
+          "splashes": 0
+        }
+      ]
+    },
+    {
+      "zone": "abyss",
+      "id": "immortal",
+      "first": 1.6666666666666607,
+      "at": 14.700000000000411,
+      "health": 389,
+      "shield": 0,
+      "counter": 8,
+      "end": "fallen",
+      "age": 19.833333333334,
+      "strikes": [
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 0.6666666666666643,
+          "splashes": 2
+        },
+        {
+          "uid": 1,
+          "name": "Huyết Ưng",
+          "age": 2.0999999999999925,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 3.566666666666654,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 4.999999999999982,
+          "splashes": 2
+        },
+        {
+          "uid": 3,
+          "name": "La Sát Thống Lĩnh",
+          "age": 6.466666666666669,
+          "splashes": 2
+        },
+        {
+          "uid": 12,
+          "name": "Hắc Vệ",
+          "age": 7.900000000000073,
+          "splashes": 2
+        },
+        {
+          "uid": 11,
+          "name": "Ám Đao",
+          "age": 9.366666666666813,
+          "splashes": 2
+        },
+        {
+          "uid": 12,
+          "name": "Hắc Vệ",
+          "age": 10.800000000000217,
+          "splashes": 2
+        },
+        {
+          "uid": 94,
+          "name": "Huyết Ưng",
+          "age": 12.266666666666957,
+          "splashes": 2
+        },
+        {
+          "uid": 13,
+          "name": "Ám Đao",
+          "age": 13.700000000000362,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 15.166666666667101,
+          "splashes": 2
+        },
+        {
+          "uid": 2,
+          "name": "Ngưu Ma",
+          "age": 16.600000000000506,
+          "splashes": 2
+        },
+        {
+          "uid": 25,
+          "name": "Ám Đao",
+          "age": 18.066666666667246,
+          "splashes": 2
+        },
+        {
+          "uid": 105,
+          "name": "Huyết Ưng",
+          "age": 19.50000000000065,
+          "splashes": 2
+        }
+      ]
+    }
+  ]
+}

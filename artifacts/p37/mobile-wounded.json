@@ -1,0 +1,128 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "mobile",
+  "state": "wounded",
+  "requestedState": "wounded",
+  "appliedState": "wounded",
+  "screenshotPath": "artifacts/p37/mobile-wounded.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "heaven",
+  "phase": "combat",
+  "command": {
+    "souls": 214,
+    "order": "attack",
+    "active": {
+      "id": "phoenix",
+      "age": 3.3999999999998067,
+      "duration": 30,
+      "hp": 789,
+      "maxHp": 1400,
+      "skillAt": -1,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "shield": 0,
+      "strikes": 2,
+      "nextStrike": 3.55,
+      "dodge": 0,
+      "pulse": 1.3000000000000007,
+      "x": -9.575450595347117,
+      "y": 11.592892324913077,
+      "z": -14.826388894904408,
+      "position": {
+        "x": -1.119251933304148,
+        "y": 11.4,
+        "z": -16.229512228059033
+      },
+      "threats": [
+        {
+          "uid": 806,
+          "x": 0.33473381522124873,
+          "y": 13.00001342662392,
+          "z": -18.58169356039791,
+          "kind": "air",
+          "damage": 131,
+          "period": 1.84,
+          "left": 1.8096666666666643
+        },
+        {
+          "uid": 804,
+          "x": 1.7928172867667607,
+          "y": 12.999985770545626,
+          "z": -18.575909033129523,
+          "kind": "air",
+          "damage": 126,
+          "period": 1.84,
+          "left": 1.0566666666666644
+        },
+        {
+          "uid": 802,
+          "x": 0.335569105388526,
+          "y": 13.000024260815376,
+          "z": -18.572382024827395,
+          "kind": "air",
+          "damage": 145,
+          "period": 1.84,
+          "left": 0.14899999999999758
+        },
+        {
+          "uid": 832,
+          "x": 0.04975540459036659,
+          "y": 13.00028510503985,
+          "z": -19.288061430975727,
+          "kind": "air",
+          "damage": 145,
+          "period": 1.84,
+          "left": 1.3823333333333319
+        }
+      ],
+      "scan": 0.21666666666666667,
+      "hurtAt": 3.3999999999998067,
+      "loss": 118,
+      "target": "Ảnh Hồ",
+      "aim": {
+        "x": -4.533305481488792,
+        "y": 9.420763576436146,
+        "z": -16.101955846893414
+      },
+      "splashes": [
+        {
+          "x": -8.749136706015404,
+          "y": 8.923799129369527,
+          "z": -15.94444442555589
+        }
+      ],
+      "source": {
+        "x": 0.33473381522124873,
+        "y": 13.00001342662392,
+        "z": -18.58169356039791
+      }
+    },
+    "cooldown": 41.60000000000019,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 1158,
+    "calls": 90,
+    "triangles": 235318,
+    "points": 195,
+    "lines": 0,
+    "geometries": 141,
+    "textures": 25
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.89696054597034,
+      "colorEntropyBits": 7.647626371930528
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

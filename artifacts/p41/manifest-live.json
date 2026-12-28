@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "runId": "p41-1798438794655",
+ "captures": [
+  {
+   "mode": "mobile",
+   "state": "coast",
+   "report": "artifacts/p41/live-mobile-coast.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "mountain",
+   "report": "artifacts/p41/live-mobile-mountain.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "grove",
+   "report": "artifacts/p41/live-mobile-grove.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "heaven",
+   "report": "artifacts/p41/live-mobile-heaven.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "abyss",
+   "report": "artifacts/p41/live-mobile-abyss.json"
+  }
+ ]
+}

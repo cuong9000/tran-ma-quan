@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trấn Ma Quan · Tuyệt kỹ thần thú · P39</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#ebeff4;background:#08131f;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+header,footer,main{width:min(1320px,92%);margin:auto}
+header{padding:44px 0 18px}header>a{float:right}
+h1,h2{color:#ffe5ac;font:700 clamp(32px,4vw,54px)/1.13 Georgia,serif;margin:16px 0}
+h2{font-size:clamp(25px,3vw,34px);margin:0}
+p{margin:10px 0;color:#c0cada;max-width:880px}
+small{letter-spacing:.14em;color:#ccab70;font-weight:bold;text-transform:uppercase}
+a{color:#f2cc8d;text-underline-offset:4px}
+nav,.choices,aside{display:flex;gap:8px;flex-wrap:wrap}
+nav{margin-top:24px}
+nav a,button,header>a{color:#e6cfaa;border:1px solid #66583e;border-radius:4px;background:#102136;font:inherit;font-size:14px;cursor:pointer;padding:10px 14px;text-decoration:none}
+nav a:hover,button:hover,button[aria-pressed=true],header>a:hover{background:#f4cf8b;color:#142036}
+section{border-top:1px solid #584831;padding:32px 0 45px;scroll-margin-top:8px}
+section h2 span{color:#e4bd7d;font-size:.72em;display:inline-block}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+figure{margin:0;min-width:0}
+img,video{display:block;object-fit:contain;width:100%;aspect-ratio:16/9;background:#030913;outline:1px solid #453d31;border-radius:3px}
+aside,.choices{margin-top:12px;align-items:center;justify-content:space-between;font-size:14px}
+.choices{justify-content:flex-start;gap:6px}
+button{padding:8px 10px;min-height:44px}
+aside{color:#bfcbdc}
+footer{padding:0 0 32px}
+@media(max-width:970px){.views{grid-template-columns:1fr;gap:24px}section{padding:22px 0 30px}}
+@media(max-width:560px){header{padding-top:22px}header>a{padding:7px 10px}small{font-size:11px}h1{margin-top:24px}nav a,button{padding:10px 9px;font-size:13px}aside{align-items:flex-start}p{font-size:15px}}
+</style>
+</head>
+<body>
+<header id="top"><a href="/">Vào game ↗</a>
+<small>Trấn Ma Quan · P39</small>
+<h1>Tuyệt kỹ thần thú</h1>
+<p>Trong trận, nhấn <strong>C</strong> hoặc chạm <strong>Thẻ</strong>. Chọn một thần thú, sau đó bấm <strong>Xem tuyệt kỹ</strong> ở góc trên bên trái. Xem thử không tiêu Ma Hồn hay thời gian triệu hồi.</p>
+<p>Các video ghi đợt 6 với lệnh Tiến công và không có người chơi bắn hỗ trợ. Thanh máu trong video lấy dữ liệu từng khung hình. Ảnh chiến trận giữ nguyên giao diện game.</p>
+<nav aria-label="Chọn thần thú"></nav></header>
+<main></main>
+<footer><a href="#top">↑ Đầu trang</a>　<a href="motion/contact.png">15 khung hình</a>　<a href="sim.json">25 lượt mô phỏng</a>　<a href="qa.json">Dữ liệu kiểm thử</a></footer>
+<script>
+const roster=[
+ ['dragon','Thanh Long','Lôi Đình Hộ Thể','Hải Long Quan','Ưu tiên địch bay và nhóm trong tầm sét lan. Ba dải sét quấn quanh thân khi nhận khiên 720 HP. Khiên tồn tại tối đa 6 giây.'],
+ ['tiger','Bạch Hổ','Cuồng Nộ','U Minh Cốc','Săn trùm, vồ thẳng, quét ngang rồi cắn ở đòn thứ ba. Khi cuồng nộ, Bạch Hổ đánh nhanh và hút máu trong 7 giây.'],
+ ['phoenix','Chu Tước','Niết Bàn','Thiên Tiên Đài','Tìm cụm địch để lửa lan tới bốn mục tiêu phụ. Khi trúng đòn kết liễu, Chu Tước bung cánh khỏi kén lửa và trở lại một lần với 35% HP.'],
+ ['turtle','Huyền Vũ','Kim Cang Bất Hoại','Ma Vực','Ưu tiên kẻ đang tấn công mình. Huyền Vũ thu chân và hạ thấp người dưới vòm giáp, giảm thêm 80% sát thương trong 5 giây.'],
+ ['immortal','Kiếm Tiên','Vạn Kiếm Quy Tông','Sơn Môn','Ưu tiên kết liễu địch còn tối đa 30 HP. Khi phản kích, kiếm tỏa ra và để lại vệt sáng đến vị trí của tối đa tám mục tiêu.']
+]
+const modes=[['desktop','art','Điện · Máy tính'],['mobile','art','Điện · Cảm ứng'],['desktop','battle','Trận · Máy tính'],['mobile','battle','Trận · Cảm ứng']]
+for(const [id,name,skill,zone,info] of roster){
+ const nav=document.createElement('a')
+ nav.href='#'+id;nav.textContent=name;document.querySelector('nav').append(nav)
+ const s=document.createElement('section')
+ s.id=id
+ s.innerHTML='<h2>'+name+' <span>· '+skill+'</span></h2><p>'+info+'</p><div class="views"><figure><a target="_blank" rel="noopener"><img width="1152" style="height:auto"></a><div class="choices"></div></figure><figure><video playsinline controls muted preload="none" aria-label="'+name+' tại '+zone+'" poster="desktop-'+id+'-battle.png" src="motion/'+id+'.webm"></video><aside><span>'+zone+' · Đợt 6 · Không tiếng</span><a href="motion/'+id+'.webm" download>Tải video ↓</a></aside></figure></div>'
+ const img=s.querySelector('img')
+ for(const [mode,kind,label] of modes){
+  const button=document.createElement('button')
+  button.textContent=label
+  s.querySelector('.choices').append(button)
+  button.onclick=()=>{
+   for(const b of s.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+   img.parentNode.href=img.src=mode+'-'+id+'-'+kind+'.png'
+   img.alt=name+' · '+label
+  }
+ }
+ s.querySelector('button').click()
+ document.querySelector('main').append(s)
+}
+document.addEventListener('play',e=>{for(const v of document.querySelectorAll('video'))if(e.target!==v)v.pause()},true)
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+</script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+{
+  "runId": "p34-1798424516318",
+  "results": [
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "briefing",
+      "phase": "preparation",
+      "wave": 1,
+      "battle": {
+        "round": 1,
+        "rounds": 3,
+        "elapsed": 0,
+        "rest": 0,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 0,
+      "ammo": 30,
+      "width": 1280,
+      "height": 720,
+      "text": "\n     \n   \n    \n  ",
+      "body": "Trở lại\nThành\n1000 / 1000\nHải Long Quan\n✓ Nỏ Liên Châu I · 18\nPháo Linh Lực I · 140\nCung Thiên Long I · 75\nThường\nÁc Mộng\nThiên Kiếp\nKéo để xoay\n↺\n10 ĐỢT · 10–12 PHÚT\n3–5 lượt mỗi đợt\nBa đợt đầu giảm sát thương lên thành. Bắn chìm thuyền trước khi lính đổ bộ. Hạ địch nhanh để rút ngắn đợt. Lưu sau đợt 3, 6, 9.\nQ\nBăng Phong Trận\n35\nE\nThiên Lôi Giáng Thế\n50\nDi chuột để ngắm · U Chọn thẻ\nTrái Bắn\nPhải Phóng to\n1–3 Đổi vũ khí\nR Nạp đạn\nEsc Tạm dừng\nVào trận",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        54,
+        46,
+        36
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "active-play",
+      "phase": "combat",
+      "wave": 1,
+      "battle": {
+        "round": 1,
+        "rounds": 3,
+        "elapsed": 9.999999999999993,
+        "rest": 0,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 9.999999999999993,
+      "ammo": 29,
+      "width": 1280,
+      "height": 720,
+      "text": "Đợt 1/10\nLượt 1/3\n00:10\nChặn thuyền vận binh\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 1/3\n00:10\nChặn thuyền vận binh\nHạ 0/40\n0\n0\n[F] Thiên Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n0\nChỉ huy\nC\nBiển ▶\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        62,
+        58,
+        57
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "regroup",
+      "phase": "combat",
+      "wave": 1,
+      "battle": {
+        "round": 1,
+        "rounds": 3,
+        "elapsed": 13.999999999999979,
+        "rest": 2.3333333333333357,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 13.999999999999979,
+      "ammo": 29,
+      "width": 1280,
+      "height": 720,
+      "text": "Đợt 1/10\nLượt 1/3\n00:14\nLượt kế sau 3s\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 1/3\n00:14\nLượt kế sau 3s\nHạ 0/40\n0\n0\n[F] Thiên Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n0\nChỉ huy\nC\nĐịch đổ bộ · Bắn chìm thuyền!\n▼ Bộ\nBiển ▶\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        62,
+        58,
+        57
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "second",
+      "phase": "combat",
+      "wave": 1,
+      "battle": {
+        "round": 2,
+        "rounds": 3,
+        "elapsed": 18.00000000000007,
+        "rest": 0,
+        "objective": "Chặn Hải Ưng"
+      },
+      "seconds": 18.00000000000007,
+      "ammo": 29,
+      "width": 1280,
+      "height": 720,
+      "text": "Đợt 1/10\nLượt 2/3\n00:18\nChặn Hải Ưng\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 2/3\n00:18\nChặn Hải Ưng\nHạ 0/40\n0\n0\n[F] Thiên Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n0\nChỉ huy\nC\nLượt 2/3 · Chặn Hải Ưng\n▼ Bộ\nBiển ▶\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%\n◆\n◆",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        62,
+        59,
+        57
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "camp",
+      "phase": "intermission",
+      "wave": 3,
+      "battle": {
+        "round": 3,
+        "rounds": 3,
+        "elapsed": 45.00000000000001,
+        "rest": 0,
+        "objective": "Đánh chìm hộ tống"
+      },
+      "seconds": 114.99999999999605,
+      "ammo": 30,
+      "width": 1280,
+      "height": 720,
+      "text": "\n   Đợt 2/10 Lượt 1/3 00:04\n   \n   Chặn thuyền vận binh Hạ 1/54\n  ",
+      "body": "Trang chủ\n141\n1\nĐỢT 3 HOÀN THÀNH\n+141 KIM NGUYÊN\nChọn nâng cấp\nChọn 1 trong 3 thẻ · Còn 3 lượt\nBẬC I\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nBẬC I\nLôi Điện\nSét lan qua 1 mục tiêu, mỗi lần gây 50%.\nBẬC I\nHỏa Tiễn\nGây 24 sát thương lửa trong 2 giây.\nXác nhận\nGiữ thẻ · Vào đợt 4\nXây dựng · 1\nTiến hóa vũ khí\nThành & Phép\nSửa thành\n889/1000 +111\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        67,
+        54,
+        55
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "restored",
+      "phase": "combat",
+      "wave": 4,
+      "battle": {
+        "round": 1,
+        "rounds": 4,
+        "elapsed": 0.9934999999999999,
+        "rest": 0,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 115.99349999999612,
+      "ammo": 30,
+      "width": 1280,
+      "height": 720,
+      "text": "Đợt 4/10\nLượt 1/4\n00:00\nChặn thuyền vận binh\nHạ 0/68",
+      "body": "HẢI LONG QUAN\nThành\n89%\nĐợt 4/10\nLượt 1/4\n00:00\nChặn thuyền vận binh\nHạ 0/68\n141\n1\nThẻ\n3\nU\n[F] Thiên Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n4\nChỉ huy\nC\nĐợt 4 · Chặn thuyền vận binh\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        53,
+        47,
+        44
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "boss",
+      "phase": "combat",
+      "wave": 10,
+      "battle": {
+        "round": 5,
+        "rounds": 5,
+        "elapsed": 87.99999999999757,
+        "rest": 0,
+        "objective": "Hạ trùm hoặc trụ vững"
+      },
+      "seconds": 607.99999999992,
+      "ammo": 30,
+      "width": 1280,
+      "height": 720,
+      "text": "Đợt 10/10\nLượt 5/5\n01:28\nHạ trùm hoặc trụ vững\nHạ 2/36",
+      "body": "HẢI LONG QUAN\nThành\n79%\nĐợt 10/10\nLượt 5/5\n01:28\nHạ trùm hoặc trụ vững\nHạ 2/36\n146\n1\nThẻ\n9\nU\nThiết giáp\nPhá chiêu để gỡ giáp\n530\nChỉ huy\nC\nCự trảo ◀ trái · Bắn lõi · 2s\n▼ Bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nHẢI LONG VƯƠNG\n3200 / 3200\nI · Thiết giáp\n!\n◆\n◆\n◆",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        58,
+        52,
+        51
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "classic",
+      "phase": "combat",
+      "wave": 4,
+      "seconds": 520,
+      "ammo": 30,
+      "width": 1280,
+      "height": 720,
+      "text": "Đợt 4/10\nHạ 0/16",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 4/10\nHạ 0/16\n141\n1\nThẻ\n3\nU\n[F] Thiên Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n144\nChỉ huy\nC\nĐợt 4 · Chặn thuyền vận binh trước khi đổ bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        45,
+        43,
+        43
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "desktop",
+      "state": "production",
+      "width": 1280,
+      "height": 720,
+      "text": "Đợt 1/10\nLượt 1/3\n00:00\nChặn thuyền vận binh\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 1/3\n00:00\nChặn thuyền vận binh\nHạ 0/40\n0\n0\n0\nChỉ huy\nC\nHạm đội tập kết · 8 giây nữa tiến công\nBiển ▶\nNgắm thuyền vận binh để chặn đổ bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%",
+      "overflow": 0,
+      "hooks": false,
+      "channels": [
+        62,
+        58,
+        56
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "briefing",
+      "phase": "preparation",
+      "wave": 1,
+      "battle": {
+        "round": 1,
+        "rounds": 3,
+        "elapsed": 0,
+        "rest": 0,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 0,
+      "ammo": 30,
+      "width": 844,
+      "height": 390,
+      "text": "\n     \n   \n    \n  ",
+      "body": "Trở lại\nThành\n1000 / 1000\nHải Long Quan\n✓ Nỏ Liên Châu I · 18\nPháo Linh Lực I · 140\nCung Thiên Long I · 75\nThường\nÁc Mộng\nThiên Kiếp\n↺\n10 ĐỢT · 10–12 PHÚT\n3–5 lượt mỗi đợt\nBa đợt đầu giảm sát thương lên thành. Bắn chìm thuyền trước khi lính đổ bộ. Hạ địch nhanh để rút ngắn đợt. Lưu sau đợt 3, 6, 9.\nBăng Phong Trận\n35\nThiên Lôi Giáng Thế\n50\nVuốt để ngắm · Giữ BẮN để tấn công\nVào trận",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        59,
+        49,
+        38
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "active-play",
+      "phase": "combat",
+      "wave": 1,
+      "battle": {
+        "round": 1,
+        "rounds": 3,
+        "elapsed": 9.999999999999993,
+        "rest": 0,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 9.999999999999993,
+      "ammo": 29,
+      "width": 844,
+      "height": 390,
+      "text": "Đợt 1/10\nLượt 1/3\n00:10\nChặn thuyền vận binh\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 1/3\n00:10\nChặn thuyền vận binh\nHạ 0/40\n0\n0\nChạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n0\nChỉ huy\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        61,
+        54,
+        50
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "regroup",
+      "phase": "combat",
+      "wave": 1,
+      "battle": {
+        "round": 1,
+        "rounds": 3,
+        "elapsed": 13.999999999999979,
+        "rest": 2.3333333333333357,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 13.999999999999979,
+      "ammo": 29,
+      "width": 844,
+      "height": 390,
+      "text": "Đợt 1/10\nLượt 1/3\n00:14\nLượt kế sau 3s\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 1/3\n00:14\nLượt kế sau 3s\nHạ 0/40\n0\n0\nChạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n0\nChỉ huy\nĐịch đổ bộ · Bắn chìm thuyền!\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        61,
+        53,
+        49
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "second",
+      "phase": "combat",
+      "wave": 1,
+      "battle": {
+        "round": 2,
+        "rounds": 3,
+        "elapsed": 18.00000000000007,
+        "rest": 0,
+        "objective": "Chặn Hải Ưng"
+      },
+      "seconds": 18.00000000000007,
+      "ammo": 29,
+      "width": 844,
+      "height": 390,
+      "text": "Đợt 1/10\nLượt 2/3\n00:18\nChặn Hải Ưng\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 2/3\n00:18\nChặn Hải Ưng\nHạ 0/40\n0\n0\nChạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n0\nChỉ huy\nLượt 2/3 · Chặn Hải Ưng\n▲ Ưng\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        61,
+        55,
+        51
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "camp",
+      "phase": "intermission",
+      "wave": 3,
+      "battle": {
+        "round": 3,
+        "rounds": 3,
+        "elapsed": 45.00000000000001,
+        "rest": 0,
+        "objective": "Đánh chìm hộ tống"
+      },
+      "seconds": 114.99999999999605,
+      "ammo": 30,
+      "width": 844,
+      "height": 390,
+      "text": "\n   Đợt 2/10 Lượt 1/3 00:04\n   \n   Chặn thuyền vận binh Hạ 1/54\n  ",
+      "body": "Trang chủ\n141\n1\nĐỢT 3 HOÀN THÀNH\n+141 KIM NGUYÊN\nChọn nâng cấp\nChọn 1 trong 3 thẻ · Còn 3 lượt\nBẬC I\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nBẬC I\nLôi Điện\nSét lan qua 1 mục tiêu, mỗi lần gây 50%.\nBẬC I\nHỏa Tiễn\nGây 24 sát thương lửa trong 2 giây.\nXác nhận\nGiữ thẻ · Vào đợt 4\nXây dựng · 1\nTiến hóa vũ khí\nThành & Phép\nSửa thành\n889/1000 +111\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        66,
+        53,
+        53
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "restored",
+      "phase": "combat",
+      "wave": 4,
+      "battle": {
+        "round": 1,
+        "rounds": 4,
+        "elapsed": 0.6602,
+        "rest": 0,
+        "objective": "Chặn thuyền vận binh"
+      },
+      "seconds": 115.6601999999961,
+      "ammo": 30,
+      "width": 844,
+      "height": 390,
+      "text": "Đợt 4/10\nLượt 1/4\n00:00\nChặn thuyền vận binh\nHạ 0/68",
+      "body": "HẢI LONG QUAN\nThành\n89%\nĐợt 4/10\nLượt 1/4\n00:00\nChặn thuyền vận binh\nHạ 0/68\n141\n1\nThẻ\n3\nChạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n4\nChỉ huy\nĐợt 4 · Chặn thuyền vận binh\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        59,
+        52,
+        47
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "boss",
+      "phase": "combat",
+      "wave": 10,
+      "battle": {
+        "round": 5,
+        "rounds": 5,
+        "elapsed": 87.99999999999757,
+        "rest": 0,
+        "objective": "Hạ trùm hoặc trụ vững"
+      },
+      "seconds": 607.99999999992,
+      "ammo": 30,
+      "width": 844,
+      "height": 390,
+      "text": "Đợt 10/10\nLượt 5/5\n01:28\nHạ trùm hoặc trụ vững\nHạ 2/36",
+      "body": "HẢI LONG QUAN\nThành\n79%\nĐợt 10/10\nLượt 5/5\n01:28\nHạ trùm hoặc trụ vững\nHạ 2/36\n146\n1\nThẻ\n9\nThiết giáp\nPhá chiêu để gỡ giáp\n530\nChỉ huy\nCự trảo ◀ trái · Bắn lõi · 2s\n▼ Bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN\nHẢI LONG VƯƠNG\n3200 / 3200\nI · Thiết giáp\n!\n◆\n◆\n◆",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        62,
+        54,
+        51
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "classic",
+      "phase": "combat",
+      "wave": 4,
+      "seconds": 520,
+      "ammo": 30,
+      "width": 844,
+      "height": 390,
+      "text": "Đợt 4/10\nHạ 0/16",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 4/10\nHạ 0/16\n141\n1\nThẻ\n3\nChạm Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n144\nChỉ huy\nĐợt 4 · Chặn thuyền vận binh trước khi đổ bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN",
+      "overflow": 0,
+      "hooks": true,
+      "channels": [
+        52,
+        48,
+        45
+      ]
+    },
+    {
+      "runId": "p34-1798424516318",
+      "mode": "mobile",
+      "state": "production",
+      "width": 844,
+      "height": 390,
+      "text": "Đợt 1/10\nLượt 1/3\n00:00\nChặn thuyền vận binh\nHạ 0/40",
+      "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 1/10\nLượt 1/3\n00:00\nChặn thuyền vận binh\nHạ 0/40\n0\n0\n0\nChỉ huy\nHạm đội tập kết · 8 giây nữa tiến công\nNgắm thuyền vận binh để chặn đổ bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n29 / 30\nBăng\n35\nLôi\n50\nHỏa\n65\nKiếm\n80\nLinh lực 100/100\nTuyệt kỹ 0%\nBẮN",
+      "overflow": 0,
+      "hooks": false,
+      "channels": [
+        60,
+        53,
+        49
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,42 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "tablet",
+  "state": "command",
+  "requestedState": "command",
+  "appliedState": "command",
+  "screenshotPath": "artifacts/p37/tablet-command.png",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 165,
+    "calls": 9,
+    "triangles": 11910,
+    "points": 0,
+    "lines": 0,
+    "geometries": 112,
+    "textures": 13
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.567183774160746,
+      "colorEntropyBits": 7.35137961318469
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

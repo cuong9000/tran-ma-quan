@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/crest.svg">
+<title>Thần Thú Thức Tỉnh · Trấn Ma Quan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(94%,1400px);padding:32px 0;background:radial-gradient(ellipse at top,#1b3941,transparent 820px),#06101b;color:#f5e4c3;font:16px/1.55 system-ui}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{justify-content:start;gap:10px 24px;padding:16px 0}
+h1,h2{font:normal clamp(33px,4vw,60px)/1.15 "Times New Roman",serif;margin:3px 0}
+h2{font-size:36px}
+small{font-weight:600;letter-spacing:.14em;color:#f8bf76}
+a{color:#a4eadc;text-underline-offset:.28em}
+.play,button{background:#0b4e47;color:#fff1ce;border:1px solid #edcf8d;text-decoration:none;padding:10px 16px;font:inherit;border-radius:3px;cursor:pointer}
+p,figcaption{color:#ccdadb;margin:8px 0 16px}
+section{border-top:1px solid #745c41;margin:18px 0;padding:32px 0 5px}
+div.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;min-width:0}
+img,video{display:block;width:100%;aspect-ratio:16/9;border:1px solid #957348}
+figcaption{font-size:14px}
+button{padding:8px 11px;font-size:14px;background:transparent;color:#f6ddac;border-color:#9b8455}
+button[aria-pressed=true]{background:#e9c787;color:#0c151c}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+@media(max-width:850px){div.pair{grid-template-columns:1fr;gap:4px}body{font-size:15px}button{padding:8px}}
+</style>
+<header>
+ <div><small>TRẤN MA QUAN · P36</small><h1>Thần Thú Thức Tỉnh</h1></div>
+ <a class="play" href="/">Vào game</a>
+</header>
+<p>Đổi giữa ba ảnh để so sánh mô hình trong điện. Bấm vào ảnh để xem kích thước gốc. Video ghi từ cảnh chiến đấu 3D, không có âm thanh và lớp giao diện.</p>
+<nav aria-label="Chọn thần thú"></nav>
+<main></main>
+<footer><a href="#">Về đầu trang</a><a href="/assets/concepts/p36-bach-ho/index.html">Bốn concept Bạch Hổ</a><a href="qa.json">Kết quả kiểm thử</a></footer>
+<script>
+const works=[
+ ['tiger','Bạch Hổ','U Minh Cốc','Giáp vân mây mở thành ba tầng. Ánh vàng viền vằn lông và tập trung ở vuốt khi vồ.'],
+ ['dragon','Thanh Long','Sơn Môn','Vảy lưng dựng lên từng lớp, sét tụ ở sừng và mõm rồi lan qua đội hình địch.'],
+ ['phoenix','Chu Tước','Hải Long Quan','Cánh mở hàng lông viền vàng. Các lông lửa ngoài cùng sáng lên khi Chu Tước bổ xuống.'],
+ ['turtle','Huyền Vũ','Ma Vực','Mai đá nâng lên, lộ các khe sáng xanh. Linh xà vươn tới khi kết giới xuất hiện.'],
+ ['immortal','Kiếm Tiên','Thiên Tiên Đài','Giáp vai bung ra, tà áo nâng theo gió và năm lưỡi kiếm xòe sau lưng trước khi phóng phi kiếm.']
+]
+for(const [id,name,zone,detail] of works){
+ const section=document.createElement('section')
+ section.id=id
+ document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="#'+id+'">'+name+'</a>')
+ section.innerHTML=`
+ <small>${zone.toUpperCase()}</small><h2>${name}</h2>
+ <p>${detail}</p>
+ <div class="controls">
+  <button data-file="../p35/desktop-${id}-view.png" aria-pressed="false">P35</button>
+  <button data-file="desktop-${id}-view.png" aria-pressed="true">P36 · Trong điện</button>
+  <button data-file="desktop-${id}-skill.png" aria-pressed="false">P36 · Thức tỉnh</button>
+ </div>
+ <div class="pair">
+ <figure>
+  <a class="source" href="desktop-${id}-view.png"><img src="desktop-${id}-view.png" alt="${name} trong điện"></a>
+  <figcaption>Cảm ứng giả lập · <a href="mobile-${id}-view.png">Trong điện</a> · <a href="mobile-${id}-skill.png">Thức tỉnh</a></figcaption>
+ </figure>
+ <figure>
+  <video controls playsinline muted loop preload="none" poster="desktop-${id}.png" src="motion/${id}.webm" aria-label="${name} xuất chiến"></video>
+  <figcaption>Trong trận · <a href="desktop-${id}.png">Máy tính</a> · <a href="mobile-${id}.png">Cảm ứng giả lập</a> · <a href="motion/${id}.webm" download>Tải video</a></figcaption>
+ </figure>
+ </div>`
+ document.querySelector('main').append(section)
+ const buttons=section.querySelectorAll('button')
+ for(const button of buttons)button.onclick=()=>{
+  for(const item of buttons)item.setAttribute('aria-pressed',String(item===button))
+  section.querySelector('img').src=section.querySelector('.source').href=button.dataset.file
+  section.querySelector('img').alt=name+' · '+button.textContent
+ }
+}
+</script>
+</html>

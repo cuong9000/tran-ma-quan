@@ -1,0 +1,102 @@
+{
+  "mode": "desktop",
+  "state": "portrait",
+  "zone": "coast",
+  "renderer": {
+    "frame": 198,
+    "calls": 11,
+    "triangles": 27078,
+    "points": 0,
+    "lines": 0,
+    "geometries": 94,
+    "textures": 33
+  },
+  "phase": "paused",
+  "clock": 15.999999999999954,
+  "channels": [
+    72,
+    62,
+    55
+  ],
+  "top": [
+    {
+      "name": "guardian · mantle",
+      "n": 17128,
+      "count": 1,
+      "total": 17128,
+      "geo": 3735
+    },
+    {
+      "name": "Kiếm Tiên · đầu",
+      "n": 4976,
+      "count": 1,
+      "total": 4976,
+      "geo": 3743
+    },
+    {
+      "name": "guardian",
+      "n": 120,
+      "count": 22,
+      "total": 2640,
+      "geo": 3728
+    },
+    {
+      "name": "TorusGeometry",
+      "n": 1152,
+      "count": 1,
+      "total": 1152,
+      "geo": 3741
+    },
+    {
+      "name": "guardian",
+      "n": 8,
+      "count": 59,
+      "total": 472,
+      "geo": 3732
+    },
+    {
+      "name": "CylinderGeometry",
+      "n": 384,
+      "count": 1,
+      "total": 384,
+      "geo": 3738
+    },
+    {
+      "name": "guardian",
+      "n": 36,
+      "count": 5,
+      "total": 180,
+      "geo": 3729
+    },
+    {
+      "name": "CircleGeometry",
+      "n": 96,
+      "count": 1,
+      "total": 96,
+      "geo": 3739
+    },
+    {
+      "name": "guardian",
+      "n": 14,
+      "count": 2,
+      "total": 28,
+      "geo": 3730
+    },
+    {
+      "name": "guardian",
+      "n": 20,
+      "count": 1,
+      "total": 20,
+      "geo": 3733
+    },
+    {
+      "name": "PlaneGeometry",
+      "n": 2,
+      "count": 1,
+      "total": 2,
+      "geo": 3742
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "runId": "p40-1798437566151"
+}

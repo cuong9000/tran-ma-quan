@@ -1,0 +1,106 @@
+{
+ "runId": "p41-1798438794655",
+ "rows": [
+  {
+   "runId": "p41-1798438794655",
+   "mode": "mobile",
+   "state": "coast",
+   "boss": {
+    "uid": 111,
+    "id": "hai_long_vuong",
+    "hp": 1302,
+    "age": 88.22999999999756
+   },
+   "focus": "Hải Long Vương (T)",
+   "peak": 279578,
+   "calls": 138,
+   "seen": true,
+   "strikes": 2,
+   "elapsedMs": 3157,
+   "frames": 141,
+   "fps": 44.7,
+   "p95Ms": 30.1
+  },
+  {
+   "runId": "p41-1798438794655",
+   "mode": "mobile",
+   "state": "mountain",
+   "boss": {
+    "uid": 507,
+    "id": "mountain_king",
+    "hp": 1383,
+    "age": 91.22999999999739
+   },
+   "focus": "Ngưu Ma (T)",
+   "peak": 296597,
+   "calls": 150,
+   "seen": true,
+   "strikes": 2,
+   "elapsedMs": 3152,
+   "frames": 128,
+   "fps": 40.6,
+   "p95Ms": 30.1
+  },
+  {
+   "runId": "p41-1798438794655",
+   "mode": "mobile",
+   "state": "grove",
+   "boss": {
+    "uid": 662,
+    "id": "grove_lord",
+    "hp": 1557,
+    "age": 88.22999999999756
+   },
+   "focus": "Mộc Yêu Vương (T)",
+   "peak": 258030,
+   "calls": 103,
+   "seen": true,
+   "strikes": 2,
+   "elapsedMs": 3174,
+   "frames": 165,
+   "fps": 52,
+   "p95Ms": 29.7
+  },
+  {
+   "runId": "p41-1798438794655",
+   "mode": "mobile",
+   "state": "heaven",
+   "boss": {
+    "uid": 757,
+    "id": "sky_phoenix",
+    "hp": 1703,
+    "age": 89.2299999999975
+   },
+   "focus": "Thiên Hỏa Phượng (T)",
+   "peak": 281507,
+   "calls": 122,
+   "seen": true,
+   "strikes": 2,
+   "elapsedMs": 3152,
+   "frames": 214,
+   "fps": 67.9,
+   "p95Ms": 15.2
+  },
+  {
+   "runId": "p41-1798438794655",
+   "mode": "mobile",
+   "state": "abyss",
+   "boss": {
+    "uid": 872,
+    "id": "demon_emperor",
+    "hp": 2043,
+    "age": 89.2299999999975
+   },
+   "focus": "Ma Đế (T)",
+   "peak": 272502,
+   "calls": 140,
+   "seen": true,
+   "strikes": 2,
+   "elapsedMs": 3158,
+   "frames": 158,
+   "fps": 50,
+   "p95Ms": 29.7
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101716">
+<link rel="icon" href="data:,">
+<title>Bạch Hổ · Trấn Ma Quan</title>
+<style>
+  * {box-sizing:border-box}
+  :root {color-scheme:dark; --gold:#e9c280; --pale:#faf0db; --line:#cba56747}
+  body {margin:0; color:var(--pale); background:radial-gradient(ellipse at 48% 0%,#203430 0%,transparent 68%),#0b1011; min-height:100vh; font:15px/1.5 system-ui,sans-serif}
+  main {width:min(94%,max(880px,150svh - 250px),1536px); margin:auto; padding:20px 0}
+  header,nav,.bar,.identity,footer {display:flex; gap:14px; align-items:center; justify-content:space-between}
+  header {margin-bottom:18px}
+  svg {color:var(--gold)}
+  small,.num {color:var(--gold); font:bold 11px/1.4 system-ui,sans-serif; letter-spacing:.16em}
+  h1,h2 {font:normal 38px/1.12 "Times New Roman",serif; margin:0}
+  h2 {font-size:clamp(19px,1.75vw,28px)}
+  nav {gap:4px; padding:4px; border:1px solid var(--line); background:#080d0e88; border-radius:6px}
+  button,a,select {font:inherit; color:inherit; text-decoration:none; cursor:pointer; border:0; background:transparent; padding:0}
+  nav a,select,.action {padding:10px 16px; font-size:14px; border-radius:3px}
+  nav a[aria-current=page] {background:#ead1a0; color:#1c201e; font-weight:600}
+  nav a:hover:not([aria-current=page]),.action:hover,select:hover {background:#284039}
+  :focus-visible {outline:3px solid var(--gold); outline-offset:3px}
+  #grid {display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .plate,.photo {position:relative; display:block; overflow:hidden; border-radius:5px; box-shadow:0 5px 18px #0004; aspect-ratio:3/2}
+  .plate:after,.photo:after {content:""; position:absolute; inset:0; border:1px solid #ecd09952; border-radius:inherit; pointer-events:none}
+  .plate:hover:after {border-color:var(--gold)}
+  img {display:block; width:100%; height:auto}
+  .caption {position:absolute; inset:auto 0 0; padding:9% 4% 3%; display:flex; align-items:center; gap:12px; background:linear-gradient(transparent,#050809e0 88%); text-shadow:0 1px 6px #000}
+  .num {border-right:1px solid #e6c58c88; padding-right:12px; font-size:13px}
+  .caption b {margin-left:auto; color:var(--gold); font-weight:400; font-size:19px}
+  .viewer {width:min(100%,max(680px,150svh - 380px),1200px); margin:auto}
+  .bar {margin-bottom:12px}
+  select,.action {border:1px solid var(--line); background:#101b1b; color:var(--pale)}
+  select {width:42%; min-width:0; flex:1}
+  [hidden] {display:none!important}
+  #wipe {--split:50%; isolation:isolate}
+  #leftImage {position:absolute; inset:0; clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+  #line {position:absolute; top:0; bottom:0; left:var(--split); width:2px; transform:translateX(-50%); background:#fff3d4; box-shadow:0 1px 6px #111}
+  #line:after {content:"‹  ›"; display:grid; place-content:center; white-space:pre; position:absolute; top:50%; transform:translate(-50%,-50%); font:bold 25px Georgia; background:#0a191ae0; border:1px solid var(--gold); border-radius:50%; width:44px; height:44px}
+  input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y}
+  #wipe:focus-within {outline:2px solid var(--gold); outline-offset:3px}
+  p,footer {color:#bdc8c4; font-size:14px}
+  .photo + p {margin:12px 0 0; text-align:center}
+  footer {margin-top:16px; font-size:13px; gap:6px; flex-wrap:wrap}
+  footer a {color:var(--gold)}
+  footer a:hover {text-decoration:underline}
+  @media (max-width:740px) {
+    main {width:93%; padding:16px 0}
+    header {flex-direction:column; align-items:stretch; gap:12px; margin-bottom:12px}
+    .identity {justify-content:center}
+    h1 {font-size:32px}
+    nav a {text-align:center; flex:1}
+    #grid {grid-template-columns:1fr; gap:12px}
+    .bar {gap:6px}
+    .action,select {padding:10px 7px; font-size:13px}
+    .action {min-width:40px; text-align:center}
+    footer {justify-content:center; text-align:center}
+    .caption {padding-bottom:4%}
+  }
+</style>
+<main>
+  <header>
+    <div class="identity">
+      <svg width="54" height="54" viewBox="-30 -30 60 60" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle r="26"/><circle r="23" stroke-dasharray="1.2 2.24" stroke-width="2.3"/>
+        <path d="M0-21 4-9 14-14 9-4 21 0 9 4 14 14 4 9 0 21-4 9-14 14-9 4-21 0-9-4-14-14-4-9Z"/>
+        <path d="M0-12 4-4 12 0 4 4 0 12-4 4-12 0-4-4Z" fill="currentColor"/>
+      </svg>
+      <div><small>TRẤN MA QUAN · P36.1</small><h1>Bạch Hổ</h1></div>
+    </div>
+    <nav aria-label="Chế độ xem">
+      <a href="#bo-anh" id="overview">Bộ ảnh</a>
+      <a href="#2-3" id="compare">So sánh</a>
+    </nav>
+  </header>
+  <section id="grid" aria-label="Bốn hướng mỹ thuật"></section>
+  <section id="single" class="viewer" aria-label="Xem ảnh lớn" hidden>
+    <div class="bar">
+      <a class="action" id="prev" aria-label="Ảnh trước">←</a>
+      <h2 id="name" aria-live="polite"></h2>
+      <a class="action" id="next" aria-label="Ảnh sau">→</a>
+    </div>
+    <a id="original" class="photo" target="_blank" rel="noopener" title="Mở PNG gốc trong thẻ mới"><img id="hero" alt=""></a>
+    <p id="note"></p>
+  </section>
+  <section id="pair" class="viewer" aria-label="Đối chiếu hai ảnh" hidden>
+    <div class="bar">
+      <select id="left" aria-label="Ảnh trái"></select>
+      <button class="action" id="swap" aria-label="Đổi hai bên" title="Đổi hai bên">⇄</button>
+      <select id="right" aria-label="Ảnh phải"></select>
+    </div>
+    <div class="photo" id="wipe">
+      <img id="rightImage" alt="">
+      <img id="leftImage" alt="">
+      <div id="line" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" id="slider" aria-label="Tỷ lệ ảnh bên trái">
+    </div>
+    <p>Kéo vạch chia hoặc dùng phím ← → để so sánh hai ảnh.</p>
+  </section>
+  <footer><span id="tip"></span><span>Ảnh ý tưởng 2D · 1536 × 1024</span></footer>
+</main>
+<script>
+  const works = [
+    ['01-dien-anh.png','Thần Thoại Điện Ảnh','Nắng sớm rọi qua lớp lông ẩm. Vết xước trên giáp và dây da khâu tay tạo cảm giác đã qua nhiều trận chiến.'],
+    ['02-tien-hiep.png','Tiên Hiệp Cao Cấp','Bờm bạc vuốt ngược, giáp vân mây và viên ngọc xanh tạo dáng vẻ uy nghi khi Bạch Hổ đứng trong điện.'],
+    ['03-thuc-tinh.png','Thần Thú Thức Tỉnh','Các phiến giáp tách khỏi vai. Vệt sáng chạy dọc vằn lông và hội tụ ở móng vuốt khi Bạch Hổ tung chiêu.'],
+    ['04-hac-am.png','Hắc Ám Thần Thoại','Ánh trăng viền bộ lông ướt mưa. Mặt thú đúc nổi trên giáp đồng sẫm làm Bạch Hổ trông dữ dằn hơn.']
+  ]
+  const el = id => document.getElementById(id)
+  const left = el('left'), right = el('right'), slider = el('slider')
+  const shortNames = ['Điện ảnh','Tiên hiệp','Thức tỉnh','Hắc ám']
+  works.forEach(([file,title],index) => {
+    const i = index+1
+    el('grid').insertAdjacentHTML('beforeend',
+      '<a class="plate" href="#'+i+'"><img src="'+file+'" alt=""><div class="caption"><span class="num">0'+i+'</span><h2>'+title+'</h2><b aria-hidden="true">↗</b></div></a>')
+    for (const select of [left,right]) select.add(new Option('0'+i+' · '+shortNames[index],i))
+  })
+  function openPair(a,b) { location.hash = a+'-'+b }
+  left.onchange = () => openPair(left.value,left.value===right.value ? location.hash[1] : right.value)
+  right.onchange = () => openPair(left.value===right.value ? location.hash[3] : left.value,right.value)
+  el('swap').onclick = () => openPair(right.value,left.value)
+  function slide() {
+    el('wipe').style.setProperty('--split',slider.value+'%')
+    slider.setAttribute('aria-valuetext',slider.value+'% bên trái')
+  }
+  slider.oninput = slide
+  function display() {
+    const hash = location.hash.slice(1)
+    const pair = /^[1-4]-[1-4]$/.test(hash) && hash[0]!==hash[2]
+    const single = /^[1-4]$/.test(hash)
+    el('grid').hidden = single || pair
+    el('pair').hidden = !pair
+    el('single').hidden = !single
+    el('overview').setAttribute('aria-current',pair ? 'false' : 'page')
+    el('compare').setAttribute('aria-current',pair ? 'page' : 'false')
+    if (pair) {
+      left.value = hash[0]
+      right.value = hash[2]
+      for (const select of [left,right]) {
+        const [file,title] = works[select.value-1]
+        const img = el(select.id+'Image')
+        img.src = file
+        img.alt = title
+      }
+      slider.value = 50
+      slide()
+      el('compare').href = '#'+hash
+      el('tip').textContent = 'Chọn hai phong cách để đối chiếu.'
+    } else if (single) {
+      const idx = Number(hash)-1
+      const [file,title,note] = works[idx]
+      el('name').textContent = '0'+hash+' · '+title
+      el('note').textContent = note
+      el('hero').src = el('original').href = file
+      el('hero').alt = title
+      el('prev').href = '#'+((idx+3)%4+1)
+      el('next').href = '#'+((idx+1)%4+1)
+      el('compare').href = '#'+hash+'-'+(hash==='2'?'3':'2')
+      el('tip').innerHTML = '<a href="'+file+'" download>Tải ảnh PNG gốc ↓</a>'
+    } else {
+      el('tip').textContent = 'Chọn ảnh hoặc nhấn phím 1–4 để xem lớn.'
+    }
+    window.scrollTo(0,0)
+  }
+  addEventListener('hashchange',display)
+  addEventListener('keydown',e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('select,input')) return
+    if (/^[1-4]$/.test(e.key)) location.hash = e.key
+    if (e.key==='Escape') location.hash = 'bo-anh'
+    if (el('single').hidden) return
+    if (e.key==='ArrowLeft') el('prev').click()
+    if (e.key==='ArrowRight') el('next').click()
+  })
+  display()
+</script>
+</html>

@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "runId": "p39-1798436489531",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "dragon-art",
+      "report": "artifacts/p39/desktop-dragon-art.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon-battle",
+      "report": "artifacts/p39/desktop-dragon-battle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-art",
+      "report": "artifacts/p39/desktop-tiger-art.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-battle",
+      "report": "artifacts/p39/desktop-tiger-battle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix-art",
+      "report": "artifacts/p39/desktop-phoenix-art.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix-battle",
+      "report": "artifacts/p39/desktop-phoenix-battle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle-art",
+      "report": "artifacts/p39/desktop-turtle-art.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle-battle",
+      "report": "artifacts/p39/desktop-turtle-battle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal-art",
+      "report": "artifacts/p39/desktop-immortal-art.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal-battle",
+      "report": "artifacts/p39/desktop-immortal-battle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon-art",
+      "report": "artifacts/p39/mobile-dragon-art.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon-battle",
+      "report": "artifacts/p39/mobile-dragon-battle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-art",
+      "report": "artifacts/p39/mobile-tiger-art.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-battle",
+      "report": "artifacts/p39/mobile-tiger-battle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix-art",
+      "report": "artifacts/p39/mobile-phoenix-art.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix-battle",
+      "report": "artifacts/p39/mobile-phoenix-battle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle-art",
+      "report": "artifacts/p39/mobile-turtle-art.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle-battle",
+      "report": "artifacts/p39/mobile-turtle-battle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal-art",
+      "report": "artifacts/p39/mobile-immortal-art.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal-battle",
+      "report": "artifacts/p39/mobile-immortal-battle.json"
+    }
+  ]
+}

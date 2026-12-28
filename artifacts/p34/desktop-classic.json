@@ -1,0 +1,20 @@
+{
+  "runId": "p34-1798424516318",
+  "mode": "desktop",
+  "state": "classic",
+  "phase": "combat",
+  "wave": 4,
+  "seconds": 520,
+  "ammo": 30,
+  "width": 1280,
+  "height": 720,
+  "text": "Đợt 4/10\nHạ 0/16",
+  "body": "HẢI LONG QUAN\nThành\n100%\nĐợt 4/10\nHạ 0/16\n141\n1\nThẻ\n3\nU\n[F] Thiên Hỏa\nNhắm giữa cụm quân để đốt cả vùng\n144\nChỉ huy\nC\nĐợt 4 · Chặn thuyền vận binh trước khi đổ bộ\nTụ khí\n0/5\nNỏ Liên Châu I\n30 / 30\n1\n2\n3\nR\nQ\n35\nE\n50\nF\n65\nG\n80\nLinh lực 100/100\nTuyệt kỹ 0%",
+  "overflow": 0,
+  "hooks": true,
+  "channels": [
+    45,
+    43,
+    43
+  ]
+}

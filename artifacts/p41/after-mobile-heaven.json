@@ -1,0 +1,463 @@
+{
+ "runId": "p41-1798439970580",
+ "mode": "mobile",
+ "state": "heaven",
+ "boss": {
+  "uid": 764,
+  "id": "sky_phoenix",
+  "hp": 1703,
+  "age": 89.2299999999975
+ },
+ "focus": "Thiên Hỏa Phượng (T)",
+ "peak": 281163,
+ "calls": 122,
+ "channels": [
+  79,
+  62,
+  58
+ ],
+ "frames": [
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "boss": "sky_phoenix",
+   "hpBoss": 1703,
+   "round": 5,
+   "troops": 42,
+   "meteor": 32,
+   "swords": 45,
+   "blades": 0,
+   "embers": 13,
+   "renderer": {
+    "frame": 1363,
+    "calls": 117,
+    "triangles": 261319,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.37999999999998124,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1703,
+   "round": 5,
+   "troops": 42,
+   "meteor": 31.619999999999983,
+   "swords": 44.62000000000002,
+   "blades": 120,
+   "embers": 13,
+   "renderer": {
+    "frame": 1373,
+    "calls": 121,
+    "triangles": 268649,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.6799999999999642,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1568,
+   "round": 5,
+   "troops": 42,
+   "meteor": 31.31999999999997,
+   "swords": 44.320000000000036,
+   "blades": 120,
+   "embers": 99,
+   "renderer": {
+    "frame": 1379,
+    "calls": 120,
+    "triangles": 270387,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.9599999999999511,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1307,
+   "round": 5,
+   "troops": 42,
+   "meteor": 31.039999999999957,
+   "swords": 44.04000000000005,
+   "blades": 83,
+   "embers": 99,
+   "renderer": {
+    "frame": 1405,
+    "calls": 122,
+    "triangles": 281163,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.239999999999938,
+   "hp": 1164,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1285,
+   "round": 5,
+   "troops": 42,
+   "meteor": 30.759999999999945,
+   "swords": 43.76000000000006,
+   "blades": 76,
+   "embers": 63,
+   "renderer": {
+    "frame": 1411,
+    "calls": 122,
+    "triangles": 280845,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.6899999999999125,
+   "hp": 1164,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1285,
+   "round": 5,
+   "troops": 39,
+   "meteor": 30.309999999999924,
+   "swords": 43.31000000000009,
+   "blades": 29,
+   "embers": 27,
+   "renderer": {
+    "frame": 1431,
+    "calls": 115,
+    "triangles": 275385,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.119999999999891,
+   "hp": 1164,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1233,
+   "round": 5,
+   "troops": 38,
+   "meteor": 29.879999999999903,
+   "swords": 42.88000000000011,
+   "blades": 0,
+   "embers": 27,
+   "renderer": {
+    "frame": 1437,
+    "calls": 115,
+    "triangles": 272441,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.5299999999998732,
+   "hp": 1027,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1211,
+   "round": 5,
+   "troops": 41,
+   "meteor": 29.469999999999885,
+   "swords": 42.470000000000134,
+   "blades": 0,
+   "embers": 27,
+   "renderer": {
+    "frame": 1443,
+    "calls": 112,
+    "triangles": 268957,
+    "points": 195,
+    "lines": 0,
+    "geometries": 162,
+    "textures": 22
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 3.149999999999835,
+   "hp": 1027,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 764,
+   "name": "Thiên Hỏa Phượng",
+   "boss": "sky_phoenix",
+   "hpBoss": 1202,
+   "round": 5,
+   "troops": 41,
+   "meteor": 28.849999999999856,
+   "swords": 41.850000000000165,
+   "blades": 0,
+   "embers": 27,
+   "renderer": {
+    "frame": 1449,
+    "calls": 112,
+    "triangles": 260351,
+    "points": 195,
+    "lines": 0,
+    "geometries": 163,
+    "textures": 22
+   }
+  }
+ ],
+ "groups": {
+  "gilt": {
+   "tris": 16836,
+   "hidden": 0,
+   "calls": 3
+  },
+  "lacquer": {
+   "tris": 240,
+   "hidden": 0,
+   "calls": 1
+  },
+  "steel": {
+   "tris": 1452,
+   "hidden": 0,
+   "calls": 1
+  },
+  "grips": {
+   "tris": 2792,
+   "hidden": 0,
+   "calls": 1
+  },
+  "jade": {
+   "tris": 992,
+   "hidden": 0,
+   "calls": 2
+  },
+  "energy": {
+   "tris": 5532,
+   "hidden": 0,
+   "calls": 7
+  },
+  "static": {
+   "tris": 62684,
+   "hidden": 1308,
+   "calls": 31
+  },
+  "fortress": {
+   "tris": 432,
+   "hidden": 0,
+   "calls": 1
+  },
+  "body": {
+   "tris": 73552,
+   "hidden": 0,
+   "calls": 5
+  },
+  "guardian": {
+   "tris": 3548,
+   "hidden": 0,
+   "calls": 5
+  },
+  "guardian · mantle": {
+   "tris": 5508,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian · glints": {
+   "tris": 10,
+   "hidden": 0,
+   "calls": 1
+  },
+  "Kiếm Tiên · đầu": {
+   "tris": 1760,
+   "hidden": 0,
+   "calls": 1
+  },
+  "spindrift": {
+   "tris": 2,
+   "hidden": 0,
+   "calls": 1
+  },
+  "fallen-armour": {
+   "tris": 440,
+   "hidden": 0,
+   "calls": 1
+  },
+  "warband-blade": {
+   "tris": 528,
+   "hidden": 0,
+   "calls": 1
+  },
+  "warband-guard": {
+   "tris": 544,
+   "hidden": 0,
+   "calls": 1
+  },
+  "ascendant-crest": {
+   "tris": 1200,
+   "hidden": 0,
+   "calls": 1
+  },
+  "metal": {
+   "tris": 2888,
+   "hidden": 0,
+   "calls": 1
+  },
+  "wind-heaven": {
+   "tris": 10,
+   "hidden": 0,
+   "calls": 1
+  },
+  "reserve-cloud_fox": {
+   "tris": 24768,
+   "hidden": 0,
+   "calls": 2
+  },
+  "blood_hawk": {
+   "tris": 896,
+   "hidden": 0,
+   "calls": 3
+  },
+  "cloud_fox": {
+   "tris": 2112,
+   "hidden": 0,
+   "calls": 2
+  },
+  "sword_circle": {
+   "tris": 12032,
+   "hidden": 0,
+   "calls": 5
+  },
+  "sky_blade": {
+   "tris": 5136,
+   "hidden": 0,
+   "calls": 12
+  },
+  "storm_hawk": {
+   "tris": 1392,
+   "hidden": 0,
+   "calls": 4
+  },
+  "sky_phoenix": {
+   "tris": 31829,
+   "hidden": 0,
+   "calls": 10
+  }
+ },
+ "lock": {
+  "order": "focus",
+  "uid": 764,
+  "target": "Thiên Hỏa Phượng",
+  "strikes": 3,
+  "label": "◎ THIÊN HỎA PHƯỢNG"
+ },
+ "bar": [
+  {
+   "a": "order-defend",
+   "x": 12.359375,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 173.8125,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-attack",
+   "x": 176.8125,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 338.265625,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-focus",
+   "x": 341.265625,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 502.71875,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-boss",
+   "x": 505.71875,
+   "y": 53,
+   "width": 161.453125,
+   "height": 44,
+   "right": 667.171875,
+   "bottom": 97,
+   "fits": true,
+   "pressed": "true"
+  },
+  {
+   "a": "withdraw",
+   "x": 670.171875,
+   "y": 53,
+   "width": 161.46875,
+   "height": 44,
+   "right": 831.640625,
+   "bottom": 97,
+   "fits": true,
+   "pressed": null
+  }
+ ]
+}

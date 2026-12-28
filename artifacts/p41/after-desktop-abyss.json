@@ -1,0 +1,463 @@
+{
+ "runId": "p41-1798439970580",
+ "mode": "desktop",
+ "state": "abyss",
+ "boss": {
+  "uid": 991,
+  "id": "demon_emperor",
+  "hp": 2043,
+  "age": 89.2299999999975
+ },
+ "focus": "Ma Đế (T)",
+ "peak": 439901,
+ "calls": 152,
+ "channels": [
+  79,
+  67,
+  57
+ ],
+ "frames": [
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "boss": "demon_emperor",
+   "hpBoss": 2043,
+   "round": 5,
+   "troops": 106,
+   "meteor": 32,
+   "swords": 45,
+   "blades": 0,
+   "embers": 22,
+   "renderer": {
+    "frame": 8102,
+    "calls": 142,
+    "triangles": 419179,
+    "points": 620,
+    "lines": 0,
+    "geometries": 199,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.37999999999998124,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 2043,
+   "round": 5,
+   "troops": 106,
+   "meteor": 31.619999999999983,
+   "swords": 44.62000000000002,
+   "blades": 240,
+   "embers": 22,
+   "renderer": {
+    "frame": 8153,
+    "calls": 148,
+    "triangles": 435443,
+    "points": 620,
+    "lines": 0,
+    "geometries": 200,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.6799999999999642,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 2016,
+   "round": 5,
+   "troops": 106,
+   "meteor": 31.31999999999997,
+   "swords": 44.320000000000036,
+   "blades": 240,
+   "embers": 207,
+   "renderer": {
+    "frame": 8204,
+    "calls": 151,
+    "triangles": 439901,
+    "points": 620,
+    "lines": 0,
+    "geometries": 201,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.9599999999999511,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 1964,
+   "round": 5,
+   "troops": 106,
+   "meteor": 31.039999999999957,
+   "swords": 44.04000000000005,
+   "blades": 165,
+   "embers": 207,
+   "renderer": {
+    "frame": 8527,
+    "calls": 152,
+    "triangles": 437365,
+    "points": 620,
+    "lines": 0,
+    "geometries": 201,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.239999999999938,
+   "hp": 1087,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 1960,
+   "round": 5,
+   "troops": 106,
+   "meteor": 30.759999999999945,
+   "swords": 43.76000000000006,
+   "blades": 150,
+   "embers": 131,
+   "renderer": {
+    "frame": 8578,
+    "calls": 152,
+    "triangles": 435387,
+    "points": 620,
+    "lines": 0,
+    "geometries": 201,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.6899999999999125,
+   "hp": 1087,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 1960,
+   "round": 5,
+   "troops": 105,
+   "meteor": 30.309999999999924,
+   "swords": 43.31000000000009,
+   "blades": 58,
+   "embers": 47,
+   "renderer": {
+    "frame": 8867,
+    "calls": 146,
+    "triangles": 428303,
+    "points": 620,
+    "lines": 0,
+    "geometries": 201,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.119999999999891,
+   "hp": 1087,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 1950,
+   "round": 5,
+   "troops": 104,
+   "meteor": 29.879999999999903,
+   "swords": 42.88000000000011,
+   "blades": 0,
+   "embers": 47,
+   "renderer": {
+    "frame": 8918,
+    "calls": 145,
+    "triangles": 422397,
+    "points": 620,
+    "lines": 0,
+    "geometries": 201,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.5299999999998732,
+   "hp": 1087,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 1946,
+   "round": 5,
+   "troops": 104,
+   "meteor": 29.469999999999885,
+   "swords": 42.470000000000134,
+   "blades": 0,
+   "embers": 47,
+   "renderer": {
+    "frame": 8969,
+    "calls": 142,
+    "triangles": 420853,
+    "points": 620,
+    "lines": 0,
+    "geometries": 201,
+    "textures": 38
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 3.149999999999835,
+   "hp": 1087,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 991,
+   "name": "Ma Đế",
+   "boss": "demon_emperor",
+   "hpBoss": 1942,
+   "round": 5,
+   "troops": 104,
+   "meteor": 28.849999999999856,
+   "swords": 41.850000000000165,
+   "blades": 0,
+   "embers": 47,
+   "renderer": {
+    "frame": 9020,
+    "calls": 142,
+    "triangles": 421231,
+    "points": 620,
+    "lines": 0,
+    "geometries": 201,
+    "textures": 38
+   }
+  }
+ ],
+ "groups": {
+  "gilt": {
+   "tris": 16836,
+   "hidden": 0,
+   "calls": 3
+  },
+  "lacquer": {
+   "tris": 240,
+   "hidden": 0,
+   "calls": 1
+  },
+  "steel": {
+   "tris": 1452,
+   "hidden": 0,
+   "calls": 1
+  },
+  "grips": {
+   "tris": 2792,
+   "hidden": 0,
+   "calls": 1
+  },
+  "jade": {
+   "tris": 992,
+   "hidden": 0,
+   "calls": 2
+  },
+  "energy": {
+   "tris": 4756,
+   "hidden": 0,
+   "calls": 4
+  },
+  "static": {
+   "tris": 10246,
+   "hidden": 1216,
+   "calls": 18
+  },
+  "fortress": {
+   "tris": 552,
+   "hidden": 0,
+   "calls": 1
+  },
+  "body": {
+   "tris": 30252,
+   "hidden": 0,
+   "calls": 2
+  },
+  "guardian": {
+   "tris": 3632,
+   "hidden": 0,
+   "calls": 5
+  },
+  "guardian · mantle": {
+   "tris": 15876,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian · glints": {
+   "tris": 10,
+   "hidden": 0,
+   "calls": 1
+  },
+  "Kiếm Tiên · đầu": {
+   "tris": 1760,
+   "hidden": 0,
+   "calls": 1
+  },
+  "spindrift": {
+   "tris": 2,
+   "hidden": 0,
+   "calls": 1
+  },
+  "fallen-armour": {
+   "tris": 320,
+   "hidden": 8,
+   "calls": 1
+  },
+  "warband-blade": {
+   "tris": 528,
+   "hidden": 0,
+   "calls": 1
+  },
+  "warband-guard": {
+   "tris": 1088,
+   "hidden": 0,
+   "calls": 1
+  },
+  "ascendant-crest": {
+   "tris": 1920,
+   "hidden": 0,
+   "calls": 1
+  },
+  "metal": {
+   "tris": 1024,
+   "hidden": 0,
+   "calls": 1
+  },
+  "wind-abyss": {
+   "tris": 6,
+   "hidden": 0,
+   "calls": 1
+  },
+  "reserve-dread_guard": {
+   "tris": 39984,
+   "hidden": 0,
+   "calls": 2
+  },
+  "dread_guard": {
+   "tris": 22560,
+   "hidden": 0,
+   "calls": 7
+  },
+  "abyss_ward": {
+   "tris": 5952,
+   "hidden": 0,
+   "calls": 9
+  },
+  "blood_hawk": {
+   "tris": 66076,
+   "hidden": 0,
+   "calls": 8
+  },
+  "dread_rider": {
+   "tris": 134096,
+   "hidden": 0,
+   "calls": 9
+  },
+  "bull_demon": {
+   "tris": 40980,
+   "hidden": 0,
+   "calls": 11
+  },
+  "demon_emperor": {
+   "tris": 15044,
+   "hidden": 0,
+   "calls": 23
+  }
+ },
+ "lock": {
+  "order": "focus",
+  "uid": 991,
+  "target": "Ma Đế",
+  "strikes": 3,
+  "label": "◎ MA ĐẾ"
+ },
+ "bar": [
+  {
+   "a": "order-defend",
+   "x": 60.40625,
+   "y": 60.671875,
+   "width": 253.921875,
+   "height": 46.59375,
+   "right": 314.328125,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-attack",
+   "x": 326.703125,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 580.640625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-focus",
+   "x": 593.015625,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 846.953125,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-boss",
+   "x": 859.328125,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 1113.265625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "true"
+  },
+  {
+   "a": "withdraw",
+   "x": 1125.640625,
+   "y": 60.671875,
+   "width": 253.921875,
+   "height": 46.59375,
+   "right": 1379.5625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": null
+  }
+ ]
+}

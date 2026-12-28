@@ -1,0 +1,42 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "desktop",
+  "state": "tiger-zoom",
+  "requestedState": "tiger-zoom",
+  "appliedState": "tiger-zoom",
+  "screenshotPath": "artifacts/p35/desktop-tiger-zoom.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "grove",
+  "phase": "paused",
+  "command": {
+    "souls": 270,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 1258,
+    "calls": 10,
+    "triangles": 20070,
+    "points": 0,
+    "lines": 0,
+    "geometries": 102,
+    "textures": 33
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 72.67854920907244,
+      "colorEntropyBits": 7.533463235791714
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

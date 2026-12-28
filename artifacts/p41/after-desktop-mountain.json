@@ -1,0 +1,463 @@
+{
+ "runId": "p41-1798439970580",
+ "mode": "desktop",
+ "state": "mountain",
+ "boss": {
+  "uid": 610,
+  "id": "mountain_king",
+  "hp": 1383,
+  "age": 91.22999999999739
+ },
+ "focus": "Ngưu Ma (T)",
+ "peak": 665503,
+ "calls": 162,
+ "channels": [
+  75,
+  63,
+  50
+ ],
+ "frames": [
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "boss": "mountain_king",
+   "hpBoss": 1383,
+   "round": 5,
+   "troops": 385,
+   "meteor": 32,
+   "swords": 45,
+   "blades": 0,
+   "embers": 22,
+   "renderer": {
+    "frame": 2565,
+    "calls": 151,
+    "triangles": 599471,
+    "points": 112,
+    "lines": 0,
+    "geometries": 177,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.37999999999998124,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 1383,
+   "round": 5,
+   "troops": 384,
+   "meteor": 31.619999999999983,
+   "swords": 44.62000000000002,
+   "blades": 240,
+   "embers": 22,
+   "renderer": {
+    "frame": 2616,
+    "calls": 158,
+    "triangles": 618591,
+    "points": 112,
+    "lines": 0,
+    "geometries": 179,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.6799999999999642,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 1248,
+   "round": 5,
+   "troops": 371,
+   "meteor": 31.31999999999997,
+   "swords": 44.320000000000036,
+   "blades": 240,
+   "embers": 184,
+   "renderer": {
+    "frame": 2667,
+    "calls": 161,
+    "triangles": 618319,
+    "points": 112,
+    "lines": 0,
+    "geometries": 179,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.9599999999999511,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 987,
+   "round": 5,
+   "troops": 362,
+   "meteor": 31.039999999999957,
+   "swords": 44.04000000000005,
+   "blades": 165,
+   "embers": 184,
+   "renderer": {
+    "frame": 2956,
+    "calls": 161,
+    "triangles": 654659,
+    "points": 112,
+    "lines": 0,
+    "geometries": 179,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.239999999999938,
+   "hp": 1136,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 987,
+   "round": 5,
+   "troops": 386,
+   "meteor": 30.759999999999945,
+   "swords": 43.76000000000006,
+   "blades": 150,
+   "embers": 108,
+   "renderer": {
+    "frame": 3007,
+    "calls": 162,
+    "triangles": 653297,
+    "points": 112,
+    "lines": 0,
+    "geometries": 181,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.6899999999999125,
+   "hp": 1136,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 987,
+   "round": 5,
+   "troops": 382,
+   "meteor": 30.309999999999924,
+   "swords": 43.31000000000009,
+   "blades": 60,
+   "embers": 24,
+   "renderer": {
+    "frame": 3262,
+    "calls": 155,
+    "triangles": 665503,
+    "points": 112,
+    "lines": 0,
+    "geometries": 181,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.119999999999891,
+   "hp": 1028,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 957,
+   "round": 5,
+   "troops": 382,
+   "meteor": 29.879999999999903,
+   "swords": 42.88000000000011,
+   "blades": 0,
+   "embers": 24,
+   "renderer": {
+    "frame": 3313,
+    "calls": 160,
+    "triangles": 655773,
+    "points": 112,
+    "lines": 0,
+    "geometries": 182,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.5299999999998732,
+   "hp": 1028,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 957,
+   "round": 5,
+   "troops": 383,
+   "meteor": 29.469999999999885,
+   "swords": 42.470000000000134,
+   "blades": 0,
+   "embers": 24,
+   "renderer": {
+    "frame": 3364,
+    "calls": 150,
+    "triangles": 637849,
+    "points": 112,
+    "lines": 0,
+    "geometries": 182,
+    "textures": 35
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 3.149999999999835,
+   "hp": 920,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 610,
+   "name": "Thiết Giáp Vương",
+   "boss": "mountain_king",
+   "hpBoss": 957,
+   "round": 5,
+   "troops": 383,
+   "meteor": 28.849999999999856,
+   "swords": 41.850000000000165,
+   "blades": 0,
+   "embers": 24,
+   "renderer": {
+    "frame": 3415,
+    "calls": 150,
+    "triangles": 634031,
+    "points": 112,
+    "lines": 0,
+    "geometries": 183,
+    "textures": 35
+   }
+  }
+ ],
+ "groups": {
+  "gilt": {
+   "tris": 16836,
+   "hidden": 0,
+   "calls": 3
+  },
+  "lacquer": {
+   "tris": 240,
+   "hidden": 0,
+   "calls": 1
+  },
+  "steel": {
+   "tris": 1452,
+   "hidden": 0,
+   "calls": 1
+  },
+  "grips": {
+   "tris": 2792,
+   "hidden": 0,
+   "calls": 1
+  },
+  "jade": {
+   "tris": 992,
+   "hidden": 0,
+   "calls": 2
+  },
+  "energy": {
+   "tris": 2908,
+   "hidden": 0,
+   "calls": 4
+  },
+  "static": {
+   "tris": 295356,
+   "hidden": 35186,
+   "calls": 49
+  },
+  "fortress": {
+   "tris": 552,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian": {
+   "tris": 3660,
+   "hidden": 0,
+   "calls": 5
+  },
+  "guardian · mantle": {
+   "tris": 15876,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian · glints": {
+   "tris": 10,
+   "hidden": 0,
+   "calls": 1
+  },
+  "Kiếm Tiên · đầu": {
+   "tris": 1760,
+   "hidden": 0,
+   "calls": 1
+  },
+  "spindrift": {
+   "tris": 2,
+   "hidden": 0,
+   "calls": 1
+  },
+  "stagger-shards": {
+   "tris": 72,
+   "hidden": 0,
+   "calls": 1
+  },
+  "fallen-armour": {
+   "tris": 1408,
+   "hidden": 256,
+   "calls": 1
+  },
+  "warband-blade": {
+   "tris": 1056,
+   "hidden": 264,
+   "calls": 1
+  },
+  "warband-guard": {
+   "tris": 2176,
+   "hidden": 544,
+   "calls": 1
+  },
+  "ascendant-crest": {
+   "tris": 1920,
+   "hidden": 0,
+   "calls": 1
+  },
+  "body": {
+   "tris": 4452,
+   "hidden": 0,
+   "calls": 2
+  },
+  "metal": {
+   "tris": 2328,
+   "hidden": 0,
+   "calls": 1
+  },
+  "wind-mountain": {
+   "tris": 12,
+   "hidden": 0,
+   "calls": 1
+  },
+  "bull_demon": {
+   "tris": 61466,
+   "hidden": 0,
+   "calls": 11
+  },
+  "blood_hawk": {
+   "tris": 47804,
+   "hidden": 0,
+   "calls": 8
+  },
+  "catapult": {
+   "tris": 16264,
+   "hidden": 0,
+   "calls": 3
+  },
+  "wolf": {
+   "tris": 134792,
+   "hidden": 0,
+   "calls": 9
+  },
+  "mountain_king": {
+   "tris": 14148,
+   "hidden": 0,
+   "calls": 8
+  },
+  "firestone": {
+   "tris": 600,
+   "hidden": 0,
+   "calls": 4
+  }
+ },
+ "lock": {
+  "order": "focus",
+  "uid": 610,
+  "target": "Thiết Giáp Vương",
+  "strikes": 3,
+  "label": "◎ THIẾT GIÁP VƯƠNG"
+ },
+ "bar": [
+  {
+   "a": "order-defend",
+   "x": 60.40625,
+   "y": 60.671875,
+   "width": 253.921875,
+   "height": 46.59375,
+   "right": 314.328125,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-attack",
+   "x": 326.703125,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 580.640625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-focus",
+   "x": 593.015625,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 846.953125,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-boss",
+   "x": 859.328125,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 1113.265625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "true"
+  },
+  {
+   "a": "withdraw",
+   "x": 1125.640625,
+   "y": 60.671875,
+   "width": 253.921875,
+   "height": 46.59375,
+   "right": 1379.5625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": null
+  }
+ ]
+}

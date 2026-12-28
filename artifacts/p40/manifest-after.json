@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "runId": "p40-1798437566151",
+  "captures": [
+    {
+      "mode": "mobile",
+      "state": "inspect",
+      "report": "artifacts/p40/after-mobile-inspect.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "portrait",
+      "report": "artifacts/p40/after-mobile-portrait.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "report": "artifacts/p40/after-mobile-dragon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger",
+      "report": "artifacts/p40/after-mobile-tiger.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "report": "artifacts/p40/after-mobile-phoenix.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle",
+      "report": "artifacts/p40/after-mobile-turtle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal",
+      "report": "artifacts/p40/after-mobile-immortal.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "inspect",
+      "report": "artifacts/p40/after-desktop-inspect.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "portrait",
+      "report": "artifacts/p40/after-desktop-portrait.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon",
+      "report": "artifacts/p40/after-desktop-dragon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger",
+      "report": "artifacts/p40/after-desktop-tiger.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix",
+      "report": "artifacts/p40/after-desktop-phoenix.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle",
+      "report": "artifacts/p40/after-desktop-turtle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal",
+      "report": "artifacts/p40/after-desktop-immortal.json"
+    }
+  ]
+}

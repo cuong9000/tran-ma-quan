@@ -1,0 +1,43 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "mobile",
+  "state": "recall",
+  "requestedState": "recall",
+  "appliedState": "recall",
+  "screenshotPath": "artifacts/p37/mobile-recall.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "mountain",
+  "phase": "combat",
+  "command": {
+    "souls": 223,
+    "order": "attack",
+    "cooldown": 41.600000000000186,
+    "exit": "recalled",
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 436,
+    "calls": 95,
+    "triangles": 288203,
+    "points": 112,
+    "lines": 0,
+    "geometries": 130,
+    "textures": 15
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.38034069964127,
+      "colorEntropyBits": 7.552946493473428
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

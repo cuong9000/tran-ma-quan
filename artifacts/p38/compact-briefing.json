@@ -1,0 +1,34 @@
+{
+  "runId": "p38-1798435560666",
+  "mode": "compact",
+  "state": "briefing",
+  "width": 640,
+  "height": 360,
+  "spellData": [
+    [
+      "q",
+      "Băng",
+      "35"
+    ],
+    [
+      "e",
+      "Lôi",
+      "50"
+    ],
+    [
+      "f",
+      "Hỏa",
+      "65"
+    ],
+    [
+      "g",
+      "Kiếm",
+      "80"
+    ]
+  ],
+  "problems": [],
+  "scroll": 0,
+  "hooks": false,
+  "note": "Kiếm miễn phí khi đầy Tuyệt kỹ",
+  "hp": ""
+}

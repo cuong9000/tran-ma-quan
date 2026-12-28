@@ -1,0 +1,36 @@
+{
+  "runId": "p39-1798436489531",
+  "mode": "desktop",
+  "state": "immortal-art",
+  "phase": "paused",
+  "command": {
+    "souls": 70,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "zone": "mountain",
+  "renderer": {
+    "frame": 28307,
+    "calls": 13,
+    "triangles": 20632,
+    "points": 0,
+    "lines": 0,
+    "geometries": 170,
+    "textures": 40
+  },
+  "channels": [
+    69,
+    62,
+    56
+  ],
+  "control": {
+    "height": 87.25,
+    "width": 171.703125,
+    "overflow": 0,
+    "overlap": 0
+  }
+}

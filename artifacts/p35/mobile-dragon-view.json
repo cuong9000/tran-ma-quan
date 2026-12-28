@@ -1,0 +1,42 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "mobile",
+  "state": "dragon-view",
+  "requestedState": "dragon-view",
+  "appliedState": "dragon-view",
+  "screenshotPath": "artifacts/p35/mobile-dragon-view.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 344,
+    "calls": 9,
+    "triangles": 11526,
+    "points": 0,
+    "lines": 0,
+    "geometries": 112,
+    "textures": 13
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.3137797774421,
+      "colorEntropyBits": 7.315901991722058
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

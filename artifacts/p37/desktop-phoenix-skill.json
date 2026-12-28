@@ -1,0 +1,42 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "desktop",
+  "state": "phoenix-skill",
+  "requestedState": "phoenix-skill",
+  "appliedState": "phoenix-skill",
+  "screenshotPath": "artifacts/p37/desktop-phoenix-skill.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "coast",
+  "phase": "paused",
+  "command": {
+    "souls": 280,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 2034,
+    "calls": 10,
+    "triangles": 23226,
+    "points": 0,
+    "lines": 0,
+    "geometries": 130,
+    "textures": 42
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 71.54114057705243,
+      "colorEntropyBits": 7.4698243877901405
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

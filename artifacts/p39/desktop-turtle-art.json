@@ -1,0 +1,36 @@
+{
+  "runId": "p39-1798436489531",
+  "mode": "desktop",
+  "state": "turtle-art",
+  "phase": "paused",
+  "command": {
+    "souls": 290,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "zone": "abyss",
+  "renderer": {
+    "frame": 21168,
+    "calls": 12,
+    "triangles": 22462,
+    "points": 0,
+    "lines": 0,
+    "geometries": 140,
+    "textures": 36
+  },
+  "channels": [
+    67,
+    61,
+    57
+  ],
+  "control": {
+    "height": 102.25,
+    "width": 191.59375,
+    "overflow": 0,
+    "overlap": 0
+  }
+}

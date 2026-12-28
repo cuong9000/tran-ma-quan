@@ -1,0 +1,31 @@
+{
+  "hooks": false,
+  "durations": [
+    [
+      "tiger.webm",
+      2.026,
+      3
+    ],
+    [
+      "dragon.webm",
+      3.357,
+      3
+    ],
+    [
+      "phoenix.webm",
+      2.038,
+      3
+    ],
+    [
+      "turtle.webm",
+      2.016,
+      3
+    ],
+    [
+      "immortal.webm",
+      2.052,
+      3
+    ]
+  ],
+  "errors": []
+}

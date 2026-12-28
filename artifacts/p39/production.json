@@ -1,0 +1,68 @@
+{
+  "hooks": false,
+  "buttons": [
+    {
+      "id": "dragon",
+      "height": 102.125,
+      "width": 89.828125,
+      "overflow": 0,
+      "overlap": 0
+    },
+    {
+      "id": "tiger",
+      "height": 99.015625,
+      "width": 89.828125,
+      "overflow": 0,
+      "overlap": 0
+    },
+    {
+      "id": "phoenix",
+      "height": 76.640625,
+      "width": 89.828125,
+      "overflow": 0,
+      "overlap": 0
+    },
+    {
+      "id": "turtle",
+      "height": 113.3125,
+      "width": 89.828125,
+      "overflow": 0,
+      "overlap": 0
+    },
+    {
+      "id": "immortal",
+      "height": 102.125,
+      "width": 89.828125,
+      "overflow": 0,
+      "overlap": 0
+    }
+  ],
+  "durations": [
+    [
+      "dragon",
+      9.513,
+      3
+    ],
+    [
+      "tiger",
+      9.148,
+      3
+    ],
+    [
+      "phoenix",
+      3.598,
+      3
+    ],
+    [
+      "turtle",
+      7.138,
+      3
+    ],
+    [
+      "immortal",
+      3.631,
+      3
+    ]
+  ],
+  "errors": []
+}

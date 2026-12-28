@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "runId": "p34-1798424516318",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "briefing",
+      "report": "artifacts/p34/desktop-briefing.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "active-play",
+      "report": "artifacts/p34/desktop-active-play.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "regroup",
+      "report": "artifacts/p34/desktop-regroup.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "second",
+      "report": "artifacts/p34/desktop-second.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "camp",
+      "report": "artifacts/p34/desktop-camp.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "restored",
+      "report": "artifacts/p34/desktop-restored.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "boss",
+      "report": "artifacts/p34/desktop-boss.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "classic",
+      "report": "artifacts/p34/desktop-classic.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "production",
+      "report": "artifacts/p34/desktop-production.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "briefing",
+      "report": "artifacts/p34/mobile-briefing.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "active-play",
+      "report": "artifacts/p34/mobile-active-play.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "regroup",
+      "report": "artifacts/p34/mobile-regroup.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "second",
+      "report": "artifacts/p34/mobile-second.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "camp",
+      "report": "artifacts/p34/mobile-camp.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "restored",
+      "report": "artifacts/p34/mobile-restored.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "boss",
+      "report": "artifacts/p34/mobile-boss.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "classic",
+      "report": "artifacts/p34/mobile-classic.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "production",
+      "report": "artifacts/p34/mobile-production.json"
+    }
+  ]
+}

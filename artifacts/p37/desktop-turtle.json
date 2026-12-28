@@ -1,0 +1,132 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "desktop",
+  "state": "turtle",
+  "requestedState": "turtle",
+  "appliedState": "turtle",
+  "screenshotPath": "artifacts/p37/desktop-turtle.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "abyss",
+  "phase": "combat",
+  "command": {
+    "souls": 218,
+    "order": "defend",
+    "active": {
+      "id": "turtle",
+      "age": 0.6799999999999642,
+      "duration": 30,
+      "hp": 4500,
+      "maxHp": 4500,
+      "skillAt": -1,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "shield": 0,
+      "strikes": 1,
+      "nextStrike": 2.1,
+      "dodge": 0,
+      "pulse": 0.013333333333333516,
+      "x": -11.52,
+      "y": 19.636584961050154,
+      "z": -32,
+      "position": {
+        "x": -7.6,
+        "y": 2.9,
+        "z": -19
+      },
+      "threats": [
+        {
+          "uid": 1082,
+          "x": -7.429066947205501,
+          "y": 2.6,
+          "z": -21.446666666666303,
+          "kind": "melee",
+          "damage": 86,
+          "period": 1.53,
+          "left": 0.30999999999999983
+        },
+        {
+          "uid": 1084,
+          "x": -8.054463130773806,
+          "y": 2.6,
+          "z": -21.78926796184867,
+          "kind": "melee",
+          "damage": 86,
+          "period": 1.53,
+          "left": 0.48299999999999976
+        },
+        {
+          "uid": 1086,
+          "x": -8.057860152767834,
+          "y": 3.54,
+          "z": -14.312988505148711,
+          "kind": "melee",
+          "damage": 96,
+          "period": 1.53,
+          "left": 0.8559999999999998
+        },
+        {
+          "uid": 1087,
+          "x": -12.603502557060041,
+          "y": 2.6,
+          "z": -23.281503789620526,
+          "kind": "melee",
+          "damage": 86,
+          "period": 1.53,
+          "left": 1.109
+        },
+        {
+          "uid": 1090,
+          "x": -8.480272338925277,
+          "y": 2.6,
+          "z": -25.97479067299163,
+          "kind": "melee",
+          "damage": 86,
+          "period": 1.53,
+          "left": 1.282
+        },
+        {
+          "uid": 1092,
+          "x": -8.637923987738775,
+          "y": 2.6,
+          "z": -28.36234515723331,
+          "kind": "melee",
+          "damage": 86,
+          "period": 1.53,
+          "left": 1.455
+        }
+      ],
+      "scan": 0.0033333333333331883,
+      "hurtAt": -10,
+      "loss": 0,
+      "target": "Huyết Ưng",
+      "splashes": []
+    },
+    "cooldown": 44.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 2669,
+    "calls": 142,
+    "triangles": 337375,
+    "points": 3020,
+    "lines": 0,
+    "geometries": 140,
+    "textures": 40
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.33667207372751,
+      "colorEntropyBits": 7.651806692025275
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

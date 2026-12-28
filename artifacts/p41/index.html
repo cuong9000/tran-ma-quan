@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khóa trùm · Trấn Ma Quan · P41</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 30% -20%,#193e50,transparent 58%),#07101b;color:#f1eee1;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1160px,94vw);margin:0 auto;padding:26px 0 50px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #977544}
+header strong{font:700 19px Georgia,serif;color:#f8d28c;letter-spacing:1px}
+a{color:#92eee4;text-underline-offset:.26em}
+h1,h2{font-family:Georgia,serif;color:#ffe1a2;margin:.4em 0 .3em;line-height:1.18}
+h1{font-size:clamp(32px,5.2vw,58px)}h2{font-size:clamp(23px,3.1vw,32px)}
+p{color:#c7d6df;margin:.5em 0 1em}
+kbd{font:600 14px system-ui;border:1px solid #8b7959;background:#10202c;color:#ffde9c;padding:.05em .44em;border-radius:4px}
+nav{justify-content:start;gap:6px;margin:20px 0}
+button,select{font:600 15px system-ui;padding:9px 16px;min-height:44px;border:1px solid #516775;border-radius:5px;background:#122534;color:#e2edf0;cursor:pointer}
+button[aria-pressed=true]{color:#fff1bc;border-color:#fbd27c;background:linear-gradient(#115953,#053734);box-shadow:inset 0 0 14px #0ea08445}
+button:hover,select:hover{border-color:#93ebdc}
+:focus-visible{outline:3px solid #ffdda2;outline-offset:3px}
+.row{margin-bottom:10px}
+.row label{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:#b2c9d6}
+#shot{display:block;width:100%;max-height:76vh;object-fit:contain;background:#040a12;border:1px solid #a78953}
+#frame{display:block}
+figure{margin:0}
+figcaption{padding:10px 0;color:#aac2cc;font-size:15px}
+#stats{display:flex;gap:1em;align-items:baseline;flex-wrap:wrap;border-block:1px solid #304757;padding:12px 0 16px}
+#stats b{color:#ffd98f}
+section{margin-top:28px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.65em .5em;text-align:right;border-bottom:1px solid #2c414e}
+td:first-child,th:first-child{text-align:left}
+th{color:#e9c484}
+td:nth-child(2){color:#8af0d8;white-space:nowrap}
+footer{margin-top:28px;justify-content:start}
+@media(max-width:650px){main{padding-top:14px}button,select{font-size:14px;padding:8px}table{font-size:14px}#stats{gap:5px 12px}td,th{padding:.45em .22em}p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>TRẤN MA QUAN · P41</strong><a href="../../">Vào game ↗</a></header>
+<h1>Khóa trùm cùng Kiếm Tiên</h1>
+<p>Mở Chỉ huy bằng <kbd>C</kbd>, chọn <kbd>B</kbd> <b>Khóa trùm</b> khi trùm ở trong khung hình. Dấu ◎ cạnh tên trùm xác nhận lệnh. Dùng <kbd>T</kbd> để chuyển sang địch ở tâm ngắm.</p>
+<nav aria-label="Chiến trường"></nav>
+<figure>
+<div class="row">
+<label>Góc xem <select id="view">
+<option value="lock">Bảng Chỉ huy</option>
+<option value="target">Trùm đang bị khóa</option>
+<option value="after">Đợt 10 · Khai chiêu</option>
+<option value="impact">Đợt 10 · Trúng đòn</option>
+<option value="before">Trước tối ưu · Cấu hình thấp</option>
+</select></label>
+<label>Màn hình <select id="mode">
+<option value="desktop">Máy tính · 1440 × 810</option>
+<option value="mobile">Cảm ứng · 844 × 390</option>
+</select></label>
+</div>
+<a id="frame" href="lock-desktop-mountain.png" target="_blank" rel="noopener"><img id="shot" alt="Bảng Chỉ huy tại Sơn Môn" src="lock-desktop-mountain.png"></a>
+<figcaption aria-live="polite"></figcaption>
+</figure>
+<div id="stats"></div>
+<section>
+<h2>240 chiến dịch Thiên Kiếp</h2>
+<p>Mỗi chiến thuật chơi 12 lượt ở mỗi chiến trường. Cả bốn nhóm dùng cùng 12 hạt giống và cùng cách bắn tự động. Nhóm khóa trùm giữ thành cho đến khi có trùm và Kiếm Tiên đang trợ chiến.</p>
+<table>
+<thead><tr><th>Chiến thuật</th><th>Thắng</th><th>Gặp trùm</th><th>Trợ chiến mỗi lần</th></tr></thead>
+<tbody>
+<tr><td>Không triệu hồi</td><td>9 / 60</td><td>9</td><td>—</td></tr>
+<tr><td>Giữ thành</td><td>32 / 60</td><td>32</td><td>18,29 giây</td></tr>
+<tr><td>Tiến công</td><td>35 / 60</td><td>35</td><td>19,24 giây</td></tr>
+<tr><td>Giữ thành rồi khóa trùm</td><td>32 / 60</td><td>32</td><td>18,30 giây</td></tr>
+</tbody>
+</table>
+<p>Thời gian trợ chiến tính trung bình trên mỗi lần gọi. Tất cả lượt thắng đều đạt chỉ tiêu hạ địch. Chưa có lượt hạ trùm. Ở Hải Long Quan, cả 48 lượt đều dừng trước khi gặp trùm. Sơn Môn có một lượt thắng.</p>
+</section>
+<section>
+<h2>Cách đo trong trận trùm</h2>
+<p>Ảnh lấy từ cảnh thử đợt 10, trùm bắt đầu ở 32% máu, có tháp, trận pháp, Kiếm Tiên và hai kỹ năng F, G. Số tam giác và lượt vẽ lấy mức cao nhất của chín khung hình cố định mỗi vùng. FPS được đo riêng trong 3,15 giây chạy liên tục khi khóa trùm ngay từ đầu, trên bản phát triển cấu hình thấp. Cảm ứng được giả lập trên máy tính dùng Intel UHD 770.</p>
+<p><a href="lock-568.png">Ngang 568 × 320</a> · <a href="lock-390.png">Dọc 390 × 844</a> · <a href="production-desktop-face.png">Cận mặt Kiếm Tiên</a> · <a href="../p40/index.html">Xoay mô hình 3D</a></p>
+</section>
+<footer><a href="README.md">Báo cáo P41</a><a href="summary.json">Kết quả theo vùng</a><a href="profile-after.json">Dữ liệu WebGL</a><a href="profile-live.json">Đo thời gian thực</a></footer>
+</main>
+<script>
+const names={mountain:'Sơn Môn',coast:'Hải Long Quan',grove:'U Minh Cốc',heaven:'Thiên Tiên Đài',abyss:'Ma Vực'}
+const nav=document.querySelector('nav'),mode=document.querySelector('#mode'),view=document.querySelector('#view')
+const img=document.querySelector('#shot'),frame=document.querySelector('#frame'),stats=document.querySelector('#stats')
+const caption=document.querySelector('figcaption')
+const format=n=>n.toLocaleString('vi-VN')
+let zone='mountain',profiles
+function render(){
+ const type=view.value,before=type==='before'
+ if(before&&!mode.disabled){mode.dataset.restore=mode.value;mode.value='mobile'}
+ if(!before&&mode.disabled)mode.value=mode.dataset.restore
+ mode.disabled=before
+ const size=before?'mobile':mode.value
+ const src=[type==='impact'?'after':type,size,zone].join('-')+(type==='impact'?'-impact':'')+'.png'
+ frame.href=src;img.src=src
+ img.alt=names[zone]+' · '+view.selectedOptions[0].textContent
+ caption.textContent=img.alt+' · '+(size==='mobile'?'844 × 390':'1440 × 810')+' · Chạm vào ảnh để xem kích thước gốc.'
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.zone===zone))
+ if(!profiles)return
+ const [old,now,live]=profiles.map(rows=>rows.find(r=>r.state===zone))
+ stats.innerHTML='<b>'+now.lock.target+'</b><span>Cấu hình thấp · '+format(old.peak)+' → '+format(now.peak)+' tam giác</span><span>'+old.calls+' → '+now.calls+' lượt vẽ</span><span>'+format(live.fps)+' FPS khi khóa trùm</span>'
+}
+for(const [key,name] of Object.entries(names)){
+ const b=document.createElement('button')
+ b.textContent=name;b.dataset.zone=key
+ b.onclick=()=>{zone=key;render()}
+ nav.append(b)
+}
+mode.onchange=view.onchange=render
+render()
+Promise.all(['before','after','live'].map(async key=>(await (await fetch('profile-'+key+'.json')).json()).rows.filter(r=>r.mode==='mobile')))
+.then(data=>{profiles=data;render()}).catch(()=>{stats.textContent='Mở trang bằng máy chủ cục bộ để xem số liệu từng trận.'})
+</script>
+</body>
+</html>

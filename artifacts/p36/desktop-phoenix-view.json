@@ -1,0 +1,42 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "desktop",
+  "state": "phoenix-view",
+  "requestedState": "phoenix-view",
+  "appliedState": "phoenix-view",
+  "screenshotPath": "artifacts/p36/desktop-phoenix-view.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "coast",
+  "phase": "paused",
+  "command": {
+    "souls": 280,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 1838,
+    "calls": 7,
+    "triangles": 22286,
+    "points": 0,
+    "lines": 0,
+    "geometries": 129,
+    "textures": 42
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.67282671007351,
+      "colorEntropyBits": 7.425019198597511
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,5 +1,35 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P41 · Khóa trùm và hiệu năng đợt 10
+
+[Báo cáo](p41/README.md) · [Trang so sánh](p41/index.html) · [Bảng Chỉ huy](p41/lock-desktop-mountain.png) · [Dấu khóa trên trùm](p41/target-mobile-mountain.png) · [240 chiến dịch](p41/summary.json) · [Mốc cố định](p41/profile-after.json) · [Chạy liên tục](p41/profile-live.json) · [Kiểm tra tàu chìm](p41/convoy.json) · [Bản dựng](p41/production.json)
+
+## P40 · Kiếm Tiên, cân bằng và hiệu năng
+
+[Phạm vi và kết quả](p40/README.md) · [Góc trước khi chỉnh](p40/face-before.png) · [Góc sau khi chỉnh](p40/face.png) · [Trong điện](p40/production-desktop-face.png) · [Trận đấu](p40/after-mobile-immortal.png) · [Chiến dịch](p40/campaigns-after.json) · [Hiệu năng](p40/profile-after.json)
+
+## P39 · Tuyệt kỹ và chiến thuật thần thú
+
+[Kết quả và phạm vi](p39/README.md) · [Năm video và 20 ảnh](p39/index.html) · [Khung hình từ video](p39/motion/contact.png) · [25 lượt đợt 6](p39/sim.json) · [Nút trên màn hình nhỏ](p39/production-compact.png) · [Kiểm tra bản dựng](p39/production.json)
+
+## P38 · Chuẩn bị xuất trận
+
+[Kết quả và phạm vi](p38/README.md) · [Bốn phép](p38/desktop-briefing.png) · [Tiếp tục](p38/mobile-camp.png) · [Ma Hồn](p38/desktop-command.png) · [Trại cũ](p38/small-revived.png) · [Chuyển bản lưu](p38/compat.json)
+
+## P37 · Thần Thú Tham Chiến
+
+[Điều khiển, tuyệt kỹ và kiểm thử](p37/README.md) · [Trúng đòn](p37/desktop-wounded.png) · [Niết Bàn](p37/motion/phoenix.webm) · [Thu hồi](p37/desktop-recall.png) · [Mô phỏng](p37/sim.json) · [Bản dựng](p37/production.json)
+
+## P35 · Thần Thú Điện
+
+[Kết quả và giới hạn](p35/README.md) · [So sánh năm đòn đánh](p35/motion/contact.png) · [Giao diện](p35/desktop-tiger-view.png) · [Kiểm thử Chrome](p35/qa.json) · [Bản dựng](p35/production.json)
+
+## P34 · Đại chiến trường
+
+[Thiết kế, điều khiển và cách chạy lại](p34/README.md) · [Chuyển lượt](p34/desktop-second.png) · [Tiếp tế](p34/mobile-regroup.png) · [Trùm cuối](p34/mobile-boss.png)
+
+Đạt 588 kiểm thử trong 65 tệp và bản dựng production. [18 cảnh trên Chrome](p34/qa.json) gồm chuột, bàn phím, cảm ứng giả lập, trại, tải lại, luật cũ và bản dựng. [100 trận Thường](p34/sim-normal.json) có 95 trận thắng, tất cả trong 10–12 phút. [40 trận mức cao](p34/sim-trials.json) có 13 trận thắng. Không có lỗi mô phỏng. Thời lượng do bot đo trên đồng hồ game. Chưa đánh giá trên điện thoại thật hoặc phát hành.
+
 ## P33 · Thần Thú Hộ Thành
 
 [Bảng Chỉ huy](p33/desktop-command.png) · [Cảm ứng](p33/portrait-command.png) · [Năm đòn đánh](p33/motion/contact.png) · [Ảnh và video](p33/index.html) · [Phạm vi, chỉ số và giới hạn](p33/README.md)

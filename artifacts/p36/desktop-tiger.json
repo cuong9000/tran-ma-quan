@@ -1,0 +1,53 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "desktop",
+  "state": "tiger",
+  "requestedState": "tiger",
+  "appliedState": "tiger",
+  "screenshotPath": "artifacts/p36/desktop-tiger.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "grove",
+  "phase": "combat",
+  "command": {
+    "souls": 247,
+    "order": "defend",
+    "active": {
+      "id": "tiger",
+      "duration": 10,
+      "age": 0.6799999999999642,
+      "x": 3.6480868564830526,
+      "y": 2.6,
+      "z": -29.2666666666663,
+      "pulse": 0.013333333333333516,
+      "strikes": 1,
+      "splashes": []
+    },
+    "cooldown": 15.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 1466,
+    "calls": 108,
+    "triangles": 438740,
+    "points": 2920,
+    "lines": 0,
+    "geometries": 106,
+    "textures": 35
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.3315623005913,
+      "colorEntropyBits": 7.654949272997328
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

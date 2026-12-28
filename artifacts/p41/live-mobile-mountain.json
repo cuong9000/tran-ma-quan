@@ -1,0 +1,20 @@
+{
+ "runId": "p41-1798438794655",
+ "mode": "mobile",
+ "state": "mountain",
+ "boss": {
+  "uid": 507,
+  "id": "mountain_king",
+  "hp": 1383,
+  "age": 91.22999999999739
+ },
+ "focus": "Ngưu Ma (T)",
+ "peak": 296597,
+ "calls": 150,
+ "seen": true,
+ "strikes": 2,
+ "elapsedMs": 3152,
+ "frames": 128,
+ "fps": 40.6,
+ "p95Ms": 30.1
+}

@@ -1,0 +1,42 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "desktop",
+  "state": "turtle-view",
+  "requestedState": "turtle-view",
+  "appliedState": "turtle-view",
+  "screenshotPath": "artifacts/p36/desktop-turtle-view.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "abyss",
+  "phase": "paused",
+  "command": {
+    "souls": 240,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 2443,
+    "calls": 8,
+    "triangles": 19006,
+    "points": 0,
+    "lines": 0,
+    "geometries": 139,
+    "textures": 40
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.03092818162504,
+      "colorEntropyBits": 7.426681289236512
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

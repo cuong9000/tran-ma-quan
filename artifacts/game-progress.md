@@ -1,3 +1,17 @@
+P41 · Thêm Khóa trùm bằng B trong Chỉ huy, giữ T để chọn địch theo tâm ngắm. Tối ưu chiến thuyền, kỵ thú, quái ở xa và cảnh vật. Đã thử 240 chiến dịch Thiên Kiếp và năm trùm đợt 10. Đạt 669 kiểm thử. Cần theo dõi đợt 6 và 9, đo trên thiết bị thật. [Báo cáo](p41/README.md) · [So sánh năm trận](p41/index.html).
+
+P40 · Dựng lại mặt và tóc Kiếm Tiên, thêm góc cận, chỉnh né đòn và sát thương phản lại của Huyền Vũ. Đã chạy 720 lượt đợt 6 và 180 chiến dịch ở mỗi phiên bản, dựng thành công và đạt 664 kiểm thử. Năm ảnh cấu hình thấp dưới 300.000 tam giác. Chưa đo trên điện thoại thật hoặc phát hành. [Kết quả](p40/README.md) · [Xoay mô hình](p40/index.html).
+
+P39 · Bổ sung cách chọn mục tiêu, chuyển động chiến đấu và xem tuyệt kỹ của năm thần thú. Bản dựng cùng 657 kiểm thử đạt. 23/25 lượt mô phỏng đợt 6 kích hoạt tuyệt kỹ. Cảm ứng dùng giả lập, chưa phát hành. [Kết quả](p39/README.md) · [Ảnh và video](p39/index.html).
+
+P38 · Sửa gợi ý hạ địch để tích Ma Hồn, hiện đủ bốn phép và giữ thời gian còn lại của lần gọi từ trại cũ. Bản dựng và 645 kiểm thử đạt. Đã thử 60 lượt chuyển trại P29/P33 và 25 cảnh Chrome. Cảm ứng dùng giả lập, chưa phát hành. [Kết quả](p38/README.md) · [Ảnh 8 kích thước](p38/index.html).
+
+P37 · Thần thú trợ chiến tối đa 30 giây, chịu sát thương từ quái và có thể bị hạ sớm. Đã thêm năm tuyệt kỹ sinh tồn, thu hồi, phản ứng trúng đòn 3D và lưu HP qua trại. 613 kiểm thử đạt, 53 cảnh Chrome và 5 vùng mô phỏng. Cần đo hiệu năng trên điện thoại thật, nhất là Hải Long Quan. [Cách chơi và kết quả](p37/README.md) · [Ảnh và video](p37/index.html).
+
+P35 · Đã duyệt sáu concept trong assets/concepts/p35-than-thu-dien, dùng bản v2 cho giao diện và Thanh Long. Đã tích hợp năm mô hình Three.js, giao diện mới, trình diễn kỹ năng và chuyển động theo vị trí địch. Không có khóa Tripo nên dựng lưới tại chỗ, không có tác vụ tính phí đang chờ. Cần thử hiệu năng trên điện thoại thật. [Kết quả P35](p35/README.md).
+
+P34 · Đại chiến trường áp dụng cho trận mới ở cả năm vùng. Có 40 lượt trong 10 đợt, tiếp tế 3 giây, sáu tướng và phản công của trùm. Bản lưu cũ giữ luật P33, trận mới dùng kỷ lục riêng. 588 kiểm thử đạt, build thành công, 18 cảnh Chrome và 140 trận mô phỏng. Trung vị 95 trận thắng Thường là 10 phút 18 giây. Cần người chơi thật đánh giá độ khó và kiểm tra trên điện thoại. Chưa phát hành. [Báo cáo P34](p34/README.md).
+
 P32.1–P32.10 · Đã tích hợp 3 độ khó, trợ lực sau 2 lần thua, hướng dẫn phép, tinh anh và chiến thuật trùm trên 5 vùng. Lưu trại và kỷ lục riêng theo vùng và độ khó. [Hướng dẫn và kiểm thử](p32/README.md) · [Kết quả 10.000 trận](p32/sim/summary.json) · [Báo cáo cục bộ](http://127.0.0.1:5190/artifacts/p32/). Nhóm mới thắng 41% ở Thường, riêng Sơn Môn 17,33%. 560 kiểm thử đạt. Chưa đo trên điện thoại thật, chưa phát hành.
 
 P31.1–P31.10 · Đã tích hợp 14 loại biến cố ở năm vùng, cảnh báo 2–5 giây, tiến hóa, song tướng, cứu trợ, thích ứng và lưu lịch sử ở trại. [Thiết kế](p31/design.md) · [Xem ảnh và video](p31/index.html) · [Kết quả](p31/README.md). Bản dựng và 549 kiểm thử đạt, 10.000 trận mô phỏng có 9.497 chuỗi khác nhau, không có lần trùng liền kề. Chrome kiểm tra mốc trại và 3 trận Hải Long Quan. Bản cục bộ, chưa phát hành. Cần theo dõi chênh lệch giữa nhóm mới và nhóm thành thạo, đo trên điện thoại thật.

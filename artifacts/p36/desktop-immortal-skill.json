@@ -1,0 +1,42 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "desktop",
+  "state": "immortal-skill",
+  "requestedState": "immortal-skill",
+  "appliedState": "immortal-skill",
+  "screenshotPath": "artifacts/p36/desktop-immortal-skill.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "heaven",
+  "phase": "paused",
+  "command": {
+    "souls": 240,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 3129,
+    "calls": 13,
+    "triangles": 19752,
+    "points": 0,
+    "lines": 0,
+    "geometries": 136,
+    "textures": 41
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 69.53339870565452,
+      "colorEntropyBits": 7.531750909029142
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

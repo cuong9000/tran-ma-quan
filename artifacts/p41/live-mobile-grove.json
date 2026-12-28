@@ -1,0 +1,20 @@
+{
+ "runId": "p41-1798438794655",
+ "mode": "mobile",
+ "state": "grove",
+ "boss": {
+  "uid": 662,
+  "id": "grove_lord",
+  "hp": 1557,
+  "age": 88.22999999999756
+ },
+ "focus": "Mộc Yêu Vương (T)",
+ "peak": 258030,
+ "calls": 103,
+ "seen": true,
+ "strikes": 2,
+ "elapsedMs": 3174,
+ "frames": 165,
+ "fps": 52,
+ "p95Ms": 29.7
+}

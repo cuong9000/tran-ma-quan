@@ -1,0 +1,42 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "desktop",
+  "state": "command",
+  "requestedState": "command",
+  "appliedState": "command",
+  "screenshotPath": "artifacts/p37/desktop-command.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 211,
+    "calls": 9,
+    "triangles": 25058,
+    "points": 0,
+    "lines": 0,
+    "geometries": 113,
+    "textures": 30
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.20080537942663,
+      "colorEntropyBits": 7.442517226994823
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

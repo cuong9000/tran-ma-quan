@@ -1,0 +1,42 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "mobile",
+  "state": "command",
+  "requestedState": "command",
+  "appliedState": "command",
+  "screenshotPath": "artifacts/p35/mobile-command.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 160,
+    "calls": 9,
+    "triangles": 11526,
+    "points": 0,
+    "lines": 0,
+    "geometries": 112,
+    "textures": 13
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 66.10084321129615,
+      "colorEntropyBits": 7.3326894826604985
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

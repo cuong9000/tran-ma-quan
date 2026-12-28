@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thần Thú Điện · Trấn Ma Quan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f13;color:#faf2df;font:16px/1.45 system-ui,sans-serif}
+main{width:min(96%,1750px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:16px 0}
+header,footer,article{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:0 0 12px;border-bottom:1px solid #514734;color:#d3ac67;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+header small{color:#b8c7ca;letter-spacing:.06em;text-transform:none;font-size:14px}
+a{color:inherit;text-decoration:none}
+#full{display:grid;place-items:center;cursor:zoom-in}
+#main{width:100%;height:calc(100svh - 280px);min-height:290px;object-fit:contain}
+article{max-width:1420px;width:100%;margin:auto}
+h1{font:500 clamp(1.6rem,2.2vw,2.5rem) Georgia,serif;color:#ffdf9f;margin:0}
+p{font-size:15px;color:#c1cfd0;margin:5px 0}
+#source{border:1px solid #977747;display:block;padding:10px 16px;white-space:nowrap;color:#ffdea1;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%;max-width:1420px;margin:0 auto}
+nav a{position:relative;display:block;overflow:hidden;border:1px solid #516265;background:#13232b;height:92px}
+nav img{width:100%;height:100%;object-fit:cover;opacity:.76;display:block}
+nav b{font:600 clamp(15px,1.18vw,20px) Georgia,serif;position:absolute;inset:auto 0 0;padding:32px 10px 7px;background:linear-gradient(transparent,rgba(4,11,16,.95));text-shadow:0 1px 3px black}
+nav a[aria-current],nav a:hover,#source:hover{border-color:#ffde94;color:#ffde94;box-shadow:inset 0 0 0 1px #ffde94}
+nav a[aria-current] img,nav a:hover img{opacity:1}
+a:focus-visible{outline:2px solid #f4cb7b;outline-offset:3px}
+@media(max-width:740px){
+ main{width:92%;gap:13px;justify-content:flex-start}
+ header{font-size:10px;letter-spacing:.08em}
+ header small{font-size:12px}
+ #main{height:61vw;min-height:0}
+ article{margin:0;align-items:flex-start;flex-direction:column;gap:5px}
+ p{font-size:14px}
+ #source{padding:6px 10px}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ nav b{font-size:14px;text-align:center;padding:26px 0 6px}
+}
+</style>
+<main>
+<header><span>Trấn Ma Quan &nbsp; / &nbsp; P35</span><small>Bản duyệt 2D &nbsp; · &nbsp; <span id="count"></span></small></header>
+<a id="full" target="_blank" rel="noopener" aria-label="Mở ảnh gốc trong thẻ mới"><img id="main" alt=""></a>
+<article>
+<div aria-live="polite"><h1></h1><p></p></div>
+<a id="source" target="_blank" rel="noopener">Ảnh gốc ↗</a>
+</article>
+<nav aria-label="Chọn ảnh để duyệt">
+<a href="#0" data-title="Thần Thú Hộ Thành" data-note="Bạch Hổ trên pháp trận Đông Sơn. Bảng bên phải tách nút xem kỹ năng khỏi nút triệu hồi."><img src="00-than-thu-dien-v2.png" alt="" style="object-position:50% 44%"><b>Giao diện</b></a>
+<a href="#1" data-title="Thanh Long" data-note="Vảy ngọc, bờm bạc và sừng vàng. Thân uốn một nhịp dài, để lộ cả bốn chân khi bay."><img src="01-thanh-long-v2.png" alt="" style="object-position:82% 22%"><b>Thanh Long</b></a>
+<a href="#2" data-title="Bạch Hổ" data-note="Trọng tâm dồn về chân trước. Giáp vai ôm theo khối cơ, mắt xanh băng và móng vuốt vừa nhô ra."><img src="02-bach-ho.png" alt="" style="object-position:80% 25%"><b>Bạch Hổ</b></a>
+<a href="#3" data-title="Chu Tước" data-note="Cánh xòe khi vừa chạm đất. Lửa bám ở viền cánh và đuôi để giữ rõ từng lớp lông."><img src="03-chu-tuoc.png" alt="" style="object-position:63% 15%"><b>Chu Tước</b></a>
+<a href="#4" data-title="Huyền Vũ" data-note="Mai đá viền đồng khắc vân nước. Linh xà vươn cao trên mai, bốn chân trụ vững giữa dòng nước."><img src="04-huyen-vu.png" alt="" style="object-position:78% 12%"><b>Huyền Vũ</b></a>
+<a href="#5" data-title="Kiếm Tiên" data-note="Tay phải cầm kiếm, tay trái kết ấn. Tà áo lụa trắng và tóc bay cùng chiều gió."><img src="05-kiem-tien.png" alt="" style="object-position:55% 6%"><b>Kiếm Tiên</b></a>
+</nav>
+</main>
+<script>
+const items=[...document.querySelectorAll('nav a')];
+let current=0;
+function show(){
+ const n=Number(location.hash.slice(1));
+ current=Number.isInteger(n)&&n>=0&&n<items.length?n:0;
+ const link=items[current], image=document.querySelector('#main');
+ items.forEach((el,i)=>i===current?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));
+ image.alt=document.querySelector('h1').textContent=link.dataset.title;
+ document.querySelector('p').textContent=link.dataset.note;
+ document.querySelector('#count').textContent=(current+1)+' / '+items.length;
+ document.querySelector('#full').href=document.querySelector('#source').href=image.src=link.querySelector('img').src;
+}
+addEventListener('hashchange',show);
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ location.hash=(current+(e.key==='ArrowRight'?1:-1)+items.length)%items.length;
+});
+show();
+</script>
+</html>

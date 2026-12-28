@@ -1,0 +1,42 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "mobile",
+  "state": "tiger-skill",
+  "requestedState": "tiger-skill",
+  "appliedState": "tiger-skill",
+  "screenshotPath": "artifacts/p35/mobile-tiger-skill.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "grove",
+  "phase": "paused",
+  "command": {
+    "souls": 270,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 720,
+    "calls": 11,
+    "triangles": 14306,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 16
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.57531743352736,
+      "colorEntropyBits": 7.379286002891604
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

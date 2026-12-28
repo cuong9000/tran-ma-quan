@@ -1,0 +1,53 @@
+{
+  "runId": "p35-1798427729150",
+  "mode": "desktop",
+  "state": "reduced",
+  "requestedState": "reduced",
+  "appliedState": "reduced",
+  "screenshotPath": "artifacts/p35/desktop-reduced.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "mountain",
+  "phase": "combat",
+  "command": {
+    "souls": 230,
+    "order": "defend",
+    "active": {
+      "id": "turtle",
+      "duration": 10,
+      "age": 0.7999999999999545,
+      "x": -5.996435199999994,
+      "y": 3.54,
+      "z": -18.193066666666635,
+      "pulse": 0.13333333333333333,
+      "strikes": 1,
+      "splashes": []
+    },
+    "cooldown": 15.200000000000045,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 3805,
+    "calls": 149,
+    "triangles": 587767,
+    "points": 112,
+    "lines": 0,
+    "geometries": 161,
+    "textures": 42
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.43720662453005,
+      "colorEntropyBits": 7.680279564359807
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

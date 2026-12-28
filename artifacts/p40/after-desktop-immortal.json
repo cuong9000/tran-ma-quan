@@ -1,0 +1,153 @@
+{
+  "mode": "desktop",
+  "state": "immortal",
+  "zone": "mountain",
+  "renderer": {
+    "frame": 3733,
+    "calls": 119,
+    "triangles": 508749,
+    "points": 2512,
+    "lines": 0,
+    "geometries": 165,
+    "textures": 39
+  },
+  "active": "immortal",
+  "age": 11.310000000000272,
+  "phase": "combat",
+  "clock": 21.310000000000247,
+  "channels": [
+    72,
+    59,
+    52
+  ],
+  "top": [
+    {
+      "name": "BufferGeometry",
+      "n": 920,
+      "count": 58,
+      "total": 53360,
+      "geo": 9759
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 314,
+      "count": 146,
+      "total": 45844,
+      "geo": 9791
+    },
+    {
+      "name": "DodecahedronGeometry",
+      "n": 36,
+      "count": 1074,
+      "total": 38664,
+      "geo": 6
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 98,
+      "count": 312,
+      "total": 30576,
+      "geo": 1084
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 5886,
+      "count": 5,
+      "total": 29430,
+      "geo": 10498
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 5300,
+      "count": 5,
+      "total": 26500,
+      "geo": 10623
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 98,
+      "count": 204,
+      "total": 19992,
+      "geo": 9762
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 98,
+      "count": 204,
+      "total": 19992,
+      "geo": 9811
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 3980,
+      "count": 5,
+      "total": 19900,
+      "geo": 10625
+    },
+    {
+      "name": "gilt",
+      "n": 16104,
+      "count": 1,
+      "total": 16104,
+      "geo": 478
+    },
+    {
+      "name": "guardian · mantle",
+      "n": 15876,
+      "count": 1,
+      "total": 15876,
+      "geo": 836
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 104,
+      "count": 146,
+      "total": 15184,
+      "geo": 9793
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 104,
+      "count": 146,
+      "total": 15184,
+      "geo": 9810
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 216,
+      "count": 58,
+      "total": 12528,
+      "geo": 9809
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 216,
+      "count": 58,
+      "total": 12528,
+      "geo": 9761
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 3620,
+      "count": 3,
+      "total": 10860,
+      "geo": 2043
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 88,
+      "count": 112,
+      "total": 9856,
+      "geo": 9808
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 385,
+      "count": 20,
+      "total": 7700,
+      "geo": 10645
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "runId": "p40-1798437566151"
+}

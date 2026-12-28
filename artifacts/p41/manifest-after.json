@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "runId": "p41-1798439970580",
+ "captures": [
+  {
+   "mode": "mobile",
+   "state": "coast",
+   "report": "artifacts/p41/after-mobile-coast.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "mountain",
+   "report": "artifacts/p41/after-mobile-mountain.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "grove",
+   "report": "artifacts/p41/after-mobile-grove.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "heaven",
+   "report": "artifacts/p41/after-mobile-heaven.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "abyss",
+   "report": "artifacts/p41/after-mobile-abyss.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "coast",
+   "report": "artifacts/p41/after-desktop-coast.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "mountain",
+   "report": "artifacts/p41/after-desktop-mountain.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "grove",
+   "report": "artifacts/p41/after-desktop-grove.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "heaven",
+   "report": "artifacts/p41/after-desktop-heaven.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "abyss",
+   "report": "artifacts/p41/after-desktop-abyss.json"
+  }
+ ]
+}

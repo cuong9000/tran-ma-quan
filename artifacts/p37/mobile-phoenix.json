@@ -1,0 +1,123 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "mobile",
+  "state": "phoenix",
+  "requestedState": "phoenix",
+  "appliedState": "phoenix",
+  "screenshotPath": "artifacts/p37/mobile-phoenix.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "coast",
+  "phase": "combat",
+  "command": {
+    "souls": 250,
+    "order": "defend",
+    "active": {
+      "id": "phoenix",
+      "age": 0.6799999999999642,
+      "duration": 30,
+      "hp": 1400,
+      "maxHp": 1400,
+      "skillAt": -1,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "shield": 0,
+      "strikes": 1,
+      "nextStrike": 2.1,
+      "dodge": 0,
+      "pulse": 0.013333333333333516,
+      "x": -4.2574725925925945,
+      "y": 3.100792592592592,
+      "z": -19.352148148148157,
+      "position": {
+        "x": 10.474601369111305,
+        "y": 8.7,
+        "z": -25.43481480830771
+      },
+      "threats": [
+        {
+          "uid": 648,
+          "x": 7.635789473684211,
+          "y": 1.5899999999999999,
+          "z": -25,
+          "kind": "shot",
+          "damage": 113,
+          "period": 2.08,
+          "left": 0.30999999999999983
+        },
+        {
+          "uid": 644,
+          "x": 15.271578947368422,
+          "y": 1.5899999999999999,
+          "z": -25,
+          "kind": "shot",
+          "damage": 113,
+          "period": 2.08,
+          "left": 0.48299999999999976
+        },
+        {
+          "uid": 640,
+          "x": -6.735557395310444e-17,
+          "y": 1.5899999999999999,
+          "z": -25,
+          "kind": "shot",
+          "damage": 113,
+          "period": 2.08,
+          "left": 0.6559999999999998
+        }
+      ],
+      "scan": 0.0033333333333331883,
+      "hurtAt": -10,
+      "loss": 0,
+      "target": "Địch áp thành",
+      "splashes": [
+        {
+          "x": -4.714184210526316,
+          "y": 1.8425,
+          "z": -19.95
+        },
+        {
+          "x": -4.182789473684211,
+          "y": 1.9749999999999999,
+          "z": -17.3
+        },
+        {
+          "x": -1.457763157894737,
+          "y": 1.9275,
+          "z": -18.25
+        },
+        {
+          "x": -3.6513947368421054,
+          "y": 2.1075,
+          "z": -14.65
+        }
+      ]
+    },
+    "cooldown": 44.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 800,
+    "calls": 124,
+    "triangles": 315771,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 127,
+    "textures": 25
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 62.74429428801748,
+      "colorEntropyBits": 7.540106044267304
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

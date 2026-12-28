@@ -1,0 +1,153 @@
+{
+  "mode": "desktop",
+  "state": "dragon",
+  "zone": "coast",
+  "renderer": {
+    "frame": 554,
+    "calls": 154,
+    "triangles": 486165,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 104,
+    "textures": 33
+  },
+  "active": "dragon",
+  "age": 7.830000000000407,
+  "phase": "combat",
+  "clock": 23.83000000000036,
+  "channels": [
+    61,
+    54,
+    50
+  ],
+  "top": [
+    {
+      "name": "BufferGeometry",
+      "n": 1192,
+      "count": 36,
+      "total": 42912,
+      "geo": 2845
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 5788,
+      "count": 6,
+      "total": 34728,
+      "geo": 2741
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 4982,
+      "count": 6,
+      "total": 29892,
+      "geo": 2739
+    },
+    {
+      "name": "guardian · mantle",
+      "n": 19976,
+      "count": 1,
+      "total": 19976,
+      "geo": 836
+    },
+    {
+      "name": "IcosahedronGeometry",
+      "n": 20,
+      "count": 960,
+      "total": 19200,
+      "geo": 1513
+    },
+    {
+      "name": "PlaneGeometry",
+      "n": 16224,
+      "count": 1,
+      "total": 16224,
+      "geo": 1518
+    },
+    {
+      "name": "gilt",
+      "n": 16104,
+      "count": 1,
+      "total": 16104,
+      "geo": 478
+    },
+    {
+      "name": "CylinderGeometry",
+      "n": 28,
+      "count": 478,
+      "total": 13384,
+      "geo": 1511
+    },
+    {
+      "name": "deck-horse-left",
+      "n": 12786,
+      "count": 1,
+      "total": 12786,
+      "geo": 3626
+    },
+    {
+      "name": "deck-horse-left",
+      "n": 12786,
+      "count": 1,
+      "total": 12786,
+      "geo": 3626
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 120,
+      "count": 102,
+      "total": 12240,
+      "geo": 1515
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 1352,
+      "count": 8,
+      "total": 10816,
+      "geo": 2973
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 3620,
+      "count": 2,
+      "total": 7240,
+      "geo": 2043
+    },
+    {
+      "name": "deck",
+      "n": 1192,
+      "count": 6,
+      "total": 7152,
+      "geo": 2845
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 3052,
+      "count": 2,
+      "total": 6104,
+      "geo": 2107
+    },
+    {
+      "name": "BufferGeometry",
+      "n": 3052,
+      "count": 2,
+      "total": 6104,
+      "geo": 2107
+    },
+    {
+      "name": "body",
+      "n": 6048,
+      "count": 1,
+      "total": 6048,
+      "geo": 1758
+    },
+    {
+      "name": "deck",
+      "n": 1192,
+      "count": 5,
+      "total": 5960,
+      "geo": 2845
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "runId": "p40-1798437566151"
+}

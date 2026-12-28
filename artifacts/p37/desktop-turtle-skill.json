@@ -1,0 +1,42 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "desktop",
+  "state": "turtle-skill",
+  "requestedState": "turtle-skill",
+  "appliedState": "turtle-skill",
+  "screenshotPath": "artifacts/p37/desktop-turtle-skill.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "abyss",
+  "phase": "paused",
+  "command": {
+    "souls": 240,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 2504,
+    "calls": 11,
+    "triangles": 22418,
+    "points": 0,
+    "lines": 0,
+    "geometries": 139,
+    "textures": 40
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 66.80882788928207,
+      "colorEntropyBits": 7.476604651548769
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

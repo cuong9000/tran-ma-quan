@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/crest.svg">
+<title>Chuẩn bị xuất trận · Trấn Ma Quan P38</title>
+<style>
+*{box-sizing:border-box}
+body{width:min(94%,1280px);margin:32px auto 60px;background:radial-gradient(ellipse at top,#183541,transparent 840px),#06101b;color:#f7e8ca;font:16px/1.5 system-ui}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+header{margin-bottom:20px}
+h1,h2{font:normal clamp(30px,4vw,55px)/1.14 'Times New Roman',serif;margin:4px 0}
+h2{font-size:30px}
+a{color:#a1edd9;text-underline-offset:.25em}
+small{color:#edc17a;font-weight:600;letter-spacing:.14em}
+button,.play{border:1px solid #b09661;color:#f8e8c0;padding:.52em .86em;background:#0a2030;cursor:pointer;font:inherit;border-radius:3px;text-decoration:none}
+.play{background:#0a544e}
+button[aria-pressed=true]{color:#04202a;background:#f1ce91}
+section{margin-top:24px;padding-top:24px;border-top:1px solid #af8d55aa}
+p,figcaption{color:#ccdadb;margin:8px 0 15px}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;max-height:82vh;object-fit:contain;background:#020c16;border:1px solid #886f48}
+.buttons{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+footer{justify-content:start;margin-top:16px}
+@media(max-width:830px){.pair{grid-template-columns:1fr}body{font-size:15px}button{min-height:44px}}
+</style>
+<header>
+ <div><small>TRẤN MA QUAN · P38</small><h1>Chuẩn bị xuất trận</h1></div>
+ <a href="/" class="play">Vào game</a>
+</header>
+<nav aria-label="Bố cục">
+ <div class="buttons" id="modes"></div>
+ <div class="buttons" id="states"></div>
+</nav>
+<p>Chi phí của bốn phép luôn hiện trước trận. Khi đầy Tuyệt kỹ, bạn có thể dùng Kiếm miễn phí.</p>
+<figure id="screen"><a href="desktop-briefing.png"><img src="desktop-briefing.png" alt="Bốn phép trước trận"></a><figcaption></figcaption></figure>
+<section>
+ <h2>Ma Hồn và thời gian trợ chiến</h2>
+ <p>Ở Hải Long Quan, từ 0 Ma Hồn cần hạ 27 địch được tính vào chỉ tiêu để gọi Thanh Long. Một lần gọi đã dùng 5 giây trong bản cũ sẽ còn 5 giây trợ chiến khi tải lại. Lần gọi tiếp theo dùng luật 30 giây trợ chiến và 45 giây hồi chiêu.</p>
+ <div class="pair">
+  <figure><a href="desktop-command.png"><img loading="lazy" src="desktop-command.png" alt="Thanh Long cần hạ 27 địch"></a><figcaption>Trận mới · <a href="mobile-command.png">Cảm ứng giả lập</a></figcaption></figure>
+  <figure><a href="desktop-revived.png"><img loading="lazy" src="desktop-revived.png" alt="Tải lại trại với 5 giây trợ chiến còn lại"></a><figcaption>Tiếp tục trại cũ · <a href="small-revived.png">Xem ở 568 × 320</a></figcaption></figure>
+ </div>
+</section>
+<footer><a href="desktop-combat.png">Chiến đấu</a><a href="mobile-combat.png">Điều khiển cảm ứng</a><a href="qa.json">25 cảnh Chrome</a><a href="compat.json">60 lượt chuyển bản lưu</a></footer>
+<script>
+const sizes={desktop:'1280 × 720',laptop:'1024 × 600',compact:'640 × 360',mobile:'844 × 390',small:'568 × 320',portrait:'360 × 740',mini:'320 × 568',tablet:'768 × 1024'}
+const states={briefing:'Trận mới',camp:'Có trại'}
+const current={modes:'desktop',states:'briefing'}
+const screenShot=document.querySelector('#screen')
+function render(){
+ const {modes:m,states:s}=current
+ const text=states[s]+' · '+sizes[m]+' · '+(['desktop','laptop','compact'].includes(m)?'Chuột và bàn phím':'Cảm ứng giả lập')
+ screenShot.querySelector('a').href=screenShot.querySelector('img').src=m+'-'+s+'.png'
+ screenShot.querySelector('img').alt=screenShot.querySelector('figcaption').textContent=text
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(current[b.parentElement.id]===b.value))
+}
+for(const [group,entries] of Object.entries({modes:sizes,states})){
+ for(const [id,name] of Object.entries(entries)){
+  const b=document.createElement('button')
+  b.textContent=name;b.value=id
+  b.onclick=()=>{current[group]=id;render()}
+  document.getElementById(group).append(b)
+ }
+}
+render()
+</script>
+</html>

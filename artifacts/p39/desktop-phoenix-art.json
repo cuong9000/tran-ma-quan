@@ -1,0 +1,36 @@
+{
+  "runId": "p39-1798436489531",
+  "mode": "desktop",
+  "state": "phoenix-art",
+  "phase": "paused",
+  "command": {
+    "souls": 360,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "zone": "heaven",
+  "renderer": {
+    "frame": 16257,
+    "calls": 10,
+    "triangles": 23404,
+    "points": 0,
+    "lines": 0,
+    "geometries": 122,
+    "textures": 35
+  },
+  "channels": [
+    74,
+    59,
+    51
+  ],
+  "control": {
+    "height": 87.25,
+    "width": 179.15625,
+    "overflow": 0,
+    "overlap": 0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "desktop",
+  "state": "cooldown",
+  "requestedState": "cooldown",
+  "appliedState": "cooldown",
+  "screenshotPath": "artifacts/p37/desktop-cooldown.png",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 221,
+    "order": "focus",
+    "active": {
+      "id": "dragon",
+      "age": 0.6799999999999642,
+      "duration": 30,
+      "hp": 1800,
+      "maxHp": 1800,
+      "skillAt": -1,
+      "blinkAt": -10,
+      "evadedAt": -10,
+      "shield": 0,
+      "strikes": 1,
+      "nextStrike": 2.1,
+      "dodge": 0,
+      "pulse": 0.013333333333333516,
+      "x": 0,
+      "y": 3.54,
+      "z": -26,
+      "position": {
+        "x": -4.125398630888695,
+        "y": 8.7,
+        "z": -21.43481480830771
+      },
+      "threats": [
+        {
+          "uid": 442,
+          "x": -9.256668485059866,
+          "y": 13.546009538208706,
+          "z": -28.47200195314411,
+          "kind": "air",
+          "damage": 146,
+          "period": 1.84,
+          "left": 0.59
+        },
+        {
+          "uid": 448,
+          "x": 13.520408140336913,
+          "y": 14.108562417592434,
+          "z": -34.2254381704507,
+          "kind": "air",
+          "damage": 146,
+          "period": 1.84,
+          "left": 0.7629999999999999
+        }
+      ],
+      "scan": 0.0033333333333331883,
+      "hurtAt": -10,
+      "loss": 0,
+      "target": "Kỵ Tướng",
+      "splashes": [
+        {
+          "x": -0.18754357775339686,
+          "y": 1.8900000000000001,
+          "z": -25.57412423909957
+        },
+        {
+          "x": -0.2588697942097982,
+          "y": 1.8900000000000001,
+          "z": -28.240341186523438
+        }
+      ]
+    },
+    "cooldown": 44.320000000000036,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 860,
+    "calls": 9,
+    "triangles": 25058,
+    "points": 0,
+    "lines": 0,
+    "geometries": 123,
+    "textures": 30
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.09634404546854,
+      "colorEntropyBits": 7.432780335382631
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

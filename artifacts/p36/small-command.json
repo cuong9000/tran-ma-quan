@@ -1,0 +1,42 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "small",
+  "state": "command",
+  "requestedState": "command",
+  "appliedState": "command",
+  "screenshotPath": "artifacts/p36/small-command.png",
+  "viewport": {
+    "width": 640,
+    "height": 360
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 178,
+    "calls": 9,
+    "triangles": 11910,
+    "points": 0,
+    "lines": 0,
+    "geometries": 112,
+    "textures": 13
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 68.85494375251308,
+      "colorEntropyBits": 7.226402661246539
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

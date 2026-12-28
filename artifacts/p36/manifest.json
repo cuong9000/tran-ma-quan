@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "runId": "p36-1798430432975",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "command",
+      "report": "artifacts/p36/desktop-command.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "empty",
+      "report": "artifacts/p36/desktop-empty.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "rotated",
+      "report": "artifacts/p36/desktop-rotated.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "cooldown",
+      "report": "artifacts/p36/desktop-cooldown.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "reduced",
+      "report": "artifacts/p36/desktop-reduced.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-zoom",
+      "report": "artifacts/p36/desktop-tiger-zoom.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon-view",
+      "report": "artifacts/p36/desktop-dragon-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon-skill",
+      "report": "artifacts/p36/desktop-dragon-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "dragon",
+      "report": "artifacts/p36/desktop-dragon.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-view",
+      "report": "artifacts/p36/desktop-tiger-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger-skill",
+      "report": "artifacts/p36/desktop-tiger-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "tiger",
+      "report": "artifacts/p36/desktop-tiger.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix-view",
+      "report": "artifacts/p36/desktop-phoenix-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix-skill",
+      "report": "artifacts/p36/desktop-phoenix-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "phoenix",
+      "report": "artifacts/p36/desktop-phoenix.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle-view",
+      "report": "artifacts/p36/desktop-turtle-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle-skill",
+      "report": "artifacts/p36/desktop-turtle-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "turtle",
+      "report": "artifacts/p36/desktop-turtle.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal-view",
+      "report": "artifacts/p36/desktop-immortal-view.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal-skill",
+      "report": "artifacts/p36/desktop-immortal-skill.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "immortal",
+      "report": "artifacts/p36/desktop-immortal.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "command",
+      "report": "artifacts/p36/mobile-command.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "empty",
+      "report": "artifacts/p36/mobile-empty.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "rotated",
+      "report": "artifacts/p36/mobile-rotated.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "cooldown",
+      "report": "artifacts/p36/mobile-cooldown.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "reduced",
+      "report": "artifacts/p36/mobile-reduced.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-zoom",
+      "report": "artifacts/p36/mobile-tiger-zoom.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon-view",
+      "report": "artifacts/p36/mobile-dragon-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon-skill",
+      "report": "artifacts/p36/mobile-dragon-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "dragon",
+      "report": "artifacts/p36/mobile-dragon.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-view",
+      "report": "artifacts/p36/mobile-tiger-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger-skill",
+      "report": "artifacts/p36/mobile-tiger-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "tiger",
+      "report": "artifacts/p36/mobile-tiger.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix-view",
+      "report": "artifacts/p36/mobile-phoenix-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix-skill",
+      "report": "artifacts/p36/mobile-phoenix-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "phoenix",
+      "report": "artifacts/p36/mobile-phoenix.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle-view",
+      "report": "artifacts/p36/mobile-turtle-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle-skill",
+      "report": "artifacts/p36/mobile-turtle-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "turtle",
+      "report": "artifacts/p36/mobile-turtle.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal-view",
+      "report": "artifacts/p36/mobile-immortal-view.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal-skill",
+      "report": "artifacts/p36/mobile-immortal-skill.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "immortal",
+      "report": "artifacts/p36/mobile-immortal.json"
+    },
+    {
+      "mode": "portrait",
+      "state": "command",
+      "report": "artifacts/p36/portrait-command.json"
+    },
+    {
+      "mode": "small",
+      "state": "command",
+      "report": "artifacts/p36/small-command.json"
+    },
+    {
+      "mode": "tablet",
+      "state": "command",
+      "report": "artifacts/p36/tablet-command.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p36/qa.json"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "runId": "p39-1798436489531",
+  "mode": "desktop",
+  "state": "tiger-art",
+  "phase": "paused",
+  "command": {
+    "souls": 270,
+    "order": "defend",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "zone": "grove",
+  "renderer": {
+    "frame": 8000,
+    "calls": 13,
+    "triangles": 31883,
+    "points": 0,
+    "lines": 0,
+    "geometries": 105,
+    "textures": 32
+  },
+  "channels": [
+    75,
+    63,
+    53
+  ],
+  "control": {
+    "height": 102.25,
+    "width": 191.59375,
+    "overflow": 0,
+    "overlap": 0
+  }
+}

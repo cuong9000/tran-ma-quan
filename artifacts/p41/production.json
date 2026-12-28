@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "mode": "mobile",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "timing": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 225,
+        "elapsedMs": 3001,
+        "fps": 75,
+        "p95Ms": 13.5
+      }
+    },
+    {
+      "mode": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 810
+      },
+      "timing": {
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 180,
+        "elapsedMs": 3001,
+        "fps": 60,
+        "p95Ms": 26.7
+      }
+    }
+  ],
+  "errors": []
+}

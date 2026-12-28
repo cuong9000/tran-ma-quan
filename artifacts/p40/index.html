@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trấn Ma Quan · P40 · Kiếm Tiên</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#08131f;color:#d5e0ea}
+body{margin:0;background:radial-gradient(ellipse at 80% 4%,#16354b,transparent 44%)}
+main,header,footer{max-width:1240px;width:92%;margin:auto}
+header,nav,.toggle,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff26}
+a,small{color:#ffda96;text-underline-offset:4px}
+header small{letter-spacing:.15em;font-weight:bold}
+nav a,button{padding:10px 16px;border:1px solid #997946;border-radius:4px;background:#0c1c2e;color:#ffe6b5;font:inherit;font-size:14px;min-height:44px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],nav a:hover,button:hover{background:#f6d292;color:#0c1c2e}
+h1,h2{font:700 clamp(28px,3.3vw,48px)/1.18 Georgia,serif;color:#ffe7b0;margin:12px 0}
+h1{font-size:clamp(46px,6.8vw,94px)}
+h2{font-size:clamp(27px,3.1vw,38px)}
+p{max-width:780px;margin:.7em 0 1.3em}
+section{padding:28px 0 36px;border-bottom:1px solid #ffffff26}
+.hero,.pair{display:grid;grid-template-columns:1fr 1.28fr;gap:36px;align-items:center}
+.hero{padding-top:36px}
+.hero div>small{font-weight:bold;text-transform:uppercase;letter-spacing:.12em}
+.stage{position:relative;min-width:0;background:radial-gradient(ellipse at 46% 49%,#678397,#1b3549 66%,#101c31);border:1px solid #947e53;border-radius:8px;overflow:hidden}
+.stage img,.stage canvas{display:block;width:100%;height:clamp(340px,40vw,524px);object-fit:cover}
+.stage canvas{touch-action:none;cursor:grab;outline-offset:-4px}
+.stage canvas:active{cursor:grabbing}
+.stage small{position:absolute;bottom:10px;left:12px;border-radius:3px;color:#ffedc8;background:#08131fcb;padding:4px 9px;pointer-events:none}
+figure{margin:20px 0 0}img{width:100%;display:block;border-radius:4px}figcaption{margin:5px 0 0;color:#aec2d6}
+.row{justify-content:space-between;margin-bottom:10px}
+.pair{grid-template-columns:1fr 1fr;gap:18px}
+strong{color:#fff1c9}
+footer{padding:30px 0}
+@media(max-width:790px){.hero,.pair{grid-template-columns:1fr;gap:14px}nav a,button{font-size:13px;padding:10px}header{padding:15px 0}.hero{padding-top:20px}.stage canvas,.stage img{height:clamp(290px,95vw,445px)}}
+</style>
+</head>
+<body>
+<header><small>TRẤN MA QUAN　/　P40</small><nav><a href="#compare">Trước và sau</a><a href="#combat">Chiến trường</a><a href="/">Vào game ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Thần thú hộ thành · 05</small><h1>Kiếm Tiên</h1>
+<p>Kéo để xoay khuôn mặt 3D hoặc chọn góc nhìn. Trong trận, nhấn <strong>C</strong> hoặc chạm <strong>Thẻ</strong>, chọn <strong>Kiếm Tiên → Phóng to</strong>.</p>
+<div class="toggle" id="angles"><button>Chính diện</button><button aria-pressed="true">Ba phần tư</button><button>Góc nghiêng</button></div>
+<p>Trong giao tranh, Kiếm Tiên có thể né một đòn thường mỗi 4 giây, kể cả tên bắn và đòn từ trên không. Trùm vẫn có thể đánh trúng.</p></div>
+<div class="stage"><img id="fallback" src="production-desktop-face.png" alt="Kiếm Tiên trong điện thần thú"><small id="hint">Ảnh trong game</small></div>
+</section>
+<section id="compare">
+<div class="row"><h2>Ba góc cùng ánh sáng</h2><div class="toggle" id="compareBtns"><button>Trước</button><button aria-pressed="true">Sau</button></div></div>
+<a id="full" href="face.png"><img id="sheet" src="face.png" alt="Ba góc khuôn mặt Kiếm Tiên"></a>
+<div class="pair"><figure><a href="production-desktop-face.png"><img src="production-desktop-face.png" alt="Cận cảnh Kiếm Tiên trên máy tính"></a><figcaption>Trong điện · Máy tính</figcaption></figure>
+<figure><a href="production-small.png"><img src="production-small.png" alt="Góc nhìn ở 568 × 320"></a><figcaption>Trong điện · Màn hình 568 × 320</figcaption></figure></div>
+</section>
+<section id="combat">
+<h2>Thần thú ở đợt 6</h2>
+<p>Chọn chiến trường để xem ảnh cấu hình thấp ở cùng thời điểm sau khi triệu hồi. Số tam giác tính cho toàn cảnh.</p>
+<div id="zones" class="toggle"></div>
+<p id="metrics" aria-live="polite"></p>
+<div class="pair"><figure><a id="oldLink"><img id="old" alt="Trước điều chỉnh"></a><figcaption>Trước khi cân bằng và tối ưu</figcaption></figure>
+<figure><a id="newLink"><img id="new" alt="Sau điều chỉnh"></a><figcaption>Bản P40</figcaption></figure></div>
+</section>
+</main>
+<footer><a href="README.md">Báo cáo thử nghiệm</a>　<a href="campaigns-after.json">180 chiến dịch</a>　<a href="drills-after.json">720 lượt đợt 6</a></footer>
+<script>
+function bind(id,fn){
+ const buttons=[...document.querySelectorAll('#'+id+' button')]
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)))
+  fn(i)
+ })
+}
+bind('compareBtns',i=>{
+ document.querySelector('#sheet').src=document.querySelector('#full').href=i?'face.png':'face-before.png'
+})
+const data=[
+ ['immortal','Sơn Môn',356380,281162],['dragon','Hải Long Quan',329816,269666],
+ ['tiger','U Minh Cốc',362084,235346],['phoenix','Thiên Tiên Đài',248764,209752],['turtle','Ma Vực',304628,275036]
+]
+for(const [,name] of data){
+ const button=document.createElement('button')
+ button.textContent=name;document.querySelector('#zones').append(button)
+}
+bind('zones',i=>{
+ const [id,,a,b]=data[i]
+ document.querySelector('#metrics').textContent=a.toLocaleString('vi-VN')+' → '+b.toLocaleString('vi-VN')+' tam giác · giảm '+((1-b/a)*100).toFixed(1).replace('.',',')+'%'
+ for(const tag of ['old','new']){
+  document.querySelector('#'+tag).src=document.querySelector('#'+tag+'Link').href=(tag==='old'?'before':'after')+'-mobile-'+id+'.png'
+ }
+})
+document.querySelector('#zones button').click()
+</script>
+<script type="module">
+import * as T from 'three'
+import {guardianKit,immortal} from '/src/guardianModels.ts'
+const r=new T.WebGLRenderer({antialias:true,alpha:true})
+const canvas=r.domElement
+canvas.tabIndex=0
+canvas.setAttribute('aria-label','Kéo hoặc dùng phím mũi tên để xoay Kiếm Tiên')
+document.querySelector('#fallback').replaceWith(canvas)
+document.querySelector('#hint').textContent='Kéo để xoay · Phím ← →'
+r.toneMapping=T.ACESFilmicToneMapping
+r.setPixelRatio(Math.min(2,devicePixelRatio))
+const scene=new T.Scene(),root=new T.Group(),camera=new T.OrthographicCamera(-.5,.5,.56,-.56,.1,15)
+const key=new T.DirectionalLight(0xfff3e5,2.2),rim=new T.DirectionalLight(0xffdba8,3.4)
+key.position.set(3,4,6);rim.position.set(-4,3,-3)
+scene.add(root,key,rim,new T.HemisphereLight(0xc2e7ff,0x534765,1.65))
+camera.position.set(0,1.02,6);camera.lookAt(0,1.02,0)
+const kit=guardianKit(root)
+let yaw=-.73,pitch=0
+function render(){
+ root.rotation.set(pitch,yaw,0,'XYZ')
+ r.render(scene,camera)
+}
+T.DefaultLoadingManager.onLoad=render
+kit.begin();immortal(kit,.25,0,false,true);kit.end()
+new ResizeObserver(()=>{
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ r.setSize(w,h,false)
+ camera.right=w/h*.56;camera.left=-camera.right
+ camera.updateProjectionMatrix()
+ render()
+}).observe(canvas)
+window.bind('angles',i=>{
+ yaw=[-Math.PI/2+.25,-.73,.25][i];pitch=0;render()
+})
+function turn(dx,dy){
+ yaw+=dx;pitch=T.MathUtils.clamp(pitch+dy,-.23,.23)
+ document.querySelectorAll('#angles button').forEach(b=>b.setAttribute('aria-pressed','false'))
+ render()
+}
+let x=0,y=0
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);x=e.clientX;y=e.clientY}
+canvas.onpointermove=e=>{
+ if(!canvas.hasPointerCapture(e.pointerId))return
+ turn((e.clientX-x)*5/canvas.clientWidth,(e.clientY-y)*.004);x=e.clientX;y=e.clientY
+}
+canvas.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  turn(e.key==='ArrowRight'?.16:-.16,0);e.preventDefault()
+ }
+}
+</script>
+</body>
+</html>

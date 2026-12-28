@@ -1,0 +1,43 @@
+{
+  "runId": "p37-1798431892293",
+  "mode": "mobile",
+  "state": "fallen",
+  "requestedState": "fallen",
+  "appliedState": "fallen",
+  "screenshotPath": "artifacts/p37/mobile-fallen.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "heaven",
+  "phase": "combat",
+  "command": {
+    "souls": 234,
+    "order": "attack",
+    "cooldown": 33.720000000000695,
+    "exit": "fallen",
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": false
+  },
+  "renderer": {
+    "frame": 1326,
+    "calls": 73,
+    "triangles": 215774,
+    "points": 195,
+    "lines": 0,
+    "geometries": 145,
+    "textures": 25
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 67.56795450215694,
+      "colorEntropyBits": 7.625000574720616
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

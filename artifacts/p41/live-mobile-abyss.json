@@ -1,0 +1,20 @@
+{
+ "runId": "p41-1798438794655",
+ "mode": "mobile",
+ "state": "abyss",
+ "boss": {
+  "uid": 872,
+  "id": "demon_emperor",
+  "hp": 2043,
+  "age": 89.2299999999975
+ },
+ "focus": "Ma Đế (T)",
+ "peak": 272502,
+ "calls": 140,
+ "seen": true,
+ "strikes": 2,
+ "elapsedMs": 3158,
+ "frames": 158,
+ "fps": 50,
+ "p95Ms": 29.7
+}

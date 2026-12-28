@@ -1,0 +1,42 @@
+{
+  "runId": "p36-1798430432975",
+  "mode": "mobile",
+  "state": "dragon-skill",
+  "requestedState": "dragon-skill",
+  "appliedState": "dragon-skill",
+  "screenshotPath": "artifacts/p36/mobile-dragon-skill.png",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "zone": "mountain",
+  "phase": "paused",
+  "command": {
+    "souls": 251,
+    "order": "focus",
+    "cooldown": 0,
+    "fieldAge": 0,
+    "formation": "ward",
+    "tower": "arrow",
+    "open": true
+  },
+  "renderer": {
+    "frame": 340,
+    "calls": 11,
+    "triangles": 12886,
+    "points": 0,
+    "lines": 0,
+    "geometries": 114,
+    "textures": 13
+  },
+  "geometry": [],
+  "result": {
+    "ok": true,
+    "metrics": {
+      "deviation": 65.37409795331313,
+      "colorEntropyBits": 7.354936019568413
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

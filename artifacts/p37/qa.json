@@ -1,0 +1,3568 @@
+{
+  "runId": "p37-1798431892293",
+  "errors": [],
+  "results": [
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "empty",
+      "requestedState": "empty",
+      "appliedState": "empty",
+      "screenshotPath": "artifacts/p37/desktop-empty.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 0,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 71,
+        "calls": 9,
+        "triangles": 25058,
+        "points": 0,
+        "lines": 0,
+        "geometries": 69,
+        "textures": 15
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 66.9811555479251,
+          "colorEntropyBits": 7.432418161903115
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "command",
+      "requestedState": "command",
+      "appliedState": "command",
+      "screenshotPath": "artifacts/p37/desktop-command.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 211,
+        "calls": 9,
+        "triangles": 25058,
+        "points": 0,
+        "lines": 0,
+        "geometries": 113,
+        "textures": 30
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.20080537942663,
+          "colorEntropyBits": 7.442517226994823
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "dragon-view",
+      "requestedState": "dragon-view",
+      "appliedState": "dragon-view",
+      "screenshotPath": "artifacts/p37/desktop-dragon-view.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 387,
+        "calls": 9,
+        "triangles": 25058,
+        "points": 0,
+        "lines": 0,
+        "geometries": 113,
+        "textures": 30
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.7113030496435,
+          "colorEntropyBits": 7.443185674286724
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "dragon-skill",
+      "requestedState": "dragon-skill",
+      "appliedState": "dragon-skill",
+      "screenshotPath": "artifacts/p37/desktop-dragon-skill.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 446,
+        "calls": 11,
+        "triangles": 26034,
+        "points": 0,
+        "lines": 0,
+        "geometries": 115,
+        "textures": 30
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.24588859141942,
+          "colorEntropyBits": 7.500565768559682
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "rotated",
+      "requestedState": "rotated",
+      "appliedState": "rotated",
+      "screenshotPath": "artifacts/p37/desktop-rotated.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 521,
+        "calls": 9,
+        "triangles": 25066,
+        "points": 0,
+        "lines": 0,
+        "geometries": 115,
+        "textures": 30
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 66.7421883199771,
+          "colorEntropyBits": 7.4439881614162005
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "dragon",
+      "requestedState": "dragon",
+      "appliedState": "dragon",
+      "screenshotPath": "artifacts/p37/desktop-dragon.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "combat",
+      "command": {
+        "souls": 221,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1800,
+          "maxHp": 1800,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 0,
+          "y": 3.54,
+          "z": -26,
+          "position": {
+            "x": -4.125398630888695,
+            "y": 8.7,
+            "z": -21.43481480830771
+          },
+          "threats": [
+            {
+              "uid": 442,
+              "x": -9.256668485059866,
+              "y": 13.546009538208706,
+              "z": -28.47200195314411,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.59
+            },
+            {
+              "uid": 448,
+              "x": 13.520408140336913,
+              "y": 14.108562417592434,
+              "z": -34.2254381704507,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.7629999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Kỵ Tướng",
+          "splashes": [
+            {
+              "x": -0.18754357775339686,
+              "y": 1.8900000000000001,
+              "z": -25.57412423909957
+            },
+            {
+              "x": -0.2588697942097982,
+              "y": 1.8900000000000001,
+              "z": -28.240341186523438
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 670,
+        "calls": 153,
+        "triangles": 595969,
+        "points": 112,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 30
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.17946480029855,
+          "colorEntropyBits": 7.675531664528535
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "cooldown",
+      "requestedState": "cooldown",
+      "appliedState": "cooldown",
+      "screenshotPath": "artifacts/p37/desktop-cooldown.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 221,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1800,
+          "maxHp": 1800,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 0,
+          "y": 3.54,
+          "z": -26,
+          "position": {
+            "x": -4.125398630888695,
+            "y": 8.7,
+            "z": -21.43481480830771
+          },
+          "threats": [
+            {
+              "uid": 442,
+              "x": -9.256668485059866,
+              "y": 13.546009538208706,
+              "z": -28.47200195314411,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.59
+            },
+            {
+              "uid": 448,
+              "x": 13.520408140336913,
+              "y": 14.108562417592434,
+              "z": -34.2254381704507,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.7629999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Kỵ Tướng",
+          "splashes": [
+            {
+              "x": -0.18754357775339686,
+              "y": 1.8900000000000001,
+              "z": -25.57412423909957
+            },
+            {
+              "x": -0.2588697942097982,
+              "y": 1.8900000000000001,
+              "z": -28.240341186523438
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 860,
+        "calls": 9,
+        "triangles": 25058,
+        "points": 0,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 30
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.09634404546854,
+          "colorEntropyBits": 7.432780335382631
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "recall",
+      "requestedState": "recall",
+      "appliedState": "recall",
+      "screenshotPath": "artifacts/p37/desktop-recall.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "combat",
+      "command": {
+        "souls": 223,
+        "order": "attack",
+        "cooldown": 41.600000000000186,
+        "exit": "recalled",
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 1105,
+        "calls": 155,
+        "triangles": 644395,
+        "points": 112,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 32
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 69.51298111305397,
+          "colorEntropyBits": 7.713872463864391
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "tiger-view",
+      "requestedState": "tiger-view",
+      "appliedState": "tiger-view",
+      "screenshotPath": "artifacts/p37/desktop-tiger-view.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "grove",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 1408,
+        "calls": 10,
+        "triangles": 29271,
+        "points": 0,
+        "lines": 0,
+        "geometries": 106,
+        "textures": 33
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 71.48407090098516,
+          "colorEntropyBits": 7.502271591429235
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "tiger-zoom",
+      "requestedState": "tiger-zoom",
+      "appliedState": "tiger-zoom",
+      "screenshotPath": "artifacts/p37/desktop-tiger-zoom.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "grove",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 1444,
+        "calls": 10,
+        "triangles": 29271,
+        "points": 0,
+        "lines": 0,
+        "geometries": 106,
+        "textures": 33
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 72.95820264268336,
+          "colorEntropyBits": 7.517678090813206
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "tiger-skill",
+      "requestedState": "tiger-skill",
+      "appliedState": "tiger-skill",
+      "screenshotPath": "artifacts/p37/desktop-tiger-skill.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "grove",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 1513,
+        "calls": 12,
+        "triangles": 31139,
+        "points": 0,
+        "lines": 0,
+        "geometries": 106,
+        "textures": 33
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 73.2193270314328,
+          "colorEntropyBits": 7.53912691568803
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "tiger",
+      "requestedState": "tiger",
+      "appliedState": "tiger",
+      "screenshotPath": "artifacts/p37/desktop-tiger.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "grove",
+      "phase": "combat",
+      "command": {
+        "souls": 247,
+        "order": "defend",
+        "active": {
+          "id": "tiger",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 2500,
+          "maxHp": 2500,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 3.6480868564830526,
+          "y": 2.6,
+          "z": -29.2666666666663,
+          "position": {
+            "x": -1.7891916544606912,
+            "y": 2.9242561540678973,
+            "z": -24.757115928976514
+          },
+          "threats": [
+            {
+              "uid": 935,
+              "x": -6.084095619452261,
+              "y": 2.6,
+              "z": -24.6733644431557,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.30999999999999983
+            },
+            {
+              "uid": 938,
+              "x": -5.3613821951579315,
+              "y": 2.6,
+              "z": -26.367606418441383,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.48299999999999976
+            },
+            {
+              "uid": 949,
+              "x": -7.676674589025684,
+              "y": 2.6,
+              "z": -28.016089999920712,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.9359999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Mộc Quỷ",
+          "splashes": []
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 1698,
+        "calls": 108,
+        "triangles": 438768,
+        "points": 2920,
+        "lines": 0,
+        "geometries": 107,
+        "textures": 35
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.77001679891958,
+          "colorEntropyBits": 7.653903581332997
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "phoenix-view",
+      "requestedState": "phoenix-view",
+      "appliedState": "phoenix-view",
+      "screenshotPath": "artifacts/p37/desktop-phoenix-view.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "coast",
+      "phase": "paused",
+      "command": {
+        "souls": 280,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 1978,
+        "calls": 7,
+        "triangles": 22286,
+        "points": 0,
+        "lines": 0,
+        "geometries": 130,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 68.46575991718039,
+          "colorEntropyBits": 7.419831546720161
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "phoenix-skill",
+      "requestedState": "phoenix-skill",
+      "appliedState": "phoenix-skill",
+      "screenshotPath": "artifacts/p37/desktop-phoenix-skill.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "coast",
+      "phase": "paused",
+      "command": {
+        "souls": 280,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 2034,
+        "calls": 10,
+        "triangles": 23226,
+        "points": 0,
+        "lines": 0,
+        "geometries": 130,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 71.54114057705243,
+          "colorEntropyBits": 7.4698243877901405
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "phoenix",
+      "requestedState": "phoenix",
+      "appliedState": "phoenix",
+      "screenshotPath": "artifacts/p37/desktop-phoenix.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "coast",
+      "phase": "combat",
+      "command": {
+        "souls": 250,
+        "order": "defend",
+        "active": {
+          "id": "phoenix",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1400,
+          "maxHp": 1400,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": -4.2574725925925945,
+          "y": 3.100792592592592,
+          "z": -19.352148148148157,
+          "position": {
+            "x": 10.474601369111305,
+            "y": 8.7,
+            "z": -25.43481480830771
+          },
+          "threats": [
+            {
+              "uid": 1058,
+              "x": 7.635789473684211,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.30999999999999983
+            },
+            {
+              "uid": 1054,
+              "x": 15.271578947368422,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.48299999999999976
+            },
+            {
+              "uid": 1050,
+              "x": -6.735557395310444e-17,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.6559999999999998
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Địch áp thành",
+          "splashes": [
+            {
+              "x": -4.714184210526316,
+              "y": 1.8425,
+              "z": -19.95
+            },
+            {
+              "x": -4.182789473684211,
+              "y": 1.9749999999999999,
+              "z": -17.3
+            },
+            {
+              "x": -1.457763157894737,
+              "y": 1.9275,
+              "z": -18.25
+            },
+            {
+              "x": -3.6513947368421054,
+              "y": 2.1075,
+              "z": -14.65
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 2218,
+        "calls": 185,
+        "triangles": 626651,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 130,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 62.97555263598364,
+          "colorEntropyBits": 7.588408374824212
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "turtle-view",
+      "requestedState": "turtle-view",
+      "appliedState": "turtle-view",
+      "screenshotPath": "artifacts/p37/desktop-turtle-view.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "abyss",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 2445,
+        "calls": 8,
+        "triangles": 19006,
+        "points": 0,
+        "lines": 0,
+        "geometries": 139,
+        "textures": 40
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 66.63307698497941,
+          "colorEntropyBits": 7.418370509845772
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "turtle-skill",
+      "requestedState": "turtle-skill",
+      "appliedState": "turtle-skill",
+      "screenshotPath": "artifacts/p37/desktop-turtle-skill.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "abyss",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 2504,
+        "calls": 11,
+        "triangles": 22418,
+        "points": 0,
+        "lines": 0,
+        "geometries": 139,
+        "textures": 40
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 66.80882788928207,
+          "colorEntropyBits": 7.476604651548769
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "turtle",
+      "requestedState": "turtle",
+      "appliedState": "turtle",
+      "screenshotPath": "artifacts/p37/desktop-turtle.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "abyss",
+      "phase": "combat",
+      "command": {
+        "souls": 218,
+        "order": "defend",
+        "active": {
+          "id": "turtle",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 4500,
+          "maxHp": 4500,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": -11.52,
+          "y": 19.636584961050154,
+          "z": -32,
+          "position": {
+            "x": -7.6,
+            "y": 2.9,
+            "z": -19
+          },
+          "threats": [
+            {
+              "uid": 1082,
+              "x": -7.429066947205501,
+              "y": 2.6,
+              "z": -21.446666666666303,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 0.30999999999999983
+            },
+            {
+              "uid": 1084,
+              "x": -8.054463130773806,
+              "y": 2.6,
+              "z": -21.78926796184867,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 0.48299999999999976
+            },
+            {
+              "uid": 1086,
+              "x": -8.057860152767834,
+              "y": 3.54,
+              "z": -14.312988505148711,
+              "kind": "melee",
+              "damage": 96,
+              "period": 1.53,
+              "left": 0.8559999999999998
+            },
+            {
+              "uid": 1087,
+              "x": -12.603502557060041,
+              "y": 2.6,
+              "z": -23.281503789620526,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.109
+            },
+            {
+              "uid": 1090,
+              "x": -8.480272338925277,
+              "y": 2.6,
+              "z": -25.97479067299163,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.282
+            },
+            {
+              "uid": 1092,
+              "x": -8.637923987738775,
+              "y": 2.6,
+              "z": -28.36234515723331,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.455
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Huyết Ưng",
+          "splashes": []
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 2669,
+        "calls": 142,
+        "triangles": 337375,
+        "points": 3020,
+        "lines": 0,
+        "geometries": 140,
+        "textures": 40
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 68.33667207372751,
+          "colorEntropyBits": 7.651806692025275
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "immortal-view",
+      "requestedState": "immortal-view",
+      "appliedState": "immortal-view",
+      "screenshotPath": "artifacts/p37/desktop-immortal-view.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "heaven",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 3067,
+        "calls": 11,
+        "triangles": 18872,
+        "points": 0,
+        "lines": 0,
+        "geometries": 136,
+        "textures": 41
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 70.15787210875136,
+          "colorEntropyBits": 7.505013340201913
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "immortal-skill",
+      "requestedState": "immortal-skill",
+      "appliedState": "immortal-skill",
+      "screenshotPath": "artifacts/p37/desktop-immortal-skill.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "heaven",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 3126,
+        "calls": 13,
+        "triangles": 19752,
+        "points": 0,
+        "lines": 0,
+        "geometries": 136,
+        "textures": 41
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 69.50012263820973,
+          "colorEntropyBits": 7.529119093413101
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "immortal",
+      "requestedState": "immortal",
+      "appliedState": "immortal",
+      "screenshotPath": "artifacts/p37/desktop-immortal.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 224,
+        "order": "defend",
+        "active": {
+          "id": "immortal",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1600,
+          "maxHp": 1600,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 8.80758455707315,
+          "y": 14.289222521652277,
+          "z": -28.06804484863153,
+          "position": {
+            "x": 7.6,
+            "y": 9.8,
+            "z": -19
+          },
+          "threats": [
+            {
+              "uid": 1183,
+              "x": 8.777663674620188,
+              "y": 14.13513065383082,
+              "z": -27.84336169712476,
+              "kind": "air",
+              "damage": 131,
+              "period": 1.84,
+              "left": 0.59
+            },
+            {
+              "uid": 1181,
+              "x": 14.83829820718792,
+              "y": 10.868379638813362,
+              "z": -28.21321591387037,
+              "kind": "air",
+              "damage": 126,
+              "period": 1.84,
+              "left": 0.9359999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Huyết Ưng",
+          "splashes": [
+            {
+              "x": 14.281260251728657,
+              "y": 11.023829553265337,
+              "z": -28.085900688048724
+            },
+            {
+              "x": 14.93566020863847,
+              "y": 10.838429195929608,
+              "z": -28.417906945553057
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 3292,
+        "calls": 136,
+        "triangles": 338679,
+        "points": 195,
+        "lines": 0,
+        "geometries": 138,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 69.69121698685598,
+          "colorEntropyBits": 7.685685682547046
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "wounded",
+      "requestedState": "wounded",
+      "appliedState": "wounded",
+      "screenshotPath": "artifacts/p37/desktop-wounded.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 214,
+        "order": "attack",
+        "active": {
+          "id": "phoenix",
+          "age": 3.3999999999998067,
+          "duration": 30,
+          "hp": 789,
+          "maxHp": 1400,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 2,
+          "nextStrike": 3.55,
+          "dodge": 0,
+          "pulse": 1.3000000000000007,
+          "x": -9.575450595347117,
+          "y": 11.592892324913077,
+          "z": -14.826388894904408,
+          "position": {
+            "x": -1.119251933304148,
+            "y": 11.4,
+            "z": -16.229512228059033
+          },
+          "threats": [
+            {
+              "uid": 1216,
+              "x": 0.33473381522124873,
+              "y": 13.00001342662392,
+              "z": -18.58169356039791,
+              "kind": "air",
+              "damage": 131,
+              "period": 1.84,
+              "left": 1.8096666666666643
+            },
+            {
+              "uid": 1214,
+              "x": 1.7928172867667607,
+              "y": 12.999985770545626,
+              "z": -18.575909033129523,
+              "kind": "air",
+              "damage": 126,
+              "period": 1.84,
+              "left": 1.0566666666666644
+            },
+            {
+              "uid": 1212,
+              "x": 0.335569105388526,
+              "y": 13.000024260815376,
+              "z": -18.572382024827395,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 0.14899999999999758
+            },
+            {
+              "uid": 1242,
+              "x": 0.04975540459036659,
+              "y": 13.00028510503985,
+              "z": -19.288061430975727,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 1.3823333333333319
+            }
+          ],
+          "scan": 0.21666666666666667,
+          "hurtAt": 3.3999999999998067,
+          "loss": 118,
+          "target": "Ảnh Hồ",
+          "aim": {
+            "x": -4.533305481488792,
+            "y": 9.420763576436146,
+            "z": -16.101955846893414
+          },
+          "splashes": [
+            {
+              "x": -8.749136706015404,
+              "y": 8.923799129369527,
+              "z": -15.94444442555589
+            }
+          ],
+          "source": {
+            "x": 0.33473381522124873,
+            "y": 13.00001342662392,
+            "z": -18.58169356039791
+          }
+        },
+        "cooldown": 41.60000000000019,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 3764,
+        "calls": 140,
+        "triangles": 352509,
+        "points": 195,
+        "lines": 0,
+        "geometries": 140,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 69.69893237432046,
+          "colorEntropyBits": 7.685196224052561
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "survival",
+      "requestedState": "survival",
+      "appliedState": "survival",
+      "screenshotPath": "artifacts/p37/desktop-survival.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 222,
+        "order": "attack",
+        "active": {
+          "id": "phoenix",
+          "age": 7.4999999999995595,
+          "duration": 30,
+          "hp": 490,
+          "maxHp": 1400,
+          "skillAt": 7.256666666666241,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 5,
+          "nextStrike": 7.9,
+          "dodge": 1,
+          "pulse": 1.03,
+          "x": 9.555095064313749,
+          "y": 13.000000000046507,
+          "z": -15.05329320768989,
+          "position": {
+            "x": 5.640451124664782,
+            "y": 11.4,
+            "z": -17.857090695271808
+          },
+          "threats": [
+            {
+              "uid": 1212,
+              "x": 8.514068803025197,
+              "y": 13.000000000000561,
+              "z": -16.63531165646146,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 1.5689999999999924
+            },
+            {
+              "uid": 1242,
+              "x": 8.515392137791697,
+              "y": 13.000000000006606,
+              "z": -16.638329742311228,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 0.9623333333333263
+            },
+            {
+              "uid": 1243,
+              "x": -16.320722936991416,
+              "y": 16.901029871897403,
+              "z": -34,
+              "kind": "shot",
+              "damage": 107,
+              "period": 2.08,
+              "left": 0.7559999999999973
+            }
+          ],
+          "scan": 0.2066666666666666,
+          "hurtAt": 7.256666666666241,
+          "loss": 56,
+          "target": "Lôi Ưng",
+          "aim": {
+            "x": 8.514068803025197,
+            "y": 13.000000000000561,
+            "z": -16.63531165646146
+          },
+          "splashes": [
+            {
+              "x": 9.561398321881725,
+              "y": 13.000000000546502,
+              "z": -15.051519134160733
+            }
+          ],
+          "source": {
+            "x": 9.048769689433136,
+            "y": 13.000000000001595,
+            "z": -16.30328893979759
+          }
+        },
+        "cooldown": 37.50000000000044,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 4495,
+        "calls": 115,
+        "triangles": 334161,
+        "points": 195,
+        "lines": 0,
+        "geometries": 140,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.65515545091891,
+          "colorEntropyBits": 7.679767326859292
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "fallen",
+      "requestedState": "fallen",
+      "appliedState": "fallen",
+      "screenshotPath": "artifacts/p37/desktop-fallen.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 234,
+        "order": "attack",
+        "cooldown": 33.720000000000695,
+        "exit": "fallen",
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 5413,
+        "calls": 122,
+        "triangles": 343683,
+        "points": 195,
+        "lines": 0,
+        "geometries": 142,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 70.06899694439022,
+          "colorEntropyBits": 7.6910477825731505
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "desktop",
+      "state": "reduced",
+      "requestedState": "reduced",
+      "appliedState": "reduced",
+      "screenshotPath": "artifacts/p37/desktop-reduced.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "zone": "mountain",
+      "phase": "combat",
+      "command": {
+        "souls": 230,
+        "order": "defend",
+        "active": {
+          "id": "turtle",
+          "age": 0.7999999999999545,
+          "duration": 30,
+          "hp": 4500,
+          "maxHp": 4500,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.13333333333333333,
+          "x": -6.346412799999994,
+          "y": 3.54,
+          "z": -20.27626666666663,
+          "position": {
+            "x": -7.6,
+            "y": 2.9,
+            "z": -19
+          },
+          "threats": [
+            {
+              "uid": 1268,
+              "x": -6.948009996790129,
+              "y": 1.8900000000000001,
+              "z": -18.28439851851856,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.19000000000000006
+            },
+            {
+              "uid": 1259,
+              "x": -6.346412799999994,
+              "y": 3.54,
+              "z": -20.27626666666663,
+              "kind": "melee",
+              "damage": 117,
+              "period": 1.53,
+              "left": 0.363
+            },
+            {
+              "uid": 1289,
+              "x": -7.352135752476825,
+              "y": 1.8900000000000001,
+              "z": -20.950616924293705,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.536
+            },
+            {
+              "uid": 1270,
+              "x": -9.645429231999994,
+              "y": 1.8900000000000001,
+              "z": -19.711265777777747,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.7089999999999997
+            },
+            {
+              "uid": 1266,
+              "x": -5.234991324685635,
+              "y": 1.8900000000000001,
+              "z": -17.77861782005425,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.8819999999999992
+            },
+            {
+              "uid": 1287,
+              "x": -4.785010837854963,
+              "y": 1.8900000000000001,
+              "z": -20.298397480360304,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 1.0549999999999988
+            }
+          ],
+          "scan": 0.15000000000000002,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Lang Kỵ",
+          "splashes": []
+        },
+        "cooldown": 44.200000000000045,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 5909,
+        "calls": 150,
+        "triangles": 589419,
+        "points": 112,
+        "lines": 0,
+        "geometries": 165,
+        "textures": 42
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 66.5603675606985,
+          "colorEntropyBits": 7.660661160029122
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "empty",
+      "requestedState": "empty",
+      "appliedState": "empty",
+      "screenshotPath": "artifacts/p37/mobile-empty.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 0,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 84,
+        "calls": 9,
+        "triangles": 11910,
+        "points": 0,
+        "lines": 0,
+        "geometries": 68,
+        "textures": 9
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.6702939468004,
+          "colorEntropyBits": 7.301708517603402
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "command",
+      "requestedState": "command",
+      "appliedState": "command",
+      "screenshotPath": "artifacts/p37/mobile-command.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 132,
+        "calls": 9,
+        "triangles": 11910,
+        "points": 0,
+        "lines": 0,
+        "geometries": 112,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.85475790532936,
+          "colorEntropyBits": 7.312452010701236
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "small",
+      "state": "command",
+      "requestedState": "command",
+      "appliedState": "command",
+      "screenshotPath": "artifacts/p37/small-command.png",
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 144,
+        "calls": 9,
+        "triangles": 11910,
+        "points": 0,
+        "lines": 0,
+        "geometries": 112,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 69.11257088650811,
+          "colorEntropyBits": 7.2121074151436915
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "portrait",
+      "state": "command",
+      "requestedState": "command",
+      "appliedState": "command",
+      "screenshotPath": "artifacts/p37/portrait-command.png",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 154,
+        "calls": 9,
+        "triangles": 11910,
+        "points": 0,
+        "lines": 0,
+        "geometries": 112,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 62.948826698708494,
+          "colorEntropyBits": 7.278657961258432
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "tablet",
+      "state": "command",
+      "requestedState": "command",
+      "appliedState": "command",
+      "screenshotPath": "artifacts/p37/tablet-command.png",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 165,
+        "calls": 9,
+        "triangles": 11910,
+        "points": 0,
+        "lines": 0,
+        "geometries": 112,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 62.567183774160746,
+          "colorEntropyBits": 7.35137961318469
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "dragon-view",
+      "requestedState": "dragon-view",
+      "appliedState": "dragon-view",
+      "screenshotPath": "artifacts/p37/mobile-dragon-view.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 215,
+        "calls": 9,
+        "triangles": 11910,
+        "points": 0,
+        "lines": 0,
+        "geometries": 112,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.02911387075498,
+          "colorEntropyBits": 7.29624211590999
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "dragon-skill",
+      "requestedState": "dragon-skill",
+      "appliedState": "dragon-skill",
+      "screenshotPath": "artifacts/p37/mobile-dragon-skill.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 254,
+        "calls": 11,
+        "triangles": 12886,
+        "points": 0,
+        "lines": 0,
+        "geometries": 114,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.7189994697216,
+          "colorEntropyBits": 7.3496848569993745
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "rotated",
+      "requestedState": "rotated",
+      "appliedState": "rotated",
+      "screenshotPath": "artifacts/p37/mobile-rotated.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 251,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 311,
+        "calls": 9,
+        "triangles": 11918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 114,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.73556950134719,
+          "colorEntropyBits": 7.320466073673742
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "dragon",
+      "requestedState": "dragon",
+      "appliedState": "dragon",
+      "screenshotPath": "artifacts/p37/mobile-dragon.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "combat",
+      "command": {
+        "souls": 221,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1800,
+          "maxHp": 1800,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 0,
+          "y": 3.54,
+          "z": -26,
+          "position": {
+            "x": -4.125398630888695,
+            "y": 8.7,
+            "z": -21.43481480830771
+          },
+          "threats": [
+            {
+              "uid": 232,
+              "x": -9.256668485059866,
+              "y": 13.546009538208706,
+              "z": -28.47200195314411,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.59
+            },
+            {
+              "uid": 238,
+              "x": 13.520408140336913,
+              "y": 14.108562417592434,
+              "z": -34.2254381704507,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.7629999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Kỵ Tướng",
+          "splashes": [
+            {
+              "x": -0.18754357775339686,
+              "y": 1.8900000000000001,
+              "z": -25.57412423909957
+            },
+            {
+              "x": -0.2588697942097982,
+              "y": 1.8900000000000001,
+              "z": -28.240341186523438
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 343,
+        "calls": 100,
+        "triangles": 274384,
+        "points": 112,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.7431683185483,
+          "colorEntropyBits": 7.593580569780897
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "cooldown",
+      "requestedState": "cooldown",
+      "appliedState": "cooldown",
+      "screenshotPath": "artifacts/p37/mobile-cooldown.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "paused",
+      "command": {
+        "souls": 221,
+        "order": "focus",
+        "active": {
+          "id": "dragon",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1800,
+          "maxHp": 1800,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 0,
+          "y": 3.54,
+          "z": -26,
+          "position": {
+            "x": -4.125398630888695,
+            "y": 8.7,
+            "z": -21.43481480830771
+          },
+          "threats": [
+            {
+              "uid": 232,
+              "x": -9.256668485059866,
+              "y": 13.546009538208706,
+              "z": -28.47200195314411,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.59
+            },
+            {
+              "uid": 238,
+              "x": 13.520408140336913,
+              "y": 14.108562417592434,
+              "z": -34.2254381704507,
+              "kind": "air",
+              "damage": 146,
+              "period": 1.84,
+              "left": 0.7629999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Kỵ Tướng",
+          "splashes": [
+            {
+              "x": -0.18754357775339686,
+              "y": 1.8900000000000001,
+              "z": -25.57412423909957
+            },
+            {
+              "x": -0.2588697942097982,
+              "y": 1.8900000000000001,
+              "z": -28.240341186523438
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 379,
+        "calls": 9,
+        "triangles": 11910,
+        "points": 0,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 13
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.92650719251985,
+          "colorEntropyBits": 7.3003755952304346
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "recall",
+      "requestedState": "recall",
+      "appliedState": "recall",
+      "screenshotPath": "artifacts/p37/mobile-recall.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "combat",
+      "command": {
+        "souls": 223,
+        "order": "attack",
+        "cooldown": 41.600000000000186,
+        "exit": "recalled",
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 436,
+        "calls": 95,
+        "triangles": 288203,
+        "points": 112,
+        "lines": 0,
+        "geometries": 130,
+        "textures": 15
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.38034069964127,
+          "colorEntropyBits": 7.552946493473428
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "tiger-view",
+      "requestedState": "tiger-view",
+      "appliedState": "tiger-view",
+      "screenshotPath": "artifacts/p37/mobile-tiger-view.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "grove",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 500,
+        "calls": 10,
+        "triangles": 16024,
+        "points": 0,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 16
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 66.66318248208822,
+          "colorEntropyBits": 7.3355214755865745
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "tiger-zoom",
+      "requestedState": "tiger-zoom",
+      "appliedState": "tiger-zoom",
+      "screenshotPath": "artifacts/p37/mobile-tiger-zoom.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "grove",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 517,
+        "calls": 10,
+        "triangles": 16024,
+        "points": 0,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 16
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 69.09618528029486,
+          "colorEntropyBits": 7.381539498710481
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "tiger-skill",
+      "requestedState": "tiger-skill",
+      "appliedState": "tiger-skill",
+      "screenshotPath": "artifacts/p37/mobile-tiger-skill.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "grove",
+      "phase": "paused",
+      "command": {
+        "souls": 270,
+        "order": "focus",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 579,
+        "calls": 12,
+        "triangles": 17484,
+        "points": 0,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 16
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 69.00193804981122,
+          "colorEntropyBits": 7.378737568928045
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "tiger",
+      "requestedState": "tiger",
+      "appliedState": "tiger",
+      "screenshotPath": "artifacts/p37/mobile-tiger.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "grove",
+      "phase": "combat",
+      "command": {
+        "souls": 247,
+        "order": "defend",
+        "active": {
+          "id": "tiger",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 2500,
+          "maxHp": 2500,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 3.6480868564830526,
+          "y": 2.6,
+          "z": -29.2666666666663,
+          "position": {
+            "x": -1.7891916544606912,
+            "y": 2.9242561540678973,
+            "z": -24.757115928976514
+          },
+          "threats": [
+            {
+              "uid": 525,
+              "x": -6.084095619452261,
+              "y": 2.6,
+              "z": -24.6733644431557,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.30999999999999983
+            },
+            {
+              "uid": 528,
+              "x": -5.3613821951579315,
+              "y": 2.6,
+              "z": -26.367606418441383,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.48299999999999976
+            },
+            {
+              "uid": 539,
+              "x": -7.676674589025684,
+              "y": 2.6,
+              "z": -28.016089999920712,
+              "kind": "melee",
+              "damage": 85,
+              "period": 1.53,
+              "left": 0.9359999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Mộc Quỷ",
+          "splashes": []
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 642,
+        "calls": 68,
+        "triangles": 277535,
+        "points": 1320,
+        "lines": 0,
+        "geometries": 105,
+        "textures": 18
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 64.33277604505513,
+          "colorEntropyBits": 7.583505341841374
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "phoenix-view",
+      "requestedState": "phoenix-view",
+      "appliedState": "phoenix-view",
+      "screenshotPath": "artifacts/p37/mobile-phoenix-view.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "coast",
+      "phase": "paused",
+      "command": {
+        "souls": 280,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 697,
+        "calls": 7,
+        "triangles": 8770,
+        "points": 0,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 64.96486234685138,
+          "colorEntropyBits": 7.289652183542785
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "phoenix-skill",
+      "requestedState": "phoenix-skill",
+      "appliedState": "phoenix-skill",
+      "screenshotPath": "artifacts/p37/mobile-phoenix-skill.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "coast",
+      "phase": "paused",
+      "command": {
+        "souls": 280,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 738,
+        "calls": 10,
+        "triangles": 9130,
+        "points": 0,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 68.17088509172676,
+          "colorEntropyBits": 7.338443443157303
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "phoenix",
+      "requestedState": "phoenix",
+      "appliedState": "phoenix",
+      "screenshotPath": "artifacts/p37/mobile-phoenix.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "coast",
+      "phase": "combat",
+      "command": {
+        "souls": 250,
+        "order": "defend",
+        "active": {
+          "id": "phoenix",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1400,
+          "maxHp": 1400,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": -4.2574725925925945,
+          "y": 3.100792592592592,
+          "z": -19.352148148148157,
+          "position": {
+            "x": 10.474601369111305,
+            "y": 8.7,
+            "z": -25.43481480830771
+          },
+          "threats": [
+            {
+              "uid": 648,
+              "x": 7.635789473684211,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.30999999999999983
+            },
+            {
+              "uid": 644,
+              "x": 15.271578947368422,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.48299999999999976
+            },
+            {
+              "uid": 640,
+              "x": -6.735557395310444e-17,
+              "y": 1.5899999999999999,
+              "z": -25,
+              "kind": "shot",
+              "damage": 113,
+              "period": 2.08,
+              "left": 0.6559999999999998
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Địch áp thành",
+          "splashes": [
+            {
+              "x": -4.714184210526316,
+              "y": 1.8425,
+              "z": -19.95
+            },
+            {
+              "x": -4.182789473684211,
+              "y": 1.9749999999999999,
+              "z": -17.3
+            },
+            {
+              "x": -1.457763157894737,
+              "y": 1.9275,
+              "z": -18.25
+            },
+            {
+              "x": -3.6513947368421054,
+              "y": 2.1075,
+              "z": -14.65
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 800,
+        "calls": 124,
+        "triangles": 315771,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 127,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 62.74429428801748,
+          "colorEntropyBits": 7.540106044267304
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "turtle-view",
+      "requestedState": "turtle-view",
+      "appliedState": "turtle-view",
+      "screenshotPath": "artifacts/p37/mobile-turtle-view.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "abyss",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 842,
+        "calls": 8,
+        "triangles": 11574,
+        "points": 0,
+        "lines": 0,
+        "geometries": 136,
+        "textures": 23
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 64.50760994106332,
+          "colorEntropyBits": 7.300081684465113
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "turtle-skill",
+      "requestedState": "turtle-skill",
+      "appliedState": "turtle-skill",
+      "screenshotPath": "artifacts/p37/mobile-turtle-skill.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "abyss",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 882,
+        "calls": 11,
+        "triangles": 14590,
+        "points": 0,
+        "lines": 0,
+        "geometries": 136,
+        "textures": 23
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.14382552002972,
+          "colorEntropyBits": 7.34275271097431
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "turtle",
+      "requestedState": "turtle",
+      "appliedState": "turtle",
+      "screenshotPath": "artifacts/p37/mobile-turtle.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "abyss",
+      "phase": "combat",
+      "command": {
+        "souls": 218,
+        "order": "defend",
+        "active": {
+          "id": "turtle",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 4500,
+          "maxHp": 4500,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": -11.52,
+          "y": 19.636584961050154,
+          "z": -32,
+          "position": {
+            "x": -7.6,
+            "y": 2.9,
+            "z": -19
+          },
+          "threats": [
+            {
+              "uid": 672,
+              "x": -7.429066947205501,
+              "y": 2.6,
+              "z": -21.446666666666303,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 0.30999999999999983
+            },
+            {
+              "uid": 674,
+              "x": -8.054463130773806,
+              "y": 2.6,
+              "z": -21.78926796184867,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 0.48299999999999976
+            },
+            {
+              "uid": 676,
+              "x": -8.057860152767834,
+              "y": 3.54,
+              "z": -14.312988505148711,
+              "kind": "melee",
+              "damage": 96,
+              "period": 1.53,
+              "left": 0.8559999999999998
+            },
+            {
+              "uid": 677,
+              "x": -12.603502557060041,
+              "y": 2.6,
+              "z": -23.281503789620526,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.109
+            },
+            {
+              "uid": 680,
+              "x": -8.480272338925277,
+              "y": 2.6,
+              "z": -25.97479067299163,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.282
+            },
+            {
+              "uid": 682,
+              "x": -8.637923987738775,
+              "y": 2.6,
+              "z": -28.36234515723331,
+              "kind": "melee",
+              "damage": 86,
+              "period": 1.53,
+              "left": 1.455
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Huyết Ưng",
+          "splashes": []
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 943,
+        "calls": 85,
+        "triangles": 209370,
+        "points": 1420,
+        "lines": 0,
+        "geometries": 137,
+        "textures": 23
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 68.15645573103173,
+          "colorEntropyBits": 7.528252689538931
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "immortal-view",
+      "requestedState": "immortal-view",
+      "appliedState": "immortal-view",
+      "screenshotPath": "artifacts/p37/mobile-immortal-view.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "heaven",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 987,
+        "calls": 11,
+        "triangles": 11484,
+        "points": 0,
+        "lines": 0,
+        "geometries": 135,
+        "textures": 24
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.59626452351827,
+          "colorEntropyBits": 7.331656184869644
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "immortal-skill",
+      "requestedState": "immortal-skill",
+      "appliedState": "immortal-skill",
+      "screenshotPath": "artifacts/p37/mobile-immortal-skill.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "heaven",
+      "phase": "paused",
+      "command": {
+        "souls": 240,
+        "order": "defend",
+        "cooldown": 0,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": true
+      },
+      "renderer": {
+        "frame": 1026,
+        "calls": 13,
+        "triangles": 12064,
+        "points": 0,
+        "lines": 0,
+        "geometries": 135,
+        "textures": 24
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 66.82991594604741,
+          "colorEntropyBits": 7.367534907381923
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "immortal",
+      "requestedState": "immortal",
+      "appliedState": "immortal",
+      "screenshotPath": "artifacts/p37/mobile-immortal.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 224,
+        "order": "defend",
+        "active": {
+          "id": "immortal",
+          "age": 0.6799999999999642,
+          "duration": 30,
+          "hp": 1600,
+          "maxHp": 1600,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.013333333333333516,
+          "x": 8.80758455707315,
+          "y": 14.289222521652277,
+          "z": -28.06804484863153,
+          "position": {
+            "x": 7.6,
+            "y": 9.8,
+            "z": -19
+          },
+          "threats": [
+            {
+              "uid": 773,
+              "x": 8.777663674620188,
+              "y": 14.13513065383082,
+              "z": -27.84336169712476,
+              "kind": "air",
+              "damage": 131,
+              "period": 1.84,
+              "left": 0.59
+            },
+            {
+              "uid": 771,
+              "x": 14.83829820718792,
+              "y": 10.868379638813362,
+              "z": -28.21321591387037,
+              "kind": "air",
+              "damage": 126,
+              "period": 1.84,
+              "left": 0.9359999999999999
+            }
+          ],
+          "scan": 0.0033333333333331883,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Huyết Ưng",
+          "splashes": [
+            {
+              "x": 14.281260251728657,
+              "y": 11.023829553265337,
+              "z": -28.085900688048724
+            },
+            {
+              "x": 14.93566020863847,
+              "y": 10.838429195929608,
+              "z": -28.417906945553057
+            }
+          ]
+        },
+        "cooldown": 44.320000000000036,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 1088,
+        "calls": 88,
+        "triangles": 231720,
+        "points": 195,
+        "lines": 0,
+        "geometries": 137,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 70.52192487277878,
+          "colorEntropyBits": 7.628096321015619
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "wounded",
+      "requestedState": "wounded",
+      "appliedState": "wounded",
+      "screenshotPath": "artifacts/p37/mobile-wounded.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 214,
+        "order": "attack",
+        "active": {
+          "id": "phoenix",
+          "age": 3.3999999999998067,
+          "duration": 30,
+          "hp": 789,
+          "maxHp": 1400,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 2,
+          "nextStrike": 3.55,
+          "dodge": 0,
+          "pulse": 1.3000000000000007,
+          "x": -9.575450595347117,
+          "y": 11.592892324913077,
+          "z": -14.826388894904408,
+          "position": {
+            "x": -1.119251933304148,
+            "y": 11.4,
+            "z": -16.229512228059033
+          },
+          "threats": [
+            {
+              "uid": 806,
+              "x": 0.33473381522124873,
+              "y": 13.00001342662392,
+              "z": -18.58169356039791,
+              "kind": "air",
+              "damage": 131,
+              "period": 1.84,
+              "left": 1.8096666666666643
+            },
+            {
+              "uid": 804,
+              "x": 1.7928172867667607,
+              "y": 12.999985770545626,
+              "z": -18.575909033129523,
+              "kind": "air",
+              "damage": 126,
+              "period": 1.84,
+              "left": 1.0566666666666644
+            },
+            {
+              "uid": 802,
+              "x": 0.335569105388526,
+              "y": 13.000024260815376,
+              "z": -18.572382024827395,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 0.14899999999999758
+            },
+            {
+              "uid": 832,
+              "x": 0.04975540459036659,
+              "y": 13.00028510503985,
+              "z": -19.288061430975727,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 1.3823333333333319
+            }
+          ],
+          "scan": 0.21666666666666667,
+          "hurtAt": 3.3999999999998067,
+          "loss": 118,
+          "target": "Ảnh Hồ",
+          "aim": {
+            "x": -4.533305481488792,
+            "y": 9.420763576436146,
+            "z": -16.101955846893414
+          },
+          "splashes": [
+            {
+              "x": -8.749136706015404,
+              "y": 8.923799129369527,
+              "z": -15.94444442555589
+            }
+          ],
+          "source": {
+            "x": 0.33473381522124873,
+            "y": 13.00001342662392,
+            "z": -18.58169356039791
+          }
+        },
+        "cooldown": 41.60000000000019,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 1158,
+        "calls": 90,
+        "triangles": 235318,
+        "points": 195,
+        "lines": 0,
+        "geometries": 141,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 68.89696054597034,
+          "colorEntropyBits": 7.647626371930528
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "survival",
+      "requestedState": "survival",
+      "appliedState": "survival",
+      "screenshotPath": "artifacts/p37/mobile-survival.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 222,
+        "order": "attack",
+        "active": {
+          "id": "phoenix",
+          "age": 7.4999999999995595,
+          "duration": 30,
+          "hp": 490,
+          "maxHp": 1400,
+          "skillAt": 7.256666666666241,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 5,
+          "nextStrike": 7.9,
+          "dodge": 1,
+          "pulse": 1.03,
+          "x": 9.555095064313749,
+          "y": 13.000000000046507,
+          "z": -15.05329320768989,
+          "position": {
+            "x": 5.640451124664782,
+            "y": 11.4,
+            "z": -17.857090695271808
+          },
+          "threats": [
+            {
+              "uid": 802,
+              "x": 8.514068803025197,
+              "y": 13.000000000000561,
+              "z": -16.63531165646146,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 1.5689999999999924
+            },
+            {
+              "uid": 832,
+              "x": 8.515392137791697,
+              "y": 13.000000000006606,
+              "z": -16.638329742311228,
+              "kind": "air",
+              "damage": 145,
+              "period": 1.84,
+              "left": 0.9623333333333263
+            },
+            {
+              "uid": 833,
+              "x": -16.320722936991416,
+              "y": 16.901029871897403,
+              "z": -34,
+              "kind": "shot",
+              "damage": 107,
+              "period": 2.08,
+              "left": 0.7559999999999973
+            }
+          ],
+          "scan": 0.2066666666666666,
+          "hurtAt": 7.256666666666241,
+          "loss": 56,
+          "target": "Lôi Ưng",
+          "aim": {
+            "x": 8.514068803025197,
+            "y": 13.000000000000561,
+            "z": -16.63531165646146
+          },
+          "splashes": [
+            {
+              "x": 9.561398321881725,
+              "y": 13.000000000546502,
+              "z": -15.051519134160733
+            }
+          ],
+          "source": {
+            "x": 9.048769689433136,
+            "y": 13.000000000001595,
+            "z": -16.30328893979759
+          }
+        },
+        "cooldown": 37.50000000000044,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 1236,
+        "calls": 76,
+        "triangles": 210554,
+        "points": 195,
+        "lines": 0,
+        "geometries": 144,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.30071792417776,
+          "colorEntropyBits": 7.608550215853029
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "fallen",
+      "requestedState": "fallen",
+      "appliedState": "fallen",
+      "screenshotPath": "artifacts/p37/mobile-fallen.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "heaven",
+      "phase": "combat",
+      "command": {
+        "souls": 234,
+        "order": "attack",
+        "cooldown": 33.720000000000695,
+        "exit": "fallen",
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 1326,
+        "calls": 73,
+        "triangles": 215774,
+        "points": 195,
+        "lines": 0,
+        "geometries": 145,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 67.56795450215694,
+          "colorEntropyBits": 7.625000574720616
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "runId": "p37-1798431892293",
+      "mode": "mobile",
+      "state": "reduced",
+      "requestedState": "reduced",
+      "appliedState": "reduced",
+      "screenshotPath": "artifacts/p37/mobile-reduced.png",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "zone": "mountain",
+      "phase": "combat",
+      "command": {
+        "souls": 230,
+        "order": "defend",
+        "active": {
+          "id": "turtle",
+          "age": 0.7999999999999545,
+          "duration": 30,
+          "hp": 4500,
+          "maxHp": 4500,
+          "skillAt": -1,
+          "blinkAt": -10,
+          "evadedAt": -10,
+          "shield": 0,
+          "strikes": 1,
+          "nextStrike": 2.1,
+          "dodge": 0,
+          "pulse": 0.13333333333333333,
+          "x": -6.346412799999994,
+          "y": 3.54,
+          "z": -20.27626666666663,
+          "position": {
+            "x": -7.6,
+            "y": 2.9,
+            "z": -19
+          },
+          "threats": [
+            {
+              "uid": 858,
+              "x": -7.959831940118942,
+              "y": 1.8900000000000001,
+              "z": -18.28439851851856,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.19000000000000006
+            },
+            {
+              "uid": 849,
+              "x": -6.346412799999994,
+              "y": 3.54,
+              "z": -20.27626666666663,
+              "kind": "melee",
+              "damage": 117,
+              "period": 1.53,
+              "left": 0.363
+            },
+            {
+              "uid": 879,
+              "x": -7.352135752476825,
+              "y": 1.8900000000000001,
+              "z": -20.950616924293705,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.536
+            },
+            {
+              "uid": 860,
+              "x": -9.645429231999994,
+              "y": 1.8900000000000001,
+              "z": -19.711265777777747,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.7089999999999997
+            },
+            {
+              "uid": 856,
+              "x": -5.234991324685635,
+              "y": 1.8900000000000001,
+              "z": -17.77861782005425,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 0.8819999999999992
+            },
+            {
+              "uid": 877,
+              "x": -4.785010837854963,
+              "y": 1.8900000000000001,
+              "z": -20.298397480360304,
+              "kind": "melee",
+              "damage": 115,
+              "period": 1.53,
+              "left": 1.0549999999999988
+            }
+          ],
+          "scan": 0.15000000000000002,
+          "hurtAt": -10,
+          "loss": 0,
+          "target": "Lang Kỵ",
+          "splashes": []
+        },
+        "cooldown": 44.200000000000045,
+        "fieldAge": 0,
+        "formation": "ward",
+        "tower": "arrow",
+        "open": false
+      },
+      "renderer": {
+        "frame": 1371,
+        "calls": 95,
+        "triangles": 269021,
+        "points": 112,
+        "lines": 0,
+        "geometries": 164,
+        "textures": 25
+      },
+      "geometry": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "deviation": 65.36838650589912,
+          "colorEntropyBits": 7.598910916953173
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ]
+}

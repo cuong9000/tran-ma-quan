@@ -1,0 +1,488 @@
+{
+ "runId": "p41-1798439970580",
+ "mode": "desktop",
+ "state": "coast",
+ "boss": {
+  "uid": 111,
+  "id": "hai_long_vuong",
+  "hp": 1302,
+  "age": 88.22999999999756
+ },
+ "focus": "Hải Long Vương (T)",
+ "peak": 568217,
+ "calls": 185,
+ "channels": [
+  71,
+  67,
+  58
+ ],
+ "frames": [
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "boss": "hai_long_vuong",
+   "hpBoss": 1302,
+   "round": 5,
+   "troops": 61,
+   "meteor": 32,
+   "swords": 45,
+   "blades": 0,
+   "embers": 22,
+   "renderer": {
+    "frame": 511,
+    "calls": 179,
+    "triangles": 535693,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 137,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.37999999999998124,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 0,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 1302,
+   "round": 5,
+   "troops": 61,
+   "meteor": 31.619999999999983,
+   "swords": 44.62000000000002,
+   "blades": 240,
+   "embers": 22,
+   "renderer": {
+    "frame": 562,
+    "calls": 183,
+    "triangles": 550447,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 142,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.6799999999999642,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 1167,
+   "round": 5,
+   "troops": 61,
+   "meteor": 31.31999999999997,
+   "swords": 44.320000000000036,
+   "blades": 240,
+   "embers": 207,
+   "renderer": {
+    "frame": 613,
+    "calls": 183,
+    "triangles": 554841,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 143,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 0.9599999999999511,
+   "hp": 1600,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 906,
+   "round": 5,
+   "troops": 63,
+   "meteor": 31.039999999999957,
+   "swords": 44.04000000000005,
+   "blades": 165,
+   "embers": 207,
+   "renderer": {
+    "frame": 987,
+    "calls": 184,
+    "triangles": 562943,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 145,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.239999999999938,
+   "hp": 1145,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 884,
+   "round": 5,
+   "troops": 63,
+   "meteor": 30.759999999999945,
+   "swords": 43.76000000000006,
+   "blades": 150,
+   "embers": 131,
+   "renderer": {
+    "frame": 1055,
+    "calls": 185,
+    "triangles": 559421,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 146,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 1.6899999999999125,
+   "hp": 1145,
+   "id": "immortal",
+   "strikes": 1,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 884,
+   "round": 5,
+   "troops": 65,
+   "meteor": 30.309999999999924,
+   "swords": 43.31000000000009,
+   "blades": 58,
+   "embers": 47,
+   "renderer": {
+    "frame": 1344,
+    "calls": 181,
+    "triangles": 568217,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 149,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.119999999999891,
+   "hp": 1145,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 832,
+   "round": 5,
+   "troops": 64,
+   "meteor": 29.879999999999903,
+   "swords": 42.88000000000011,
+   "blades": 0,
+   "embers": 47,
+   "renderer": {
+    "frame": 1395,
+    "calls": 179,
+    "triangles": 561559,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 149,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 2.5299999999998732,
+   "hp": 1145,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 810,
+   "round": 5,
+   "troops": 66,
+   "meteor": 29.469999999999885,
+   "swords": 42.470000000000134,
+   "blades": 0,
+   "embers": 47,
+   "renderer": {
+    "frame": 1446,
+    "calls": 179,
+    "triangles": 564447,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 150,
+    "textures": 34
+   }
+  },
+  {
+   "phase": "combat",
+   "order": "attack",
+   "age": 3.149999999999835,
+   "hp": 1145,
+   "id": "immortal",
+   "strikes": 2,
+   "lock": 111,
+   "name": "Hải Long Vương",
+   "boss": "hai_long_vuong",
+   "hpBoss": 788,
+   "round": 5,
+   "troops": 66,
+   "meteor": 28.849999999999856,
+   "swords": 41.850000000000165,
+   "blades": 0,
+   "embers": 47,
+   "renderer": {
+    "frame": 1497,
+    "calls": 177,
+    "triangles": 553607,
+    "points": 0,
+    "lines": 1500,
+    "geometries": 150,
+    "textures": 34
+   }
+  }
+ ],
+ "groups": {
+  "gilt": {
+   "tris": 16836,
+   "hidden": 0,
+   "calls": 3
+  },
+  "lacquer": {
+   "tris": 240,
+   "hidden": 0,
+   "calls": 1
+  },
+  "steel": {
+   "tris": 1452,
+   "hidden": 0,
+   "calls": 1
+  },
+  "grips": {
+   "tris": 2792,
+   "hidden": 0,
+   "calls": 1
+  },
+  "jade": {
+   "tris": 992,
+   "hidden": 0,
+   "calls": 2
+  },
+  "energy": {
+   "tris": 1708,
+   "hidden": 0,
+   "calls": 3
+  },
+  "static": {
+   "tris": 79318,
+   "hidden": 12286,
+   "calls": 19
+  },
+  "fortress": {
+   "tris": 552,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian": {
+   "tris": 3660,
+   "hidden": 0,
+   "calls": 5
+  },
+  "guardian · mantle": {
+   "tris": 15876,
+   "hidden": 0,
+   "calls": 1
+  },
+  "guardian · glints": {
+   "tris": 10,
+   "hidden": 0,
+   "calls": 1
+  },
+  "Kiếm Tiên · đầu": {
+   "tris": 1760,
+   "hidden": 0,
+   "calls": 1
+  },
+  "spindrift": {
+   "tris": 2,
+   "hidden": 0,
+   "calls": 1
+  },
+  "stagger-shards": {
+   "tris": 24,
+   "hidden": 0,
+   "calls": 1
+  },
+  "fallen-armour": {
+   "tris": 704,
+   "hidden": 512,
+   "calls": 1
+  },
+  "warband-blade": {
+   "tris": 1056,
+   "hidden": 528,
+   "calls": 1
+  },
+  "warband-guard": {
+   "tris": 2176,
+   "hidden": 2176,
+   "calls": 1
+  },
+  "ascendant-crest": {
+   "tris": 1920,
+   "hidden": 0,
+   "calls": 1
+  },
+  "body": {
+   "tris": 6048,
+   "hidden": 0,
+   "calls": 1
+  },
+  "metal": {
+   "tris": 2880,
+   "hidden": 0,
+   "calls": 1
+  },
+  "wind-coast": {
+   "tris": 12,
+   "hidden": 0,
+   "calls": 1
+  },
+  "reserve-light_warship": {
+   "tris": 4308,
+   "hidden": 0,
+   "calls": 2
+  },
+  "light_warship": {
+   "tris": 41244,
+   "hidden": 0,
+   "calls": 4
+  },
+  "blood_hawk": {
+   "tris": 66300,
+   "hidden": 0,
+   "calls": 8
+  },
+  "marine-archer": {
+   "tris": 12168,
+   "hidden": 0,
+   "calls": 1
+  },
+  "marine-infantry": {
+   "tris": 39608,
+   "hidden": 0,
+   "calls": 10
+  },
+  "carrier": {
+   "tris": 46520,
+   "hidden": 0,
+   "calls": 26
+  },
+  "cavalry": {
+   "tris": 62506,
+   "hidden": 0,
+   "calls": 16
+  },
+  "sea_drake": {
+   "tris": 29448,
+   "hidden": 0,
+   "calls": 3
+  },
+  "hai_long_vuong": {
+   "tris": 49718,
+   "hidden": 0,
+   "calls": 18
+  },
+  "storm_hawk": {
+   "tris": 27432,
+   "hidden": 0,
+   "calls": 8
+  },
+  "naval_shell": {
+   "tris": 6880,
+   "hidden": 0,
+   "calls": 2
+  }
+ },
+ "lock": {
+  "order": "focus",
+  "uid": 111,
+  "target": "Hải Long Vương",
+  "strikes": 3,
+  "label": "◎ HẢI LONG VƯƠNG"
+ },
+ "bar": [
+  {
+   "a": "order-defend",
+   "x": 60.40625,
+   "y": 60.671875,
+   "width": 253.921875,
+   "height": 46.59375,
+   "right": 314.328125,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-attack",
+   "x": 326.703125,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 580.640625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-focus",
+   "x": 593.015625,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 846.953125,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "false"
+  },
+  {
+   "a": "order-boss",
+   "x": 859.328125,
+   "y": 60.671875,
+   "width": 253.9375,
+   "height": 46.59375,
+   "right": 1113.265625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": "true"
+  },
+  {
+   "a": "withdraw",
+   "x": 1125.640625,
+   "y": 60.671875,
+   "width": 253.921875,
+   "height": 46.59375,
+   "right": 1379.5625,
+   "bottom": 107.265625,
+   "fits": true,
+   "pressed": null
+  }
+ ]
+}
