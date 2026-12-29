@@ -1,0 +1,362 @@
+[
+  {
+    "mode": "desktop",
+    "state": "p45-overview",
+    "ok": true,
+    "metrics": {
+      "colorBuckets": 556,
+      "colorEntropyBits": 7.34,
+      "edgeDensity": 0.654,
+      "luminance": {
+        "mean": 80,
+        "p5": 27.4,
+        "p95": 166,
+        "contrast": 138.6
+      },
+      "dominantColorShare": 0.036,
+      "nonBackgroundShare": 0.964
+    },
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 46,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 153166,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 65,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 24,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "renderer": {
+      "frame": 66,
+      "calls": 46,
+      "triangles": 153166,
+      "points": 0,
+      "lines": 48,
+      "geometries": 65,
+      "textures": 24
+    },
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0
+  },
+  {
+    "mode": "desktop",
+    "state": "p45-upgrade",
+    "ok": true,
+    "metrics": {
+      "colorBuckets": 458,
+      "colorEntropyBits": 6.58,
+      "edgeDensity": 0.513,
+      "luminance": {
+        "mean": 67.1,
+        "p5": 23.6,
+        "p95": 157,
+        "contrast": 133.4
+      },
+      "dominantColorShare": 0.152,
+      "nonBackgroundShare": 0.848
+    },
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 33,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 136926,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 61,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 22,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "renderer": {
+      "frame": 108,
+      "calls": 33,
+      "triangles": 136926,
+      "points": 0,
+      "lines": 0,
+      "geometries": 61,
+      "textures": 22
+    },
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0
+  },
+  {
+    "mode": "desktop",
+    "state": "p45-west",
+    "ok": true,
+    "metrics": {
+      "colorBuckets": 644,
+      "colorEntropyBits": 6.8,
+      "edgeDensity": 0.493,
+      "luminance": {
+        "mean": 100.6,
+        "p5": 22.8,
+        "p95": 183.8,
+        "contrast": 161
+      },
+      "dominantColorShare": 0.068,
+      "nonBackgroundShare": 0.932
+    },
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 89,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 184483,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 102,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 41,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "renderer": {
+      "frame": 145,
+      "calls": 89,
+      "triangles": 184483,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 102,
+      "textures": 41
+    },
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0
+  },
+  {
+    "mode": "mobile",
+    "state": "p45-overview",
+    "ok": true,
+    "metrics": {
+      "colorBuckets": 509,
+      "colorEntropyBits": 7.05,
+      "edgeDensity": 0.503,
+      "luminance": {
+        "mean": 101.5,
+        "p5": 27.2,
+        "p95": 201.4,
+        "contrast": 174.2
+      },
+      "dominantColorShare": 0.057,
+      "nonBackgroundShare": 0.943
+    },
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 46,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 153166,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 58,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 23,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "renderer": {
+      "frame": 115,
+      "calls": 46,
+      "triangles": 153166,
+      "points": 0,
+      "lines": 48,
+      "geometries": 58,
+      "textures": 23
+    },
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0
+  },
+  {
+    "mode": "mobile",
+    "state": "p45-upgrade",
+    "ok": true,
+    "metrics": {
+      "colorBuckets": 477,
+      "colorEntropyBits": 6.36,
+      "edgeDensity": 0.499,
+      "luminance": {
+        "mean": 65.7,
+        "p5": 22.8,
+        "p95": 181.4,
+        "contrast": 158.6
+      },
+      "dominantColorShare": 0.202,
+      "nonBackgroundShare": 0.798
+    },
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 21,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 109438,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 49,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 20,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "renderer": {
+      "frame": 115,
+      "calls": 21,
+      "triangles": 109438,
+      "points": 0,
+      "lines": 0,
+      "geometries": 49,
+      "textures": 20
+    },
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0
+  },
+  {
+    "mode": "mobile",
+    "state": "p45-west",
+    "ok": true,
+    "metrics": {
+      "colorBuckets": 769,
+      "colorEntropyBits": 7.24,
+      "edgeDensity": 0.614,
+      "luminance": {
+        "mean": 97.4,
+        "p5": 17,
+        "p95": 188.5,
+        "contrast": 171.5
+      },
+      "dominantColorShare": 0.066,
+      "nonBackgroundShare": 0.934
+    },
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 55,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 141438,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 77,
+          "limit": 200,
+          "ok": true
+        },
+        {
+          "metric": "textures",
+          "actual": 24,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": true
+    },
+    "renderer": {
+      "frame": 68,
+      "calls": 55,
+      "triangles": 141438,
+      "points": 0,
+      "lines": 1500,
+      "geometries": 77,
+      "textures": 24
+    },
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0
+  }
+]

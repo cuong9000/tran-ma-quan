@@ -1,3 +1,7 @@
+P46 · Hoàn tất 12 trụ tự vận hành, kỹ năng theo bậc và bảng VI/EN theo thiet-ke-tru-thap-tien-hiep.md. Một mái, đế cố định, tỉ lệ thân và vũ khí 40/60, chiều cao 100/115/130%. Bản phác thảo đầu thú trước đây không dùng trong game. Đã thử trại P45, 745 ca kiểm thử, build, 21 cảnh phát triển, 20 cảnh đóng gói và 12 GLB. Chưa thử điện thoại thật hoặc phát hành. [Trại mẫu](http://127.0.0.1:5173/?preview=towers) · [Mẫu và giới hạn](p46/README.md).
+
+P45 · Phòng tuyến 3D theo [hai concept đã duyệt](../assets/concepts/p45-phong-tuyen/README.md). Bốn bệ riêng, hai lệnh mỗi trại, dùng chung các hệ đã mở. Đã thử xây, đổi hệ, tải lại trại, vào đợt 7 và quan sát 30 góc chiến đấu. Đạt 720 kiểm thử, build và kiểm tra 66 tệp. Chưa thử điện thoại thật. [Trại mẫu](http://127.0.0.1:5173/?preview=defenses) · [Video](p45/fortifications.webm) · [Báo cáo](p45/README.md).
+
 P44 · Thay ảnh nền trang chủ bằng cảnh vịnh 3D với thành, cầu, thuyền, cờ và phản chiếu chuyển động. Giữ bố cục VI/EN, cho phép kéo ngang và hỗ trợ giảm chuyển động. Đã chạy 698 kiểm thử và kiểm tra bằng Chrome trên năm cỡ màn hình. Chưa thử điện thoại thật. [Bản công khai](https://game2.cuongnm.click/) · [Mã phiên bản](https://game2.cuongnm.click/game2-version.txt). [Video](p44/dawn.webm) · [Báo cáo](p44/README.md).
 
 P43 · Chọn VI hoặc EN tại trang chủ. Đã kiểm tra cả hai chiều chuyển đổi, lưu ngôn ngữ sau khi tải lại và các màn chơi trên Chrome máy tính và cảm ứng giả lập. Đạt 695 kiểm thử. [Báo cáo](p43/README.md).

@@ -1,5 +1,13 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P46 · Trụ tháp tiên hiệp
+
+[12 mô hình](p46/sheet.jpg) · [Nâng bậc](p46/desktop-upgrade.jpg) · [Phòng tuyến](p46/desktop-overview.jpg) · [Bắn tự động](p46/motion.webp) · [Thông số, kiểm tra và giới hạn](p46/README.md). Đạt 745 kiểm thử, bản dựng production và 12 lượt đọc lại GLB. Đã kiểm tra 21 cảnh trên bản phát triển và 20 cảnh trên bản đóng gói.
+
+## P45 · Phòng tuyến 3D
+
+[Tổng quan](p45/desktop-overview.jpg) · [Nâng bậc](p45/desktop-upgrade.jpg) · [Cảm ứng](p45/mobile-overview.jpg) · [Trong trận](p45/combat-coast-desktop-80.jpg) · [Video](p45/fortifications.webm) · [Kiểm tra và giới hạn](p45/README.md)
+
 ## P44 · Trang chủ 3D
 
 [Xem chuyển động](p44/dawn.webm) · [Cảnh bình minh](p44/desktop-home.jpg) · [Khi kéo camera](p44/desktop-drag.jpg) · [Màn hình dọc](p44/portrait-home.jpg) · [Từ menu vào trận](p44/mobile-combat.jpg) · [Kiểm tra và giới hạn](p44/README.md)

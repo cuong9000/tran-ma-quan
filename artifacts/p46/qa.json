@@ -1,0 +1,909 @@
+{
+  "rows": [
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-preview",
+      "entropy": 7.234104472603576,
+      "renderer": {
+        "frame": 60,
+        "calls": 65,
+        "triangles": 151664,
+        "points": 0,
+        "lines": 0,
+        "geometries": 54,
+        "textures": 11
+      },
+      "defence": {
+        "tower": 4,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-thunder",
+      "entropy": 7.2272238545047,
+      "renderer": {
+        "frame": 86,
+        "calls": 62,
+        "triangles": 159918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 59,
+        "textures": 11
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "ability": "Hóa Thần · Thiên lôi diện rộng",
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-upgrade",
+      "entropy": 7.149039153197009,
+      "renderer": {
+        "frame": 80,
+        "calls": 44,
+        "triangles": 143032,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 2,
+        "ward": 0,
+        "shield": 0,
+        "orders": 4,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "ability": "Hóa Thần · Bắn xuyên nhiều mục tiêu",
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-magic",
+      "entropy": 7.182583325702581,
+      "renderer": {
+        "frame": 98,
+        "calls": 46,
+        "triangles": 144830,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 3,
+        "ward": 0,
+        "shield": 0,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-fire",
+      "entropy": 7.210604322841391,
+      "renderer": {
+        "frame": 112,
+        "calls": 42,
+        "triangles": 146266,
+        "points": 0,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 3,
+        "ward": 0,
+        "shield": 0,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-ice",
+      "entropy": 7.221332411223557,
+      "renderer": {
+        "frame": 127,
+        "calls": 44,
+        "triangles": 144546,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 3,
+        "ward": 0,
+        "shield": 0,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-overview",
+      "entropy": 7.253592512481191,
+      "renderer": {
+        "frame": 192,
+        "calls": 68,
+        "triangles": 160840,
+        "points": 0,
+        "lines": 0,
+        "geometries": 75,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-front",
+      "entropy": 7.103591936785961,
+      "renderer": {
+        "frame": 220,
+        "calls": 82,
+        "triangles": 268120,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 124,
+        "textures": 29
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-east",
+      "entropy": 6.9345994922459795,
+      "renderer": {
+        "frame": 272,
+        "calls": 52,
+        "triangles": 133514,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 138,
+        "textures": 30
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "desktop",
+      "state": "p46-west",
+      "entropy": 7.03406312869447,
+      "renderer": {
+        "frame": 336,
+        "calls": 60,
+        "triangles": 143378,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 159,
+        "textures": 31
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-preview",
+      "entropy": 7.1498546841030475,
+      "renderer": {
+        "frame": 61,
+        "calls": 65,
+        "triangles": 151664,
+        "points": 0,
+        "lines": 0,
+        "geometries": 54,
+        "textures": 11
+      },
+      "defence": {
+        "tower": 4,
+        "ward": 0,
+        "shield": 0,
+        "orders": 2,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-thunder",
+      "entropy": 7.2983241075708065,
+      "renderer": {
+        "frame": 88,
+        "calls": 71,
+        "triangles": 162610,
+        "points": 0,
+        "lines": 0,
+        "geometries": 59,
+        "textures": 11
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "ability": "Ascension · Thunderstorm",
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-upgrade",
+      "entropy": 7.231564386376704,
+      "renderer": {
+        "frame": 91,
+        "calls": 44,
+        "triangles": 143032,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 2,
+        "ward": 0,
+        "shield": 0,
+        "orders": 4,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "ability": "Ascension · Piercing shot",
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-magic",
+      "entropy": 7.231584421424486,
+      "renderer": {
+        "frame": 110,
+        "calls": 46,
+        "triangles": 144830,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 3,
+        "ward": 0,
+        "shield": 0,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-portrait",
+      "entropy": 7.091865666654485,
+      "renderer": {
+        "frame": 117,
+        "calls": 27,
+        "triangles": 101164,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 3,
+        "ward": 0,
+        "shield": 0,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-fire",
+      "entropy": 7.250656609357975,
+      "renderer": {
+        "frame": 129,
+        "calls": 42,
+        "triangles": 146266,
+        "points": 0,
+        "lines": 0,
+        "geometries": 48,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 3,
+        "ward": 0,
+        "shield": 0,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-ice",
+      "entropy": 7.257913236680906,
+      "renderer": {
+        "frame": 139,
+        "calls": 44,
+        "triangles": 144546,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 3,
+        "ward": 0,
+        "shield": 0,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-overview",
+      "entropy": 7.1577349771760055,
+      "renderer": {
+        "frame": 243,
+        "calls": 68,
+        "triangles": 160840,
+        "points": 0,
+        "lines": 0,
+        "geometries": 75,
+        "textures": 16
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-front",
+      "entropy": 7.220187462182366,
+      "renderer": {
+        "frame": 261,
+        "calls": 48,
+        "triangles": 143562,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 122,
+        "textures": 27
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-east",
+      "entropy": 7.0349959321611095,
+      "renderer": {
+        "frame": 279,
+        "calls": 49,
+        "triangles": 79027,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 135,
+        "textures": 27
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    },
+    {
+      "runId": "p46-towers",
+      "mode": "mobile",
+      "state": "p46-west",
+      "entropy": 7.104862397092802,
+      "renderer": {
+        "frame": 295,
+        "calls": 55,
+        "triangles": 86331,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 154,
+        "textures": 27
+      },
+      "defence": {
+        "tower": 6,
+        "ward": 0,
+        "shield": 0,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "tower",
+            "level": 3,
+            "art": "arrow"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "flame"
+          },
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "ice"
+          }
+        ]
+      },
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false
+    }
+  ],
+  "errors": []
+}

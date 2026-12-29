@@ -1,4 +1,5 @@
 import {aimHeight,type Campaign} from './campaigns'
+import {campAfter} from './pass'
 import type {Game,Enemy} from './game'
 import type {Raider} from './breach'
 import {lifetime,recall,interval,windup,createGuardian,vitality,validVitality,pursue,retaliation,intercept,empowered,limitThreats,
@@ -17,10 +18,10 @@ export type SummonId=keyof typeof summons
 export const orders={defend:'Giữ thành',attack:'Tiến công',focus:'Tập trung'}
 export type Order=keyof typeof orders
 export const towers={
- arrow:{name:'Linh Tiễn',cost:0,info:'Tên thường · 65 m'},
- thunder:{name:'Lôi Điện',cost:32,info:'Lan 65% sang 2 địch'},
- flame:{name:'Hỏa Diệm',cost:32,info:'Nổ 9 m · 50% lên 4 địch'},
- ice:{name:'Băng Phong',cost:28,info:'Đóng băng 1,2 giây'}
+ arrow:{name:'Linh Tiễn',cost:0,skills:['Bắn đơn','Bắn đôi','Bắn xuyên nhiều mục tiêu']},
+ thunder:{name:'Lôi Điện',cost:32,skills:['Sét đơn mục tiêu','Sét lan','Thiên lôi diện rộng']},
+ flame:{name:'Hỏa Diệm',cost:32,skills:['Cầu lửa','Thiêu đốt','Biển lửa']},
+ ice:{name:'Băng Phong',cost:28,skills:['Làm chậm một mục tiêu','Làm chậm diện rộng','Đóng băng kẻ địch']}
 } as const
 export const formations={
  ward:{name:'Hộ Thành',cost:0,info:'Khiên hồi sau 14 giây'},
@@ -42,6 +43,7 @@ export type CommandRecord={
 }
 type Hit=(g:Game,e:Enemy,damage:number)=>void
 type Point={x:number,y:number,z:number}
+export type TowerImpact=Point&{age:number,art?:Tower,level?:number,radius?:number,splashes?:Point[]}
 const isTower=(key:Art):key is Tower=>Object.hasOwn(towers,key)
 const battleRates:Record<Campaign,number>={mountain:35,coast:120,grove:135,heaven:180,abyss:145}
 const incomePerHundred=(zone:Campaign,paced:boolean)=>paced?battleRates[zone]:100*soulRates[zone]
@@ -61,7 +63,9 @@ export class Command {
  formation:Formation='ward'
  order:Order='defend'
  fieldAge=0
- towerImpact?:Point&{age:number}
+ towerImpacts:TowerImpact[]=[]
+ get towerImpact(){return this.towerImpacts.at(-1)}
+ set towerImpact(point:TowerImpact|undefined){this.towerImpacts=point?[point]:[]}
  active?:Active
  departure?:Departure
  cooldown=0
@@ -73,17 +77,24 @@ export class Command {
   return Math.max(0,required-g.kills)
  }
  learned(key:Art){return !arts[key].cost||this.unlocked.has(key)}
- attune(g:Game,key:Art){
-  if(!g.unified||g.state!=='intermission'||g.cardBreak||![3,6,9].includes(g.wave)||!Object.hasOwn(arts,key))return false
-  if(!(isTower(key)?g.garrison.tower:g.garrison.ward))return false
+ attune(g:Game,key:Art,index?:number){
+  if(!g.unified||g.state!=='intermission'||g.cardBreak||!campAfter(g.wave)||typeof key!=='string'||!Object.hasOwn(arts,key))return false
+  const kind=isTower(key)?'tower':'ward'
+  if(index===undefined)index=g.garrison.sites.findIndex(site=>site?.kind===kind)
+  const site=g.garrison.sites[index]
+  if(!Number.isInteger(index)||!site||site.kind!==kind)return false
   if(!this.learned(key)){
    const price=arts[key].cost
    if(this.souls(g)<price)return false
    this.spent+=price
    this.unlocked.add(key)
   }
+  site.art=key
   if(isTower(key))this.towerType=key
-  else this.formation=key
+  else{
+   this.formation=key
+   g.garrison.shield=g.garrison.maxShield
+  }
   return true
  }
  issue(g:Game,order:Order,enemy?:Enemy){
@@ -170,7 +181,7 @@ export class Command {
   }
   this.fieldReady=true
   this.fieldAge=0
-  this.towerImpact=undefined
+  this.towerImpacts.length=0
   if(this.order==='focus'){this.order='defend';this.focusUid=undefined}
  }
  // Checkpoints only store durable choices. Target UIDs never survive a camp.
@@ -229,13 +240,14 @@ export class Command {
    hit(g,e,power)
   }
  }
- impact(g:Game,hit:Hit,e:Enemy|undefined,threat:Raider|undefined,damage:number,p:Point){
-  const kind=this.towerType
+ impact(g:Game,hit:Hit,e:Enemy|undefined,threat:Raider|undefined,damage:number,p:Point,kind=this.towerType,level?:number,site?:number){
+  if(level)return g.garrison.effects.impact(g,hit,e,threat,damage,p,kind,level,site)
+  // Old replay events carry only an element, without a site or rank.
   if(kind==='ice'){
    if(e)e.frozen=Math.max(e.frozen,e.def.isBoss?.42:1.2)
    if(threat)threat.frozen=Math.max(threat.frozen,1.2)
   }
-  if(kind!=='arrow')this.towerImpact={x:p.x,y:p.y,z:p.z,age:0}
+  if(kind!=='arrow')this.towerImpacts.push({x:p.x,y:p.y,z:p.z,age:0,art:kind})
   if(threat)g.breach.damage(damage)
   if(kind==='thunder')this.area(g,hit,p,e,Math.round(damage*.65),2,24,damage)
   else if(kind==='flame')this.area(g,hit,p,e,Math.round(damage*.5),4,9,damage)
@@ -278,7 +290,9 @@ export class Command {
  update(g:Game,dt:number,hit:Hit){
   if(this.departure&&g.run.seconds-this.departure.at>2.2)this.departure=undefined
   if(this.order==='focus')this.focus(g)
-  if(this.towerImpact&&(this.towerImpact.age+=dt)>.85)this.towerImpact=undefined
+  for(let i=this.towerImpacts.length-1;i>=0;i--){
+   if((this.towerImpacts[i].age+=dt)>.85)this.towerImpacts.splice(i,1)
+  }
   if(this.last){
    const age=g.run.seconds-this.last.at
    this.cooldown=Math.max(0,this.recallTime-age)
@@ -305,9 +319,9 @@ export class Command {
    this.fieldAge+=dt
    if(this.fieldReady||this.fieldAge>=14-1e-8){
     this.fieldAge=0;this.fieldReady=false
-    const rank=g.garrison.ward
-    if(this.formation==='lotus')g.hp=Math.min(g.maxHp,g.hp+12*rank)
-    if(this.formation==='blades')this.area(g,hit,{x:0,y:4,z:0},undefined,22*rank,6,80)
+    const lotus=g.garrison.rank('lotus'),blades=g.garrison.rank('blades')
+    if(lotus)g.hp=Math.min(g.maxHp,g.hp+12*lotus)
+    if(blades)this.area(g,hit,{x:0,y:4,z:0},undefined,22*blades,6,80)
    }
   }
  }

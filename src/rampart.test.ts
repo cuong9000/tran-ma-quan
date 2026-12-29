@@ -82,7 +82,7 @@ test.each(Object.keys(ramparts) as Campaign[])('%s · turning, recoil and zoom n
  expect(scene.children).toHaveLength(0)
 })
 
-test.each([0,1,2,3])('level %i · two stations keep a single damage and cadence budget',level=>{
+test.each([0,1,2,3])('level %i · the purchased tower fires from its site and the two sentries alternate',level=>{
  const g=new Game()
  g.startPass('mountain');g.next()
  const e=g.enemies.find(t=>!t.hidden)!
@@ -98,8 +98,9 @@ test.each([0,1,2,3])('level %i · two stations keep a single damage and cadence 
   for(const shot of d.volleys)if(shot.age===.01)(shot.tower?tower:normal).push(shot.side)
  }
  expect(normal).toEqual([-1,1])
- expect(tower).toEqual(level?[1,-1,1]:[])
- expect(hits).toEqual(level?[18*level,9,18*level,9,18*level]:[9,9])
+ const volley=level===2?[18,18]:level?[18*level]:[]
+ expect(tower).toEqual(Array(3*volley.length).fill(-1))
+ expect(hits).toEqual([...volley,9,...volley,9,...volley])
 })
 
 test('looking at a target cannot issue a new command or clear an expired focus',()=>{
@@ -123,12 +124,24 @@ test('compact mode draws both crews once and preserves rig positions across upgr
  for(const kind of ['arrow','flame','ice','thunder'] as const){
   g.garrison.tower=kind==='arrow'?0:3
   g.command.towerType=kind
+  if(g.garrison.sites[0])g.garrison.sites[0].art=kind
   fx.update(g,false,false,true)
   scene.updateMatrixWorld(true)
   const {geometry,skeleton}=batch
   const draw:T.Object3D[]=[]
   stations.traverseVisible(node=>{if(node instanceof T.Mesh)draw.push(node)})
-  expect(draw).toEqual([batch])
+  expect(draw.filter(mesh=>mesh===batch)).toHaveLength(1)
+  const model=stations.getObjectByName('spirit-'+kind+'-3')
+  if(kind==='arrow'){
+   expect(draw).toHaveLength(1)
+  }else{
+   expect(model).toBeDefined()
+   expect(model!.getObjectByName('tower-muzzle')).toBeDefined()
+   const solids:T.Object3D[]=[]
+   model!.traverseVisible(mesh=>{if(mesh instanceof T.Mesh)solids.push(mesh)})
+   expect(solids.length).toBeGreaterThan(2)
+   expect(draw.length).toBe(solids.length+1)
+  }
   expect(geometry.index!.count/3).toBeLessThan(8000)
   expect(Math.max(...geometry.index!.array)).toBeLessThan(geometry.attributes.position.count)
   expect(Math.max(...geometry.attributes.skinIndex.array)).toBeLessThan(skeleton.bones.length)

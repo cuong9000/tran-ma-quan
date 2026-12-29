@@ -54,7 +54,7 @@ test('precipitation, moonlight and fog respect the active region and release all
 test.each(regions)('%s · construction orders carry over, save and cannot be duplicated',id=>{
  const g=battle(id,6,true)
  const d=g.garrison
- expect(d.orders(g)).toBe(2)
+ expect(d.orders(g)).toBe(4)
  expect(d.build(g,'tower')).toBe(true)
  const record=snapshot(g,0)
  expect(migrate(record)).toEqual(record)
@@ -63,6 +63,9 @@ test.each(regions)('%s · construction orders carry over, save and cannot be dup
  restore(copy,migrate(record)!)
  expect(copy.garrison.tower).toBe(1)
  expect(copy.garrison.build(copy,'ward')).toBe(true)
+ expect(copy.garrison.build(copy,'tower')).toBe(true)
+ expect(copy.garrison.build(copy,'tower')).toBe(true)
+ expect(copy.garrison.orders(copy)).toBe(0)
  expect(copy.garrison.build(copy,'tower')).toBe(false)
  copy.next()
  expect(copy.garrison.shield).toBe(24)

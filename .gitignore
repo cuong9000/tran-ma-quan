@@ -137,6 +137,7 @@ dist/
 /artifacts/p42/pilot.json
 !/artifacts/p43/
 !/artifacts/p44/
+!/artifacts/p45/
 /artifacts/p44/checks/
 /artifacts/p43/checks/
 /artifacts/p43/*.png
@@ -179,3 +180,6 @@ dist/
 !/artifacts/p29/mountain/victory.webm
 /artifacts/p29/regions/*
 !/artifacts/p29/regions/qa.json
+/artifacts/p45/checks/
+!/artifacts/p46/
+/artifacts/p46/checks/

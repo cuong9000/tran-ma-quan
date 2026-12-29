@@ -1,0 +1,145 @@
+{
+  "errors": [],
+  "rows": [
+    {
+      "mode": "desktop",
+      "name": "overview",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "upgrade",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "magic",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "reload",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "spent",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "english",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "combat",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "overview",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "upgrade",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "magic",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "reload",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "spent",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "english",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "compact-magic",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "compact-upgrade",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "compact",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "portrait-magic",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "portrait-upgrade",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "portrait",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "combat",
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    }
+  ]
+}

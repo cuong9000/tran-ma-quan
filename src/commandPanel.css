@@ -10,42 +10,12 @@
 #hud .command-toggle.ready{--tile:linear-gradient(#654383,#361f4b 70%);color:#ffeca0}
 #hud .command-toggle.ready .soul{filter:drop-shadow(0 0 6px #ddaaff)}
 #hud #command-mark{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:33px;height:33px;border:2px solid #91ffef;box-shadow:0 0 5px #00372c,inset 0 0 5px #00372c;pointer-events:none}
-.art-bank,.art-set b{display:flex;align-items:center;justify-content:center;gap:.36em}
-.art-set h3{font:bold 24px/1.16 'Times New Roman',serif;color:#ffdfa0}
-.art-set button,.plans .craft-tabs button{
- margin:0;min-height:44px;background:#081a2cd4;border:1px solid #a787556b;color:#ffecbe;border-radius:3px;
- font:inherit;text-shadow:0 2px 4px #000;cursor:pointer;touch-action:manipulation
-}
-.plans .art-set button:focus-visible{outline:2px solid #affff1;outline-offset:2px}
-.plans button:hover:not(:disabled){border-color:#ffdd92;filter:brightness(1.2)}
-.art-set button:disabled{cursor:default;filter:saturate(.44);opacity:.7}
-.art-set>div,.craft-tabs{display:flex;gap:clamp(6px,1vw,16px)}
-.art-set button{flex:1;min-width:0;position:relative}
-.plans button[aria-pressed=true]{background:linear-gradient(#154750,#082738);box-shadow:inset 0 0 14px #53ffda24;border-color:#96e3ce;color:#95ffe6}
-.art-set small{display:block;font-size:max(12px,.85em);font-weight:500;color:#e3e9f9;line-height:1.38;letter-spacing:normal;text-wrap:balance}
-.art-set strong{color:#ffdfa4;font:700 clamp(17px,1.8vw,30px)/1.1 'Times New Roman',serif}
-.art-set b{font-size:.96em;color:#ebd7ff;border-top:1px solid #c6b1ff2b;padding-top:.48em;width:86%;margin:0 auto}
-.craft-tabs{justify-content:center;margin:1vh auto}
-.plans .craft-tabs button{min-width:9em;padding:0 1em}
-.art-board{margin:auto}
-.art-bank{color:#e7cbff;margin:1.6vh auto}
-.art-set h3{margin:1.6vh 0 .8vh;font-size:clamp(17px,2.7vh,32px)}
-.plans .art-set button{display:flex;flex-direction:column;align-items:center;gap:.4em;padding:1em .4em}
-.art-set small{margin:0 0 .25em;flex:1}
-.art-set button[aria-pressed=true] b{color:#96ffdf}
 @media(max-height:600px),(max-width:920px){
  #hud header .command-toggle{font-size:12px;padding:5px 9px}
  #hud header:has([data-a=choices]:not([hidden])) .command-toggle{right:103px}
  #hud header .command-toggle kbd{display:none}
- .plans .art-set button{padding:5px;gap:3px}
- .plans .art-set strong{font-size:15px}
- .art-board .art-bank,.art-set h3{margin:5px 0}
- .plans .art-set b{padding-top:2px}
- .plans .sites{margin-block:6px}
 }
 @media(orientation:portrait) and (max-width:650px){
- .art-set>div{display:grid;grid-template-columns:1fr 1fr}
- .art-set:last-child button:last-child{grid-column:span 2}
  #hud header .command-toggle,#hud header:has([data-a=choices]:not([hidden])) .command-toggle{right:0;top:calc(100% + 49px)}
  #hud.unified.duel header .command-toggle{top:calc(100% + 120px)}
  #hud header .command-toggle span{display:none}
@@ -53,7 +23,6 @@
 @media(max-width:680px) and (orientation:landscape){
  #hud header .command-toggle span{display:none}
  #hud header:has([data-a=choices]:not([hidden])) .command-toggle{right:79px}
- .plans .sites article>.relic-icon{display:none}
 }
 #hud .guardian-timer{
  display:block;width:clamp(36px,3.3vw,60px);aspect-ratio:1;padding:3px;border-radius:50%;
@@ -62,7 +31,6 @@
 #hud .guardian-timer .guardian-art{border-radius:50%;width:100%;height:100%}
 #hud header .command-toggle:has(.guardian-timer:not([hidden])){padding-block:5px;--tile:linear-gradient(#165263,#091931)}
 #hud .command-toggle:has(.guardian-timer:not([hidden])) kbd{display:none}
-
 /* One portrait strip for the five cards and the round combat timer.
    Fit each tile like background-size:cover without stretching the face. */
 .guardian-art{display:block;position:relative;container-type:size;overflow:hidden}
@@ -75,7 +43,6 @@
 .guardian-art[data-face=phoenix]{--portrait:50%}
 .guardian-art[data-face=turtle]{--portrait:75%}
 .guardian-art[data-face=immortal]{--portrait:100%}
-
 body:has(canvas.summoning){
  background:linear-gradient(#020e24bd,transparent 23% 56%,#06101dc9 84%),#0d2033 url('/guardian-hall.webp') center /cover no-repeat;
  height:100dvh
@@ -295,7 +262,6 @@ main.command-view section{width:100%;height:100%;max-height:none;min-height:0;mi
 @media(prefers-reduced-motion:no-preference){
  .command-view:not(.still) button{transition:filter .14s,transform .14s}
 }
-
 /* Keep duration on the portrait and reserve both lines for vitality. */
 #hud header .command-toggle:has(.ally-health:not([hidden]))>span{display:none}
 #hud .ally-health{

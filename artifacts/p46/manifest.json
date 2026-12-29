@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "runId": "p46-towers",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "p46-overview",
+      "report": "artifacts/p46/checks/desktop-overview.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p46-upgrade",
+      "report": "artifacts/p46/checks/desktop-upgrade.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p46-magic",
+      "report": "artifacts/p46/checks/desktop-magic.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p46-west",
+      "report": "artifacts/p46/checks/desktop-west.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p46-east",
+      "report": "artifacts/p46/checks/desktop-east.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p46-overview",
+      "report": "artifacts/p46/checks/mobile-overview.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p46-upgrade",
+      "report": "artifacts/p46/checks/mobile-upgrade.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p46-magic",
+      "report": "artifacts/p46/checks/mobile-magic.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p46-west",
+      "report": "artifacts/p46/checks/mobile-west.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p46-east",
+      "report": "artifacts/p46/checks/mobile-east.json"
+    }
+  ]
+}

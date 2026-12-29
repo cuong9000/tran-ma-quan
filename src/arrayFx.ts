@@ -16,13 +16,24 @@ const contact=`
   float scene=eye(texture2D(uDepth,gl_FragCoord.xy/max(vec2(1.),uScreen)).r);
   return smoothstep(0.,max(.045,scene*.004),scene-eye(gl_FragCoord.z));
  }`
-const field=`
- uniform vec3 tint;
- uniform vec4 beat;
+// A single seal keeps the firing lane readable even with four shrines.
+// The two outer quadrants and the two near quadrants match the four pads.
+const quadrants=`
  uniform float type;
+ uniform vec4 forms;
+ uniform vec3 hues[3];
+ float formAt(vec2 v){
+  float id=v.x<0.?(v.y<0.?forms.x:forms.y):(v.y<0.?forms.w:forms.z);
+  return id<0.?type:id;
+ }
+ vec3 hue(float id){return id<.5?hues[0]:id<1.5?hues[1]:hues[2];}`
+const field=quadrants+`
+ uniform vec4 beat;
  varying vec2 st;
  float line(float d,float w,float aa){return 1.-smoothstep(w,w+aa,abs(d));}
  void main(){
+  float art=formAt(st);
+  vec3 tint=hue(art);
   float r=length(st);
   float a=atan(st.y,st.x+1.e-6);
   float aa=clamp(fwidth(r)*.52,.001,.014);
@@ -43,10 +54,10 @@ const field=`
   float ticks=step(.909,r)*step(r,.959)*line(fract(oct*8.)-.5,.035,.046);
   // Octagonal seal, crosscut sword star, or two crowns of lotus petals.
   float form=0.;
-  if(type<.5){
+  if(art<.5){
    float facet=cos((along-.5)*.785398);
    form=line(r*facet-.644,.003,aa)+line(r*cos(along*.785398)-.55,.002,aa);
-  }else if(type<1.5){
+  }else if(art<1.5){
    form=line(r*cos(along*2.35619)-.265,.003,aa)*step(r,.72)
      +line(r*cos((.5-along)*2.35619)-.265,.003,aa)*step(r,.72);
   }else{
@@ -84,14 +95,15 @@ function seals(){
  return geo
 }
 
-const motifVertex=`
- uniform float type;
+const motifVertex=quadrants+`
  uniform vec4 beat,site;
  varying vec2 st;
  varying float strength;
+ varying float art;
  void main(){
   st=uv;
   vec2 v=position.xy;
+  art=formAt(v);
   float p=uv.y,tip=clamp(sin(3.141592*p),0.,1.);
   float lift=0.,w=1.,r=.83;
   float charge=beat.y,release=beat.z;
@@ -99,11 +111,11 @@ const motifVertex=`
   float drift=.12*sin(beat.x+position.z);
   // Give the central firing lane and the horizon priority.
   strength=.68+.32*abs(v.x);
-  if(type<.5){
+  if(art<.5){
    w=1.08*(1.-abs(p-.5)*1.8);
    r+=.046*tip;
    lift=p*(2.42+1.55*charge+release*1.8)+.37+drift;
-  }else if(type<1.5){
+  }else if(art<1.5){
    float hilt=step(.705,p);
    w=mix(.33*min(1.,p*5.),.136,hilt)+.66*step(.667,p)*step(p,.75);
    r+=.085*p;
@@ -118,19 +130,19 @@ const motifVertex=`
   float y=height+site.w*clamp((34.+z)*.05,0.,1.);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(pos.x,y+lift,z,1.);
  }`
-const motifFragment=`
- uniform float type;
- uniform vec3 tint;
+const motifFragment=quadrants+`
  uniform vec4 beat;
  varying vec2 st;
  varying float strength;
+ varying float art;
  void main(){
+  vec3 tint=hue(art);
   float x=abs(st.x),p=st.y;
   float trim=smoothstep(.72,.95,x);
   float core=1.-smoothstep(0.,.16,x);
   float etch=1.-smoothstep(.017,.057,abs(abs(p-.5)-.32*(1.-x)));
   vec3 col=tint*(.071+trim*.53+core*.32)+vec3(1.,.61,.15)*etch*.64;
-  if(type>.5&&type<1.5){
+  if(art>.5&&art<1.5){
    col=mix(tint*(.7+.48*core+.39*trim),vec3(1.76,.79,.14),smoothstep(.66,.68,p));
   }
   float a=.56+.25*beat.y+.67*beat.z;
@@ -144,9 +156,10 @@ export function arrayFx(scene:T.Scene,post?:DefencePost){
  root.visible=false
  const layer=post?.root??scene
  layer.add(root)
- const beat=new T.Vector4(),site=new T.Vector4(),tint=new T.Color()
+ const beat=new T.Vector4(),site=new T.Vector4(),forms=new T.Vector4()
+ const palette=[0x45ffdf,0x92b6ff,0xff7cbc].map(c=>new T.Color(c)),hues=palette.map(c=>c.clone())
  const type={value:0}
- const uniforms={beat:{value:beat},site:{value:site},tint:{value:tint},type,...post?.depth}
+ const uniforms={beat:{value:beat},site:{value:site},forms:{value:forms},hues:{value:hues},type,...post?.depth}
  function surface(geo:T.BufferGeometry,vertexShader:string,fragmentShader:string){
   const mat=new T.ShaderMaterial({
    uniforms,vertexShader,fragmentShader:(post?contact:'float soft(){return 1.;}')+fragmentShader,
@@ -181,9 +194,17 @@ export function arrayFx(scene:T.Scene,post?:DefencePost){
    beat.set(quiet?0:g.run.seconds*1.7,charge,release,T.MathUtils.smoothstep(t,-.17,1.33))
    site.set(g.beach?18:16,g.heaven?6.23:g.beach?.22:1.16,g.beach?-31:-27,Number(g.beach))
    type.value=formation==='ward'?0:formation==='blades'?1:2
-   tint.setHex(type.value===0?0x45ffdf:type.value===1?0x92b6ff:0xff7cbc)
-   tint.multiplyScalar((g.garrison.shield?.95:.49)*(low?.89:1))
-   spires.visible=!low||type.value>0||charge+release>.02
+   const strength=(g.garrison.shield?.95:.49)*(low?.89:1)
+   for(let i=0;i<hues.length;i++)hues[i].copy(palette[i]).multiplyScalar(strength)
+   let enchanted=false
+   const pads=g.garrison.sites
+   for(let i=0;i<4;i++){
+    const pad=pads[i]?.kind==='ward'?pads[i]:pads[i^1]
+    const id=pad?.kind!=='ward'?-1:pad.art==='ward'?0:pad.art==='blades'?1:2
+    forms.setComponent(i,id)
+    if(id>0)enchanted=true
+   }
+   spires.visible=!low||enchanted||charge+release>.02
   },
   dispose(){
    root.removeFromParent()

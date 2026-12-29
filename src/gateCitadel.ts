@@ -7,7 +7,7 @@ const slate=0x163f56,stone=0x76818c,cream=0xb7ad90
 
 // Stream hard-edged surfaces straight into a per-material batch. In particular
 // all the tiled roofs share one draw and all paper windows share another.
-class Surface{
+export class Surface{
  private pos:number[]=[]
  private rgb:number[]=[]
  private uv:number[]=[]
@@ -39,7 +39,7 @@ class Surface{
   }
   for(let i=0;i<n;i++)this.quad(at(a,i,r),at(a,i+1,r),at(b,i+1,end),at(b,i,end),color)
  }
- mesh(name:string,material:T.Material){
+ mesh<M extends T.Material>(name:string,material:M){
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute(this.pos,3))
   g.setAttribute('color',new T.Float32BufferAttribute(this.rgb,3))
@@ -76,7 +76,7 @@ function pattern(lattice:boolean){
  return tex
 }
 
-export function gateCitadel(){
+export function gateCitadel(keepOnly=false){
  const root=new T.Group()
  root.name='Sea Dragon Pass'
  const wall=new Surface(),frame=new Surface(),metal=new Surface(),glaze=new Surface(),windows=new Surface(),lamps=new Surface()
@@ -105,6 +105,14 @@ export function gateCitadel(){
     for(let j=0;j<5;j++){
      const v=j/5,t=(j+1)/5
      glaze.quad(surf(a,v),surf(b,v),surf(b,t),surf(a,t),0x396f86,.94+.06*sin(i*14+side),i*.5,v,(i+1)*.5,t)
+     if(keepOnly&&i>0){
+      // Rounded tile caps and the alternating courses catch raking light
+      // when seen from above the keep instead of from the bay.
+      const rib=(u:number,s:number,h:number)=>surf(u,s,h*(1-.71*s))
+      const w=.046/r
+      glaze.quad(rib(a-w,v,.012),rib(a,v,.059),rib(a,t,.059),rib(a-w,t,.012),0x5996a1)
+      glaze.quad(rib(a,v,.059),rib(a+w,v,.012),rib(a+w,t,.012),rib(a,t,.059),0x437483)
+     }
     }
     metal.quad(surf(a,0,-.06),surf(b,0,-.06),surf(b,0),surf(a,0),i%2?gold:gleam)
     frame.quad(surf(a,0,-.17),surf(b,0,-.17),surf(b,0,-.06),surf(a,0,-.06),wood)
@@ -116,6 +124,13 @@ export function gateCitadel(){
    metal.rod(a,b,.105,gold,.073)
    metal.rod(b,pt(r+.2,h+curl+.55,l+.2),.08,gleam,.006)
    metal.rod(b,pt(r+.37,h+curl+.35,l+.37),.068,gold,.007)
+   if(keepOnly){
+    for(let i=1;i<5;i++){
+     const k=i/14,foot=surf(1,k,.089),face=surf(1,k+.026,.269)
+     metal.rod(foot,face,.084,gold,.047)
+     metal.rod(face,surf(1,k-.014,.322),.049,gleam,.008)
+    }
+   }
    for(const s of both){
     const hook=surf(.85*s,0,-.14),bulb:P=[hook[0],hook[1]-.31,hook[2]]
     metal.rod(hook,bulb,.025,gold)
@@ -165,9 +180,10 @@ export function gateCitadel(){
  function tower(x:number,y:number,z:number,r:number,levels:number,height:number,ratio=1){
   for(let j=0;j<levels;j++){
    const span=r*(1-.43*j/levels),last=j===levels-1
-   const over=Math.min(1.46,span*.57+.42)
-   storey(x,y,z,span,span*ratio,height*.64,over)
-   roof(x,y+.64*height,z,span+over,span*ratio+over,height*(last?.72:.46),span*.48)
+   const over=Math.min(keepOnly?.93:1.46,span*.57+.42)
+   const eaves=height*(keepOnly?.716:.64)
+   storey(x,y,z,span,span*ratio,eaves,over)
+   roof(x,y+eaves,z,span+over,span*ratio+over,height*(last?.72:.46),span*.48)
    y+=height
   }
   const bottom=y+height*.34
@@ -176,6 +192,21 @@ export function gateCitadel(){
    metal.rod([x,k,z],[x,k+h,z],r1,gold,r2,8)
    k+=h
   }
+ }
+ function timberWork(){
+  root.add(
+   frame.mesh('Lacquered balconies',new T.MeshStandardMaterial({vertexColors:true,roughness:.63,side:T.DoubleSide})),
+   metal.mesh('Gilded finials',new T.MeshStandardMaterial({vertexColors:true,metalness:.48,roughness:.33})),
+   glaze.mesh('Glazed tile',new T.MeshStandardMaterial({map:pattern(false),vertexColors:true,roughness:.43,metalness:.18})),
+   windows.mesh('Latticed windows',new T.MeshBasicMaterial({map:pattern(true),vertexColors:true,toneMapped:false})),
+   lamps.mesh('Eave lamps',new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})))
+ }
+ // The fortification view uses the same timber and tile details at human
+ // scale, atop its own accessible gatehouse and defensive wall.
+ if(keepOnly){
+  tower(0,1.2,0,3.61,2,2.76,.76)
+  timberWork()
+  return {root,update(_time:number){}}
  }
  // Stone courses alternate their joints, narrowing toward the parapet. The
  // corner buttresses meet the sloped masonry below the end pavilions.
@@ -280,14 +311,8 @@ export function gateCitadel(){
  const base=pos.array.slice()
  pos.setUsage(T.DynamicDrawUsage)
  flags.frustumCulled=false
- root.add(
-  flags,
-  wall.mesh('Weathered stone',new T.MeshStandardMaterial({vertexColors:true,roughness:.94})),
-  frame.mesh('Lacquered balconies',new T.MeshStandardMaterial({vertexColors:true,roughness:.63,side:T.DoubleSide})),
-  metal.mesh('Gilded finials',new T.MeshStandardMaterial({vertexColors:true,metalness:.48,roughness:.33})),
-  glaze.mesh('Glazed tile',new T.MeshStandardMaterial({map:pattern(false),vertexColors:true,roughness:.43,metalness:.18})),
-  windows.mesh('Latticed windows',new T.MeshBasicMaterial({map:pattern(true),vertexColors:true,toneMapped:false})),
-  lamps.mesh('Eave lamps',new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})))
+ root.add(flags,wall.mesh('Weathered stone',new T.MeshStandardMaterial({vertexColors:true,roughness:.94})))
+ timberWork()
  return {root,update(time:number){
   for(let i=0;i<pos.count;i++){
    const t=(Math.floor(i/8)%12+Number(i%4===1||i%4===2))/12

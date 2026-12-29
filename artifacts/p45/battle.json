@@ -1,0 +1,275 @@
+{
+  "views": [
+    {
+      "zone": "coast",
+      "mobile": false,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "coast",
+      "mobile": false,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "coast",
+      "mobile": false,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "mountain",
+      "mobile": false,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "mountain",
+      "mobile": false,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "mountain",
+      "mobile": false,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "grove",
+      "mobile": false,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "grove",
+      "mobile": false,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "grove",
+      "mobile": false,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "heaven",
+      "mobile": false,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "heaven",
+      "mobile": false,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "heaven",
+      "mobile": false,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "abyss",
+      "mobile": false,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "abyss",
+      "mobile": false,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "abyss",
+      "mobile": false,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "coast",
+      "mobile": true,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "coast",
+      "mobile": true,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "coast",
+      "mobile": true,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "mountain",
+      "mobile": true,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "mountain",
+      "mobile": true,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "mountain",
+      "mobile": true,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "grove",
+      "mobile": true,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "grove",
+      "mobile": true,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "grove",
+      "mobile": true,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "heaven",
+      "mobile": true,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "heaven",
+      "mobile": true,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "heaven",
+      "mobile": true,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    },
+    {
+      "zone": "abyss",
+      "mobile": true,
+      "yaw": 0,
+      "visible": [
+        false,
+        false
+      ]
+    },
+    {
+      "zone": "abyss",
+      "mobile": true,
+      "yaw": 80,
+      "visible": [
+        true,
+        false
+      ]
+    },
+    {
+      "zone": "abyss",
+      "mobile": true,
+      "yaw": -80,
+      "visible": [
+        false,
+        true
+      ]
+    }
+  ],
+  "errors": []
+}

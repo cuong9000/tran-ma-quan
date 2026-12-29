@@ -15,6 +15,8 @@ export default defineConfig({
   codeSplitting:{
    includeDependenciesRecursively:false,
    groups:[
+    {name:'tower-models',test:/[/\\](spiritTower|towerCrown|towerCrownKit)\.ts$/},
+    {name:'bastion',test:/[/\\]bastion\w*\.ts$/},
     {name:'harbour',test:/[/\\]gate(?:Air|Citadel|Bridge|Ship|Land|Water)?\.ts$/},
     {name:'languages',test:/[/\\](locales[/\\][^/\\]+|i18n|languageUI)\.ts$/},
     {name:'omens',test:/[/\\](omenFx|omens|director|battlePlan)\.ts$/},
@@ -23,7 +25,7 @@ export default defineConfig({
     {name:'command',test:/[/\\](commandPanel|command|guardianCombat|guardianArts|guardianLight|guardianModels|guardianFaces|immortalHead|guardianTiger|guardianSculpt|guardianPreview|guardianBattle|guardianFx|arrayFx)\.ts$/},
     // Workshop and training read the fortress data at module initialization.
     // Keep them with the entry point to avoid a circular startup dependency.
-    {name:'fortifications',test:/[/\\](defenceFx|fortressFx|watchtower|sentry|compactPosts|rampart|dayWeather|regionWeather|passWeather|garrison|tsunami)\.ts$/},
+    {name:'fortifications',test:/[/\\](defenceFx|fortressFx|watchtower|sentry|compactPosts|rampart|dayWeather|regionWeather|passWeather|garrison|towerSkills|tsunami)\.ts$/},
     {name:'after-battle',test:/[/\\](afterFlight|aftermath|ruinSmoke|victoryTour)\.ts$/},
     {name:'three-addons',test:/[/\\]three[/\\]examples[/\\]jsm[/\\]/},
     {name:'battle-detail',test:/[/\\](p21ModelRelief|p21SpellFx|spiritSurface|relics|regalia|warbandModels|convergence|warband|bossHud)\.ts$/},

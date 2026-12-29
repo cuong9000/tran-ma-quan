@@ -2,6 +2,16 @@ import {expect,it,vi} from 'vitest'
 import type {Mesh,MeshStandardMaterial,PlaneGeometry} from 'three'
 import {watchtower} from './watchtower'
 
+it('adds raised glazed tile seams in the workshop only',()=>{
+ const battle=watchtower(-1),preview=watchtower(-1,true)
+ for(const t of [battle,preview])t.update('coast',3,'thunder',0,0,true,false)
+ const count=(t:typeof battle)=>t.parts.reduce((n,m)=>n+m.geometry.index!.count/3,0)
+ expect(count(preview)).toBeGreaterThan(count(battle))
+ expect(count(preview)).toBeLessThan(23000)
+ battle.dispose()
+ preview.dispose()
+})
+
 it('keeps the four batches independent and reuses all geometry while the flag waves',()=>{
  const west=watchtower(-1),east=watchtower(1)
  const scene=west.root.children as Mesh[]

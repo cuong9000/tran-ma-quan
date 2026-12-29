@@ -1,7 +1,8 @@
 import type {Game} from './game'
 import {validChallenge,type ChallengeRecord,type Trial} from './challenge'
 import {copyFate,validFate,BattleDirector,type Fate} from './director'
-import {soulIncome,validCommand,type CommandRecord} from './command'
+import {arts,formations,soulIncome,towers,validCommand,type CommandRecord} from './command'
+import {buildBudget,maxSiteLevel,siteCount,type Site} from './garrison'
 import {isCampaign,saveKeys,type Campaign} from './campaigns'
 import {cards,offerIds} from './progression'
 import {campAfter,campaigns} from './pass'
@@ -11,16 +12,28 @@ import {branches,initialTraining,training,trainingValue,type Training} from './t
 
 type Base={wave:number,hp:number,gold:number,gems:number,level:number,mana:number,campaign?:Exclude<Campaign,'coast'>}
 export type RecordV1=Base & {version:1}
+type Fortifications={tower:number,ward:number,sites?:(Site|null)[]}
 type RecordV2=Base & {
  unified?:true, battle?:true, kills?:number, run?:Run,
  fate?:Fate,
  challenge?:ChallengeRecord,
- fortifications?:{tower:number,ward:number},
+ fortifications?:Fortifications,
  command?:CommandRecord,
  version:2, intermission:boolean, earned:number, weapon:number, tiers:number[],
  ranks:number[], picked:number, cooldowns:number[], ultimate?:number, training?:Training
 }
 export type CampaignRecord=RecordV1|RecordV2
+
+// Until P44 the two watchtowers took turns using *one* purchased weapon.
+// Move it to the left and the shared ward to the right, exactly once.
+function copySites(fort:Fortifications,command?:CommandRecord):(Site|null)[]{
+ if(fort.sites)return fort.sites.map(site=>site&&{kind:site.kind,level:site.level,art:site.art})
+ return [
+  fort.tower?{kind:'tower',level:fort.tower,art:command?.towerType??'arrow'}:null,
+  null,null,
+  fort.ward?{kind:'ward',level:fort.ward,art:command?.formation??'ward'}:null
+ ]
+}
 
 export function snapshot(game:Game,earned:number):RecordV2{
  const {wave,hp,gold,gems,level,mana,weapon,tiers,ranks,picked,cooldowns,state}=game
@@ -32,7 +45,7 @@ export function snapshot(game:Game,earned:number):RecordV2{
   ...(game.battle?{battle:true}:{}),
   ...(game.unified&&game.director.seed?{fate:game.director.record()}:{}),
   ...(game.unified?{challenge:game.challenge.record()}:{}),
-  ...(game.unified&&(tower||ward)?{fortifications:{tower,ward}}:{}),
+  ...(game.unified&&(tower||ward)?{fortifications:{tower,ward,sites:copySites(game.garrison)}}:{}),
   ...(command?{command}:{}),
   tiers:[...tiers],ranks:[...ranks],picked:intermission?picked:-1,cooldowns:[...cooldowns],ultimate:game.ultimate,
   training:{...game.training},...(game.campaign==='coast'?{}:{campaign:game.campaign})}
@@ -53,8 +66,8 @@ export function restore(game:Game,data:CampaignRecord){
  }
  if(data.command&&data.unified)game.command.restore(data.command,game.run.seconds)
  if(data.unified&&data.fortifications){
-  game.garrison.tower=data.fortifications.tower
-  game.garrison.ward=data.fortifications.ward
+  game.garrison.sites=copySites(data.fortifications,data.command)
+  game.garrison.shield=game.garrison.maxShield
  }
  const {tiers,ranks,picked,weapon,cooldowns,intermission,earned}=data
  Object.assign(game,{tiers:[...tiers],ranks:[...ranks],picked,weapon,ultimate:data.ultimate??0,
@@ -65,6 +78,23 @@ export function restore(game:Game,data:CampaignRecord){
 }
 
 function inRange(n:number,max:number,min=0){return Number.isSafeInteger(n)&&n>=min&&n<=max}
+function validFort(fort:Fortifications,wave:number,command?:CommandRecord){
+ if(!fort||!inRange(fort.tower,buildBudget(wave))||!inRange(fort.ward,buildBudget(wave)))return false
+ // An old save earned a single order per camp. Don't allow a damaged
+ // four-site record to claim the new allowance by dropping its sites.
+ if(fort.sites===undefined)return fort.tower+fort.ward<=wave/3
+ if(!Array.isArray(fort.sites)||fort.sites.length!==siteCount)return false
+ let tower=0,ward=0
+ for(const site of fort.sites){
+  if(site===null)continue
+  if(!site||!inRange(site.level,maxSiteLevel,1)||typeof site.art!=='string')return false
+  if(site.kind==='tower'&&Object.hasOwn(towers,site.art))tower+=site.level
+  else if(site.kind==='ward'&&Object.hasOwn(formations,site.art))ward+=site.level
+  else return false
+  if(arts[site.art].cost&&(!Array.isArray(command?.unlocked)||!command.unlocked.includes(site.art)))return false
+ }
+ return tower===fort.tower&&ward===fort.ward&&tower+ward<=buildBudget(wave)
+}
 function list(v:unknown,n:number,test:(x:number)=>boolean):v is number[]{
  return Array.isArray(v)&&v.length===n&&Array.from(v).every(test)
 }
@@ -95,7 +125,7 @@ export function migrate(value:unknown):CampaignRecord|undefined{
  const taken=ranks.reduce((a,b)=>a+b,0)
  const fort=v.fortifications
  if(v.battle!==undefined&&(v.battle!==true||!v.unified))return
- if(fort!==undefined&&(!v.unified||!fort||!inRange(fort.tower,3)||!inRange(fort.ward,3)||fort.tower+fort.ward>wave/3))return
+ if(fort!==undefined&&(!v.unified||!validFort(fort,wave,v.command)))return
  if(v.unified!==undefined){
   const {totals}=campaigns[v.campaign??'coast']
   // The old counter had to sit between two quotas. Timed waves allow extra
@@ -115,7 +145,7 @@ export function migrate(value:unknown):CampaignRecord|undefined{
   ...(v.challenge?{challenge:{mode:v.challenge.mode,casts:v.challenge.casts,bonus:v.challenge.bonus,elites:v.challenge.elites}}:{}),
   ...(command?{command:{...command,unlocked:[...command.unlocked],...(command.last?{last:{...command.last}}:{}),
    ...(command.vital?{vital:{...command.vital}}:{})}}:{}),
-  ...(fort?{fortifications:{tower:fort.tower,ward:fort.ward}}:{}),
+  ...(fort?{fortifications:{tower:fort.tower,ward:fort.ward,sites:copySites(fort,command)}}:{}),
   ...(v.unified?{unified:true,kills:v.kills,run:restoreRun(v.run,wave)}:{}),...(v.campaign?{campaign:v.campaign}:{})}
 }
 function recordMode(data?:CampaignRecord|null):Trial{

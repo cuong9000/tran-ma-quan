@@ -32,6 +32,12 @@
     "haste":  {"step": 10,  "cost": [100, 160, 220]}
   },
   "lightningTargets": 5,
+  "towerSkills": {
+    "pierce": {"extra": 3, "length": 28, "width": 2.35, "height": 3.5, "scale": 0.5},
+    "thunder": {"radius": 24, "hops": 2, "targets": 5, "scale": 0.65},
+    "flame": {"interval": 0.5, "burnTicks": 3, "burnDamage": 6, "fieldTicks": 4, "fieldDamage": 7, "radius": 9, "targets": 5},
+    "ice": {"radius": 9, "targets": 5, "slow": 0.5, "duration": 1.2, "bossDuration": 0.42}
+  },
   "attackPeriod": 2.5,
   "firstStrikeDelay": 1.5,
   "landingTroops": 3,

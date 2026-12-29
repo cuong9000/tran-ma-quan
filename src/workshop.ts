@@ -7,10 +7,8 @@ import {icon} from './treasure'
 import {branches,training,trainingValue,type Branch} from './training'
 import './workshop.css'
 import './training.css'
-import {towerPower,wardPower} from './garrison'
+import {DefensePlan} from './defensePlan'
 import './construction.css'
-import {artPanel} from './commandPanel'
-import {arts,towers,formations,type Art} from './command'
 
 export const roman=['','I','II','III','IV','V']
 const trim=(v:number)=>Number(v.toFixed(2)).toLocaleString('vi-VN')
@@ -68,29 +66,6 @@ function trainingPanel(game:Game,key:Branch,bought:boolean){
   <div class="guidance">Nâng cấp có hiệu lực đến hết chiến dịch</div>`
 }
 
-function construction(g:Game,magic:boolean){
- const defence=g.garrison,orders=defence.orders(g)
- const option=(key:'tower'|'ward',title:string)=>{
-  const level=defence[key],next=level+Number(!!orders)
-  const info=key==='tower'?'Bắn mỗi 2 giây · Tầm 65 m':'Hồi đầy sau 14 giây kể từ khi trúng đòn'
-  const value=key==='tower'?towerPower:(n:number)=>wardPower(n)*(g.command.formation==='lotus'?1.5:1)
-  const unit=key==='tower'?'sát thương':'điểm khiên'
-  return `<article class="${key}">
-   ${icon(key==='tower'?'citadel':'swirl')}
-   <h3>${title}</h3><div>${level?'Bậc '+roman[level]:'Chưa xây'}</div>
-   <strong>${value(level)}${orders?' → '+value(next):''} ${unit}</strong>
-   <p>${info}</p>
-   ${button('build-'+key,orders?(level?'Nâng bậc ':'Xây bậc ')+roman[next]:'Hết lệnh','seal',orders?'':'disabled')}
-   </article>`
- }
- return `<div class="plans">${heading('Phòng tuyến')}
-   <div class="craft-tabs">${button('construct','Xây dựng','',pressed(!magic))}${button('arts','Pháp thuật','',pressed(magic))}</div>
-   ${magic?artPanel(g):`<div role="status">Còn ${orders} lệnh xây dựng · Nhận 1 lệnh mỗi trại</div>
-   <div class="sites">${option('tower','Tháp '+towers[g.command.towerType].name)}${option('ward',g.command.formation==='blades'?'Kiếm Trận':'Trận '+formations[g.command.formation].name)}</div>
-   <div>Xây xong, mở Pháp thuật để đổi hệ bằng Ma Hồn</div>`}
-  </div>`
-}
-
 export class Workshop {
  page:'rewards'|'forging'|'training'|'construction'='rewards'
  get forging(){return this.page==='forging'}
@@ -99,11 +74,11 @@ export class Workshop {
  weapon=0
  tier=1
  chosen=-1
- magic=false
+ plan=new DefensePlan()
  forged=false
 
  reset(game:Game){
-  this.magic=false
+  this.plan.reset()
   this.page='rewards'
   this.branch='walls'
   this.forged=this.bought=false
@@ -122,17 +97,10 @@ export class Workshop {
   if(kind==='training')this.page='training'
   if((kind==='construct'||kind==='arts')&&game.unified){
    this.page='construction'
-   this.magic=kind==='arts'
   }
   if(this.page==='construction'){
-   if(this.magic&&kind==='attune'&&Object.hasOwn(arts,value)&&game.command.attune(game,value as Art)){
-    this.bought=true
-    save()
-   }
-   if(!this.magic&&kind==='build'&&(value==='tower'||value==='ward')&&game.garrison.build(game,value)){
-    this.bought=true
-    save()
-   }
+   this.bought=this.plan.handle(a,game)
+   if(this.bought)save()
    return
   }
   if(this.page==='training'){
@@ -162,11 +130,12 @@ export class Workshop {
 
 
  html(game:Game,earned:number,warning:string){
+  if(this.page==='construction')return this.plan.html(game,warning)
   const back=game.cardBreak?button('next',icon('back')+'Trở lại trận','return'):
    this.page!=='rewards'?button('cards',icon('back')+'Trở lại','return'):button('menu',icon('back')+'Trang chủ','return')
   return `<div class="work-top">${back}
    <div class="purse">${coin(game.gold)}${gem(game.gems)}</div></div>
-   ${this.page==='construction'?construction(game,this.magic):this.page==='training'?trainingPanel(game,this.branch,this.bought):this.forging?this.forge(game):this.reward(game,earned)}
+   ${this.page==='training'?trainingPanel(game,this.branch,this.bought):this.forging?this.forge(game):this.reward(game,earned)}
    <div id="note" role="status">${warning}</div>`
  }
 

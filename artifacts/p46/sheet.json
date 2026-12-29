@@ -1,0 +1,86 @@
+[
+  {
+    "art": "arrow",
+    "rank": 1,
+    "triangles": 11028,
+    "calls": 17,
+    "height": 4.999999960899353
+  },
+  {
+    "art": "thunder",
+    "rank": 1,
+    "triangles": 9218,
+    "calls": 13,
+    "height": 4.999999974250794
+  },
+  {
+    "art": "flame",
+    "rank": 1,
+    "triangles": 9880,
+    "calls": 10,
+    "height": 5.000000106811523
+  },
+  {
+    "art": "ice",
+    "rank": 1,
+    "triangles": 8096,
+    "calls": 11,
+    "height": 5
+  },
+  {
+    "art": "arrow",
+    "rank": 2,
+    "triangles": 19096,
+    "calls": 20,
+    "height": 5.749999955034255
+  },
+  {
+    "art": "thunder",
+    "rank": 2,
+    "triangles": 18102,
+    "calls": 16,
+    "height": 5.750000007128715
+  },
+  {
+    "art": "flame",
+    "rank": 2,
+    "triangles": 19112,
+    "calls": 13,
+    "height": 5.750000122833251
+  },
+  {
+    "art": "ice",
+    "rank": 2,
+    "triangles": 17600,
+    "calls": 14,
+    "height": 5.75
+  },
+  {
+    "art": "arrow",
+    "rank": 3,
+    "triangles": 26194,
+    "calls": 19,
+    "height": 6.499999949169158
+  },
+  {
+    "art": "thunder",
+    "rank": 3,
+    "triangles": 26708,
+    "calls": 20,
+    "height": 6.5
+  },
+  {
+    "art": "flame",
+    "rank": 3,
+    "triangles": 26920,
+    "calls": 14,
+    "height": 6.500000138854981
+  },
+  {
+    "art": "ice",
+    "rank": 3,
+    "triangles": 25600,
+    "calls": 16,
+    "height": 6.5
+  }
+]

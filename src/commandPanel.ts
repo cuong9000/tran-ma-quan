@@ -1,7 +1,7 @@
 import {displayed} from './i18n'
 import type {Enemy,Game} from './game'
 import {traits,empowered,survivalThreshold} from './guardianCombat'
-import {summons,summonsList,orders,arts,towers,formations,lifetime,recall,type SummonId,type Art,type Order} from './command'
+import {summons,summonsList,orders,lifetime,recall,type SummonId,type Order} from './command'
 import './commandPanel.css'
 
 const gem='<svg class="soul" viewBox="0 0 32 36" aria-hidden="true"><path fill="#603e99" stroke="#edbbff" d="M16 2 29 19 16 34 3 19Z"/><path fill="#ae72ff" d="M16 3 28 19 16 21Z"/><path fill="#d5b4ff" d="M16 3 5 19 16 21Z"/><path fill="#fff6ff" d="M16 9 19 18 16 27 13 18Z"/></svg>'
@@ -174,21 +174,4 @@ export function commandHud(root:HTMLElement){
   }
   btn.classList.toggle('ready',n>=summons.immortal.cost&&!c.cooldown&&!g.musterLeft)
  }
-}
-
-export function artPanel(g:Game){
- const c=g.command,bank=c.souls(g)
- function group(title:string,type:'tower'|'ward',opts:typeof towers|typeof formations){
-  const built=g.garrison[type]>0
-  return `<div class="art-set"><h3>${title} · ${built?'Bậc '+g.garrison[type]:'Cần xây trước'}</h3>
-   <div>${(Object.keys(opts) as Art[]).map(key=>{
-    const {name,cost,info}=arts[key],learned=c.learned(key)
-    const equipped=built&&(c.towerType===key||c.formation===key)
-    return `<button data-a="attune-${key}" aria-pressed="${equipped}" ${!built||(!learned&&cost>bank)?'disabled':''}>
-      <strong>${name}</strong><small>${info}</small><b>${equipped?'Đang dùng':learned?'Chọn':gem+cost}</b></button>`
-   }).join('')}</div></div>`
- }
- return `<div class="art-board"><div class="art-bank">${gem} ${bank} Ma Hồn · Mở một lần, đổi miễn phí</div>
-  ${group('Tháp','tower',towers)}${group('Trận pháp','ward',formations)}
- </div>`
 }

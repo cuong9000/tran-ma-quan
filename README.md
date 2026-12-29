@@ -1,5 +1,17 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P46 · Trụ tháp tiên hiệp
+
+Tháp đã xây tự ngắm và bắn từ vũ khí trên mái. Mỗi hệ Nỏ, Lôi, Hỏa và Băng có ba bậc với kỹ năng riêng. Trong **Xây dựng**, chọn bệ để xem trước bậc tiếp theo hoặc mở **Đổi hệ**. Khi giao chiến, xoay sang trái hoặc phải để xem từng cánh.
+
+[Trại mẫu trên máy](http://127.0.0.1:5173/?preview=towers) · [12 mô hình](artifacts/p46/sheet.jpg) · [Chuyển động trong trận](artifacts/p46/motion.webp) · [Thông số và kiểm tra P46](artifacts/p46/README.md)
+
+## P45 · Phòng tuyến 3D
+
+Sau đợt 3, 6 và 9, chọn **Xây dựng** tại trại. Bấm dấu cộng trên tường hoặc dùng phím 1–4 để chọn bệ. Mỗi trại thêm 2 lệnh. Người chơi có thể dùng hết ở một cánh hoặc chia cho hai bên. Chọn công trình để xem trước nâng bậc hoặc đổi hệ.
+
+[Thử trại mẫu trên máy](http://127.0.0.1:5173/?preview=defenses) · [Video](artifacts/p45/fortifications.webm) · [Ảnh và kiểm tra P45](artifacts/p45/README.md)
+
 ## P44 · Bình minh ở Hải Long Quan
 
 Trên trang chủ, kéo ngang vùng cảnh hoặc vuốt để nhìn qua cầu đá về phía thành. Thả tay để trở về góc mặc định. Bật **Giảm hiệu ứng** trong Thiết lập để giữ cảnh đứng yên. Trang chủ vẫn giữ lựa chọn VI/EN.

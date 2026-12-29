@@ -2,10 +2,10 @@ import * as T from 'three'
 import type {watchtower} from './watchtower'
 import type {sentry} from './sentry'
 
-type Post={tower:ReturnType<typeof watchtower>,guard:ReturnType<typeof sentry>}
+type Post={tower?:ReturnType<typeof watchtower>,guard:ReturnType<typeof sentry>,active:boolean,pavilion:boolean}
 type Update=(attrs:Record<string,T.BufferAttribute>)=>void
 
-// One draw in low quality. The two crews retain separate animated skeletons.
+// One draw in low quality. Crews retain separate animated skeletons.
 // Fixed timber, pennants and lanterns use one rigid bone per foundation.
 export function compactPosts(posts:Post[]){
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:.15,side:T.DoubleSide})
@@ -13,18 +13,18 @@ export function compactPosts(posts:Post[]){
  mesh.name='compact-watchtowers'
  mesh.visible=mesh.frustumCulled=false
  const joints:T.Bone[]=[]
- const bindings=posts.map(({tower,guard})=>{
+ const bindings=posts.map(post=>{
+  const {tower,guard}=post
   const anchor=new T.Bone()
-  tower.root.add(anchor)
-  const fixed=joints.push(anchor)-1,crew=joints.length
+  tower?.root.add(anchor)
+  const fixed=tower?joints.push(anchor)-1:-1,crew=joints.length
   joints.push(...guard.mesh.skeleton.bones)
   const guide=joints.indexOf(guard.inlay.parent as T.Bone)
-  return {tower,guard,fixed,crew,guide}
+  return {post,fixed,crew,guide,active:false,source:undefined as T.BufferGeometry|undefined}
  })
  mesh.bind(new T.Skeleton(joints,joints.map(()=>new T.Matrix4())),new T.Matrix4())
 
  const animate:Update[]=[]
- let source:T.BufferGeometry|undefined
  function rebuild(){
   animate.length=0
   const xyz:number[]=[],normals:number[]=[],rgb:number[]=[],ids:number[]=[],weights:number[]=[],faces:number[]=[]
@@ -44,19 +44,23 @@ export function compactPosts(posts:Post[]){
    else for(let i=0;i<position.count;i++)faces.push(base+i)
    return base*3
   }
-  for(const {tower,guard,fixed,crew,guide} of bindings){
-   for(const part of tower.parts)append(part.geometry,fixed)
+  for(const {post,fixed,crew,guide} of bindings){
+   const {guard,tower}=post
+   if(!post.active)continue
+   if(tower&&post.pavilion){
+    for(const part of tower.parts)append(part.geometry,fixed)
+    const cloth=tower.flag.geometry
+    const offset=append(cloth,fixed,tower.flag.material.color)
+    animate.push(attrs=>{
+     for(const name of ['position','normal']){
+      const src=cloth.attributes[name].array,attr=attrs[name]
+      attr.array.set(src,offset)
+      attr.addUpdateRange(offset,src.length)
+      attr.needsUpdate=true
+     }
+    })
+   }
    append(guard.mesh.geometry,crew,undefined,guard.compact)
-   const cloth=tower.flag.geometry
-   const offset=append(cloth,fixed,tower.flag.material.color)
-   animate.push(attrs=>{
-    for(const name of ['position','normal']){
-     const src=cloth.attributes[name].array,attr=attrs[name]
-     attr.array.set(src,offset)
-     attr.addUpdateRange(offset,src.length)
-     attr.needsUpdate=true
-    }
-   })
    if(guard.inlay.visible){
     const gem=guard.inlay
     const from=append(gem.geometry,guide,gem.material.color)
@@ -81,11 +85,21 @@ export function compactPosts(posts:Post[]){
  return {mesh,
   update(low:boolean){
    mesh.visible=low
-   for(const {guard,tower} of posts)guard.root.visible=tower.root.visible=!low
+   let dirty=false
+   for(const binding of bindings){
+    const {active,pavilion,tower,guard}=binding.post
+    guard.root.visible=active&&!low
+    if(tower)tower.root.visible=pavilion&&!low
+    // A single site can change tier or become a shrine independently.
+    const source=pavilion?tower?.parts[0].geometry:undefined
+    if(low&&(source!==binding.source||active!==binding.active)){
+     binding.source=source
+     binding.active=active
+     dirty=true
+    }
+   }
    if(!low)return
-   // Both towers change grade, colour, damage and detail together.
-   const current=posts[0].tower.parts[0].geometry
-   if(current!==source){source=current;rebuild()}
+   if(dirty)rebuild()
    const attrs=mesh.geometry.attributes as Record<string,T.BufferAttribute>
    attrs.position.clearUpdateRanges()
    attrs.normal.clearUpdateRanges()

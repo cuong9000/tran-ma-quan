@@ -1,26 +1,7 @@
 .rewards .camp.fortified button{width:20%;font-size:clamp(11px,1.05vw,18px)}
 .camp .builder{color:#9effdf;background:linear-gradient(90deg,#14525790,transparent)}
 .camp.fortified .forge-link>.relic-icon:last-child{display:none}
-main.workshop.construction{
- background:linear-gradient(#010e1ef2,#0614278f 45%,#010f20ed),#051322 url('/bastion.webp') center/cover
-}
-.construction section{justify-content:flex-start;padding-top:max(64px,9vh);touch-action:pan-y}
-.plans{margin:auto;text-align:center;color:#e9dabe;width:min(95%,880px)}
-.plans [role=status]{color:#9fffe5;margin-top:.5em}
-.sites{display:flex;gap:clamp(10px,2vw,30px);margin:3vh auto;justify-content:center}
-.sites article{
- flex:1;position:relative;padding:clamp(12px,3vh,32px) 10px;display:flex;align-items:center;flex-direction:column;
- border-block:1px solid #b8945d;background:radial-gradient(ellipse at 50% 0,#97663c75,transparent 75%),#071724d9;
- box-shadow:inset 0 0 24px #0006;clip-path:polygon(0 13px,13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px))
-}
-.sites .ward{background:radial-gradient(ellipse at 50% 0,#15847f87,transparent 73%),#061625ed;border-color:#7adcce}
-.sites article>.relic-icon{width:clamp(42px,10vh,110px);height:clamp(42px,10vh,110px);color:#ffda83;filter:drop-shadow(0 4px 10px #ffac4366)}
-.sites .ward>.relic-icon,.sites .ward strong{color:#96ffe8;filter:drop-shadow(0 4px 10px #59ffcc66)}
-.sites h3{margin:.35em 0 .2em;font:bold clamp(17px,2.15vw,32px) 'Times New Roman',serif;color:#fff3ce}
-.sites strong{display:block;margin-top:.7em;font-size:1.25em;color:#ffd185}
-.sites p{margin:.4em auto 1.4em;flex:1}
-.sites .seal{width:min(92%,240px);min-height:44px}
-.sites .seal:disabled{filter:grayscale(1);opacity:.76}
+
 @media(max-width:1000px){
  .camp.fortified button>.relic-icon:first-child{display:none}
  .rewards .camp.fortified .forge-link span{font-size:1em}
@@ -29,18 +10,148 @@ main.workshop.construction{
  .rewards .camp.fortified{flex-wrap:wrap}
  .rewards .camp.fortified .forge-link{width:33.333%}
  .rewards .camp.fortified .service{width:50%}
- .plans{width:100%;font-size:12px}
- .sites article{padding-inline:4px}
- .sites strong{font-size:1.02em}
 }
-@media(max-height:500px) and (orientation:landscape){
- .plans{width:100%;font-size:12px}
- .construction section{padding-top:51px}
- .plans h2{font-size:20px}
- .sites{margin:8px auto}
- .sites article{padding:8px}
- .sites article>.relic-icon{position:absolute;top:12px;left:6%;width:27px;height:27px}
- .sites h3{margin:.15em 0}
- .sites p{margin:4px auto 7px}
- .sites strong{margin-top:.35em}
+main.construction{
+ --safe:max(10px,env(safe-area-inset-left),env(safe-area-inset-right),1.65vw);
+ --top:max(1.8vh,env(safe-area-inset-top),7px);--foot:max(2.8vh,env(safe-area-inset-bottom),8px);
+ --header:clamp(44px,5.7vh,70px);
+ background:linear-gradient(#070c1f66,transparent 23%,transparent 70%,#05071570);
+ font:700 clamp(15px,min(1.65vw,2.55vh),34px)/1.16 var(--serif)
+}
+main.construction section{overflow:hidden;display:block;padding:0}
+.construction .brass{
+ background:linear-gradient(170deg,#25334aeb,#0c1421f5 50%,#151c2afa) padding-box,var(--edge) border-box;
+ border:2px solid transparent;box-shadow:0 3px 8px #1005059c,inset 0 0 0 2px #36200b,inset 0 0 0 3px #bc893a9c;
+ border-radius:16px 4px;color:#ffe5a7;white-space:nowrap;
+}
+.fort-top{position:absolute;display:flex;align-items:flex-start;justify-content:space-between;top:var(--top);inset-inline:var(--safe);z-index:2;pointer-events:none}
+.fort-top .return,.fort-bank{display:flex;gap:.4em;align-items:center;height:var(--header);padding:0 .95em;clip-path:none}
+.fort-top .return{pointer-events:auto;position:relative;inset:auto}
+.fort-top .relic-icon,.construction .order-token,.construction .relic-icon{width:1.35em;height:1.35em;vertical-align:middle;flex:none}
+.fort-bank i{height:1.2em;width:1px;margin:0 .25em;background:#cca564}
+.fort-title{position:absolute;top:0;left:50%;transform:translateX(-50%);text-transform:uppercase;
+ text-align:center;line-height:1;padding:.27em 1.7em .4em;letter-spacing:.04em}
+.fort-title strong{font-size:1.62em;background:linear-gradient(#fff6db,#ffedaa 45%,#d88b34 87%);color:transparent;background-clip:text;text-shadow:none}
+.fort-title small{display:block;font-size:.8em;letter-spacing:.13em;margin-top:.34em;color:#ffd891}
+.fort-title:before,.fort-title:after,.fort-panel:before,.fort-panel:after{content:"";display:block;position:absolute;width:1.5em;height:1.5em;top:50%;left:0;transform:translate(-60%,-50%) rotate(45deg);
+ background:linear-gradient(145deg,#e7bc65,#542f0c 40%,#d3973e);border:1px solid #ffe6aa;box-shadow:inset 0 0 0 3px #38230b,inset 0 0 0 4px #efb354;pointer-events:none}
+.fort-title:after,.fort-panel:after{left:auto;right:0;transform:translate(60%,-50%) rotate(45deg)}
+.construction .fort-pin,.wing{position:absolute;transform:translate(-50%,-50%);visibility:hidden;z-index:1}
+.construction [data-pin][style],.wing[style]{visibility:visible}
+.construction .fort-pin{
+ width:clamp(44px,min(11vw,19vh),238px);height:clamp(44px,12vh,140px);
+ display:flex;justify-content:center;align-items:center;touch-action:manipulation
+}
+.construction .fort-pin.built{height:clamp(44px,20vh,235px);align-items:start}
+.construction .fort-pin.built.tower{transform:translate(-50%,-1em);font-size:clamp(12px,1.9vh,20px)}
+.fort-pin b{display:grid;place-items:center;transform:rotate(45deg);height:1.96em;width:1.96em;box-shadow:0 3px 6px #0c0404a8, inset 0 0 7px #b35818;border:2px solid #ffdb8f;background:linear-gradient(130deg,#3b2517,#130f0d);transition:transform .16s}
+.fort-pin span{transform:rotate(-45deg);font-size:1.1em}
+.fort-pin.empty b{background:radial-gradient(#734421,#2c1709);color:#ffdf7a}
+.fort-pin.empty span{font:400 1.8em/.9 Arial}
+.fort-pin:hover:enabled b,.fort-pin:focus-visible b{transform:rotate(45deg) scale(1.13);box-shadow:0 0 15px #ffbd56}
+.fort-pin:disabled b{opacity:.32}
+.wing{padding:.28em 1.25em;pointer-events:none}
+.fort-nav,.construction .fort-compare{position:absolute;bottom:var(--foot);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.45em;z-index:2}
+.fort-nav .seal,.fort-panel .seal{min-width:0;padding:.6em 1.3em;display:flex;gap:.4em;align-items:center;justify-content:center;white-space:nowrap;font-size:1.23em}
+.fort-nav .seal{width:clamp(154px,20vw,330px)}
+.fort-nav .seal[aria-pressed=false]:after{background:linear-gradient(150deg,#293e53,#080e19 85%)}
+.fort-nav>span{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:.45em 1em}
+.construction .fort-compare{left:31.5%;padding:.45em 1.6em}
+.fort-compare:before{content:"";display:inline-block;width:.8em;height:.8em;border:2px solid #ffdf99;border-radius:85% 0;transform:rotate(45deg);background:radial-gradient(#ffdf99 30%,transparent 33%)}
+.construction .fort-panel{
+ position:absolute;top:calc(var(--top) + var(--header) + 2vh);right:var(--safe);bottom:var(--foot);
+ width:35%;max-width:68vh;overflow-y:auto;scrollbar-width:thin;
+ display:flex;flex-direction:column;justify-content:space-evenly;justify-content:safe space-evenly;align-items:stretch;
+ padding:1.15em 1.5em;gap:.46em;white-space:normal;
+ border-radius:1.4em .35em;box-shadow:0 5px 15px #060817b3,inset 0 0 0 3px #3a240f,inset 0 0 0 4px #e6ba69bb,inset 0 0 2.25em #0009;
+}
+.fort-panel:before,.fort-panel:after{top:1.2em;font-size:.8em;left:1.55em}
+.fort-panel:after{left:auto;right:1.55em;top:calc(100% - 1.15em)}
+.fort-panel>*{flex:none}
+.fort-panel h3{font:700 1.88em/1.1 var(--serif);margin:0;color:#ffedb5}
+.fort-ability{font:500 max(12px,.79em)/1.25 system-ui;text-align:center;color:#ffe8be}
+.fort-ability b{color:#83ffdf}
+.fort-wing,.fort-level,.fort-kind,.fort-panel .minor,.fort-stats>div{display:flex;align-items:center;justify-content:center;gap:.45em}
+.fort-wing:before,.fort-wing:after{content:"";width:22%;height:1px;background:linear-gradient(90deg,transparent,#faca7e)}
+.fort-wing:after{transform:rotate(180deg)}
+.fort-level{font-size:1.27em;gap:1.15em;margin:.4em 0}
+.fort-level b{position:relative;isolation:isolate;min-width:1.2em}
+.fort-level b:before{content:"";z-index:-1;position:absolute;top:50%;left:50%;width:1.48em;height:1.48em;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #eeb95a;background:#0d0d15;box-shadow:inset 0 0 8px #73461c}
+.fort-stats{border-block:1px solid #edbe6f9e;padding:.48em 0}
+.fort-stats>div{padding:.45em .1em}
+.fort-stats b{margin-left:auto;color:#fff2d4}
+.fort-stats strong{color:#6cffc5}
+.fort-stats .order-token{margin-right:.3em}
+.fort-panel .minor{align-self:center;padding:.45em 1.75em}
+.fort-kind .brass{width:47%}
+.fort-kind [aria-pressed=true],.fort-panel .art-option[aria-pressed=true]{color:#7dffde;box-shadow:inset 0 0 0 1px #5edfca,inset 0 0 16px #159c9255}
+.fort-options{display:grid;gap:.35em}
+.fort-panel .art-option{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;text-align:left;align-items:center;gap:.13em .5em;padding:.48em .68em;background:#0003;border:1px solid #cea26966;border-radius:.3em}
+.art-option em{font-style:normal;font-size:.8em;color:#dfb6ff;grid-column:2;grid-row:1/3}
+.fort-panel small{color:#ffedd6;font:500 max(12px,.72em)/1.2 system-ui;letter-spacing:normal}
+@media(max-height:620px),(max-width:980px){
+ main.construction{font-size:clamp(13px,1.8vw,17px)}
+ .fort-top .return,.fort-bank{padding:0 .7em;gap:.18em}
+ .fort-title strong{font-size:1.3em}
+ .construction .fort-panel{font-size:clamp(13px,3.65vh,17px);width:36%;padding:.68em .94em;gap:.32em;top:calc(var(--top) + 49px)}
+ .fort-panel h3{font-size:1.42em}
+ .fort-stats{padding:.15em 0}
+ .fort-stats>div{padding:.2em 0}
+ .fort-panel .seal,.fort-nav .seal{padding:.4em 1em;font-size:1.15em}
+ .fort-panel .minor{padding:.18em 1.6em}
+ .fort-level{font-size:1em}
+ .fort-panel .art-option{padding:.27em .55em}
+ .fort-options{gap:.23em}
+}
+@media(max-height:450px),(max-width:700px){
+ .fort-panel .art-option{grid-template-columns:1fr auto;gap:.08em;font-size:13px}
+ .fort-panel .art-option small{font-size:11px;grid-column:1/3}
+ .fort-panel .art-option em{grid-row:1}
+ .fort-panel:has(.fort-options) .fort-wing,.fort-panel:has(.fort-options)>small{display:none}
+ .fort-top .return span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .fort-title{left:43%;font-size:.86em}
+ .fort-nav .seal{width:clamp(135px,23vw,195px)}
+ .wing{padding:.33em 1em}
+}
+@media(max-width:650px) and (orientation:landscape){
+ .fort-title{left:37%}
+ .construction .fort-panel{width:39%;max-width:none}
+}
+@media(max-aspect-ratio:93/100){
+ .construction .fort-pin.built{height:clamp(44px,20vw,140px)}
+ .construction .fort-pin{height:clamp(44px,14vw,96px)}
+ .fort-title{top:calc(var(--header) + 7px);left:50%;font-size:1.25em}
+ .fort-top .return span{position:static;clip-path:none;width:auto;height:auto}
+ .construction .fort-panel{top:auto;bottom:var(--foot);width:min(95%,500px);max-width:none;left:50%;transform:translateX(-50%);height:43%;padding:.65em 1.3em}
+ .construction .fort-panel:has(.fort-ability){gap:.18em}
+ .fort-panel:has(.fort-ability) .fort-stats>div{padding-block:.14em}
+ .fort-nav .seal{width:min(42vw,238px)}
+ .construction .fort-compare{bottom:calc(43% + var(--foot) + 4px);left:50%;padding:.2em 1.3em}
+ .wing{font-size:1em}
+ .fort-panel .art-option{grid-template-columns:1fr auto}
+ .fort-panel .art-option em{grid-row:1/3}
+ .fort-panel .art-option small{grid-column:1;font-size:11px}
+}
+/* Short landscape devices keep every action reachable without scrolling the scene. */
+@media(max-height:420px) and (orientation:landscape){
+ .fort-panel:has(.fort-ability) .fort-wing{display:none}
+ .construction .fort-panel{gap:3px;padding-block:7px}
+ .fort-options{gap:2px}
+ .fort-panel .art-option{padding-block:1px}
+ .fort-panel .minor,.fort-panel .seal{padding-block:2px}
+ .fort-nav>span{font-size:12px}
+ .wing{font-size:12px}
+}
+@media(max-height:370px) and (orientation:landscape){
+ .construction .fort-panel{width:40%;gap:2px;padding:6px 10px;top:54px;bottom:5px;font-size:13px}
+ .fort-panel .fort-wing,.fort-panel:before,.fort-panel:after{display:none}
+ .fort-panel .fort-level{margin:.25em 0}
+ .fort-panel .fort-stats>div{padding:.08em 0}
+ .fort-options{grid-template-columns:1fr 1fr;grid-auto-rows:58px}
+ .fort-panel .art-option{display:flex;flex-direction:column;justify-content:center;padding:1px 2px;text-align:center;line-height:1;gap:1px}
+ .fort-panel .art-option small{font-size:10px;line-height:1.08}
+ .fort-panel .art-option em{font-size:10px}
+ .fort-panel h3{font-size:1.2em}
+ .fort-panel .art-option:last-child:nth-child(3){grid-column:span 2}
+ .wing{padding:.22em .68em}
 }

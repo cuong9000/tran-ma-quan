@@ -65,7 +65,7 @@ class Batch{
  }
 }
 
-function pavilion(zone:Campaign,level:number,kind:Tower,stage:number,low:boolean,side:number){
+function pavilion(zone:Campaign,level:number,kind:Tower,stage:number,low:boolean,side:number,closeUp:boolean){
  const [glaze,tile,red,timber,cloth,light]=regions[zone]
  const wood=new Batch(),metal=new Batch(),lantern=new Batch()
  const weathered=stage>1
@@ -108,6 +108,11 @@ function pavilion(zone:Campaign,level:number,kind:Tower,stage:number,low:boolean
      const age=.82+.12*Math.sin(i*32+j*3+face)+.06*(j%2)
      wood.quad(bottom(i,j),bottom(i+1,j),bottom(i+1,j+1),bottom(i,j+1),
       bright||low&&i%2===0?tile:glaze,age)
+     // Individual lips in the glazed channels catch the light in the close workshop view.
+     if(closeUp&&!low&&i%4===0&&j>0){
+      const from=surface(i,j/steps,.022),to=surface(i,(j+1)/steps,.022)
+      wood.rod(from,to,.018,tile,4,.023)
+     }
     }
     const a=lip(i),b=lip(i+1)
     metal.quad(a,b,lip(i+1,-.054),lip(i,-.054),i%2?gold:edge)
@@ -279,7 +284,7 @@ function pennant(){
  }}
 }
 
-export function watchtower(side:number){
+export function watchtower(side:number,closeUp=false){
  const root=new T.Group()
  root.name=side<0?'Vọng lâu Tây':'Vọng lâu Đông'
  const timber=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72,metalness:.05})
@@ -300,7 +305,7 @@ export function watchtower(side:number){
  return {root,parts,flag,
   update(zone:Campaign,level:number,kind:Tower,stage:number,clock:number,reduced:boolean,low:boolean){
    if(region!==zone||level!==grade||element!==kind||damage!==stage||coarse!==low){
-    const kit=pavilion(zone,level,kind,stage,low,side)
+    const kit=pavilion(zone,level,kind,stage,low,side,closeUp)
     parts.forEach((mesh,i)=>{
      mesh.geometry.dispose()
      mesh.geometry=kit.parts[i]

@@ -1,0 +1,549 @@
+{
+  "errors": [],
+  "rows": [
+    {
+      "mode": "desktop",
+      "name": "empty",
+      "renderer": {
+        "frame": 82,
+        "calls": 34,
+        "triangles": 130176,
+        "points": 0,
+        "lines": 0,
+        "geometries": 58,
+        "textures": 27
+      },
+      "orders": 4,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "ward",
+      "renderer": {
+        "frame": 129,
+        "calls": 18,
+        "triangles": 90520,
+        "points": 0,
+        "lines": 48,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 3,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "overview",
+      "renderer": {
+        "frame": 173,
+        "calls": 46,
+        "triangles": 153166,
+        "points": 0,
+        "lines": 48,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "upgrade",
+      "renderer": {
+        "frame": 218,
+        "calls": 33,
+        "triangles": 136926,
+        "points": 0,
+        "lines": 0,
+        "geometries": 80,
+        "textures": 29
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "magic",
+      "renderer": {
+        "frame": 259,
+        "calls": 33,
+        "triangles": 137150,
+        "points": 0,
+        "lines": 0,
+        "geometries": 81,
+        "textures": 29
+      },
+      "orders": 1,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "reload",
+      "renderer": {
+        "frame": 103,
+        "calls": 54,
+        "triangles": 178384,
+        "points": 0,
+        "lines": 48,
+        "geometries": 78,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "spent",
+      "renderer": {
+        "frame": 140,
+        "calls": 33,
+        "triangles": 137510,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "english",
+      "renderer": {
+        "frame": 180,
+        "calls": 33,
+        "triangles": 137150,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "combat",
+      "renderer": {
+        "frame": 381,
+        "calls": 108,
+        "triangles": 292505,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 133,
+        "textures": 53
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "grove",
+      "renderer": {
+        "frame": 581,
+        "calls": 50,
+        "triangles": 167930,
+        "points": 0,
+        "lines": 0,
+        "geometries": 134,
+        "textures": 54
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "abyss",
+      "renderer": {
+        "frame": 656,
+        "calls": 45,
+        "triangles": 139626,
+        "points": 0,
+        "lines": 0,
+        "geometries": 134,
+        "textures": 54
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "heaven",
+      "renderer": {
+        "frame": 729,
+        "calls": 50,
+        "triangles": 167930,
+        "points": 0,
+        "lines": 0,
+        "geometries": 134,
+        "textures": 54
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "desktop",
+      "name": "mountain",
+      "renderer": {
+        "frame": 806,
+        "calls": 50,
+        "triangles": 167930,
+        "points": 0,
+        "lines": 0,
+        "geometries": 134,
+        "textures": 54
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "empty",
+      "renderer": {
+        "frame": 104,
+        "calls": 34,
+        "triangles": 130176,
+        "points": 0,
+        "lines": 0,
+        "geometries": 58,
+        "textures": 27
+      },
+      "orders": 4,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "ward",
+      "renderer": {
+        "frame": 175,
+        "calls": 22,
+        "triangles": 100786,
+        "points": 0,
+        "lines": 48,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 3,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "overview",
+      "renderer": {
+        "frame": 230,
+        "calls": 46,
+        "triangles": 153166,
+        "points": 0,
+        "lines": 48,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "upgrade",
+      "renderer": {
+        "frame": 280,
+        "calls": 40,
+        "triangles": 153104,
+        "points": 0,
+        "lines": 0,
+        "geometries": 80,
+        "textures": 29
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "magic",
+      "renderer": {
+        "frame": 346,
+        "calls": 40,
+        "triangles": 153328,
+        "points": 0,
+        "lines": 0,
+        "geometries": 81,
+        "textures": 29
+      },
+      "orders": 1,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "reload",
+      "renderer": {
+        "frame": 124,
+        "calls": 54,
+        "triangles": 178384,
+        "points": 0,
+        "lines": 48,
+        "geometries": 78,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "spent",
+      "renderer": {
+        "frame": 177,
+        "calls": 40,
+        "triangles": 153688,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "english",
+      "renderer": {
+        "frame": 229,
+        "calls": 40,
+        "triangles": 153328,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "compact-magic",
+      "renderer": {
+        "frame": 276,
+        "calls": 39,
+        "triangles": 152824,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "compact-upgrade",
+      "renderer": {
+        "frame": 324,
+        "calls": 39,
+        "triangles": 153184,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "compact",
+      "renderer": {
+        "frame": 419,
+        "calls": 54,
+        "triangles": 178384,
+        "points": 0,
+        "lines": 48,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "portrait-magic",
+      "renderer": {
+        "frame": 475,
+        "calls": 21,
+        "triangles": 109662,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "portrait-upgrade",
+      "renderer": {
+        "frame": 527,
+        "calls": 21,
+        "triangles": 110022,
+        "points": 0,
+        "lines": 0,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "portrait",
+      "renderer": {
+        "frame": 600,
+        "calls": 54,
+        "triangles": 178384,
+        "points": 0,
+        "lines": 48,
+        "geometries": 79,
+        "textures": 29
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "combat",
+      "renderer": {
+        "frame": 718,
+        "calls": 56,
+        "triangles": 145272,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 134,
+        "textures": 40
+      },
+      "orders": 0,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "grove",
+      "renderer": {
+        "frame": 847,
+        "calls": 50,
+        "triangles": 167930,
+        "points": 0,
+        "lines": 0,
+        "geometries": 137,
+        "textures": 40
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "abyss",
+      "renderer": {
+        "frame": 962,
+        "calls": 45,
+        "triangles": 139626,
+        "points": 0,
+        "lines": 0,
+        "geometries": 137,
+        "textures": 40
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "heaven",
+      "renderer": {
+        "frame": 1077,
+        "calls": 50,
+        "triangles": 167930,
+        "points": 0,
+        "lines": 0,
+        "geometries": 137,
+        "textures": 40
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    },
+    {
+      "mode": "mobile",
+      "name": "mountain",
+      "renderer": {
+        "frame": 1203,
+        "calls": 50,
+        "triangles": 167930,
+        "points": 0,
+        "lines": 0,
+        "geometries": 137,
+        "textures": 40
+      },
+      "orders": 2,
+      "scroll": 0,
+      "foreign": [],
+      "problem": []
+    }
+  ]
+}

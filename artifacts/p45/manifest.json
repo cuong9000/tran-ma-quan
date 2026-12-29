@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "runId": "p45-pass1",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "p45-overview",
+      "report": "artifacts/p45/checks/pass1/desktop-p45-overview.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p45-upgrade",
+      "report": "artifacts/p45/checks/pass1/desktop-p45-upgrade.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p45-west",
+      "report": "artifacts/p45/checks/pass1/desktop-p45-west.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p45-overview",
+      "report": "artifacts/p45/checks/pass1/mobile-p45-overview.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p45-upgrade",
+      "report": "artifacts/p45/checks/pass1/mobile-p45-upgrade.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p45-west",
+      "report": "artifacts/p45/checks/pass1/mobile-p45-west.json"
+    }
+  ]
+}

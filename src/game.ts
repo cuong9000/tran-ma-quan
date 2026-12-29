@@ -3,6 +3,7 @@ import {approach,Formation} from './formation'
 import {Warband,type Warrior} from './warband'
 import {Breach} from './breach'
 import {Garrison} from './garrison'
+import {towerStep,type TowerStatus} from './towerSkills'
 import {Command} from './command'
 import {BattleDirector,freshSeed} from './director'
 import {Challenge,type Trial,type Elite,type Tactic} from './challenge'
@@ -44,7 +45,7 @@ export type Wreck={x:number,z:number,lane:Definition['lane'],heavy:boolean}
 export type Scar={x:number,y:number,z:number,angle:number,kind:'body'|'crater',uid:number}
 export const frostDuration=skills[0].durationSeconds!
 export type FrostArray={age:number,locked:number,broken:number}
-export interface Enemy {
+export interface Enemy extends TowerStatus {
   elite?:{art:Elite,charges:number,healIn?:number}
   strategy?:Tactic
   omenScale?:number
@@ -397,7 +398,7 @@ export class Game {
       this.challenge.assess(this)
       this.breach.reset()
       this.command.depart()
-      this.garrison.depart(this.command.formation==='lotus')
+      this.garrison.depart(this.enemies)
       this.notify('Đợt '+this.wave+' · '+(this.battle?.objective??this.plan.orders[this.wave-1]))
       this.update(0)
     }
@@ -944,6 +945,7 @@ export class Game {
     e.landing=e.beach=e.blocked=e.heading=e.plunge=undefined
     e.miniBoss=undefined
     e.burn = undefined
+    e.slowed=e.towerBurn=undefined
     e.z = -depth
     e.field=this.mountain
     e.offset=undefined
@@ -1116,6 +1118,8 @@ export class Game {
   }
 
   private advance(e: Enemy, dt: number, holding:boolean) {
+    const elapsed=dt
+    if(e.slowed)dt=towerStep(e,dt)
     const frozen = e.frozen > 0
     const engaged=!holding&&!frozen&&this.command.intercept(e,dt)
     let ready = false
@@ -1140,7 +1144,7 @@ export class Game {
       else if(e.def.lane==='sea')ready=sea(e,dt,this.beach)
     }
     const burn = e.burn
-    if (burn && !e.hidden && (burn.left -= dt) <= 1e-9) {
+    if (burn && !e.hidden && (burn.left -= elapsed) <= 1e-9) {
       burn.left += burnInterval
       if (--burn.ticks === 0) e.burn = undefined
       const amount = this.damage(e, burnDamage * this.ranks[2])
@@ -1304,7 +1308,7 @@ export class Game {
         if(this.state!=='combat')return
         this.garrison.update(this,dt,Game.assist)
         if(this.state!=='combat')return
-        this.hurt(this.breach.update(this,dt))
+        this.hurt(this.breach.update(this,towerStep(this.breach.target,dt)))
         if(!this.hp){this.state='defeat';this.clearSpells();return}
       }
       if(this.frost&&(this.frost.age+=dt)>=frostDuration-1e-9)this.frost=undefined
