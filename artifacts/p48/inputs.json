@@ -1,0 +1,185 @@
+{
+  "rows": [
+    {
+      "mobile": false,
+      "state": "start",
+      "t": 0.21330000000000018,
+      "phase": "combat",
+      "yaw": 84,
+      "sites": [
+        {
+          "kind": "tower",
+          "level": 1,
+          "art": "thunder"
+        },
+        {
+          "kind": "ward",
+          "level": 2,
+          "art": "lotus"
+        },
+        {
+          "kind": "ward",
+          "level": 1,
+          "art": "blades"
+        },
+        {
+          "kind": "tower",
+          "level": 2,
+          "art": "flame"
+        }
+      ],
+      "shots": 0
+    },
+    {
+      "mobile": false,
+      "state": "front",
+      "t": 0.8531999999999998,
+      "phase": "combat",
+      "yaw": -0.10499999999999687,
+      "sites": [
+        {
+          "kind": "tower",
+          "level": 1,
+          "art": "thunder"
+        },
+        {
+          "kind": "ward",
+          "level": 2,
+          "art": "lotus"
+        },
+        {
+          "kind": "ward",
+          "level": 1,
+          "art": "blades"
+        },
+        {
+          "kind": "tower",
+          "level": 2,
+          "art": "flame"
+        }
+      ],
+      "shots": 0
+    },
+    {
+      "mobile": false,
+      "state": "turn",
+      "t": 1.5002,
+      "phase": "combat",
+      "yaw": -85,
+      "sites": [
+        {
+          "kind": "tower",
+          "level": 1,
+          "art": "thunder"
+        },
+        {
+          "kind": "ward",
+          "level": 2,
+          "art": "lotus"
+        },
+        {
+          "kind": "ward",
+          "level": 1,
+          "art": "blades"
+        },
+        {
+          "kind": "tower",
+          "level": 2,
+          "art": "flame"
+        }
+      ],
+      "shots": 0
+    },
+    {
+      "mobile": true,
+      "state": "start",
+      "t": 0.23969999999999983,
+      "phase": "combat",
+      "yaw": -84,
+      "sites": [
+        {
+          "kind": "tower",
+          "level": 1,
+          "art": "thunder"
+        },
+        {
+          "kind": "ward",
+          "level": 2,
+          "art": "lotus"
+        },
+        {
+          "kind": "ward",
+          "level": 1,
+          "art": "blades"
+        },
+        {
+          "kind": "tower",
+          "level": 2,
+          "art": "flame"
+        }
+      ],
+      "shots": 0
+    },
+    {
+      "mobile": true,
+      "state": "front",
+      "t": 0.8134999999999996,
+      "phase": "combat",
+      "yaw": 0.10500000000000398,
+      "sites": [
+        {
+          "kind": "tower",
+          "level": 1,
+          "art": "thunder"
+        },
+        {
+          "kind": "ward",
+          "level": 2,
+          "art": "lotus"
+        },
+        {
+          "kind": "ward",
+          "level": 1,
+          "art": "blades"
+        },
+        {
+          "kind": "tower",
+          "level": 2,
+          "art": "flame"
+        }
+      ],
+      "shots": 0
+    },
+    {
+      "mobile": true,
+      "state": "turn",
+      "t": 1.1267,
+      "phase": "combat",
+      "yaw": 85,
+      "sites": [
+        {
+          "kind": "tower",
+          "level": 1,
+          "art": "thunder"
+        },
+        {
+          "kind": "ward",
+          "level": 2,
+          "art": "lotus"
+        },
+        {
+          "kind": "ward",
+          "level": 1,
+          "art": "blades"
+        },
+        {
+          "kind": "tower",
+          "level": 2,
+          "art": "flame"
+        }
+      ],
+      "shots": 0
+    }
+  ],
+  "errors": []
+}

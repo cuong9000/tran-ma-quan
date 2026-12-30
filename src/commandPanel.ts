@@ -4,7 +4,7 @@ import {traits,empowered,survivalThreshold} from './guardianCombat'
 import {summons,summonsList,orders,lifetime,recall,type SummonId,type Order} from './command'
 import './commandPanel.css'
 
-const gem='<svg class="soul" viewBox="0 0 32 36" aria-hidden="true"><path fill="#603e99" stroke="#edbbff" d="M16 2 29 19 16 34 3 19Z"/><path fill="#ae72ff" d="M16 3 28 19 16 21Z"/><path fill="#d5b4ff" d="M16 3 5 19 16 21Z"/><path fill="#fff6ff" d="M16 9 19 18 16 27 13 18Z"/></svg>'
+export const soulGem='<svg class="soul" viewBox="0 0 32 36" aria-hidden="true"><path fill="#603e99" stroke="#edbbff" d="M16 2 29 19 16 34 3 19Z"/><path fill="#ae72ff" d="M16 3 28 19 16 21Z"/><path fill="#d5b4ff" d="M16 3 5 19 16 21Z"/><path fill="#fff6ff" d="M16 9 19 18 16 27 13 18Z"/></svg>'
 const titles:Record<SummonId,string>={
  dragon:'Thần thú hệ Lôi',tiger:'Thần thú hệ Kim',phoenix:'Thần thú hệ Hỏa',
  turtle:'Thần thú hệ Thủy',immortal:'Kiếm tu ngự phong'
@@ -38,11 +38,11 @@ function survival(id:SummonId){
  const trigger=id==='phoenix'?'Khi cạn HP':`Một lần khi HP ≤ ${survivalThreshold}%`
  return `<strong>${skill}</strong><small>${trigger}</small><span>${detail}</span>`
 }
-function dossier(g:Game,id:SummonId){
+function dossier(g:Game,id:SummonId,preview=false){
  const c=g.command,s=summons[id],missing=s.cost-c.souls(g)
  const kit=traits[id]
  const current=c.active?.id===id?c.active:undefined
- const reason=c.active?`${summons[c.active.id].name} · ${c.active.hp}/${c.active.maxHp} HP · ${Math.ceil(c.active.duration-c.active.age)}s`:
+ const reason=preview?'':c.active?`${summons[c.active.id].name} · ${c.active.hp}/${c.active.maxHp} HP · ${Math.ceil(c.active.duration-c.active.age)}s`:
   c.cooldown>0?`Hồi chiêu · Còn ${Math.ceil(c.cooldown)} giây`:g.musterLeft>0?'Đợi kết thúc tập kết':
   missing>0?`Thiếu ${missing} Ma Hồn · Hạ ${c.killsNeeded(g,id)} địch nữa`:''
  return `<div class="guardian-name"><h3>${s.name}</h3><em title="${titles[id]}">${icon(elements[id])}${kit.hp} HP · Giáp ${kit.armor}%</em></div>
@@ -54,25 +54,25 @@ function dossier(g:Game,id:SummonId){
   <div class="guardian-skill" title="${s.info}">${icon(id==='tiger'?'claw':elements[id])}${s.info}</div>
   <div class="guardian-actions">
    <button data-a="guardian-skill" class="play-skill" aria-pressed="false" title="Xem kỹ năng ${s.name} miễn phí">${icon('play')}<span>Xem kỹ năng</span></button>
-   <button data-a="summon-${id}" class="call-guardian" ${reason?'disabled':''} aria-label="Triệu hồi ${s.name}, ${s.cost} Ma Hồn">Triệu hồi <b>${gem}${s.cost}</b></button>
+   ${preview?`<span class="preview-cost">${soulGem} ${s.cost} Ma Hồn</span>`:`<button data-a="summon-${id}" class="call-guardian" ${reason?'disabled':''} aria-label="Triệu hồi ${s.name}, ${s.cost} Ma Hồn">Triệu hồi <b>${soulGem}${s.cost}</b></button>`}
   </div>
-  ${reason?`<div class="guardian-status">${reason}</div>`:''}`
+  ${!preview&&reason?`<div class="guardian-status">${reason}</div>`:''}`
 }
 
-export function commandPanel(g:Game,target?:Enemy,boss?:Enemy){
- const c=g.command,selected=c.active?.id??'dragon'
+export function commandPanel(g:Game,target?:Enemy,boss?:Enemy,preview?:SummonId){
+ const c=g.command,selected=preview??c.active?.id??'dragon'
  const locked=!!boss&&c.focusedOn(boss)
  const tactics:Record<Order,string>={defend:'Bảo vệ cổng, chặn địch gần thành',attack:'Tiến lên, ưu tiên trùm',focus:target?.def.name??'Cần địch trong tầm nhìn'}
- return `<div class="command-sheet" role="dialog" aria-modal="true" aria-label="Chỉ huy">
-  <header><button data-a="command-close" aria-label="Trở về trận">${icon('back')}<span>Trở về</span></button>
-   <h2>Thần Thú Hộ Thành</h2><div>${gem}${c.souls(g)} <span>Ma Hồn</span></div></header>
-  <div class="tactics${c.active?' deployed':''}${boss?' has-boss':''}" role="group" aria-label="Quân lệnh">${(['defend','attack','focus'] as const).map((key,i)=>
+ return `<div class="command-sheet${preview?' guardian-preview':''}" role="dialog" aria-modal="true" aria-label="${preview?'Xem trước thần thú':'Chỉ huy'}">
+  <header><button data-a="command-close" aria-label="${preview?'Trở lại':'Trở về trận'}">${icon('back')}<span>Trở về</span></button>
+   <h2>Thần Thú Hộ Thành</h2>${preview?'':`<div>${soulGem}${c.souls(g)} <span>Ma Hồn</span></div>`}</header>
+  ${preview?`<div class="preview-instructions">Xem miễn phí · Chỉ triệu hồi trong trận</div>`:`<div class="tactics${c.active?' deployed':''}${boss?' has-boss':''}" role="group" aria-label="Quân lệnh">${(['defend','attack','focus'] as const).map((key,i)=>
    `<button data-a="order-${key}" aria-pressed="${c.order===key&&!locked}" ${key==='focus'&&!target?'disabled':''}
     aria-keyshortcuts="${'DAT'[i]}" title="${tactics[key]} (${'DAT'[i]})">${icon(key)}
     <span>${orders[key]}<small>${tactics[key]}</small></span><kbd>${'DAT'[i]}</kbd></button>`).join('')}
     ${boss?`<button class="boss-lock" data-a="order-boss" aria-pressed="${locked}" aria-keyshortcuts="B" title="Khóa ${boss.def.name} (B)">
      ${icon('boss')}<span>Khóa trùm<small>${boss.def.name}</small></span><kbd>B</kbd></button>`:''}
-    ${c.active?`<button class="withdraw" data-a="withdraw" title="Thu hồi ngay, giữ nguyên hồi chiêu và phí triệu hồi" aria-keyshortcuts="R">${icon('back')}Thu hồi<kbd>R</kbd></button>`:''}</div>
+    ${c.active?`<button class="withdraw" data-a="withdraw" title="Thu hồi ngay, giữ nguyên hồi chiêu và phí triệu hồi" aria-keyshortcuts="R">${icon('back')}Thu hồi<kbd>R</kbd></button>`:''}</div>`}
   <div class="guardian-display">
    <div class="guardian-stage" tabindex="0" role="group" aria-label="Kéo hoặc dùng phím mũi tên để xoay mô hình, Home để đặt lại"></div>
    <button class="survival-trait" data-a="guardian-art" aria-pressed="false">
@@ -83,22 +83,22 @@ export function commandPanel(g:Game,target?:Enemy,boss?:Enemy){
     <button data-a="guardian-zoom" aria-pressed="false"><span>${icon('zoom')}Phóng to</span><span>${icon('shrink')}Thu nhỏ</span></button>
    </div>
   </div>
-  <div class="guardian-info" aria-live="polite">${dossier(g,selected)}</div>
-  <div class="spirits" role="group" aria-label="Chọn trợ thủ để xem. Phím 1 đến 5 để triệu hồi nhanh">${summonsList.map((id,i)=>
-   `<button data-a="inspect-${id}" aria-pressed="${id===selected}" title="Xem ${summons[id].name} · Phím ${i+1} gọi nhanh · ${summons[id].cost} Ma Hồn">
+  <div class="guardian-info" aria-live="polite">${dossier(g,selected,!!preview)}</div>
+  <div class="spirits" role="group" aria-label="${preview?'Chọn chân dung để xem 3D và kỹ năng':'Chọn trợ thủ để xem. Phím 1 đến 5 để triệu hồi nhanh'}">${summonsList.map((id,i)=>
+   `<button data-a="inspect-${id}" aria-pressed="${id===selected}" title="${preview?`Xem trước thần thú · ${summons[id].name}`:`Xem ${summons[id].name} · Phím ${i+1} gọi nhanh · ${summons[id].cost} Ma Hồn`}">
     ${portrait(id)}<kbd>${i+1}</kbd><strong>${summons[id].name}</strong></button>`).join('')}</div>
  </div>`
 }
 
-export function selectGuardian(main:HTMLElement,g:Game,id:SummonId){
+export function selectGuardian(main:HTMLElement,g:Game,id:SummonId,preview=false){
  const info=main.querySelector<HTMLElement>('.guardian-info')!
- if(!info.querySelector('[data-a="summon-'+id+'"]')){
-  info.innerHTML=dossier(g,id)
+ if(!main.querySelector('.spirits [data-a="inspect-'+id+'"][aria-pressed=true]')){
+  info.innerHTML=dossier(g,id,preview)
   main.querySelector('.art-copy')!.innerHTML=survival(id)
   for(const btn of main.querySelectorAll<HTMLButtonElement>('.spirits button'))
    btn.setAttribute('aria-pressed',String(btn.dataset.a==='inspect-'+id))
  }
- return info.querySelector<HTMLButtonElement>('.call-guardian')!
+ return info.querySelector<HTMLButtonElement>('.call-guardian')
 }
 
 export function commandHud(root:HTMLElement){
@@ -106,7 +106,7 @@ export function commandHud(root:HTMLElement){
  btn.className='brass command-toggle'
  btn.dataset.a='command'
  btn.setAttribute('aria-keyshortcuts','C')
- btn.innerHTML=gem+'<b></b><span>Chỉ huy</span><kbd>C</kbd><div class="ally-health" hidden><div></div><i></i><small></small></div><i class="guardian-timer" hidden></i>'
+ btn.innerHTML=soulGem+'<b></b><span>Chỉ huy</span><kbd>C</kbd><div class="ally-health" hidden><div></div><i></i><small></small></div><i class="guardian-timer" hidden></i>'
  const panel=btn.querySelector<HTMLElement>('.ally-health')!
  const name=panel.querySelector('div')!,health=panel.querySelector('small')!
  const mark=document.createElement('div')

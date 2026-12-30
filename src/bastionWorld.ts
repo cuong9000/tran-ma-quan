@@ -1,6 +1,8 @@
 import * as T from 'three'
 import type {Campaign} from './campaigns'
 import {bastionWall} from './bastionWall'
+import {trainingCrests} from './trainingCrests'
+import type {Training} from './training'
 import {GateBatch,weatherStone,dice} from './gateLand'
 import {gateShip} from './gateShip'
 import {seaMist} from './gateAir'
@@ -20,7 +22,7 @@ const regions={
 
 // Fine, overlapping needle clusters. Bake the leaf highlights once; only
 // two triangles are needed to carry each whole spray across the hillside.
-function pineBough(){
+export function pineBough(){
  const n=128,r=dice(409),bytes=new Uint8Array(n*n*4)
  for(let i=0;i<n*n;i++)bytes.fill(132,i*4,i*4+3)
  for(let i=0;i<90;i++){
@@ -123,11 +125,19 @@ function karsts(texture:T.Texture){
  return {rocks,trees}
 }
 
-export function bastionWorld(scene:T.Scene){
+export function bastionWorld(scene:T.Scene,dusk=false){
  const granite=new T.TextureLoader().load(import.meta.env.BASE_URL+'granite.webp')
  granite.anisotropy=4
  granite.wrapS=granite.wrapT=T.MirroredRepeatWrapping
- const wall=bastionWall(granite),land=karsts(granite)
+ const wall=bastionWall(granite,dusk?1:2),land=karsts(granite)
+ const crests=trainingCrests()
+ crests.root.position.set(0,1.57,4.19)
+ crests.root.scale.setScalar(1.86)
+ wall.root.add(crests.root)
+ if(dusk){
+  wall.root.position.z=11.75
+  wall.root.scale.set(.66,.58,.43)
+ }
  const fog=new T.Fog(0xbfcde0,48,139)
  scene.fog=fog
  const horizon=new T.Color(0xbfcde0)
@@ -161,7 +171,8 @@ export function bastionWorld(scene:T.Scene){
  scene.add(...boats)
  let region:Campaign|undefined
  const refresh=()=>{sun.shadow.needsUpdate=true}
- return {refresh,update(t:number,quiet:boolean,zone:Campaign='coast'){
+ return {refresh,wall:wall.root,granite,update(t:number,quiet:boolean,zone:Campaign='coast',ranks?:Training){
+  crests.update(ranks)
   if(zone!==region){
    region=zone
    refresh()
@@ -172,6 +183,16 @@ export function bastionWorld(scene:T.Scene){
    fog.color.setHex(style.fog)
    fog.near=zone==='heaven'?39:48
    fog.far=zone==='abyss'?120:zone==='heaven'?86:139
+   if(dusk){
+    sky.color.lerp(new T.Color(0x93baff),.45)
+    sun.color.lerp(new T.Color(0xaabbff),.64)
+    sun.intensity*=.76
+    warm.intensity=.83
+    land.rocks.material.roughness=.81
+    scene.environmentIntensity=.22
+    fog.color.lerp(new T.Color(0x435283),.81)
+    fog.near=40;fog.far=124
+   }
    horizon.copy(fog.color)
    wall.roof.color.setHex(style.roof)
    land.rocks.material.color.setHex(style.rock)
@@ -194,4 +215,20 @@ export function bastionWorld(scene:T.Scene){
   }
   sea.update(time,zone,boats,horizon)
  }}
+}
+
+export function disposeBastionScene(scene:T.Scene,environment:T.Texture){
+ const resources=new Set<T.Material|T.BufferGeometry|T.Texture>()
+ scene.traverse(m=>{
+  if(m instanceof T.DirectionalLight)m.shadow.dispose()
+  if(m instanceof T.InstancedMesh)m.dispose()
+  if(m instanceof T.Mesh||m instanceof T.Sprite||m instanceof T.Points){
+   if(!(m instanceof T.Sprite))resources.add(m.geometry)
+   for(const mat of Array.isArray(m.material)?m.material:[m.material]){
+    resources.add(mat)
+    for(const v of Object.values(mat))if(v instanceof T.Texture&&v!==environment)resources.add(v)
+   }
+  }
+ })
+ resources.forEach(r=>r.dispose())
 }

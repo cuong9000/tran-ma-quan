@@ -1,5 +1,27 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P52 · Nội thành
+
+[Ảnh và video](p52/index.html) · [Kết quả kiểm tra](p52/README.md) · [Nền móng](p52/desktop-overview.jpg) · [Bậc III](p52/build-rank-iii.jpg)
+
+Mở Thành & Phép trong trại để chọn trực tiếp tường thành, Tiệm rèn, Tụ Linh Tháp, Điện Ngự Pháp và Đài Quan Tinh. Đã thử bằng Chrome trên máy tính và mô phỏng cảm ứng. Chưa thử trên điện thoại thật hoặc đưa lên hosting.
+
+## P51 · Thành & Phép 3D
+
+[Video](p51/thanh-va-phep.webm) · [Toàn cảnh](p51/desktop-overview.jpg) · [Pháp lực trên màn hình ngang](p51/phone-power.jpg) · [Xác nhận nâng bậc](p51/desktop-success.jpg) · [Kiểm tra và cách chơi thử](p51/README.md). Đã kiểm tra giao dịch, lưu và vào đợt 7 trên cả năm quan ở bản đóng gói. Đạt 816/816 kiểm thử. Chưa thử trên điện thoại thật hoặc phát hành.
+
+## P49 · Đồng bộ thần thú hộ thành
+
+[Năm quan trên máy tính](p49/desktop.jpg) · [Cảm ứng giả lập](p49/mobile.jpg) · [Từng trận và cách kiểm tra](p49/README.md). Đạt 796/796 kiểm thử, 10 cảnh với 40 mẫu chuyển động, 5 đường dẫn thử và 5 lần vào đợt 7 từ trại mẫu trong bản đóng gói. Đã kiểm tra triệu hồi và thu hồi, chưa thử trên điện thoại thật hoặc phát hành.
+
+## P48 · Đài giữa và hỏa lực hai cánh
+
+[Mặt thành](p48/desktop-stairs.jpg) · [Xây dựng và khi vào trận](p48/comparison.jpg) · [Bốn tháp khai hỏa](p48/tower-fire.webp) · [Sáu phi kiếm](p48/ward-fire.webp) · [Kiểm tra và giới hạn](p48/README.md). Đạt 766/766 kiểm thử, 32 cảnh bố cục và 13 cảnh trên bản đóng gói. Đã thử chuột và vuốt trong Chrome, chưa đo trên điện thoại thật. P48 chạy cục bộ.
+
+## P47 · Hộ Thành, Kiếm Trận và Liên Hoa
+
+[Màn chọn 3D](p47/desktop-cards.jpg) · [Chín tạo hình](p47/ranks.jpg) · [Kích hoạt cận cảnh](p47/activation.webp) · [Kiếm Trận trong đợt 10](p47/motion.webp) · [Báo cáo và giới hạn](p47/README.md). Đạt 752/752 bài kiểm thử, 14 mục bằng chứng, 11 cảnh bản đóng gói và chín lượt đọc lại GLB. Đã kiểm tra chuột, bàn phím và cảm ứng giả lập. Chưa phát hành P47.
+
 ## P46 · Trụ tháp tiên hiệp
 
 [12 mô hình](p46/sheet.jpg) · [Nâng bậc](p46/desktop-upgrade.jpg) · [Phòng tuyến](p46/desktop-overview.jpg) · [Bắn tự động](p46/motion.webp) · [Thông số, kiểm tra và giới hạn](p46/README.md). Đạt 745 kiểm thử, bản dựng production và 12 lượt đọc lại GLB. Đã kiểm tra 21 cảnh trên bản phát triển và 20 cảnh trên bản đóng gói.

@@ -252,7 +252,7 @@ function gallery(environment:T.Texture){
  }}
 }
 
-// Runs only while the battle is paused. No second context, copy of combat
+// Used before deployment and during the command pause. No second context, copy of combat
 // state, GPU readback, or simulation time is needed for the turntable.
 export function guardianPreview(renderer:T.WebGLRenderer,environment:T.Texture){
  let frame:HTMLElement|undefined,view:ReturnType<typeof gallery>|undefined,combatRatio=1

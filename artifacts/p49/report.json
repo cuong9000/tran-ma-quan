@@ -1,0 +1,837 @@
+{
+ "rows": [
+  {
+   "mode": "desktop",
+   "zone": "coast",
+   "id": "dragon",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "coast",
+     "id": "dragon",
+     "age": 0.2599999999999998,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": -6.353401648209694,
+      "y": 8.7,
+      "z": -24.560856289676405
+     },
+     "hp": 1800,
+     "target": "Địch áp thành",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 30s\n1800/1800 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "coast",
+     "id": "dragon",
+     "age": 0.6799999999999979,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -4.725398630888595,
+      "y": 8.7,
+      "z": -25.434814808307806
+     },
+     "hp": 1800,
+     "target": "Địch áp thành",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 30s\n1800/1800 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "coast",
+     "id": "dragon",
+     "age": 1.4600000000000186,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -4.305296344559215,
+      "y": 8.7,
+      "z": -28.047826677982044
+     },
+     "hp": 1548,
+     "target": "Địch áp thành",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 29s\n1548/1800 HP",
+     "cooldown": 43.53999999999998
+    },
+    {
+     "t": 2.17,
+     "region": "coast",
+     "id": "dragon",
+     "age": 2.170000000000055,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": -6.918719915575134,
+      "y": 8.7,
+      "z": -29.55301800856689
+     },
+     "hp": 1548,
+     "target": "Ma Kỵ Binh",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 28s\n1548/1800 HP",
+     "cooldown": 42.82999999999994
+    }
+   ]
+  },
+  {
+   "mode": "desktop",
+   "zone": "mountain",
+   "id": "tiger",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "mountain",
+     "id": "tiger",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 2500,
+     "target": "Xích Giác Vương",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 30s\n2500/2500 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "mountain",
+     "id": "tiger",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 2500,
+     "target": "Xích Giác Vương",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 30s\n2500/2500 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "mountain",
+     "id": "tiger",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 2424,
+     "target": "Xích Giác Vương",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 29s\n2424/2500 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "mountain",
+     "id": "tiger",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 2272,
+     "target": "Kỵ Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 28s\n2272/2500 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  },
+  {
+   "mode": "desktop",
+   "zone": "grove",
+   "id": "phoenix",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "grove",
+     "id": "phoenix",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": 6.0499890548227295,
+      "y": 6.909188328607727,
+      "z": -17.728205670597003
+     },
+     "hp": 1400,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 30s\n1400/1400 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "grove",
+     "id": "phoenix",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 6.898846380004793,
+      "y": 6.909188328607727,
+      "z": -18.183896527771385
+     },
+     "hp": 1400,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 30s\n1400/1400 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "grove",
+     "id": "phoenix",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 7.117891983288295,
+      "y": 6.909188328607727,
+      "z": -19.546347483182064
+     },
+     "hp": 1210,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 29s\n1210/1400 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "grove",
+     "id": "phoenix",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": 5.75522636261238,
+      "y": 6.909188328607727,
+      "z": -20.33116954627011
+     },
+     "hp": 1210,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 28s\n1210/1400 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  },
+  {
+   "mode": "desktop",
+   "zone": "heaven",
+   "id": "turtle",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "heaven",
+     "id": "turtle",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": -5.4,
+      "y": 10.055138211597091,
+      "z": -19
+     },
+     "hp": 4500,
+     "target": "Cửu Vĩ Hộ Pháp",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 30s\n4500/4500 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "heaven",
+     "id": "turtle",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 10.055138211597091,
+      "z": -19
+     },
+     "hp": 4500,
+     "target": "Cửu Vĩ Hộ Pháp",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 30s\n4500/4500 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "heaven",
+     "id": "turtle",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 10.055138211597091,
+      "z": -19
+     },
+     "hp": 4500,
+     "target": "Cửu Vĩ Hộ Pháp",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 29s\n4500/4500 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "heaven",
+     "id": "turtle",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": -5.4,
+      "y": 10.055138211597091,
+      "z": -19
+     },
+     "hp": 4391,
+     "target": "Cửu Vĩ Hộ Pháp",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 28s\n4391/4500 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  },
+  {
+   "mode": "desktop",
+   "zone": "abyss",
+   "id": "immortal",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "abyss",
+     "id": "immortal",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": 5.4,
+      "y": 6.489210030914652,
+      "z": -19
+     },
+     "hp": 1600,
+     "target": "Ma Ấn",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 30s\n1600/1600 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "abyss",
+     "id": "immortal",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 5.4,
+      "y": 6.489210030914652,
+      "z": -19
+     },
+     "hp": 1600,
+     "target": "Ma Ấn",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 30s\n1600/1600 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "abyss",
+     "id": "immortal",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 10.260000000000002,
+      "y": 6.489210030914652,
+      "z": -25
+     },
+     "hp": 1600,
+     "target": "Ma Ấn",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 29s\n1600/1600 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "abyss",
+     "id": "immortal",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": 10.260000000000002,
+      "y": 6.489210030914652,
+      "z": -25
+     },
+     "hp": 1454,
+     "target": "Ma Ấn",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 28s\n1454/1600 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  },
+  {
+   "mode": "mobile",
+   "zone": "coast",
+   "id": "phoenix",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "coast",
+     "id": "phoenix",
+     "age": 0.2599999999999998,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": 8.846598351790306,
+      "y": 8.7,
+      "z": -24.560856289676405
+     },
+     "hp": 1400,
+     "target": "Địch áp thành",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 30s\n1400/1400 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "coast",
+     "id": "phoenix",
+     "age": 0.6799999999999979,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 10.474601369111404,
+      "y": 8.7,
+      "z": -25.434814808307806
+     },
+     "hp": 1400,
+     "target": "Địch áp thành",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 30s\n1400/1400 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "coast",
+     "id": "phoenix",
+     "age": 1.4600000000000186,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 10.894703655440784,
+      "y": 8.7,
+      "z": -28.047826677982044
+     },
+     "hp": 1115,
+     "target": "Địch áp thành",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 29s\n1115/1400 HP",
+     "cooldown": 43.53999999999998
+    },
+    {
+     "t": 2.17,
+     "region": "coast",
+     "id": "phoenix",
+     "age": 2.170000000000055,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": 8.281280084424864,
+      "y": 8.7,
+      "z": -29.55301800856689
+     },
+     "hp": 1115,
+     "target": "Ma Kỵ Binh",
+     "marker": true,
+     "order": "defend",
+     "life": "Chu Tước · 28s\n1115/1400 HP",
+     "cooldown": 42.82999999999994
+    }
+   ]
+  },
+  {
+   "mode": "mobile",
+   "zone": "mountain",
+   "id": "turtle",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "mountain",
+     "id": "turtle",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 4500,
+     "target": "Xích Giác Vương",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 30s\n4500/4500 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "mountain",
+     "id": "turtle",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 4500,
+     "target": "Xích Giác Vương",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 30s\n4500/4500 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "mountain",
+     "id": "turtle",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 4445,
+     "target": "Xích Giác Vương",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 29s\n4445/4500 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "mountain",
+     "id": "turtle",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": -5.4,
+      "y": 6.748801638609481,
+      "z": -19
+     },
+     "hp": 4280,
+     "target": "Kỵ Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Huyền Vũ · 28s\n4280/4500 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  },
+  {
+   "mode": "mobile",
+   "zone": "grove",
+   "id": "immortal",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "grove",
+     "id": "immortal",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": 5.4,
+      "y": 5.465928159427458,
+      "z": -19
+     },
+     "hp": 1600,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 30s\n1600/1600 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "grove",
+     "id": "immortal",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 5.4,
+      "y": 5.465928159427458,
+      "z": -19
+     },
+     "hp": 1600,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 30s\n1600/1600 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "grove",
+     "id": "immortal",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": 10.260000000000002,
+      "y": 5.465928159427458,
+      "z": -25
+     },
+     "hp": 1511,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 29s\n1511/1600 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "grove",
+     "id": "immortal",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": 10.260000000000002,
+      "y": 5.465928159427458,
+      "z": -25
+     },
+     "hp": 1444,
+     "target": "Lộc Giác Tướng",
+     "marker": true,
+     "order": "defend",
+     "life": "Kiếm Tiên · 28s\n1444/1600 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  },
+  {
+   "mode": "mobile",
+   "zone": "heaven",
+   "id": "dragon",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "heaven",
+     "id": "dragon",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": -4.653585228341154,
+      "y": 13.328763362274753,
+      "z": -17.53953529381006
+     },
+     "hp": 1800,
+     "target": "Cửu Vĩ Hộ Pháp",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 30s\n1800/1800 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "heaven",
+     "id": "dragon",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -3.6788001271989352,
+      "y": 13.328763362274753,
+      "z": -18.062827777862125
+     },
+     "hp": 1800,
+     "target": "Cửu Vĩ Hộ Pháp",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 30s\n1800/1800 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "heaven",
+     "id": "dragon",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -3.427259162401735,
+      "y": 13.328763362274753,
+      "z": -19.627397998289286
+     },
+     "hp": 1800,
+     "target": "Cửu Vĩ Hộ Pháp",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 29s\n1800/1800 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "heaven",
+     "id": "dragon",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": -4.9920758936335705,
+      "y": 13.328763362274753,
+      "z": -20.528648221914136
+     },
+     "hp": 1800,
+     "target": "Ảnh Hồ",
+     "marker": true,
+     "order": "defend",
+     "life": "Thanh Long · 28s\n1800/1800 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  },
+  {
+   "mode": "mobile",
+   "zone": "abyss",
+   "id": "tiger",
+   "frames": [
+    {
+     "t": 0.26,
+     "region": "abyss",
+     "id": "tiger",
+     "age": 0.2600000000000007,
+     "duration": 30,
+     "strikes": 0,
+     "position": {
+      "x": -5.4,
+      "y": 5.066481454935602,
+      "z": -19
+     },
+     "hp": 2500,
+     "target": "Ma Ấn",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 30s\n2500/2500 HP",
+     "cooldown": 44.74
+    },
+    {
+     "t": 0.68,
+     "region": "abyss",
+     "id": "tiger",
+     "age": 0.6799999999999988,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 5.066481454935602,
+      "z": -19
+     },
+     "hp": 2500,
+     "target": "Ma Ấn",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 30s\n2500/2500 HP",
+     "cooldown": 44.32
+    },
+    {
+     "t": 1.46,
+     "region": "abyss",
+     "id": "tiger",
+     "age": 1.4599999999999964,
+     "duration": 30,
+     "strikes": 1,
+     "position": {
+      "x": -5.4,
+      "y": 5.066481454935602,
+      "z": -19
+     },
+     "hp": 2437,
+     "target": "Ma Ấn",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 29s\n2437/2500 HP",
+     "cooldown": 43.540000000000006
+    },
+    {
+     "t": 2.17,
+     "region": "abyss",
+     "id": "tiger",
+     "age": 2.1699999999999937,
+     "duration": 30,
+     "strikes": 2,
+     "position": {
+      "x": -5.4,
+      "y": 5.066481454935602,
+      "z": -19
+     },
+     "hp": 2380,
+     "target": "Ma Thú Kỵ",
+     "marker": true,
+     "order": "defend",
+     "life": "Bạch Hổ · 28s\n2380/2500 HP",
+     "cooldown": 42.830000000000005
+    }
+   ]
+  }
+ ],
+ "pageErrors": [],
+ "consoleErrors": [],
+ "network": []
+}

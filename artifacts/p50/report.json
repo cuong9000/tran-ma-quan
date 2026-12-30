@@ -1,0 +1,171 @@
+{
+  "rows": [
+    {
+      "mode": "desktop",
+      "label": "hai-long-quan",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "desktop",
+      "label": "inspect",
+      "crop": [],
+      "preview": 0,
+      "reset": false,
+      "region": "coast"
+    },
+    {
+      "mode": "desktop",
+      "label": "back",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "desktop",
+      "label": "son-mon",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "mountain",
+      "weapon": "2"
+    },
+    {
+      "mode": "desktop",
+      "label": "u-minh-coc",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "grove",
+      "weapon": "1"
+    },
+    {
+      "mode": "desktop",
+      "label": "thien-tien-dai",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "heaven",
+      "weapon": "1"
+    },
+    {
+      "mode": "desktop",
+      "label": "ma-vuc",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "abyss",
+      "weapon": "1"
+    },
+    {
+      "mode": "phone",
+      "label": "hai-long-quan",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "phone",
+      "label": "inspect",
+      "crop": [],
+      "preview": 0,
+      "reset": false,
+      "region": "coast"
+    },
+    {
+      "mode": "phone",
+      "label": "back",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "en",
+      "label": "hai-long-quan",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "en",
+      "label": "inspect",
+      "crop": [],
+      "preview": 0,
+      "reset": false,
+      "region": "coast"
+    },
+    {
+      "mode": "en",
+      "label": "back",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "compact",
+      "label": "hai-long-quan",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "compact",
+      "label": "inspect",
+      "crop": [],
+      "preview": 0,
+      "reset": false,
+      "region": "coast"
+    },
+    {
+      "mode": "compact",
+      "label": "back",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "portrait",
+      "label": "hai-long-quan",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    },
+    {
+      "mode": "portrait",
+      "label": "inspect",
+      "crop": [],
+      "preview": 0,
+      "reset": false,
+      "region": "coast"
+    },
+    {
+      "mode": "portrait",
+      "label": "back",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "1"
+    }
+  ],
+  "errors": []
+}

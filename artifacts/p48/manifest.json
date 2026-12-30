@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "runId": "p48-06",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "coast-plan",
+      "report": "artifacts/p48/checks/p48-06/desktop-coast-plan.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-front",
+      "report": "artifacts/p48/checks/p48-06/desktop-coast-front.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-west",
+      "report": "artifacts/p48/checks/p48-06/desktop-coast-west.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "coast-east",
+      "report": "artifacts/p48/checks/p48-06/desktop-coast-east.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-plan",
+      "report": "artifacts/p48/checks/p48-06/mobile-coast-plan.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-front",
+      "report": "artifacts/p48/checks/p48-06/mobile-coast-front.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-west",
+      "report": "artifacts/p48/checks/p48-06/mobile-coast-west.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "coast-east",
+      "report": "artifacts/p48/checks/p48-06/mobile-coast-east.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p48/comparison.jpg",
+    "artifacts/p48/tower-fire.webp",
+    "artifacts/p48/ward-fire.webp"
+  ]
+}

@@ -42,8 +42,7 @@ main.construction section{overflow:hidden;display:block;padding:0}
  width:clamp(44px,min(11vw,19vh),238px);height:clamp(44px,12vh,140px);
  display:flex;justify-content:center;align-items:center;touch-action:manipulation
 }
-.construction .fort-pin.built{height:clamp(44px,20vh,235px);align-items:start}
-.construction .fort-pin.built.tower{transform:translate(-50%,-1em);font-size:clamp(12px,1.9vh,20px)}
+.construction .fort-pin.built{height:clamp(44px,20vh,235px);align-items:start;transform:translate(-50%,-1em);font-size:clamp(12px,1.9vh,20px)}
 .fort-pin b{display:grid;place-items:center;transform:rotate(45deg);height:1.96em;width:1.96em;box-shadow:0 3px 6px #0c0404a8, inset 0 0 7px #b35818;border:2px solid #ffdb8f;background:linear-gradient(130deg,#3b2517,#130f0d);transition:transform .16s}
 .fort-pin span{transform:rotate(-45deg);font-size:1.1em}
 .fort-pin.empty b{background:radial-gradient(#734421,#2c1709);color:#ffdf7a}

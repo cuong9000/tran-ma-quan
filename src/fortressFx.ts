@@ -1,8 +1,10 @@
 import * as T from 'three'
 import type {Game,Enemy} from './game'
+import {gateTerrace,terraceLayout} from './gateTerrace'
+import {trainingCrests} from './trainingCrests'
 import type {DepthUniforms} from './post'
 import {aimHeight} from './campaigns'
-import {ramparts,sightWindow} from './rampart'
+import {ramparts,sightWindow,wingScale,wingTurn,padRise,padSpacing,rampartPosition} from './rampart'
 
 // Derive all damage from health so repairs and camp saves need no FX data.
 export function fortressStage(hp:number,max:number){
@@ -140,7 +142,8 @@ function cinderSurface(depth?:DepthUniforms){
 }
 
 export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms},sight?:T.Vector3){
- const blocks=new T.InstancedMesh(new T.BoxGeometry(),stoneSurface(),384)
+ // Reserve both stair flights, landings and independent damage courses.
+ const blocks=new T.InstancedMesh(new T.BoxGeometry(),stoneSurface(),768)
  const chips=new T.InstancedMesh(new T.OctahedronGeometry(1),
   new T.MeshBasicMaterial({toneMapped:false}),slots*18+48)
  const flames=new T.InstancedMesh(new T.PlaneGeometry(),cinderSurface(post?.depth),slots+6)
@@ -157,7 +160,8 @@ export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms
   b.instanceColor!.setUsage(T.DynamicDrawUsage)
   b.count=0
  }
- scene.add(blocks,chips)
+ const crests=trainingCrests(true)
+ scene.add(blocks,chips,crests.root)
  sightWindow(blocks,sight)
  ;(post?.root??scene).add(flames)
  const particles=Array.from({length:slots},()=>({
@@ -167,7 +171,7 @@ export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms
  const wallMatrix=new T.Matrix4()
  let current=0,clock=0,stage=0,previous=-1,thresholdAge=1,transition=0,active=0
  let previousArea:Game['campaign']|undefined
- let coarse=false
+ let coarse=false,fortified=false
  function block(x:number,y:number,z:number,w:number,h:number,d:number,hue:number,lean=0,crack=false,yaw=0){
   o.position.set(x,y,z)
   o.scale.set(w,h,d)
@@ -194,6 +198,61 @@ export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms
   chips.setColorAt(chips.count,color.setHex(hue).multiplyScalar(light))
   chips.setMatrixAt(chips.count++,o.matrix)
  }
+ // Widen the whole walk after the first construction. Both plinths land on
+ // the same courses, with a strip of stone beyond each octagonal rim.
+ function wing(s:number,zone:Game['campaign'],rebuild:boolean,reduced:boolean,low:boolean){
+  const site=ramparts[zone],unit=wingScale(zone),outer=rampartPosition(zone,s<0?0:3)
+  const {x,y,z,stone,cap}=site,mid=padSpacing/2,length=padSpacing*2
+  wallMatrix.makeRotationY(-s*wingTurn).multiply(scale.makeScale(unit,unit,unit))
+  wallMatrix.setPosition(outer.x,y-padRise*unit,outer.z)
+  const broken=stage>=(s>0?2:3)
+  if(rebuild){
+   block(0,-10.36,mid,7.76,20,length,stone)
+   block(0,-.47,mid,7.92,.23,length+.18,black)
+   block(0,-.37,mid,7.98,.074,length+.23,brass)
+   block(0,-.181,mid,8,.352,length+.26,cap)
+   block(0,-1.74,mid,7.96,.18,length+.08,cap)
+   block(0,-1.87,mid,7.91,.074,length+.09,brass)
+   for(const a of sides){
+    // Staggered joints, projecting ends, bronze caps and a damaged gap.
+    const edge=a*3.76
+    const gap=a===s?4.56:0
+    for(const dir of sides){
+     const d=mid+dir*(mid+gap*.5)
+     block(edge,.185,d,.52,.39,padSpacing+.22-gap,stone)
+     block(edge,.39,d,.567,.067,padSpacing+.24-gap,cap)
+    }
+    for(let j=0;j<15;j++){
+     if(a===s&&Math.abs(j-7)<5)continue
+     if(broken&&a===-s&&(j===6||stage===4&&j===7))continue
+     const d=mid+(j-7)*1.066
+     block(edge,.655,d,.5,.51,.648,stone,0,stage>=1&&j%3===0)
+     block(edge,.938,d,.61,.102,.733,cap)
+     if(!low)block(edge,.462,d,.524,.053,.67,brass)
+    }
+    const end=mid+a*padSpacing
+    block(0,.19,end,7.24,.395,.53,stone)
+    for(let j=-3;j<=3;j++){
+     block(j*1.033,.652,end,.642,.51,.516,stone,0,stage>=1&&j===2)
+     block(j*1.033,.932,end,.73,.115,.65,cap)
+    }
+    if(!low)for(const d of [-3.71,mid,11.71]){
+     block(a*3.857,-6.12,d,.48,11.31,.68,stone)
+     block(a*3.919,-.755,d,.61,.56,.87,cap)
+     block(a*3.918,-.984,d,.66,.097,.91,brass)
+    }
+   }
+   // The original lookout becomes a stone recess for the independent bow.
+   wallMatrix.setPosition(s*x,y,z)
+   block(0,-10.13,0,3.1,19.84,2.36,stone)
+   block(0,-.236,0,3.19,.101,2.42,brass)
+   block(0,-.09,0,3.21,.18,2.46,cap)
+   wallMatrix.makeRotationY(-s*wingTurn).multiply(scale)
+   wallMatrix.setPosition(outer.x,y-padRise*unit,outer.z)
+  }
+  if(!reduced)damage(s,broken,low,3.76,mid-1.07,1.066)
+ }
+ const scale=new T.Matrix4()
  // Rebuild only when the actual masonry changes. The cap slabs sit flush
  // with the four posts of the pavilion. Local +Z runs back to the gate.
  function side(s:number,site:typeof ramparts.coast,rebuild:boolean,reduced:boolean,low:boolean){
@@ -259,25 +318,27 @@ export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms
     }
    }
   }
-  if(reduced)return
+  if(!reduced)damage(s,broken,low,1,1.5*slab,slab)
+ }
+ function damage(s:number,broken:boolean,low:boolean,edge:number,center:number,slab:number){
   if(broken){
    for(let j=0;j<(low?2:3);j++){
     const rise=1.48+.35*Math.sin(clock*7+2.4*j+s)+.44*(j%2)
-    pos.set(-s,.16+rise*.32,(1.25+j*.25)*slab).applyMatrix4(wallMatrix)
+    pos.set(-s*edge,.16+rise*.32,center+(j-1)*.25*slab).applyMatrix4(wallMatrix)
     flame(pos,.85,rise,.86,3*j+s,0xff5412)
    }
    for(let j=0;j<(low?4:10);j++){
     const u=(clock*(.82+.12*(j%4))+j*.383)%1
-    chip(-s*(1+.27*Math.cos(4.2*j)+u*u*.54),.17+u*2,(1.25+j*.052)*slab,.026*(1-u),.061*(1-u),s*u,0xffb232,3*(1-u),true)
+    chip(-s*(edge+.27*Math.cos(4.2*j)+u*u*.54),.17+u*2,center+(-.25+j*.052)*slab,.026*(1-u),.061*(1-u),s*u,0xffb232,3*(1-u),true)
    }
   }
   const u=thresholdAge
-  if(u<1&&(transition===1||transition===4||transition===(first?2:3))){
+  if(u<1&&(transition===1||transition===4||transition===(s>0?2:3))){
    for(let j=0;j<(low?6:12);j++){
     const a=j*2.4+s,d=.092*(1-u)*(1+j%4*.38)
-    const dx=-s*(1.1+u*(1+.62*Math.cos(a)))
+    const dx=-s*(edge+.1+u*(1+.62*Math.cos(a)))
     const h=.6+u*(1.8+1.4*Math.sin(a))-5*u*u
-    chip(dx,h,1.5*slab+.45*Math.sin(a)+u*.61,d,d*1.7,a+u*6,j%3?cap:gold,.98,true)
+    chip(dx,h,center+.45*Math.sin(a)+u*.61,d,d*1.7,a+u*6,j%3?cap:gold,.98,true)
    }
   }
  }
@@ -297,6 +358,7 @@ export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms
    p.id=e.uid;p.kind=kind;p.x=e.x;p.y=e.y+aimHeight(e)*.61;p.z=e.z
   },
   update(game:Game,dt:number,clear:boolean,reduced:boolean,low:boolean){
+   crests.root.visible=false
    chips.count=flames.count=0
    for(const b of batches)b.visible=false
    if(clear||!game.unified||game.state==='victory'||game.state==='menu'||game.state==='preparation'){
@@ -309,14 +371,27 @@ export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms
     thresholdAge=0;transition=stage
    }
    if(stage<previous)thresholdAge=1
-   const rebuild=previous!==stage||previousArea!==game.campaign||coarse!==low
-   if(rebuild)blocks.count=0
+   crests.update(game.training)
+   crests.root.visible=true
+   const deployed=!!game.garrison?.sites.some(Boolean)
+   const rebuild=previous!==stage||previousArea!==game.campaign||coarse!==low||deployed!==fortified
+   fortified=deployed
+   if(rebuild){
+    blocks.count=0
+    wallMatrix.identity()
+    gateTerrace(game.campaign,block,low)
+    crests.root.position.set(0,terraceLayout(game.campaign).top,-1.317)
+    sightWindow(crests.root,sight)
+   }
    previous=stage;previousArea=game.campaign;coarse=low
    clock+=dt
    thresholdAge=Math.min(1,thresholdAge+dt/.7)
    blocks.material.uniforms.damage.value=stage
    flames.material.uniforms.clock.value=clock
-   for(const sign of sides)side(sign,ramparts[game.campaign],rebuild,reduced,low)
+   for(const sign of sides){
+    if(fortified)wing(sign,game.campaign,rebuild,reduced,low)
+    else side(sign,ramparts[game.campaign],rebuild,reduced,low)
+   }
    active=0
    for(const p of particles){
     if(p.age>=1)continue
@@ -350,6 +425,7 @@ export function fortressFx(scene:T.Scene,post?:{root:T.Group,depth:DepthUniforms
   },
   dispose(){
    reset()
+   crests.dispose()
    for(const mesh of batches){
     mesh.removeFromParent();mesh.geometry.dispose();mesh.material.dispose();mesh.dispose()
    }

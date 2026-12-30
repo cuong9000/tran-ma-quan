@@ -2,51 +2,6 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-// A single translucent dial behind the weapon. The perspective camera is
-// off-axis to fit the model, so align to its actual projection each frame.
-export function forgeDial(){
- const canvas=document.createElement('canvas')
- canvas.width=canvas.height=768
- const c=canvas.getContext('2d')!,turn=Math.PI*2
- c.translate(384,384)
- const light=c.createRadialGradient(0,0,70,0,0,380)
- light.addColorStop(0,'#fffaa970');light.addColorStop(.76,'#ffb34113');light.addColorStop(1,'#ffb34100')
- c.fillStyle=light;c.fillRect(-384,-384,768,768)
- function arc(r:number,width:number,tint:string,a=0,b=turn){
-  c.lineWidth=width;c.strokeStyle=tint;c.beginPath();c.arc(0,0,r,a,b);c.stroke()
- }
- arc(328,2,'#ffc462bb');arc(312,1.6,'#ffefa7')
- arc(282,3,'#69ffef99');arc(272,1.5,'#74ffff66')
- for(let i=0;i<12;i++){
-  c.rotate(turn/12)
-  arc(338,4,'#f7bf50b0',.07,.45)
-  arc(344,2,'#ffe285b0',.16,.36)
-  arc(261,3,'#adffed99',.12,.41)
-  c.fillStyle='#fad27e'
-  for(let j=0;j<10;j++){
-   if(j)c.fillRect(291,0,j===5?17:8,j===5?3:2)
-   c.rotate(turn/120)
-  }
-  c.beginPath();c.moveTo(265,0);c.lineTo(318,14);c.lineTo(367,0);c.lineTo(318,-14);c.closePath()
-  c.fillStyle='#5b390a88';c.fill();c.lineWidth=3;c.strokeStyle='#ffd575';c.stroke()
-  c.beginPath();c.moveTo(296,0);c.lineTo(318,7);c.lineTo(338,0);c.lineTo(318,-7)
-  c.fillStyle='#a0fffc';c.fill()
- }
- const map=new T.CanvasTexture(canvas)
- map.colorSpace=T.SRGBColorSpace
- const mat=new T.SpriteMaterial({map,toneMapped:false,depthWrite:false})
- const sprite=new T.Sprite(mat)
- function pose(camera:T.PerspectiveCamera,time:number,flash:number){
-  const m=camera.projectionMatrix.elements,d=8
-  const diameter=2*d/Math.max(m[0],m[5])*(1+.06*flash)
-  sprite.scale.set(diameter,diameter,1)
-  sprite.position.set(d*m[8]/m[0],d*m[9]/m[5],camera.position.z-d)
-  mat.rotation=.18+time*.036
-  mat.opacity=.43+.5*flash
- }
- return {sprite,pose,dispose(){map.dispose();mat.dispose()}}
-}
-
 type Point=[number,number,number]
 const gilt=0xe69937,light=0xffcf76,brass=0x7c3e13,iron=0x192331,ink=0x0d1724,red=0x78100c
 const axis=new T.Vector3(0,1,0)
@@ -67,7 +22,7 @@ export function finishPreview(group:T.Group,weapon:number){
  group.traverse(part=>{
   if(!(part instanceof T.Mesh)||!part.geometry.hasAttribute('color'))return
   const m=part.material
-  if(m.isMeshBasicMaterial)part.material=part.name==='energy'&&weapon===1?jewel[1]:glow[weapon]
+  if(m.isMeshBasicMaterial)part.material=glow[weapon]
   else if(['body','lacquer'].includes(part.name))part.material=paint
   else if(part.name==='steel')part.material=steel
   else if(part.name==='jade')part.material=jewel[weapon]
@@ -159,6 +114,26 @@ export function displayDetails(weapon:number){
   bar([0,-108,-195],[0,-108,-165],21,brass,22,10)
   bar([0,-108,-191],[0,-108,-169],22,gilt,22,10)
   bar([0,-109,-194],[0,-109,-165],15,gem)
+  // The first-person camera occupies this space. Expose the rear magazine
+  // in inspection views without covering the reticle or the moving latch.
+  cap([0,-102,-207],158,72,148,red,12)
+  for(const z of [-271,-144]){
+   cap([0,-100,z],164,79,13,gilt,5)
+   cap([0,-101,z],168,33,7,iron,3)
+  }
+  for(let j=-2;j<=2;j++){
+   const at=(t:number,y=0,x=0):Point=>[j*(26+11*t)+x,-66+84*t+y,-270+230*t]
+   bar(at(0),at(1),8,red,7,10)
+   for(const t of [.61,.96])bar(at(t),at(t+.05),9,light,8,10)
+   for(const s of [-1,1]){
+    bar(at(.67,s*6),at(.92,s*15),5,0xffefd0,7,5)
+    bar(at(.7,s*9),at(.92,s*19),2,gem,2,5)
+   }
+  }
+  for(const side of [-1,1]){
+   line([[82*side,-139,-279],[84*side,-81,-269],[82*side,-53,-228],[80*side,-38,-132]],6,gilt)
+   for(let j=0;j<3;j++)bar([80*side,-89-j*9,-245],[80*side,-89-j*9,-190],2.7,light)
+  }
   cap([0,-251,-587],127,28,735,brass,13)
   cap([0,-266,-577],101,24,705,red,11)
   for(const s of [-1,1]){
@@ -175,9 +150,7 @@ export function displayDetails(weapon:number){
     line([f(-.83,25),f(-.32,20),f(.11,-14),f(.39,-20),f(.53,-8),f(.39,-1),f(.35,-6)],3,gilt)
     line([f(-.82,13),f(-.49,12),f(.04,-22),f(.28,-24)],2,light)
    }
-   for(const d of [385,658]){
-    wheel(p(84,204,d),[s,0,0],d===385?54:41)
-   }
+   wheel(p(84,204,385),[s,0,0],54)
    line([p(58,137,212),p(58,137,152),p(50,149,124),p(19,160,118),p(10,153,119),p(24,150,120)],5,light)
    line([p(73,174,284),p(83,160,211),p(79,168,143),p(60,205,124),p(58,241,125),p(9,253,120)],5,gilt)
    line([p(49,138,224),p(44,121,189),p(22,117,153)],4,gilt)
@@ -231,7 +204,7 @@ export function displayDetails(weapon:number){
    line([p(130,-97,407),p(144,-114,548),p(148,-121,847),p(157,-93,1043)],14,brass)
    line([p(135,-94,408),p(158,-106,546),p(158,-116,845),p(158,-91,1047)],6,gilt)
   }
-  cylinder(519,623,156,red,150)
+  cylinder(519,623,156,iron,150)
   ring(530,156,5,gilt)
   ring(606,153,5,gilt)
   cylinder(927,1059,158,iron,155)

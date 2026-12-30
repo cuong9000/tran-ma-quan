@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "mobile": false,
+      "zone": "coast",
+      "region": "Hải Long Quan",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Hải Ưng\nHạ 0/88",
+      "rankCount": 5,
+      "gold": "2.560"
+    },
+    {
+      "mobile": false,
+      "zone": "mountain",
+      "region": "Sơn Môn",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Lang Kỵ\nHạ 0/234",
+      "rankCount": 2,
+      "gold": "2.800"
+    },
+    {
+      "mobile": false,
+      "zone": "grove",
+      "region": "U Minh Cốc",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nSăn Ảnh Quỷ\nHạ 0/74",
+      "rankCount": 2,
+      "gold": "2.800"
+    },
+    {
+      "mobile": false,
+      "zone": "heaven",
+      "region": "Thiên Tiên Đài",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Vân Hồ\nHạ 0/54",
+      "rankCount": 2,
+      "gold": "2.800"
+    },
+    {
+      "mobile": false,
+      "zone": "abyss",
+      "region": "Ma Vực",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Ma Thú Kỵ\nHạ 0/72",
+      "rankCount": 2,
+      "gold": "2.800"
+    },
+    {
+      "mobile": true,
+      "zone": "coast",
+      "region": "Sea Dragon Pass",
+      "wave": "Wave 7/10\nRound 1/4\n00:00\nStop Sea Hawks\nKills 0/88",
+      "rankCount": 5,
+      "gold": "2,560"
+    }
+  ],
+  "errors": []
+}

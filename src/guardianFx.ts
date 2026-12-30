@@ -3,6 +3,7 @@ import type {Game} from './game'
 import {guardianBattle,type GuardianPost} from './guardianBattle'
 import type {SummonId} from './command'
 import {empowered} from './guardianCombat'
+import {guardianStations} from './guardianFormation'
 import {guardianKit,dragon,tiger,phoenix,turtle,immortal} from './guardianModels'
 import {foreClaw,fangs} from './guardianTiger'
 import {stance,survivalArt} from './guardianArts'
@@ -18,6 +19,27 @@ const {sin,cos}=Math
 
 const height={dragon:.296,tiger:.169,phoenix:.22,turtle:.035,immortal:.203}
 const yaw={dragon:-.59,tiger:-.36,phoenix:-.92,turtle:-.39,immortal:.42}
+
+// Paired wisps underneath the paws distinguish a summoned ally from the
+// ground troops. Local coordinates keep them attached through a parry.
+function footing(k:ReturnType<typeof guardianKit>,tiger:boolean,t:number,weight:number,low:boolean){
+ if(weight<.01)return
+ const n=low?16:32,h=tiger?-1.21:-1.4
+ const hue=tiger?0xff9e2f:0x349fff,radius=tiger?1.07:1.73
+ for(let i=0;i<n;i++){
+  const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n
+  const x=2.17*cos(a),z=radius*sin(a),u=2.17*cos(b),v=radius*sin(b)
+  const w=.5+.5*sin(3*a+t*1.7),rise=.085*cos(4*a-t)
+  k.ribbon(hue,x,h,z,u,h,v,.21,.21,weight*(.32+.44*w))
+  k.ribbon(hue,x,h,z,u,h,v,.43,.43,weight*.25,cos(a),0,sin(a))
+  if(i%(n/8)===0){
+   k.flare(tiger?0xffedaf:0xc4ffff,x,h,z,u,h,v,.037*weight)
+  }else if(!low){
+   k.ribbon(hue,x*1.08,h-.15+rise,z*1.08,u*1.08,h-.15+.085*cos(4*b-t),v*1.08,
+    .031,.026,weight*w)
+  }
+ }
+}
 
 export function guardianFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:GuardianPost){
  const group=new T.Group(),rig=new T.Object3D()
@@ -81,7 +103,8 @@ export function guardianFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Guardi
    // Fly down from the wall to the same world position used by the AI.
    // Movement during an attack is a short excursion from that position.
    const arrive=reduced?1:smooth(t,.08,.68)
-   const baseScale=T.MathUtils.clamp(-s.position.z*(low?.055:.066),.91,2.21)
+   const station=guardianStations[g.campaign][id]
+   const baseScale=T.MathUtils.clamp(-s.position.z*(low?.055:.066)*station.scale,.65,2.21)
    k.space.decompose(rig.position,rig.quaternion,rig.scale)
    anchor.copy(s.position)
    if(!reduced){
@@ -110,14 +133,16 @@ export function guardianFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Guardi
    // Leave the rampart on the actual wind-up. The foot follows an arc
    // ending at the world-space impact, even if the view turns mid-pounce.
    const target=hit?s:s.aim
+   let support=entry
    if(!reduced&&target&&!exit){
     const u=hit?1-smooth(s.pulse,.08,recovery):1-smooth(left,0,skill&&leap?.34:.47)
+    if(leap)support*=1-smooth(u,.01,.24)
     goal.set(target.x,target.y,target.z)
     const distance=goal.distanceTo(camera.position)
     if(distance>1&&u>0){
      const forward=leap?u:u*(id==='turtle'?.18-.11*art:id==='phoenix'?.69-.44*art:.59)
      k.space.decompose(rig.position,rig.quaternion,rig.scale)
-     const size=T.MathUtils.clamp(distance*(low?.044:.052),.56,2.32)
+     const size=T.MathUtils.clamp(distance*(low?.044:.052),.56,2.32)*station.scale
      const heading=Math.atan2(s.position.z-goal.z,goal.x-s.position.x)
      const angle=leap?heading:side===1?Math.PI-.33:.33
      const roll=leap?(bite?-.11:move===2?-.47:-.32):id==='phoenix'?-.36:-.15
@@ -142,14 +167,18 @@ export function guardianFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Guardi
       // wave ticker even if the marked target is flying or off screen.
       flight.copy(rig.position).applyMatrix4(camera.matrixWorldInverse)
       const h=Math.max(1,-flight.z)*Math.tan(camera.fov*Math.PI/360)
-      flight.y=T.MathUtils.clamp(flight.y,.015*h,(low?.177:.303)*h)
-      flight.x=side*T.MathUtils.clamp(side*flight.x,.365*h*camera.aspect,.636*h*camera.aspect)
+      // Ease into the casting pose. At the end of recovery the actor must
+      // meet its own patrol point, including on the lower land cameras.
+      const pose=smooth(u,0,.46)
+      flight.y=T.MathUtils.lerp(flight.y,T.MathUtils.clamp(flight.y,.015*h,(low?.177:.303)*h),pose)
+      flight.x=T.MathUtils.lerp(flight.x,side*T.MathUtils.clamp(side*flight.x,.365*h*camera.aspect,.636*h*camera.aspect),pose)
       rig.position.copy(flight).applyMatrix4(camera.matrixWorld)
      }
      k.space.compose(rig.position,rig.quaternion,rig.scale)
     }
    }
    actors[id](k,t,push,low)
+   if(leap||id==='turtle')footing(k,leap,t,support,low)
    if(art>0)survivalArt(k,id,artTime,low)
    if(!reduced){
     for(let i=0;i<(low?7:16);i++){

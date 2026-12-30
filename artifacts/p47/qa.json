@@ -1,0 +1,898 @@
+{
+  "rows": [
+    {
+      "runId": "p47-ward-2",
+      "mode": "desktop",
+      "state": "p47-rank1",
+      "requestedState": "p47-rank1",
+      "appliedState": "p47-rank1",
+      "width": 1536,
+      "height": 1024,
+      "screenshotPath": "artifacts/p47/desktop-rank1.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 4.686606636971485,
+          "edgeDensity": 0.153,
+          "luminance": {
+            "contrast": 43.456980285298
+          },
+          "nonBlack": 0.57525
+        }
+      },
+      "scene": "cards",
+      "text": "Hộ Thành\nKhiên hồi sau 14 giây\nChọn\nKiếm Trận\nMỗi 14 giây đánh 6 địch\n36\nLiên Hoa\nTăng 50% khiên, hồi máu thành\n36",
+      "boxes": [
+        {
+          "x": 25.59375,
+          "y": 20.484375,
+          "width": 486.015625,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 511.609375,
+          "bottom": 1003.515625,
+          "left": 25.59375
+        },
+        {
+          "x": 524.96875,
+          "y": 20.484375,
+          "width": 486.03125,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 1011,
+          "bottom": 1003.515625,
+          "left": 524.96875
+        },
+        {
+          "x": 1024.359375,
+          "y": 20.484375,
+          "width": 486.015625,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 1510.375,
+          "bottom": 1003.515625,
+          "left": 1024.359375
+        }
+      ],
+      "edgeDensity": 0.153,
+      "contrast": 43.456980285298,
+      "nonBlack": 0.57525,
+      "renderer": {
+        "frame": 72,
+        "calls": 40,
+        "triangles": 35106,
+        "points": 0,
+        "lines": 0,
+        "geometries": 26,
+        "textures": 3
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 1,
+        "shield": 24,
+        "orders": 5,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          },
+          null,
+          null,
+          null
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 84,
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 4.686606636971485
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "desktop",
+      "state": "p47-rank2",
+      "requestedState": "p47-rank2",
+      "appliedState": "p47-rank2",
+      "width": 1536,
+      "height": 1024,
+      "screenshotPath": "artifacts/p47/desktop-rank2.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 5.006187042301133,
+          "edgeDensity": 0.19825,
+          "luminance": {
+            "contrast": 49.472716964907086
+          },
+          "nonBlack": 0.575625
+        }
+      },
+      "scene": "cards",
+      "text": "Hộ Thành\nKhiên hồi sau 14 giây\nChọn\nKiếm Trận\nMỗi 14 giây đánh 6 địch\n36\nLiên Hoa\nTăng 50% khiên, hồi máu thành\n36",
+      "boxes": [
+        {
+          "x": 25.59375,
+          "y": 20.484375,
+          "width": 486.015625,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 511.609375,
+          "bottom": 1003.515625,
+          "left": 25.59375
+        },
+        {
+          "x": 524.96875,
+          "y": 20.484375,
+          "width": 486.03125,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 1011,
+          "bottom": 1003.515625,
+          "left": 524.96875
+        },
+        {
+          "x": 1024.359375,
+          "y": 20.484375,
+          "width": 486.015625,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 1510.375,
+          "bottom": 1003.515625,
+          "left": 1024.359375
+        }
+      ],
+      "edgeDensity": 0.19825,
+      "contrast": 49.472716964907086,
+      "nonBlack": 0.575625,
+      "renderer": {
+        "frame": 139,
+        "calls": 42,
+        "triangles": 50666,
+        "points": 0,
+        "lines": 0,
+        "geometries": 59,
+        "textures": 10
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 2,
+        "shield": 48,
+        "orders": 4,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "ward"
+          },
+          null,
+          null,
+          null
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 84,
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 5.006187042301133
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "desktop",
+      "state": "p47-cards",
+      "requestedState": "p47-cards",
+      "appliedState": "p47-cards",
+      "width": 1536,
+      "height": 1024,
+      "screenshotPath": "artifacts/p47/desktop-cards.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 5.383436609825678,
+          "edgeDensity": 0.2629375,
+          "luminance": {
+            "contrast": 58.14286934924365
+          },
+          "nonBlack": 0.5751875
+        }
+      },
+      "scene": "cards",
+      "text": "Hộ Thành\nKhiên hồi sau 14 giây\nChọn\nKiếm Trận\nMỗi 14 giây đánh 6 địch\n36\nLiên Hoa\nTăng 50% khiên, hồi máu thành\n36",
+      "boxes": [
+        {
+          "x": 25.59375,
+          "y": 20.484375,
+          "width": 486.015625,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 511.609375,
+          "bottom": 1003.515625,
+          "left": 25.59375
+        },
+        {
+          "x": 524.96875,
+          "y": 20.484375,
+          "width": 486.03125,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 1011,
+          "bottom": 1003.515625,
+          "left": 524.96875
+        },
+        {
+          "x": 1024.359375,
+          "y": 20.484375,
+          "width": 486.015625,
+          "height": 983.03125,
+          "top": 20.484375,
+          "right": 1510.375,
+          "bottom": 1003.515625,
+          "left": 1024.359375
+        }
+      ],
+      "edgeDensity": 0.2629375,
+      "contrast": 58.14286934924365,
+      "nonBlack": 0.5751875,
+      "renderer": {
+        "frame": 209,
+        "calls": 47,
+        "triangles": 65714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 65,
+        "textures": 10
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 3,
+        "shield": 72,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "ward"
+          },
+          null,
+          null,
+          null
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 84,
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 5.383436609825678
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "desktop",
+      "state": "p47-detail",
+      "requestedState": "p47-detail",
+      "appliedState": "p47-detail",
+      "width": 1536,
+      "height": 1024,
+      "screenshotPath": "artifacts/p47/desktop-detail.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.123854593656573,
+          "edgeDensity": 0.3286875,
+          "luminance": {
+            "contrast": 49.4441882022566
+          },
+          "nonBlack": 0.988
+        }
+      },
+      "scene": "detail",
+      "text": "Trở lại\nPHÒNG TUYẾN\nHẢI LONG QUAN\n3 Lệnh xây\n84 Ma Hồn\nCánh trái\nKiếm Trận\nHóa Thần · Mỗi 14 giây đánh 6 địch\nTrận pháp\nMở một lần, đổi miễn phí\nMở hệ · 36 Ma Hồn\nXây dựng",
+      "boxes": [],
+      "edgeDensity": 0.3286875,
+      "contrast": 49.4441882022566,
+      "nonBlack": 0.988,
+      "renderer": {
+        "frame": 258,
+        "calls": 45,
+        "triangles": 131150,
+        "points": 0,
+        "lines": 0,
+        "geometries": 34,
+        "textures": 10
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 3,
+        "shield": 72,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "ward"
+          },
+          null,
+          null,
+          null
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 84,
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 7.123854593656573
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "desktop",
+      "state": "p47-overview",
+      "requestedState": "p47-overview",
+      "appliedState": "p47-overview",
+      "width": 1536,
+      "height": 1024,
+      "screenshotPath": "artifacts/p47/desktop-overview.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.3467142762623165,
+          "edgeDensity": 0.3194375,
+          "luminance": {
+            "contrast": 39.12980619039164
+          },
+          "nonBlack": 0.9951875
+        }
+      },
+      "scene": "overview",
+      "text": "Trở lại\nPHÒNG TUYẾN\nHẢI LONG QUAN\n0 Lệnh xây\n12 Ma Hồn\nIII\nII\n+\nI\nCánh trái\nCánh phải\nXây dựng\nPháp thuật",
+      "boxes": [],
+      "edgeDensity": 0.3194375,
+      "contrast": 39.12980619039164,
+      "nonBlack": 0.9951875,
+      "renderer": {
+        "frame": 353,
+        "calls": 70,
+        "triangles": 176966,
+        "points": 0,
+        "lines": 0,
+        "geometries": 54,
+        "textures": 12
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 6,
+        "shield": 168,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "blades"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          null,
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          }
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 12,
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 7.3467142762623165
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "desktop",
+      "state": "p47-combat",
+      "requestedState": "p47-combat",
+      "appliedState": "p47-combat",
+      "width": 1366,
+      "height": 768,
+      "screenshotPath": "artifacts/p47/desktop-combat.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 6.487884624274038,
+          "edgeDensity": 0.2646875,
+          "luminance": {
+            "contrast": 31.840982589378033
+          },
+          "nonBlack": 0.9973125
+        }
+      },
+      "scene": "combat",
+      "text": "",
+      "boxes": [],
+      "edgeDensity": 0.2646875,
+      "contrast": 31.840982589378033,
+      "nonBlack": 0.9973125,
+      "renderer": {
+        "frame": 455,
+        "calls": 94,
+        "triangles": 176133,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 137,
+        "textures": 44
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 6,
+        "shield": 159,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "blades"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          null,
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          }
+        ],
+        "shieldAge": null,
+        "fieldAge": 13.486666666666633,
+        "contacts": 0
+      },
+      "souls": 12,
+      "lang": "vi",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 6.487884624274038
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "mobile",
+      "state": "p47-cards",
+      "requestedState": "p47-cards",
+      "appliedState": "p47-cards",
+      "width": 844,
+      "height": 390,
+      "screenshotPath": "artifacts/p47/mobile-cards.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 4.600104309826589,
+          "edgeDensity": 0.191125,
+          "luminance": {
+            "contrast": 50.969847657530224
+          },
+          "nonBlack": 0.4894375
+        }
+      },
+      "scene": "cards",
+      "text": "Fort Ward\nShield recharges in 14s\nSelect\nSword Circle\nHits 6 foes every 14s\n36\nLotus\n+50% shield, heals fort\n36",
+      "boxes": [
+        {
+          "x": 82.703125,
+          "y": 7.796875,
+          "width": 222.125,
+          "height": 374.390625,
+          "top": 7.796875,
+          "right": 304.828125,
+          "bottom": 382.1875,
+          "left": 82.703125
+        },
+        {
+          "x": 310.921875,
+          "y": 7.796875,
+          "width": 222.140625,
+          "height": 374.390625,
+          "top": 7.796875,
+          "right": 533.0625,
+          "bottom": 382.1875,
+          "left": 310.921875
+        },
+        {
+          "x": 539.15625,
+          "y": 7.796875,
+          "width": 222.140625,
+          "height": 374.390625,
+          "top": 7.796875,
+          "right": 761.296875,
+          "bottom": 382.1875,
+          "left": 539.15625
+        }
+      ],
+      "edgeDensity": 0.191125,
+      "contrast": 50.969847657530224,
+      "nonBlack": 0.4894375,
+      "renderer": {
+        "frame": 78,
+        "calls": 47,
+        "triangles": 65714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 33,
+        "textures": 3
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 3,
+        "shield": 72,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "ward"
+          },
+          null,
+          null,
+          null
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 84,
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 4.600104309826589
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "mobile",
+      "state": "p47-portrait",
+      "requestedState": "p47-portrait",
+      "appliedState": "p47-portrait",
+      "width": 390,
+      "height": 844,
+      "screenshotPath": "artifacts/p47/mobile-portrait.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 3.2592933769301355,
+          "edgeDensity": 0.132375,
+          "luminance": {
+            "contrast": 44.46188020407573
+          },
+          "nonBlack": 0.315
+        }
+      },
+      "scene": "cards",
+      "text": "Fort Ward\nShield recharges in 14s\nSelect\nSword Circle\nHits 6 foes every 14s\n36\nLotus\n+50% shield, heals fort\n36",
+      "boxes": [
+        {
+          "x": 9.75,
+          "y": 72.5,
+          "width": 370.5,
+          "height": 240.578125,
+          "top": 72.5,
+          "right": 380.25,
+          "bottom": 313.078125,
+          "left": 9.75
+        },
+        {
+          "x": 9.75,
+          "y": 322.703125,
+          "width": 370.5,
+          "height": 240.578125,
+          "top": 322.703125,
+          "right": 380.25,
+          "bottom": 563.28125,
+          "left": 9.75
+        },
+        {
+          "x": 9.75,
+          "y": 572.90625,
+          "width": 370.5,
+          "height": 240.578125,
+          "top": 572.90625,
+          "right": 380.25,
+          "bottom": 813.484375,
+          "left": 9.75
+        }
+      ],
+      "edgeDensity": 0.132375,
+      "contrast": 44.46188020407573,
+      "nonBlack": 0.315,
+      "renderer": {
+        "frame": 99,
+        "calls": 47,
+        "triangles": 65714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 33,
+        "textures": 3
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 3,
+        "shield": 72,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "ward"
+          },
+          null,
+          null,
+          null
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 84,
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 3.2592933769301355
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "mobile",
+      "state": "p47-detail",
+      "requestedState": "p47-detail",
+      "appliedState": "p47-detail",
+      "width": 844,
+      "height": 390,
+      "screenshotPath": "artifacts/p47/mobile-detail.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.361302621999663,
+          "edgeDensity": 0.287,
+          "luminance": {
+            "contrast": 48.97568976761525
+          },
+          "nonBlack": 0.9929375
+        }
+      },
+      "scene": "detail",
+      "text": "Back\nDEFENSES\nSEA DRAGON PASS\n3 Orders\n84 Souls\nSword Circle\nAscension · Hits 6 foes every 14s\nFormations\nUnlock once, switch for free\nUnlock · 36 Souls\nBuild",
+      "boxes": [],
+      "edgeDensity": 0.287,
+      "contrast": 48.97568976761525,
+      "nonBlack": 0.9929375,
+      "renderer": {
+        "frame": 146,
+        "calls": 52,
+        "triangles": 147328,
+        "points": 0,
+        "lines": 0,
+        "geometries": 36,
+        "textures": 12
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 3,
+        "shield": 72,
+        "orders": 3,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "ward"
+          },
+          null,
+          null,
+          null
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 84,
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 7.361302621999663
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "mobile",
+      "state": "p47-overview",
+      "requestedState": "p47-overview",
+      "appliedState": "p47-overview",
+      "width": 844,
+      "height": 390,
+      "screenshotPath": "artifacts/p47/mobile-overview.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 7.076315215158495,
+          "edgeDensity": 0.238625,
+          "luminance": {
+            "contrast": 35.1616975956231
+          },
+          "nonBlack": 0.99725
+        }
+      },
+      "scene": "overview",
+      "text": "Back\nDEFENSES\nSEA DRAGON PASS\n0 Orders\n12 Souls\nIII\nII\n+\nI\nLeft flank\nRight flank\nBuild\nMagic",
+      "boxes": [],
+      "edgeDensity": 0.238625,
+      "contrast": 35.1616975956231,
+      "nonBlack": 0.99725,
+      "renderer": {
+        "frame": 288,
+        "calls": 70,
+        "triangles": 176966,
+        "points": 0,
+        "lines": 0,
+        "geometries": 54,
+        "textures": 12
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 6,
+        "shield": 168,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "blades"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          null,
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          }
+        ],
+        "shieldAge": null,
+        "fieldAge": 0,
+        "contacts": 0
+      },
+      "souls": 12,
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 7.076315215158495
+    },
+    {
+      "runId": "p47-ward-2",
+      "mode": "mobile",
+      "state": "p47-combat",
+      "requestedState": "p47-combat",
+      "appliedState": "p47-combat",
+      "width": 844,
+      "height": 390,
+      "screenshotPath": "artifacts/p47/mobile-combat.jpg",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "colorEntropyBits": 3.0891485890019603,
+          "edgeDensity": 0.221625,
+          "luminance": {
+            "contrast": 67.7346265209869
+          },
+          "nonBlack": 0.3006875
+        }
+      },
+      "scene": "combat",
+      "text": "",
+      "boxes": [],
+      "edgeDensity": 0.221625,
+      "contrast": 67.7346265209869,
+      "nonBlack": 0.3006875,
+      "renderer": {
+        "frame": 317,
+        "calls": 82,
+        "triangles": 117615,
+        "points": 0,
+        "lines": 1500,
+        "geometries": 133,
+        "textures": 28
+      },
+      "defence": {
+        "tower": 0,
+        "ward": 6,
+        "shield": 159,
+        "orders": 0,
+        "shots": 0,
+        "sites": [
+          {
+            "kind": "ward",
+            "level": 3,
+            "art": "blades"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          null,
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          }
+        ],
+        "shieldAge": null,
+        "fieldAge": 13.486666666666633,
+        "contacts": 0
+      },
+      "souls": 12,
+      "lang": "en",
+      "over": [],
+      "panelScroll": 0,
+      "foreign": false,
+      "entropy": 3.0891485890019603
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "network": []
+}

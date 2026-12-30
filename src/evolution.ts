@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import {displayDetails,finishPreview,forgeDial} from './forgeDetails'
+import {displayDetails,finishPreview} from './forgeDetails'
+import {celestialDais} from './celestialDais'
 
 type Point = [number,number,number]
 const gold=0xe79e32, pale=0xffdc82, bronze=0x834010, ink=0x121c2c
@@ -224,8 +225,8 @@ function showroom(model:T.Group,i:number){
   for(const s of [-1,1]){
    const base=i===0?new T.Vector3(0,-137,-309):new T.Vector3(-.134,-.158,-.375)
    const tip=i===0?new T.Vector3(s*521,-218,-687):new T.Vector3(-.184-.348*s,-.202+.446*s,-.66)
-   const radius=i===0?4:.003
-   const line=new T.Mesh(new T.CylinderGeometry(radius,radius,base.distanceTo(tip),6),new T.MeshStandardMaterial({color:ink,emissive:0x085756}))
+   const radius=i===0?4.2:.0026
+   const line=new T.Mesh(new T.CylinderGeometry(radius,radius,base.distanceTo(tip),6),new T.MeshStandardMaterial(i===0?{color:0xd4a267,metalness:.38,roughness:.45}:{color:0xd6b5ff,emissive:0x873bfe}))
    line.position.lerpVectors(base,tip,.5)
    line.quaternion.setFromUnitVectors(up,tip.sub(base).normalize())
    copy.add(line)
@@ -234,7 +235,7 @@ function showroom(model:T.Group,i:number){
  return copy
 }
 
-export type ForgeView={yaw:number,pitch:number,zoom:number,flash:number,dialTime?:number}
+export type ForgeView={yaw:number,pitch:number,zoom:number,flash:number,dialTime?:number,region?:string}
 
 // Keep a compact sample from the actual visible, indexed surface. The shared
 // source buffers contain discarded vertices from the first-person gloves.
@@ -256,7 +257,7 @@ function silhouette(model:T.Group){
  return new Float32Array(out)
 }
 
-function frame(camera:T.PerspectiveCamera,rotation:T.Matrix4,points:Float32Array,aspect:number,zoom:number){
+function frame(camera:T.PerspectiveCamera,rotation:T.Matrix4,points:Float32Array,aspect:number,zoom:number,raised:boolean){
  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity
  const m=rotation.elements
  for(let j=0;j<points.length;j+=3){
@@ -266,8 +267,11 @@ function frame(camera:T.PerspectiveCamera,rotation:T.Matrix4,points:Float32Array
   x0=Math.min(x0,u);x1=Math.max(x1,u)
   y0=Math.min(y0,v);y1=Math.max(y1,v)
  }
- const height=Math.max((x1-x0)/aspect,y1-y0)*1.075/zoom
- const midX=(x0+x1)*.5,midY=(y0+y1)*.5
+ // Leave a consistent strip for the altar, including when a tall bow is rotated.
+ // Tier thumbnails still fill their entire render target.
+ const height=raised?Math.max((x1-x0)/(.87*aspect),(y1-y0)/.608)/zoom:
+  Math.max((x1-x0)/aspect,y1-y0)*1.075/zoom
+ const midX=(x0+x1)*.5,midY=(y0+y1)*.5-(raised?.166*height:0)
  // An off-axis frustum keeps the silhouette centered while rotating around
  // the true mechanical pivot. Framing remains stable on narrow phone screens.
  camera.projectionMatrix.makePerspective(
@@ -284,7 +288,9 @@ export function createForge(guns:T.Group[],environment:T.Texture){
  scene.environmentIntensity=.39
  scene.environmentRotation.set(.13,-.36,.31)
  const rig=new T.Group()
- let dial:ReturnType<typeof forgeDial>|undefined
+ const plinthCamera=new T.OrthographicCamera(-1,1,1,-1,.1,30)
+ plinthCamera.position.z=10
+ let dais:ReturnType<typeof celestialDais>|undefined
  scene.add(rig,new T.HemisphereLight(0xfff2e2,0x6c91c3,.5))
  function light(c:number,k:number,x:number,y:number,z:number){
   const lamp=new T.DirectionalLight(c,k)
@@ -300,7 +306,7 @@ export function createForge(guns:T.Group[],environment:T.Texture){
  const originals=guns.map(g=>g.clone())
  const previews:T.Group[]=[],outlines=new Map<number,Float32Array>()
  const base=new T.Euler(),orbit=new T.Quaternion()
- const views=[[.395,-.34,.20],[.36,2.31,.05],[.68,.37,-2.25]]
+ const views=[[.285,2.01,-.09],[.36,2.31,.05],[.68,.37,-2.25]]
  const parts=guns.map(()=>[] as {battle:T.Group,preview:T.Group}[])
  function prepare(i:number){
   if(previews[i])return
@@ -332,7 +338,7 @@ export function createForge(guns:T.Group[],environment:T.Texture){
  }
  return {
   sync(tiers:number[]){tiers.forEach((tier,i)=>set(i,tier,'battle'))},
-  dispose(){dial?.dispose()},
+  dispose(){dais?.dispose()},
   render(renderer:T.WebGLRenderer,i:number,tier:number,time:number,aspect:number,view?:ForgeView){
    if(!Number.isFinite(aspect)||aspect<=0)return
    set(i,tier,'preview')
@@ -356,16 +362,29 @@ export function createForge(guns:T.Group[],environment:T.Texture){
    orbit.setFromEuler(base.set(pitch+.015*phase,(view?.yaw??0)+.09*phase,0,'XYZ'))
    rig.quaternion.premultiply(orbit)
    rig.updateMatrix()
-   frame(camera,rig.matrix,points,aspect,T.MathUtils.clamp(view?.zoom??1,.6,2.2))
-   if(view&&!dial){
-    dial=forgeDial()
-    scene.add(dial.sprite)
+   frame(camera,rig.matrix,points,aspect,T.MathUtils.clamp(view?.zoom??1,.6,2.2),!!view)
+   if(!view){renderer.render(scene,camera);return}
+   if(!dais){
+    dais=celestialDais()
+    dais.scene.environment=environment
+    dais.scene.environmentIntensity=.48
    }
-   if(dial){
-    dial.sprite.visible=!!view
-    if(view)dial.pose(camera,view.dialTime??time,flash)
-   }
-   renderer.render(scene,camera)
+   // Orthographic altar and perspective weapon share a single transparent viewport.
+   // The base stays level as the user rotates the weapon.
+   const halfWidth=Math.max(1.19,aspect/1.19)
+   const h=2*halfWidth/aspect
+   plinthCamera.left=-halfWidth;plinthCamera.right=halfWidth
+   plinthCamera.top=h*.79;plinthCamera.bottom=-h*.21
+   plinthCamera.updateProjectionMatrix()
+   dais.pose(view.dialTime??time,i,view.region??'coast',flash)
+   const auto=renderer.autoClear
+   try{
+    renderer.autoClear=false
+    renderer.clear()
+    renderer.render(dais.scene,plinthCamera)
+    renderer.clearDepth()
+    renderer.render(scene,camera)
+   }finally{renderer.autoClear=auto}
   }
  }
 }

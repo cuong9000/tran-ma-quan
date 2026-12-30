@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nội thành · Bản duyệt Thành & Phép</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fbebcd;background:radial-gradient(ellipse at top,#193047,#050c18 75%);font:16px/1.45 system-ui,sans-serif;min-height:100dvh}
+main{margin:auto;width:min(99.5vw,calc((100dvh - 102px) * 1.777),1672px)}
+header,nav,footer{display:flex;align-items:center;gap:9px}
+header,footer{justify-content:space-between;padding:7px 1%}
+header{height:59px}
+nav{justify-content:center}
+h1,h2,p{margin:0}
+h1,h2{font:bold 22px/1.2 Georgia,"Times New Roman",serif;color:#ffdb94}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:1px solid #bb925c70;background:#17253a;color:#fff1db;border-radius:9px;padding:7px 15px;font-size:14px}
+button[aria-pressed=true]{background:#194742;border-color:#60edde;color:#eafff8}
+button:focus-visible,a:focus-visible{outline:2px solid #a6fff6;outline-offset:2px}
+figure{margin:0;position:relative}
+img{display:block;width:100%;height:auto;user-select:none;border-radius:10px}
+#sites button{position:absolute;background:transparent;border:0;padding:0;border-radius:18%;width:28%;height:25%;min-height:38px}
+#sites button:focus-visible,#sites button[aria-expanded=true]{outline:2px solid #fcd472;box-shadow:inset 0 0 26px #fcd4727d}
+@media(hover:hover){#sites button:hover{outline:2px solid #ffdb8f;box-shadow:inset 0 0 22px #fcd4727d}nav button:hover{border-color:#efcc92}}
+#sites .walls{left:36%;top:64%;height:29%}
+#sites .repair{left:10%;top:40%;width:30%}
+#sites .mana{left:16%;top:15%}
+#sites .power{left:60%;top:40%;width:30%}
+#sites .haste{left:54%;top:14%}
+#sites.full .mana,#sites.full .haste{top:4%;height:35%}
+aside{position:absolute;top:15%;right:2%;width:min(38%,430px);max-height:81%;overflow:auto;background:linear-gradient(130deg,#142b40fc,#071120fa);box-shadow:0 10px 44px #0009,inset 0 0 0 4px #06111c,inset 0 0 0 5px #c2964b66;border:2px solid #e2ae61;border-radius:16px;padding:clamp(14px,2vw,32px);font-size:clamp(13px,1.1vw,17px)}
+aside.left{left:2%;right:auto}
+aside h2{font-size:1.65em;margin:0 32px .18em 0}
+aside p,aside small{color:#bfd4e4}
+aside small{display:block;margin-top:.9em}
+aside button{position:absolute;top:8px;right:8px;width:40px;height:40px;font-size:23px;padding:0;border:0;background:none}
+article{border-top:1px solid #ca9d594f;margin-top:.9em;padding-top:.6em}
+article strong{color:#8afcd7;display:block}
+article em{color:#ffdc8d;font-style:normal;font-weight:650;float:right}
+footer{min-height:42px;font-size:14px;color:#c3d7e4}
+a{color:#f7d689;flex-shrink:0}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:5/4),(max-width:680px) and (orientation:portrait){
+ main{width:100%}header{height:auto;flex-wrap:wrap;justify-content:center}nav{gap:5px;width:100%}nav button{font-size:13px;padding:7px 8px;min-height:42px}
+ footer{font-size:13px;padding-inline:10px}
+ aside,aside.left{position:relative;inset:auto;margin:10px auto 0;width:95%;max-height:none;font-size:14px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ main{width:min(100vw,calc((100dvh - 49px) * 1.777))}header{height:49px;justify-content:center}h1{display:none}nav button{padding:7px 10px;min-height:38px}
+ footer{font-size:12px;padding:4px}aside{top:2%;max-height:96%;width:49%;right:0;padding:13px;line-height:1.28}aside.left{left:0}
+ aside h2{font-size:1.35em}article strong{display:inline;margin-left:.8em}article strong:after{content:"";display:block}
+ @media(min-aspect-ratio:19/10){aside{right:-10%;width:54%}aside.left{left:-10%}}
+ article{margin-top:.4em;padding-top:.35em}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Nội thành · Bản duyệt</h1>
+<nav aria-label="So sánh các ảnh">
+<button aria-pressed="true">Nền móng</button>
+<button aria-pressed="false">Thành bậc III</button>
+<button aria-pressed="false">Tiệm rèn</button>
+</nav>
+</header>
+<figure>
+<img id="photo" width="1672" height="941" src="01-nen-mong.png" alt="Cổng thành và bốn nền móng ban đầu">
+<div id="sites"></div>
+<aside hidden aria-label="Chi tiết công trình">
+<button id="close" aria-label="Đóng">×</button>
+<div id="info" aria-live="polite"></div>
+<small>Chi phí từng bậc tính bằng Kim Nguyên. Bản duyệt không trừ tiền.</small>
+</aside>
+</figure>
+<footer><span id="hint">Chạm cổng thành hoặc một khu đất để xem ba bậc nâng cấp.</span><a id="open" href="01-nen-mong.png" target="_blank" rel="noopener">Mở ảnh gốc ↗</a></footer>
+</main>
+<script>
+const views=[
+ ['01-nen-mong.png','Cổng thành và bốn nền móng ban đầu'],
+ ['02-noi-thanh-bac-iii.png','Nội thành khi cả năm nhánh đã đạt bậc III'],
+ ['03-tiem-ren.png','Tiệm rèn từ nền móng đến bậc III']
+]
+const plans={
+ walls:['Tường thành','Cổng và hai cánh tường được nâng cùng lúc. Mỗi bậc tăng cả máu hiện tại và tối đa.',[
+  [100,'1.150 máu','Bọc sắt cửa gỗ và xây thêm trụ chống.'],
+  [160,'1.300 máu','Mở rộng vọng lâu, thêm mái thứ hai và giằng đồng.'],
+  [220,'1.450 máu','Gắn phù điêu song long và ngọc hộ thành.']]],
+ repair:['Tu bổ · Tiệm rèn','Xây tiệm giúp mỗi lần sửa thành hồi nhiều máu hơn. Phí sửa vẫn là 100 Kim Nguyên.',[
+  [60,'225 máu/lần','Dựng mái gỗ, lò gạch và đe rèn.'],
+  [100,'300 máu/lần','Xây gian thợ bên trái, thêm ống khói và ống bễ.'],
+  [140,'375 máu/lần','Mở gian thứ hai, lắp đầu rồng đồng trên miệng lò.']]],
+ mana:['Linh lực · Tụ Linh Tháp','Tăng linh lực tối đa và nhận ngay lượng tăng thêm.',[
+  [80,'120 linh lực','Dựng tháp bát giác một tầng trên giếng ngọc.'],
+  [120,'140 linh lực','Thêm tầng hai, mở các máng nước quanh chân tháp.'],
+  [160,'160 linh lực','Dựng tầng ba, nâng tinh thể lên khỏi chóp tháp.']]],
+ power:['Pháp lực · Điện Ngự Pháp','Tăng sát thương Lôi, Hỏa và Kiếm. Các phép vẫn dùng được trước khi xây điện.',[
+  [100,'115% sát thương','Dựng chính điện và khắc trận đồ dưới sân.'],
+  [160,'130% sát thương','Mở hai gian phụ, đặt đài lửa và giá kiếm.'],
+  [220,'145% sát thương','Lợp mái kép, kích hoạt linh châu, hỏa liên và kiếm trận.']]],
+ haste:['Hồi chiêu · Đài Quan Tinh','Giảm thời gian hồi cả bốn kỹ năng. Giữ nguyên phần trăm tiến độ của chiêu đang hồi.',[
+  [100,'Giảm 10%','Dựng đài tròn và lắp đồng hồ đồng.'],
+  [160,'Giảm 20%','Dựng cột đá, hành lang và vòng thiên văn.'],
+  [220,'Giảm 30%','Nâng quả cầu thiên văn lên trên mái vòm mở, thắp sao giữa tâm.']]]
+}
+const aside=document.querySelector('aside'),photo=document.querySelector('#photo'),sites=document.querySelector('#sites')
+const tabs=[...document.querySelectorAll('nav button')]
+let active
+function dismiss(focus){
+ if(active){active.setAttribute('aria-expanded','false');if(focus)active.focus({preventScroll:true})}
+ active=null;aside.hidden=true
+}
+Object.entries(plans).forEach(([id,[name,desc,steps]])=>{
+ const b=document.createElement('button')
+ b.className=id;b.setAttribute('aria-label',name);b.setAttribute('aria-expanded','false');sites.appendChild(b)
+ b.onclick=()=>{
+  if(active===b){dismiss(true);return}
+  dismiss(false);active=b;b.setAttribute('aria-expanded','true')
+  aside.classList.toggle('left',id==='power'||id==='haste')
+  document.querySelector('#info').innerHTML=`<h2>${name}</h2><p>${desc}</p>`+steps.map(([cost,value,change],i)=>
+   `<article><em>${cost} KN</em><b>Bậc ${['I','II','III'][i]}</b><strong>${value}</strong>${change}</article>`).join('')
+  aside.hidden=false;aside.scrollTop=0
+ }
+})
+tabs.forEach((b,i)=>b.onclick=()=>{
+ dismiss(false)
+ tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+ photo.src=views[i][0];photo.alt=views[i][1];document.querySelector('#open').href=photo.src
+ sites.classList.toggle('full',i===1);sites.hidden=i===2
+ document.querySelector('#hint').textContent=i===2?'Cùng một nền đất, ba lần mở rộng tiệm rèn.':'Chạm cổng thành hoặc một khu đất để xem ba bậc nâng cấp.'
+})
+document.querySelector('#close').onclick=()=>dismiss(true)
+photo.onclick=()=>dismiss(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss(true)})
+</script>
+</body>
+</html>

@@ -1,3 +1,17 @@
+P52 · Đã chuyển Thành & Phép thành nội thành 3D với tường có sẵn và bốn nền móng. Chạm trực tiếp để xem trước, xây dựng và nâng đến bậc III. Giữ giá, chỉ số và tiến trình. Đạt 825 kiểm thử và build, kiểm tra Chrome trên năm quan. [Xem ảnh và video](p52/index.html) · [Báo cáo](p52/README.md).
+
+P51 · Đã dựng Thành & Phép 3D, thêm camera và minh họa riêng cho năm nhánh. Nâng bậc và tiến hóa vũ khí có thông báo thành công. Dấu bậc đồng bộ giữa trại và bệ bắn. Đạt 816 kiểm thử, build và kiểm tra Chrome trên năm quan. [Video, ảnh và kiểm tra](p51/README.md).
+
+P50 · Đã tích hợp Thiên Cơ Đài vào năm quan, nâng cấp Nỏ Liên Châu, Pháo Linh Lực và Cung Thiên Long dùng chung với kho, lò rèn và chiến đấu. Hộp tên phía sau nỏ chỉ hiện ở chế độ xem mẫu. Có hướng dẫn triệu hồi và xem trước miễn phí năm thần thú. Đạt 802 kiểm thử, build và hai lượt kiểm tra Chrome trên bản phát triển và bản đóng gói. Chưa thử trên điện thoại thật hoặc phát hành. [Chơi thử, ảnh và báo cáo](p50/README.md).
+
+P49 · Đã đồng bộ vị trí, tỉ lệ và chuyển động thần thú ở bốn quan theo Hải Long Quan, gồm cả lúc tải trại cũ. Giữ nhịp nhận Ma Hồn từng vùng. Đạt 796 kiểm thử, kiểm tra trên năm chiến trường trong bản phát triển và bản đóng gói. Chưa phát hành. [Chơi thử và đối chiếu](p49/README.md).
+
+P48 · Nối đài giữa với hai cánh bằng bậc đá, dùng cùng bệ và thứ tự như Xây dựng. Tháp phóng tên, sét, hỏa cầu và khối băng. Kiếm Trận phóng tối đa sáu kiếm, Hộ Thành và Liên Hoa phát sáng theo nhịp hồi riêng. Đạt 766 kiểm thử và kiểm tra bản đóng gói. Chưa thử điện thoại thật hoặc phát hành. [Chơi thử](http://127.0.0.1:5173/?preview=volleys) · [Ảnh động và kiểm tra](p48/README.md).
+
+P47 · Hoàn thành ba trận pháp và chín tạo hình 3D theo tài liệu và ảnh người chơi gửi. Đã kiểm tra đổi hệ, nâng cấp, hồi khiên, vệt kiếm, hồi máu, lưu và tải lại. Đạt 752 kiểm thử và 11 cảnh trên mỗi bản phát triển, bản đóng gói. Đã xuất và đọc lại chín GLB. Không còn tác vụ tạo hình chờ xử lý. Chưa đo trên điện thoại thật. P47 chạy cục bộ, chưa đưa lên hosting. [Mở ba thẻ](http://127.0.0.1:5173/?preview=wards) · [Bằng chứng và giới hạn](p47/README.md).
+
+P45–P46 · Đã xác minh GitHub và game2.cuongnm.click tại commit e1926af. Tệp HTML có khác biệt xuống dòng giữa Windows và Linux. Các tệp mã và tài nguyên đều khớp.
+
 P46 · Hoàn tất 12 trụ tự vận hành, kỹ năng theo bậc và bảng VI/EN theo thiet-ke-tru-thap-tien-hiep.md. Một mái, đế cố định, tỉ lệ thân và vũ khí 40/60, chiều cao 100/115/130%. Bản phác thảo đầu thú trước đây không dùng trong game. Đã thử trại P45, 745 ca kiểm thử, build, 21 cảnh phát triển, 20 cảnh đóng gói và 12 GLB. Chưa thử điện thoại thật hoặc phát hành. [Trại mẫu](http://127.0.0.1:5173/?preview=towers) · [Mẫu và giới hạn](p46/README.md).
 
 P45 · Phòng tuyến 3D theo [hai concept đã duyệt](../assets/concepts/p45-phong-tuyen/README.md). Bốn bệ riêng, hai lệnh mỗi trại, dùng chung các hệ đã mở. Đã thử xây, đổi hệ, tải lại trại, vào đợt 7 và quan sát 30 góc chiến đấu. Đạt 720 kiểm thử, build và kiểm tra 66 tệp. Chưa thử điện thoại thật. [Trại mẫu](http://127.0.0.1:5173/?preview=defenses) · [Video](p45/fortifications.webm) · [Báo cáo](p45/README.md).

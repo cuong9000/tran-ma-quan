@@ -42,6 +42,8 @@ export class Garrison {
  readonly effects=new TowerEffects()
  get fires(){return this.effects.fires}
  private refresh=0
+ shieldAge=Infinity
+ get shieldCharge(){return this.refresh?14-this.refresh:0}
  private bowWait=1
  private towerWait=Array<number>(siteCount).fill(.7)
  private claimed=Array<number|Raider|undefined>(siteCount).fill(undefined)
@@ -70,6 +72,7 @@ export class Garrison {
  depart(enemies?:Enemy[]){
   this.shield=this.maxShield
   this.refresh=0
+  this.shieldAge=Infinity
   this.volleys.length=0
   this.effects.reset()
   if(enemies)for(const e of enemies)e.towerBurn=e.slowed=undefined
@@ -147,8 +150,10 @@ export class Garrison {
  update(g:Game,dt:number,hit:(g:Game,e:Enemy,power:number)=>void){
   this.effects.update(g,dt,hit)
   if(g.state!=='combat')return
+  this.shieldAge+=dt
   if(this.refresh>0&&(this.refresh-=dt)<=1e-8){
    this.refresh=0
+   this.shieldAge=0
    this.shield=this.maxShield
   }
   if((this.bowWait-=dt)<=0)this.bowWait=this.shoot(g)?(g.command.order==='attack'?2.1:2.8):.25

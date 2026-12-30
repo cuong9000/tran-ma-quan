@@ -1,0 +1,263 @@
+/* One shared WebGL canvas sits below the accessible controls. */
+main.celestial>section{position:relative;width:100%;height:100%;max-height:none;padding:0;overflow:hidden;text-shadow:none}
+.celestial button{border:none;border-radius:0;cursor:pointer;margin:0;padding:0;font:inherit;color:inherit;background:none;touch-action:manipulation}
+.celestial button:is(:hover,:focus-visible),.celestial summary:hover{filter:brightness(1.24)}
+.celestial :focus-visible{outline:2px solid #84ffec;outline-offset:-3px}
+.celestial button:active{filter:brightness(1.5)}
+.celestial button:disabled{opacity:.64}
+.celestial .cel-back svg{width:1.42em;height:1.42em}
+.celestial .cel-fort em{font-style:normal}
+.celestial .cel-edge{position:absolute;pointer-events:none}
+.celestial .cel-tabs,.celestial .mode-picker{pointer-events:auto;margin:0;border:0}
+.celestial #showcase{position:absolute;inset:21.6% 3% 14.4%;pointer-events:auto;touch-action:none}
+.celestial #showcase:before{display:none}
+.celestial h2{margin:0}
+.celestial .cel-title{white-space:nowrap}
+.celestial .cel-title,.celestial .cel-tactic{min-width:0}
+.celestial .cel-tab b svg{height:1em}
+.celestial .cel-portrait{min-width:0;justify-content:flex-start}
+.celestial .cel-portrait:is(:hover,:focus-visible) .cel-frame{box-shadow:0 0 0 2px #87ffef,0 0 .86em #3ce8dc}
+.celestial .cel-portrait *{pointer-events:none}
+main.celestial{background:none;display:block;padding:0;color:#fff0cd;font:550 1.94dvh/1.35 'Segoe UI',Arial,sans-serif;--gold:#f6d391;--teal:#86f3de;--edge:linear-gradient(125deg,#925827 0%,#ffe7a6 18%,#a56832 37%,#f7d18c 62%,#9e6835 82%,#ffe4a2);--cut:polygon(.65em 0,calc(100% - .65em) 0,100% .65em,100% calc(100% - .65em),calc(100% - .65em) 100%,.65em 100%,0 calc(100% - .65em),0 .65em);--center:32.5vw;--navy:linear-gradient(174deg,#183345ed,#061828fa 54%,#041524fc)}
+.celestial header,.celestial .cel-title,.celestial .cel-back,.celestial .cel-fort,.celestial .cel-tabs,.celestial .cel-tab,.celestial .cel-tab b,.celestial .mode-picker,.celestial .mode-picker button,.celestial .cel-drag,.celestial .cel-band,.celestial .cel-spell,.celestial .cel-spell span,.celestial .cel-portrait b,.celestial .cel-go,.celestial .cel-stats{display:flex;align-items:center;justify-content:center}
+.celestial header{position:absolute;top:0;width:100%;height:11.4dvh}
+.celestial .cel-title{gap:.6em;font:700 5.6dvh/1.13 'Times New Roman';filter:drop-shadow(0 .05em .03em #170805) drop-shadow(0 .04em .17em #000)}
+.celestial .cel-title strong,.celestial h2{background:linear-gradient(#fffce4 18%,#ffedb8 42%,#efbd77 72%,#fff4cf 94%);color:transparent;background-clip:text}
+.celestial .cel-title i,.celestial .cel-band i{display:block;position:relative;height:1px;width:2.9em;background:linear-gradient(90deg,transparent,#edc878)}
+.celestial .cel-title i:after,.celestial .cel-band i:after{content:'';height:.19em;width:.19em;background:#9b692a;border:1px solid #fff0ba;box-shadow:0 0 0 2px #423821,0 0 0 3px #e9c27a;position:absolute;right:0%;top:50%;transform:translate(0,-50%) rotate(45deg)}
+.celestial .cel-title i:before{content:'';position:absolute;right:.17em;top:-.18em;width:1.65em;height:.4em;background:linear-gradient(120deg,#b37d40,#ffe7a8);clip-path:polygon(0 50%,76% 32%,60% 0,100% 50%,60% 100%,76% 68%)}
+.celestial .cel-title i:last-child,.celestial .cel-band i:last-child{transform:scaleX(-1)}
+.celestial .cel-back,.celestial .cel-fort,.celestial .mode-picker,.celestial .cel-tabs,.celestial .cel-hud{position:absolute;isolation:isolate;clip-path:var(--cut);background:var(--edge)}
+.celestial .cel-back,.celestial .cel-fort{top:3.1dvh;min-height:5.25dvh;gap:.55em;padding:.22em 1.2em;color:var(--gold)}
+.celestial .cel-back:after,.celestial .cel-fort:after,.celestial .cel-hud:after{position:absolute;content:"";inset:1px;background:var(--navy);clip-path:inherit;z-index:-2}
+.celestial .cel-back{left:2.4vw}
+.celestial .cel-fort{right:2.4vw}
+.celestial .cel-fort b{color:var(--teal)}
+.celestial .cel-fort span,.celestial .cel-tab i,.celestial .cel-spell i{aspect-ratio:1;border-radius:50%;background:url(/insignia.webp) no-repeat 0 0 / 300% 200%;box-shadow:0 0 0 1px #c69c62,0 0 0 3px #010513,0 0 0 4px #d297454f}
+.celestial .cel-fort span{width:1.8em;margin-right:.17em}
+.celestial .cel-hero{position:absolute;inset:0;pointer-events:none;width:calc(2 * var(--center))}
+.celestial .cel-tabs,.celestial .cel-actions,.celestial .mode-picker,.celestial .cel-drag{position:absolute;left:50%;transform:translateX(-50%)}
+.celestial .cel-tabs{top:12.7dvh;width:88%;gap:1px;padding:1px;height:8.2dvh;white-space:nowrap;font-size:1.99dvh}
+.celestial .cel-tab{height:100%;gap:.6em;flex:1 1 auto;background:linear-gradient(#0e2537,#06111f);color:#e4e8e6;position:relative;padding:0 .48em}
+.celestial .cel-tab i{width:2.52em;flex:none}
+.celestial .cel-tab[aria-pressed=true]{background:linear-gradient(#07333e,#075058 74%,#117874);color:#fff6cf;box-shadow:inset 0 -3px 0 #78fff1;}
+
+.celestial .cel-tab[aria-pressed=true]:after{content:'';position:absolute;background:#a3fff3;width:.55em;height:.55em;bottom:.13em;transform:rotate(45deg);box-shadow:0 0 12px #8affe7}
+.celestial .cel-tab b{color:#ffd88c;gap:.14em}
+.celestial .cel-tab b svg{width:1.05em}
+.celestial .cel-actions{bottom:3.4dvh;height:10.7dvh;width:100%}
+.celestial .cel-drag{color:#c5e9e5;gap:.56em;font-size:1.84dvh;text-shadow:0 .1em .25em #000}
+.celestial .cel-drag svg{color:#efda9f}
+.celestial .mode-picker{bottom:0;height:6.2dvh;gap:1px;padding:1px;font-size:2.1dvh;white-space:nowrap}
+.celestial .mode-picker button{min-width:9.15em;height:100%;background:linear-gradient(#10293b,#030e1d);gap:.65em}
+.celestial .mode-picker button[aria-pressed=true]{background:linear-gradient(175deg,#227e7c,#084349);color:#d1fff0;box-shadow:inset 0 -2px #8dffea;}
+.celestial .mode-picker button:before{content:'';width:.39em;height:.39em;border:1px solid #dfbd81;transform:rotate(45deg)}
+.celestial .mode-picker button[aria-pressed=true]:before{background:#fff0c1;box-shadow:0 0 .5em #ffda70}
+.celestial .cel-hud{top:12.7dvh;right:2.4vw;bottom:3.4dvh;width:33.65vw;--cut:polygon(5% 0,95% 0,100% 3.5%,100% 96.5%,95% 100%,5% 100%,0 96.5%,0 3.5%);padding:3.45dvh 2.16vw 3.25dvh;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.celestial .cel-hud:after{background:radial-gradient(ellipse at 40% -5%,#1b4453,#0b2133 28%,#071625 63%,#0a2232);inset:2px}
+.celestial .cel-edge{background:url(/inlay.svg) no-repeat center/100% 100%;z-index:-1;inset:1px}
+.celestial .cel-band{gap:1.12em}
+.celestial .cel-band i{width:3.1em}
+.celestial .cel-band i:after{width:.29em;height:.29em;box-shadow:0 0 0 2px #835a2c}
+.celestial h2{font:700 3.16dvh/1.28 'Times New Roman';margin:0;white-space:nowrap;filter:drop-shadow(0 1px 2px #020911)}
+.celestial h2 small{font-size:.42em;vertical-align:middle;color:#dbb269;margin:0 .38em}
+.celestial .cel-stats{margin-top:.45em;color:#d6ede9;font-size:1.93dvh}
+.celestial .cel-tip{margin:.36em auto 0;color:#c4d2da;font-weight:400}
+.celestial .cel-rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#d6a96366 14%,#d6a963b0 50%,#d6a96366 86%,transparent)}
+.celestial .cel-spells,.celestial .cel-spirits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.celestial .cel-spell{flex-direction:column;gap:.55em;line-height:1.1;position:relative}
+.celestial .cel-spell:not(:last-child):after{content:'';width:1px;height:70%;position:absolute;right:0;background:linear-gradient(transparent,#a6cdca54,transparent)}
+.celestial .cel-spell span{gap:.31em}
+.celestial .cel-spell i{display:grid;place-items:center;width:2.35em}
+.celestial .cel-spell:nth-child(1) i{background-position:50% 0}
+.celestial .cel-spell:nth-child(2) i{background-position:100% 0}
+.celestial .cel-spell:nth-child(3) i{background:radial-gradient(ellipse at 40% 68%,#ff9614,#ba2108 35%,#410514 70%,#190422)}
+.celestial .cel-spell:nth-child(4) i{background:radial-gradient(ellipse at 50% 44%,#7effee,#0f7a99 30%,#142957 66%,#100829)}
+.celestial .cel-spell i svg{width:95%;filter:drop-shadow(0 0 2px #fffc)}
+.celestial kbd{font:650 .79em/1.45 'Segoe UI';min-width:1.62em;padding:0 .29em;color:#f1f6f7;border:1px solid #738998;border-radius:.22em;background:linear-gradient(#294255,#0a1627);display:inline-block;box-shadow:0 .14em .08em #0008}
+.celestial .cel-spell b{color:#94eafe;display:flex;align-items:center;gap:.35em;font-size:.96em;margin-top:-.3em}
+.celestial .cel-spell b:before{content:'';width:.44em;height:.44em;background:linear-gradient(120deg,#b7f9ff,#00b7fc);transform:rotate(45deg);box-shadow:0 0 .4em #1f96ec}
+.celestial .cel-tagline{color:#a1e4da;font-weight:500;margin:.38em 0 1em;font-size:1.85dvh}
+.celestial .cel-spirits{grid-template-columns:repeat(5,minmax(0,1fr));gap:.36em}
+.celestial .cel-portrait{display:flex;flex-direction:column;align-items:center;gap:.27em}
+.celestial .cel-frame{width:87%;aspect-ratio:1;border-radius:50%;padding:2px;background:var(--edge);position:relative;box-shadow:0 0 0 2px #020b17,0 0 0 3px #b8945080,0 .18em .52em #01070e}
+.celestial .cel-face{width:100%;height:100%;overflow:hidden;position:relative;border-radius:50%}
+.celestial .cel-face:after{content:'';width:177.7778%;height:100%;position:absolute;left:50%;transform:translateX(calc(-50% + var(--o)));background:url(/guardian-portraits.webp) var(--p) center / 500% 100% no-repeat}
+.celestial .cel-frame kbd{position:absolute;right:-.2em;bottom:-.13em;background:#13202f;color:#ffe2a6;border-color:#c69c62;font-size:.76em}
+.celestial .cel-portrait span{font-size:1.58dvh;white-space:nowrap;margin-top:.34em}
+.celestial .cel-portrait b{color:#edd6ff;font-size:1.9dvh;gap:.11em}
+.celestial .cel-portrait b svg,.celestial .cel-soul svg{width:1.07em;filter:drop-shadow(0 0 .18em #a057ef9e)}
+.celestial .cel-steps{padding:.55em 0 .62em;font-size:1.91dvh;color:#e5ecf0;line-height:1.75;background:linear-gradient(90deg,transparent,#28364f85 22%,#28364f85 78%,transparent);border-block:1px solid;border-image:linear-gradient(90deg,transparent,#9b8b7090,transparent) 1}
+.celestial .cel-steps b{color:#efd2ff}
+.celestial .cel-steps em{font-size:1.3em;color:var(--gold);font-style:normal;margin:0 .35em}
+.celestial .cel-steps strong{color:var(--gold)}
+.celestial .cel-soul svg{vertical-align:-.235em;margin:0 .16em}
+.celestial .cel-steps kbd{font-size:.89em;color:#ffe3a1;border-color:#c3975d;margin:0 .2em}
+.celestial .cel-go{margin:0 auto;width:92%;height:8.7dvh;font:700 3.63dvh 'Times New Roman';color:#fff5cd;position:relative;filter:drop-shadow(0 2px 9px #0008);text-shadow:0 2px .15em #3e0b08}
+.celestial .cel-go:before,.celestial .cel-go:after{position:absolute;content:'';inset:0;z-index:-1;background:url(/seal.svg) center / 100% 100% no-repeat}
+.celestial .cel-go:before{background:linear-gradient(#ffe49e 6%,#e2a249 12%,#ba4c17 15%,#b52d18 37%,#89170d 70%,#ba3912 83%,#ffdb70 90%,#dda340);clip-path:polygon(2% 50%,10% 8%,90% 8%,98% 50%,90% 92%,10% 92%);inset:2px}
+.celestial .cel-touch,.celestial .cel-short{display:none}
+@media (max-height:560px) and (min-aspect-ratio:6/5){
+main.celestial{font-size:3.1dvh;--center:29.8vw}
+.celestial .cel-wide,.celestial .cel-long,.celestial .cel-portrait span,.celestial .cel-frame kbd{display:none}
+.celestial .cel-short{display:inline}
+.celestial .cel-title{font-size:6.1dvh;gap:.68em}
+.celestial .cel-title i{width:2.7em}
+.celestial header{height:12.6dvh}
+.celestial .cel-back,.celestial .cel-fort{top:2.2dvh;font-size:3.2dvh;height:8.6dvh;padding:0 1em}
+.celestial .cel-back{left:1.8vw}
+.celestial .cel-fort{right:1.8vw}
+.celestial .cel-tabs{top:13.7dvh;width:91%;font-size:3.45dvh;height:10dvh}
+.celestial .cel-tab{gap:.47em}
+.celestial .cel-tab i{width:2em}
+.celestial .cel-tab b{font-size:.94em}
+.celestial .cel-hud{top:13.7dvh;right:1.8vw;width:38.3vw;bottom:2.45dvh;padding:2.8dvh 2.02vw 2.1dvh}
+.celestial .cel-hud:after{inset:1px}
+.celestial .cel-edge{inset:0}
+.celestial .cel-tactic{display:flex;align-items:center;justify-content:center;gap:1.5vw}
+.celestial .cel-tactic .cel-band i{display:none}
+.celestial .cel-tactic h2{font-size:3.99dvh}
+.celestial .cel-stats{font-size:3.03dvh;margin:0}
+.celestial .cel-band{gap:.9em}
+.celestial .cel-band i{width:2.58em}
+.celestial .cel-guard h2{font-size:4.86dvh}
+.celestial .cel-spell{gap:.38em;font-size:3.05dvh}
+.celestial .cel-spell i{width:2.05em}
+.celestial .cel-spell span{font-size:3dvh}
+.celestial .cel-spell b{font-size:2.92dvh;margin-top:-.23em}
+.celestial .cel-tagline{font-size:3.05dvh;margin:.15em 0 .72em}
+.celestial .cel-portrait{gap:.36em}
+.celestial .cel-portrait b{font-size:3.06dvh}
+.celestial .cel-frame{width:85%;padding:1px}
+.celestial .cel-steps{font-size:3.14dvh;line-height:1.3;padding:.2em 0 .14em}
+.celestial .cel-go{font-size:5.1dvh;height:11.46dvh;width:88%}
+.celestial .cel-actions{height:15.6dvh;bottom:2.55dvh}
+.celestial .mode-picker{height:9.5dvh;font-size:3.39dvh}
+.celestial .cel-drag{font-size:2.98dvh}
+.celestial .mode-picker button{min-width:7.95em}
+}
+@media(pointer:coarse) and (max-height:560px) and (min-aspect-ratio:6/5){
+.celestial .cel-drag:before{content:"↔";color:#f5d189;font-size:1.22em}
+.celestial .cel-drag{line-height:1.16;top:.21em}
+.celestial .cel-tactic{gap:1.4vw}
+.celestial .cel-tactic h2{font-size:3.8dvh}
+.celestial .cel-stats{font-size:2.94dvh}}
+
+
+
+
+.celestial .cel-decide{display:flex;align-items:center;justify-content:center;gap:.3em}
+.celestial .cel-continue{color:var(--teal);font-size:1em;line-height:1.3;min-height:44px;min-width:31%;padding:.24em;border:1px solid #be9358;background:#0c434a}
+.celestial .cel-continue span{display:block;font-size:.84em;color:#fbd993}
+.celestial .cel-continue+.cel-go{width:65%;font-size:2.65dvh}
+.celestial .cel-help{position:absolute;left:2.4vw;bottom:4dvh;z-index:3}
+.celestial .cel-help summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:max(42px,5dvh);aspect-ratio:1;border-radius:50%;background:#071829eb;border:1px solid #d8ad69;color:var(--gold);font:700 1.3em Georgia}
+.celestial .cel-help[open] summary{color:var(--teal)}
+.celestial .cel-help>div{position:absolute;bottom:115%;left:0;width:min(55vw,28em);padding:1em;border:1px solid #c7a462;border-radius:6px;background:#051729f7;max-height:70dvh;overflow:auto;box-shadow:0 12px 45px #000a}
+.celestial .cel-help p{margin:.55em 0 0;font:500 1em/1.4 'Segoe UI',sans-serif}
+.celestial #note:not(:empty){position:absolute;bottom:16%;left:4vw;max-width:52vw;background:#170e09ea;padding:.6em;color:#fbcb93}
+.celestial .mode-picker[data-trial=nightmare] [aria-pressed=true]{background:linear-gradient(#9d5629,#4d2313)}
+.celestial .mode-picker[data-trial=calamity] [aria-pressed=true]{background:linear-gradient(#922948,#470f2f)}
+.celestial .mode-picker button{min-height:0;min-width:min(9.15em,15.4vw);padding:0 .52em;font-size:inherit}
+.celestial .mode-picker{margin:0}
+.celestial .cel-frame{max-width:8.6dvh}
+@media(pointer:coarse){
+ .celestial .cel-pc{display:none!important}
+ .celestial span.cel-touch{display:inline}
+ .celestial div.cel-touch,.celestial p.cel-touch{display:block}
+ .celestial .cel-drag svg{display:none}
+ .celestial .cel-drag:before{content:"↔";color:var(--gold)}
+}
+@media(max-aspect-ratio:8/5){
+ .celestial .cel-short{display:inline}
+ .celestial .cel-long,.celestial .cel-portrait span,.celestial .cel-band i{display:none}
+ main.celestial{--center:29.6vw}
+ .celestial .cel-hud{width:38.8vw;right:1.65vw}
+ .celestial .cel-tabs{width:93%}
+ .celestial .cel-stats{flex-wrap:wrap}
+ .celestial .cel-help{left:1.2vw}
+ .celestial .cel-title i{width:1.6em}
+}
+@media(max-height:560px) and (min-aspect-ratio:6/5){
+ .celestial .cel-frame{max-width:min(11.5dvh,5.72vw)}
+ .celestial .cel-tactic{gap:1vw}
+ .celestial .cel-tactic h2{font-size:min(3.85dvh,1.83vw)}
+ .celestial .cel-tactic .cel-stats{font-size:min(3dvh,1.64vw)}
+ .celestial .cel-actions{height:16.1dvh}
+ .celestial .mode-picker{height:max(38px,10.5dvh);font-size:min(3.38dvh,1.85vw)}
+ .celestial .mode-picker button{min-width:13.4vw;padding-inline:.25em}
+ .celestial .cel-help{left:1.6vw;bottom:2.5dvh}
+ .celestial .cel-continue{min-height:36px}
+ .celestial .cel-continue+.cel-go{font-size:min(3.8dvh,2.04vw)}
+ .celestial .cel-tabs{height:max(39px,10dvh);font-size:min(3.38dvh,1.77vw)}
+ .celestial #showcase{inset:24.5% 2% 16.8%}
+ .celestial .cel-band h2{max-width:100%}
+ .celestial .cel-tab{gap:.33em}
+ .celestial .cel-steps{font-size:min(3.15dvh,1.79vw)}
+ .celestial .cel-tagline{font-size:min(3.06dvh,1.73vw)}
+ .celestial .cel-title{font-size:min(6.2dvh,3.38vw)}
+ .celestial .cel-help summary{width:38px}
+ .celestial .cel-back,.celestial .cel-fort{font-size:min(3.2dvh,1.82vw)}
+ .celestial .cel-drag{top:0;line-height:1.08}
+ .celestial .cel-tabs .cel-tab i{width:1.84em}
+ .celestial .cel-portrait span{display:none}
+ .celestial .cel-frame kbd{display:none}
+}
+@media(max-aspect-ratio:6/5),(max-width:539px){
+ main.celestial{--center:50vw;font-size:clamp(11.5px,min(1.84dvh,3.35vw),18px)}
+ .celestial header{height:7dvh}
+ .celestial .cel-title{font-size:min(5.2vw,3.65dvh);max-width:52%}
+ .celestial .cel-title i,.celestial .cel-fort em,.celestial .cel-back span,.celestial .cel-stats span,.celestial .cel-tip,.celestial .cel-tab i{display:none}
+ .celestial .cel-fort,.celestial .cel-back{top:1dvh;height:5dvh;min-height:32px;padding:0 .67em;gap:.25em;font-size:min(2.7vw,1.64dvh)}
+ .celestial .cel-back{width:11vw}
+ .celestial .cel-fort span{width:1.45em}
+ .celestial .cel-tabs{top:7.8dvh;width:94%;height:5.8dvh;font-size:1em;min-height:33px}
+ .celestial #showcase{inset:14.1% 4% 56.1%}
+ .celestial .cel-actions{bottom:48.1%;height:7.95dvh}
+ .celestial .cel-drag{line-height:1;font-size:.85em;white-space:nowrap}
+ .celestial .cel-drag svg{max-height:1em}
+ .celestial .mode-picker{height:5.35dvh;font-size:1em;width:77%}
+ .celestial .mode-picker button{flex:1;padding:0;gap:.32em}
+ .celestial .cel-help{bottom:48.1%;left:1.5vw}
+ .celestial .cel-help summary{width:min(9.3vw,5.35dvh)}
+ .celestial .cel-help>div{width:90vw;max-height:40dvh}
+ .celestial .cel-hud{inset:53% 3.3vw 1.5%;width:auto;padding:2.05dvh 5vw 1.4dvh}
+ .celestial .cel-tactic{display:flex;justify-content:center;align-items:center;gap:1em}
+ .celestial .cel-tactic h2{font-size:1.08em}
+ .celestial .cel-stats{margin:0;font-size:.92em}
+ .celestial .cel-spell{font-size:1em;flex-direction:row;flex-wrap:wrap;gap:.5em}
+ .celestial .cel-spell i{width:min(2.3em,4.25dvh)}
+ .celestial .cel-spell span{display:none}
+ .celestial .cel-spell b{margin:0}
+ .celestial .cel-guard h2{font-size:1.33em}
+ .celestial .cel-tagline{font-size:.97em;margin:0 0 .66em}
+ .celestial .cel-frame{width:77%;max-width:6.8dvh}
+ .celestial .cel-portrait b{font-size:1em}
+ .celestial .cel-steps{padding:.15em 0;font-size:.99em;line-height:1.34}
+ .celestial .cel-go{height:6.55dvh;width:min(82%,37dvh);font-size:1.49em}
+ .celestial .cel-continue+.cel-go{font-size:1.15em}
+ .celestial .cel-continue{min-height:35px}
+}
+@media(max-height:365px) and (min-aspect-ratio:6/5){
+ .celestial .cel-help summary{width:34px}
+ .celestial .cel-drag{display:none}
+ .celestial .cel-go{height:11dvh}
+ .celestial .cel-steps{padding:0}
+ .celestial .cel-hud{padding-block:2.5dvh}
+}
+@supports(padding:max(0px)){
+ main.celestial{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .celestial .cel-hero{width:calc(2 * var(--center) - env(safe-area-inset-left) - env(safe-area-inset-right))}
+}
+
+/* Allow the two-word English names to use the space below each portrait. */
+:lang(en) .celestial .cel-portrait span{
+ white-space:normal;line-height:1.08;max-width:100%;min-height:2.16em;text-wrap:balance
+}
+.celestial .cel-portrait b{margin-top:auto}
+@media(max-height:560px) and (min-aspect-ratio:6/5){
+ .celestial .cel-tactic{gap:.65em}
+ .celestial .cel-tactic .cel-stats{font-size:min(3dvh,1.49vw)}
+ .celestial .cel-tactic h2{font-size:min(3.85dvh,1.81vw)}
+ .celestial .cel-tab[aria-pressed=true]:after{width:.4em;height:.4em;bottom:0}
+}

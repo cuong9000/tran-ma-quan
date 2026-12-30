@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "runId": "guardians-1798598498668",
+ "captures": [
+  {
+   "mode": "desktop",
+   "state": "coast",
+   "report": "artifacts/p49/checks/guardians-1798598498668/desktop-coast.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "mountain",
+   "report": "artifacts/p49/checks/guardians-1798598498668/desktop-mountain.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "grove",
+   "report": "artifacts/p49/checks/guardians-1798598498668/desktop-grove.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "heaven",
+   "report": "artifacts/p49/checks/guardians-1798598498668/desktop-heaven.json"
+  },
+  {
+   "mode": "desktop",
+   "state": "abyss",
+   "report": "artifacts/p49/checks/guardians-1798598498668/desktop-abyss.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "coast",
+   "report": "artifacts/p49/checks/guardians-1798598498668/mobile-coast.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "mountain",
+   "report": "artifacts/p49/checks/guardians-1798598498668/mobile-mountain.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "grove",
+   "report": "artifacts/p49/checks/guardians-1798598498668/mobile-grove.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "heaven",
+   "report": "artifacts/p49/checks/guardians-1798598498668/mobile-heaven.json"
+  },
+  {
+   "mode": "mobile",
+   "state": "abyss",
+   "report": "artifacts/p49/checks/guardians-1798598498668/mobile-abyss.json"
+  }
+ ]
+}

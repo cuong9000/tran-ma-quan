@@ -1,0 +1,235 @@
+{
+  "checks": [
+    {
+      "mode": "portrait",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "lang": "en",
+      "reduced": false,
+      "start": {
+        "gold": 415,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 0,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 70,
+          "calls": 89,
+          "triangles": 194926,
+          "points": 28,
+          "lines": 0,
+          "geometries": 70,
+          "textures": 15
+        }
+      },
+      "after": {
+        "gold": 315,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 1,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 166,
+          "calls": 58,
+          "triangles": 148834,
+          "points": 28,
+          "lines": 0,
+          "geometries": 76,
+          "textures": 15
+        }
+      }
+    },
+    {
+      "mode": "phone",
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "lang": "vi",
+      "reduced": false,
+      "start": {
+        "gold": 415,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 0,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 70,
+          "calls": 89,
+          "triangles": 194926,
+          "points": 28,
+          "lines": 0,
+          "geometries": 70,
+          "textures": 15
+        }
+      },
+      "after": {
+        "gold": 315,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 1,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 165,
+          "calls": 75,
+          "triangles": 173592,
+          "points": 28,
+          "lines": 0,
+          "geometries": 77,
+          "textures": 15
+        }
+      }
+    },
+    {
+      "mode": "desktop",
+      "width": 1440,
+      "height": 810,
+      "touch": false,
+      "lang": "vi",
+      "reduced": false,
+      "start": {
+        "gold": 415,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 0,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 71,
+          "calls": 89,
+          "triangles": 194926,
+          "points": 28,
+          "lines": 0,
+          "geometries": 70,
+          "textures": 15
+        }
+      },
+      "after": {
+        "gold": 315,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 1,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 182,
+          "calls": 71,
+          "triangles": 168448,
+          "points": 28,
+          "lines": 0,
+          "geometries": 76,
+          "textures": 15
+        }
+      }
+    },
+    {
+      "mode": "compact",
+      "width": 667,
+      "height": 375,
+      "touch": true,
+      "lang": "en",
+      "reduced": true,
+      "start": {
+        "gold": 415,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 0,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 93,
+          "calls": 88,
+          "triangles": 194924,
+          "points": 28,
+          "lines": 0,
+          "geometries": 69,
+          "textures": 15
+        }
+      },
+      "after": {
+        "gold": 315,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 1,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 178,
+          "calls": 68,
+          "triangles": 159494,
+          "points": 28,
+          "lines": 0,
+          "geometries": 72,
+          "textures": 15
+        }
+      }
+    },
+    {
+      "mode": "tablet",
+      "width": 1024,
+      "height": 768,
+      "touch": true,
+      "lang": "vi",
+      "reduced": false,
+      "start": {
+        "gold": 415,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 0,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 72,
+          "calls": 89,
+          "triangles": 194926,
+          "points": 28,
+          "lines": 0,
+          "geometries": 70,
+          "textures": 15
+        }
+      },
+      "after": {
+        "gold": 315,
+        "training": {
+          "walls": 0,
+          "repair": 0,
+          "mana": 0,
+          "power": 1,
+          "haste": 0
+        },
+        "renderer": {
+          "frame": 162,
+          "calls": 67,
+          "triangles": 160826,
+          "points": 28,
+          "lines": 0,
+          "geometries": 75,
+          "textures": 15
+        }
+      }
+    }
+  ],
+  "errors": []
+}

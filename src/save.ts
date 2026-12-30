@@ -64,7 +64,7 @@ export function restore(game:Game,data:CampaignRecord){
   if(data.fate)game.director.restore(data.fate)
   else game.director.seed=0x31a107+data.wave+(data.kills??0)
  }
- if(data.command&&data.unified)game.command.restore(data.command,game.run.seconds)
+ if(data.command&&data.unified)game.command.restore(data.command,game.run.seconds,game.campaign)
  if(data.unified&&data.fortifications){
   game.garrison.sites=copySites(data.fortifications,data.command)
   game.garrison.shield=game.garrison.maxShield

@@ -11,10 +11,16 @@
 .pass-rewards.reward-scene[data-region=heaven]{--reward-backdrop:url('/thien-tien-dai.webp')}
 .pass-rewards.reward-scene[data-region=abyss]{--reward-backdrop:url('/ma-vuc.webp')}
 .forge-scene{
+ --vista:url('/forge.webp');--mist:#137a8c64;
  background:
-  linear-gradient(180deg,#010b1be0 0%,#00112d60 24%,#00071615 55%,#030c1eaa 85%,#030b17 100%),
-  radial-gradient(ellipse at 31% 44%,#137a8c44,transparent 53%),#061c30 url('/forge.webp') center / cover
+  linear-gradient(180deg,#010b1be0 0%,#00112d66 24%,#00071630 55%,#030c1ec9 83%,#030b17 100%),
+  radial-gradient(ellipse 31vw 19vh at 46% 68%,#041526ce,transparent 81%),
+  radial-gradient(ellipse at 31% 44%,var(--mist),transparent 55%),#061c30 var(--vista) center / cover
 }
+.forge-scene[data-region=mountain]{--vista:url('/son-mon-dusk.webp');--mist:#bc46264a}
+.forge-scene[data-region=grove]{--vista:url('/u-minh-coc.webp');--mist:#18886342}
+.forge-scene[data-region=heaven]{--vista:url('/thien-tien-dai.webp');--mist:#977ec234}
+.forge-scene[data-region=abyss]{--vista:url('/ma-vuc.webp');--mist:#bd331737}
 main.workshop{
  --gold:#f7d79a;--pale:#fff0c1;--teal:#74f5e4;--serif:"Times New Roman",serif;
  --edge:linear-gradient(164deg,#9c5c1d,#ffe5a7 16%,#b36b2e 34%,#ffdb89 52%,#8f4c1c 73%,#ffe5a3);

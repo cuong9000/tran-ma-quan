@@ -1,0 +1,3823 @@
+{
+  "rows": [
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "coast-plan",
+      "requestedState": "coast-plan",
+      "appliedState": "coast-plan",
+      "screenshotPath": "artifacts/p48/desktop-coast-plan.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "coast",
+        "mode": "intermission",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 59,
+          "calls": 79,
+          "triangles": 178542,
+          "points": 0,
+          "lines": 0,
+          "geometries": 67,
+          "textures": 12
+        },
+        "pins": 4
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.25744079452852
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "coast-front",
+      "requestedState": "coast-front",
+      "appliedState": "coast-front",
+      "screenshotPath": "artifacts/p48/desktop-coast-front.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "coast",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 136,
+          "calls": 100,
+          "triangles": 277009,
+          "points": 0,
+          "lines": 1500,
+          "geometries": 125,
+          "textures": 36
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              -21.6,
+              18.568571365023814,
+              5.279999999999999
+            ],
+            "ndc": [
+              -3.9705147841815944,
+              -1.1647668503049973,
+              0.9805444447947226
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              21.719775655026233,
+              18.631206548302327,
+              4.594461353706645
+            ],
+            "ndc": [
+              3.9705147841815944,
+              -1.1647668503049973,
+              0.9805444447947226
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -31.5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 550,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 0,
+          "casting-shards": 0,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.231517349930073
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "coast-west",
+      "requestedState": "coast-west",
+      "appliedState": "coast-west",
+      "screenshotPath": "artifacts/p48/desktop-coast-west.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "coast",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 357,
+          "calls": 73,
+          "triangles": 152727,
+          "points": 0,
+          "lines": 1500,
+          "geometries": 143,
+          "textures": 37
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              -21.6,
+              18.568571365023814,
+              5.279999999999999
+            ],
+            "ndc": [
+              0.008698174212921947,
+              -0.07822562617193786,
+              0.995727267168116
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              21.719775655026233,
+              18.631206548302327,
+              4.594461353706645
+            ],
+            "ndc": [
+              -0.22594845367292674,
+              0.849233784981733,
+              1.0052912254880977
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -12,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 550,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 0,
+          "casting-shards": 0,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.316345750397886
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "coast-east",
+      "requestedState": "coast-east",
+      "appliedState": "coast-east",
+      "screenshotPath": "artifacts/p48/desktop-coast-east.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "coast",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 748,
+          "calls": 84,
+          "triangles": 152405,
+          "points": 0,
+          "lines": 1500,
+          "geometries": 161,
+          "textures": 38
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              -21.6,
+              18.568571365023814,
+              5.279999999999999
+            ],
+            "ndc": [
+              0.22594845367292674,
+              0.849233784981733,
+              1.0052912254880977
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              21.719775655026233,
+              18.631206548302327,
+              4.594461353706645
+            ],
+            "ndc": [
+              -0.008698174212921947,
+              -0.07822562617193786,
+              0.995727267168116
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -12,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 550,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 0,
+          "casting-shards": 0,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.267279293249885
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "mountain-front",
+      "requestedState": "mountain-front",
+      "appliedState": "mountain-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-mountain-front.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "mountain",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "ice"
+          }
+        ],
+        "renderer": {
+          "frame": 1003,
+          "calls": 115,
+          "triangles": 331163,
+          "points": 112,
+          "lines": 0,
+          "geometries": 194,
+          "textures": 39
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              -15.728623032932633,
+              7.506910400000001,
+              2.3738958777961003
+            ],
+            "ndc": [
+              -5.8667106784417555,
+              -1.5990406077586832,
+              0.970285458273911
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              15.9,
+              8.03372144,
+              4.4352
+            ],
+            "ndc": [
+              5.8667106784417555,
+              -1.5990406077586832,
+              0.970285458273911
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 410,
+        "sight": 73.14325571638462,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 1,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 1,
+          "casting-shards": 12,
+          "shot-glow": 10,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 10.28599702038261,
+            "y": 3.54,
+            "z": -45.00000000000002,
+            "tower": true,
+            "side": 1,
+            "art": "ice",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.373041310806002
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "mountain-west",
+      "requestedState": "mountain-west",
+      "appliedState": "mountain-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-mountain-west.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "mountain",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "ice"
+          }
+        ],
+        "renderer": {
+          "frame": 1258,
+          "calls": 84,
+          "triangles": 151221,
+          "points": 112,
+          "lines": 0,
+          "geometries": 203,
+          "textures": 39
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              -15.728623032932633,
+              7.506910400000001,
+              2.3738958777961003
+            ],
+            "ndc": [
+              0.1093838488351777,
+              -0.2525881619057134,
+              0.9940309351808554
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              15.9,
+              8.03372144,
+              4.4352
+            ],
+            "ndc": [
+              -0.38381684495667384,
+              0.5050402369536678,
+              1.0067084836845845
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 410,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 1,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 1,
+          "casting-shards": 12,
+          "shot-glow": 10,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 10.28599702038261,
+            "y": 3.54,
+            "z": -45.00000000000002,
+            "tower": true,
+            "side": 1,
+            "art": "ice",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 6.9779127920774044
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "mountain-east",
+      "requestedState": "mountain-east",
+      "appliedState": "mountain-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-mountain-east.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "mountain",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "ice"
+          }
+        ],
+        "renderer": {
+          "frame": 1513,
+          "calls": 85,
+          "triangles": 145511,
+          "points": 112,
+          "lines": 0,
+          "geometries": 220,
+          "textures": 39
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              -15.728623032932633,
+              7.506910400000001,
+              2.3738958777961003
+            ],
+            "ndc": [
+              0.38381684495667384,
+              0.5050402369536678,
+              1.0067084836845845
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              15.9,
+              8.03372144,
+              4.4352
+            ],
+            "ndc": [
+              -0.1093838488351777,
+              -0.2525881619057134,
+              0.9940309351808554
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 410,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 1,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 1,
+          "casting-shards": 12,
+          "shot-glow": 10,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 10.28599702038261,
+            "y": 3.54,
+            "z": -45.00000000000002,
+            "tower": true,
+            "side": 1,
+            "art": "ice",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.125747472244257
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "grove-front",
+      "requestedState": "grove-front",
+      "appliedState": "grove-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-grove-front.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "grove",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 1786,
+          "calls": 76,
+          "triangles": 255393,
+          "points": 520,
+          "lines": 0,
+          "geometries": 159,
+          "textures": 40
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              -16.25,
+              8.185599946620002,
+              4.4352
+            ],
+            "ndc": [
+              -5.747995782459884,
+              -1.5966804276392856,
+              0.9701849514120388
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              16.22482665444279,
+              8.056586382935151,
+              3.8512511489039554
+            ],
+            "ndc": [
+              5.747995782459884,
+              -1.5966804276392856,
+              0.9701849514120388
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 1,
+          "casting-shards": 12,
+          "shot-glow": 10,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 15.349481426577062,
+            "y": 2.6,
+            "z": -56.500000000000014,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.514695675432449
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "grove-west",
+      "requestedState": "grove-west",
+      "appliedState": "grove-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-grove-west.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "grove",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 1990,
+          "calls": 77,
+          "triangles": 217897,
+          "points": 520,
+          "lines": 0,
+          "geometries": 168,
+          "textures": 40
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              -16.25,
+              8.185599946620002,
+              4.4352
+            ],
+            "ndc": [
+              0.09829411793632539,
+              -0.2465583707507645,
+              0.994160822929311
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              16.22482665444279,
+              8.056586382935151,
+              3.8512511489039554
+            ],
+            "ndc": [
+              -0.35991194828267176,
+              0.4877471888709562,
+              1.0065649926303026
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 1,
+          "casting-shards": 12,
+          "shot-glow": 10,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 15.349481426577062,
+            "y": 2.6,
+            "z": -56.500000000000014,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.398398901408655
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "grove-east",
+      "requestedState": "grove-east",
+      "appliedState": "grove-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-grove-east.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "grove",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 2211,
+          "calls": 88,
+          "triangles": 217575,
+          "points": 520,
+          "lines": 0,
+          "geometries": 185,
+          "textures": 40
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              -16.25,
+              8.185599946620002,
+              4.4352
+            ],
+            "ndc": [
+              0.35991194828267176,
+              0.4877471888709562,
+              1.0065649926303026
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              16.22482665444279,
+              8.056586382935151,
+              3.8512511489039554
+            ],
+            "ndc": [
+              -0.09829411793632539,
+              -0.2465583707507645,
+              0.994160822929311
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 1,
+          "casting-shards": 12,
+          "shot-glow": 10,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 15.349481426577062,
+            "y": 2.6,
+            "z": -56.500000000000014,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.5168521609011805
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "heaven-front",
+      "requestedState": "heaven-front",
+      "appliedState": "heaven-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-heaven-front.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "heaven",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 2467,
+          "calls": 88,
+          "triangles": 244389,
+          "points": 195,
+          "lines": 0,
+          "geometries": 200,
+          "textures": 41
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              -17.6,
+              8.477725834219786,
+              4.4352
+            ],
+            "ndc": [
+              -8.561191075152356,
+              -2.5515511140815343,
+              0.9551608329322663
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              17.569607349616284,
+              8.516237394376194,
+              3.851425792721387
+            ],
+            "ndc": [
+              8.561191075152356,
+              -2.5515511140815343,
+              0.9551608329322663
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": 10,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 2,
+          "casting-shards": 32,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.591255140352587
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "heaven-west",
+      "requestedState": "heaven-west",
+      "appliedState": "heaven-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-heaven-west.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "heaven",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 2705,
+          "calls": 67,
+          "triangles": 111333,
+          "points": 195,
+          "lines": 0,
+          "geometries": 200,
+          "textures": 41
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              -17.6,
+              8.477725834219786,
+              4.4352
+            ],
+            "ndc": [
+              0.051059038332069456,
+              -0.17023771165799276,
+              0.9945926500622184
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              17.569607349616284,
+              8.516237394376194,
+              3.851425792721387
+            ],
+            "ndc": [
+              -0.28650179968018297,
+              0.3847219324607427,
+              1.006042015768077
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 2,
+          "casting-shards": 32,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.674976501606579
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "heaven-east",
+      "requestedState": "heaven-east",
+      "appliedState": "heaven-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-heaven-east.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "heaven",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 2943,
+          "calls": 78,
+          "triangles": 111011,
+          "points": 195,
+          "lines": 0,
+          "geometries": 200,
+          "textures": 41
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              -17.6,
+              8.477725834219786,
+              4.4352
+            ],
+            "ndc": [
+              0.28650179968018297,
+              0.3847219324607427,
+              1.006042015768077
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              17.569607349616284,
+              8.516237394376194,
+              3.851425792721387
+            ],
+            "ndc": [
+              -0.051059038332069456,
+              -0.17023771165799276,
+              0.9945926500622184
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 2,
+          "casting-shards": 32,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.686249376834894
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "abyss-front",
+      "requestedState": "abyss-front",
+      "appliedState": "abyss-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-abyss-front.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "abyss",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 3182,
+          "calls": 105,
+          "triangles": 232803,
+          "points": 620,
+          "lines": 0,
+          "geometries": 230,
+          "textures": 44
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              -16.2,
+              8.209679878373054,
+              4.4352
+            ],
+            "ndc": [
+              -5.6097922919720435,
+              -1.5385688492162617,
+              0.9701535518820117
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              16.16792796903274,
+              8.233781684937066,
+              3.851526585336023
+            ],
+            "ndc": [
+              5.6097922919720435,
+              -1.5385688492162617,
+              0.9701535518820117
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 37,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 2,
+          "casting-shards": 32,
+          "shot-glow": 48,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.3333333333333333,
+            "x": 15.4,
+            "y": 8.056652306775925,
+            "z": -32,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          },
+          {
+            "age": 0.3333333333333333,
+            "x": -15.4,
+            "y": 8.404170290585936,
+            "z": -32,
+            "tower": true,
+            "side": -1,
+            "art": "thunder",
+            "site": 0
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.499354431420215
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "abyss-west",
+      "requestedState": "abyss-west",
+      "appliedState": "abyss-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-abyss-west.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "abyss",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 3369,
+          "calls": 75,
+          "triangles": 148195,
+          "points": 620,
+          "lines": 0,
+          "geometries": 230,
+          "textures": 44
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              -16.2,
+              8.209679878373054,
+              4.4352
+            ],
+            "ndc": [
+              0.09679067669778599,
+              -0.2372501589971862,
+              0.994142004789901
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              16.16792796903274,
+              8.233781684937066,
+              3.851526585336023
+            ],
+            "ndc": [
+              -0.352659909023631,
+              0.47285745157929204,
+              1.006584429895674
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 37,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 2,
+          "casting-shards": 32,
+          "shot-glow": 48,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.3333333333333333,
+            "x": 15.4,
+            "y": 8.056652306775925,
+            "z": -32,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          },
+          {
+            "age": 0.3333333333333333,
+            "x": -15.4,
+            "y": 8.404170290585936,
+            "z": -32,
+            "tower": true,
+            "side": -1,
+            "art": "thunder",
+            "site": 0
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.313493349669443
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "desktop",
+      "state": "abyss-east",
+      "requestedState": "abyss-east",
+      "appliedState": "abyss-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/desktop-abyss-east.jpg",
+      "width": 1440,
+      "height": 810,
+      "data": {
+        "zone": "abyss",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 3556,
+          "calls": 86,
+          "triangles": 147873,
+          "points": 620,
+          "lines": 0,
+          "geometries": 230,
+          "textures": 44
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              -16.2,
+              8.209679878373054,
+              4.4352
+            ],
+            "ndc": [
+              0.352659909023631,
+              0.47285745157929204,
+              1.006584429895674
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              16.16792796903274,
+              8.233781684937066,
+              3.851526585336023
+            ],
+            "ndc": [
+              -0.09679067669778599,
+              -0.2372501589971862,
+              0.994142004789901
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 422,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 37,
+          "shot-wake": 0,
+          "shot-sparks": 18,
+          "plinth-sigils": 2,
+          "casting-shards": 32,
+          "shot-glow": 48,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.3333333333333333,
+            "x": 15.4,
+            "y": 8.056652306775925,
+            "z": -32,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          },
+          {
+            "age": 0.3333333333333333,
+            "x": -15.4,
+            "y": 8.404170290585936,
+            "z": -32,
+            "tower": true,
+            "side": -1,
+            "art": "thunder",
+            "site": 0
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.333426492208673
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "coast-plan",
+      "requestedState": "coast-plan",
+      "appliedState": "coast-plan",
+      "screenshotPath": "artifacts/p48/mobile-coast-plan.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "coast",
+        "mode": "intermission",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 60,
+          "calls": 79,
+          "triangles": 178542,
+          "points": 0,
+          "lines": 0,
+          "geometries": 67,
+          "textures": 12
+        },
+        "pins": 4
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.186168275955424
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "coast-front",
+      "requestedState": "coast-front",
+      "appliedState": "coast-front",
+      "screenshotPath": "artifacts/p48/mobile-coast-front.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "coast",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 75,
+          "calls": 53,
+          "triangles": 152528,
+          "points": 0,
+          "lines": 1500,
+          "geometries": 123,
+          "textures": 23
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              -21.6,
+              18.568571365023814,
+              5.279999999999999
+            ],
+            "ndc": [
+              -3.2617183061207418,
+              -1.1647668503049973,
+              0.9805444447947226
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              21.719775655026233,
+              18.631206548302327,
+              4.594461353706645
+            ],
+            "ndc": [
+              3.2617183061207418,
+              -1.1647668503049973,
+              0.9805444447947226
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -31.5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 464,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 0,
+          "casting-shards": 0,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.486091541402857
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "coast-west",
+      "requestedState": "coast-west",
+      "appliedState": "coast-west",
+      "screenshotPath": "artifacts/p48/mobile-coast-west.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "coast",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 97,
+          "calls": 57,
+          "triangles": 101179,
+          "points": 0,
+          "lines": 1500,
+          "geometries": 140,
+          "textures": 23
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              -21.6,
+              18.568571365023814,
+              5.279999999999999
+            ],
+            "ndc": [
+              0.007145419574596229,
+              -0.07822562617193786,
+              0.995727267168116
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              21.719775655026233,
+              18.631206548302327,
+              4.594461353706645
+            ],
+            "ndc": [
+              -0.18561326368076134,
+              0.849233784981733,
+              1.0052912254880977
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -12,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 464,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 0,
+          "casting-shards": 0,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.324868189978588
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "coast-east",
+      "requestedState": "coast-east",
+      "appliedState": "coast-east",
+      "screenshotPath": "artifacts/p48/mobile-coast-east.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "coast",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 135,
+          "calls": 66,
+          "triangles": 100521,
+          "points": 0,
+          "lines": 1500,
+          "geometries": 156,
+          "textures": 23
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              -21.6,
+              18.568571365023814,
+              5.279999999999999
+            ],
+            "ndc": [
+              0.18561326368076134,
+              0.849233784981733,
+              1.0052912254880977
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              21.6,
+              13.8,
+              -2.48
+            ],
+            "muzzle": [
+              21.719775655026233,
+              18.631206548302327,
+              4.594461353706645
+            ],
+            "ndc": [
+              -0.007145419574596229,
+              -0.07822562617193786,
+              0.995727267168116
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -12,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 464,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 0,
+          "casting-shards": 0,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.287996052502422
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "mountain-front",
+      "requestedState": "mountain-front",
+      "appliedState": "mountain-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-mountain-front.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "mountain",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "ice"
+          }
+        ],
+        "renderer": {
+          "frame": 158,
+          "calls": 98,
+          "triangles": 160904,
+          "points": 112,
+          "lines": 0,
+          "geometries": 191,
+          "textures": 23
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              -15.728623032932633,
+              7.506910400000001,
+              2.3738958777961003
+            ],
+            "ndc": [
+              -4.819414775339199,
+              -1.5990406077586832,
+              0.970285458273911
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              15.9,
+              8.03372144,
+              4.4352
+            ],
+            "ndc": [
+              4.819414775339199,
+              -1.5990406077586832,
+              0.970285458273911
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 330,
+        "sight": 73.14325571638462,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 1,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 1,
+          "casting-shards": 5,
+          "shot-glow": 6,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 10.28599702038261,
+            "y": 3.54,
+            "z": -45.00000000000002,
+            "tower": true,
+            "side": 1,
+            "art": "ice",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.475599878001958
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "mountain-west",
+      "requestedState": "mountain-west",
+      "appliedState": "mountain-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-mountain-west.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "mountain",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "ice"
+          }
+        ],
+        "renderer": {
+          "frame": 178,
+          "calls": 70,
+          "triangles": 89924,
+          "points": 112,
+          "lines": 0,
+          "geometries": 200,
+          "textures": 23
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              -15.728623032932633,
+              7.506910400000001,
+              2.3738958777961003
+            ],
+            "ndc": [
+              0.08985719019635449,
+              -0.2525881619057134,
+              0.9940309351808554
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              15.9,
+              8.03372144,
+              4.4352
+            ],
+            "ndc": [
+              -0.31529977784750457,
+              0.5050402369536678,
+              1.0067084836845845
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 330,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 1,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 1,
+          "casting-shards": 5,
+          "shot-glow": 6,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 10.28599702038261,
+            "y": 3.54,
+            "z": -45.00000000000002,
+            "tower": true,
+            "side": 1,
+            "art": "ice",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.202077146910597
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "mountain-east",
+      "requestedState": "mountain-east",
+      "appliedState": "mountain-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-mountain-east.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "mountain",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "arrow"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "ward"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "ice"
+          }
+        ],
+        "renderer": {
+          "frame": 198,
+          "calls": 69,
+          "triangles": 83878,
+          "points": 112,
+          "lines": 0,
+          "geometries": 216,
+          "textures": 23
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              -15.728623032932633,
+              7.506910400000001,
+              2.3738958777961003
+            ],
+            "ndc": [
+              0.31529977784750457,
+              0.5050402369536678,
+              1.0067084836845845
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              15.9,
+              4.28,
+              -3.12
+            ],
+            "muzzle": [
+              15.9,
+              8.03372144,
+              4.4352
+            ],
+            "ndc": [
+              -0.08985719019635449,
+              -0.2525881619057134,
+              0.9940309351808554
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 330,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 1,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 1,
+          "casting-shards": 5,
+          "shot-glow": 6,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 10.28599702038261,
+            "y": 3.54,
+            "z": -45.00000000000002,
+            "tower": true,
+            "side": 1,
+            "art": "ice",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.2947659169949475
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "grove-front",
+      "requestedState": "grove-front",
+      "appliedState": "grove-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-grove-front.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "grove",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 227,
+          "calls": 62,
+          "triangles": 157518,
+          "points": 520,
+          "lines": 0,
+          "geometries": 158,
+          "textures": 24
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              -16.25,
+              8.185599946620002,
+              4.4352
+            ],
+            "ndc": [
+              -4.721892269951248,
+              -1.5966804276392856,
+              0.9701849514120388
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              16.22482665444279,
+              8.056586382935151,
+              3.8512511489039554
+            ],
+            "ndc": [
+              4.721892269951248,
+              -1.5966804276392856,
+              0.9701849514120388
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 1,
+          "casting-shards": 5,
+          "shot-glow": 6,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 15.349481426577062,
+            "y": 2.6,
+            "z": -56.500000000000014,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.5346946436329745
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "grove-west",
+      "requestedState": "grove-west",
+      "appliedState": "grove-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-grove-west.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "grove",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 249,
+          "calls": 63,
+          "triangles": 142082,
+          "points": 520,
+          "lines": 0,
+          "geometries": 167,
+          "textures": 24
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              -16.25,
+              8.185599946620002,
+              4.4352
+            ],
+            "ndc": [
+              0.08074714269650743,
+              -0.2465583707507645,
+              0.994160822929311
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              16.22482665444279,
+              8.056586382935151,
+              3.8512511489039554
+            ],
+            "ndc": [
+              -0.29566226399208423,
+              0.4877471888709562,
+              1.0065649926303026
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 1,
+          "casting-shards": 5,
+          "shot-glow": 6,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 15.349481426577062,
+            "y": 2.6,
+            "z": -56.500000000000014,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.474130474671256
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "grove-east",
+      "requestedState": "grove-east",
+      "appliedState": "grove-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-grove-east.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "grove",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 267,
+          "calls": 72,
+          "triangles": 141424,
+          "points": 520,
+          "lines": 0,
+          "geometries": 183,
+          "textures": 24
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              -16.25,
+              8.185599946620002,
+              4.4352
+            ],
+            "ndc": [
+              0.29566226399208423,
+              0.4877471888709562,
+              1.0065649926303026
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              16.25,
+              4.18,
+              -3.1
+            ],
+            "muzzle": [
+              16.22482665444279,
+              8.056586382935151,
+              3.8512511489039554
+            ],
+            "ndc": [
+              -0.08074714269650743,
+              -0.2465583707507645,
+              0.994160822929311
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 1,
+          "casting-shards": 5,
+          "shot-glow": 6,
+          "casting-glints": 1
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.06666666666666667,
+            "x": 15.349481426577062,
+            "y": 2.6,
+            "z": -56.500000000000014,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.548552190986811
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "heaven-front",
+      "requestedState": "heaven-front",
+      "appliedState": "heaven-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-heaven-front.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "heaven",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 290,
+          "calls": 74,
+          "triangles": 191176,
+          "points": 195,
+          "lines": 0,
+          "geometries": 198,
+          "textures": 25
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              -17.6,
+              8.477725834219786,
+              4.4352
+            ],
+            "ndc": [
+              -7.0328899827475935,
+              -2.5515511140815343,
+              0.9551608329322663
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              17.569607349616284,
+              8.516237394376194,
+              3.851425792721387
+            ],
+            "ndc": [
+              7.0328899827475935,
+              -2.5515511140815343,
+              0.9551608329322663
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": 10,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 2,
+          "casting-shards": 12,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.582482636200439
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "heaven-west",
+      "requestedState": "heaven-west",
+      "appliedState": "heaven-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-heaven-west.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "heaven",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 312,
+          "calls": 54,
+          "triangles": 112754,
+          "points": 195,
+          "lines": 0,
+          "geometries": 198,
+          "textures": 25
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              -17.6,
+              8.477725834219786,
+              4.4352
+            ],
+            "ndc": [
+              0.04194423370091014,
+              -0.17023771165799276,
+              0.9945926500622184
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              17.569607349616284,
+              8.516237394376194,
+              3.851425792721387
+            ],
+            "ndc": [
+              -0.23535692864722776,
+              0.3847219324607427,
+              1.006042015768077
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 2,
+          "casting-shards": 12,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.671224363613874
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "heaven-east",
+      "requestedState": "heaven-east",
+      "appliedState": "heaven-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-heaven-east.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "heaven",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 330,
+          "calls": 65,
+          "triangles": 113870,
+          "points": 195,
+          "lines": 0,
+          "geometries": 198,
+          "textures": 25
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              -17.6,
+              8.477725834219786,
+              4.4352
+            ],
+            "ndc": [
+              0.23535692864722776,
+              0.3847219324607427,
+              1.006042015768077
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              17.6,
+              4.48,
+              -2.7
+            ],
+            "muzzle": [
+              17.569607349616284,
+              8.516237394376194,
+              3.851425792721387
+            ],
+            "ndc": [
+              -0.04194423370091014,
+              -0.17023771165799276,
+              0.9945926500622184
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 0,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 0,
+          "shot-wake": 0,
+          "shot-sparks": 0,
+          "plinth-sigils": 2,
+          "casting-shards": 12,
+          "shot-glow": 0,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": []
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.687524926266633
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "abyss-front",
+      "requestedState": "abyss-front",
+      "appliedState": "abyss-front",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-abyss-front.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "abyss",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 351,
+          "calls": 88,
+          "triangles": 174628,
+          "points": 620,
+          "lines": 0,
+          "geometries": 225,
+          "textures": 28
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              -16.2,
+              8.209679878373054,
+              4.4352
+            ],
+            "ndc": [
+              -4.608360176659499,
+              -1.5385688492162617,
+              0.9701535518820117
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              16.16792796903274,
+              8.233781684937066,
+              3.851526585336023
+            ],
+            "ndc": [
+              4.608360176659499,
+              -1.5385688492162617,
+              0.9701535518820117
+            ]
+          }
+        ],
+        "yaw": 0,
+        "pitch": -5,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 21,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 2,
+          "casting-shards": 12,
+          "shot-glow": 28,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.3333333333333333,
+            "x": 15.4,
+            "y": 8.056652306775925,
+            "z": -32,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          },
+          {
+            "age": 0.3333333333333333,
+            "x": -15.4,
+            "y": 8.404170290585936,
+            "z": -32,
+            "tower": true,
+            "side": -1,
+            "art": "thunder",
+            "site": 0
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.622748180408962
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "abyss-west",
+      "requestedState": "abyss-west",
+      "appliedState": "abyss-west",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-abyss-west.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "abyss",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 375,
+          "calls": 60,
+          "triangles": 141226,
+          "points": 620,
+          "lines": 0,
+          "geometries": 225,
+          "textures": 28
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": true,
+            "floor": [
+              -16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              -16.2,
+              8.209679878373054,
+              4.4352
+            ],
+            "ndc": [
+              0.07951208828254142,
+              -0.2372501589971862,
+              0.994142004789901
+            ]
+          },
+          {
+            "visible": false,
+            "floor": [
+              16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              16.16792796903274,
+              8.233781684937066,
+              3.851526585336023
+            ],
+            "ndc": [
+              -0.28970482257865426,
+              0.47285745157929204,
+              1.006584429895674
+            ]
+          }
+        ],
+        "yaw": 84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 21,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 2,
+          "casting-shards": 12,
+          "shot-glow": 28,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.3333333333333333,
+            "x": 15.4,
+            "y": 8.056652306775925,
+            "z": -32,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          },
+          {
+            "age": 0.3333333333333333,
+            "x": -15.4,
+            "y": 8.404170290585936,
+            "z": -32,
+            "tower": true,
+            "side": -1,
+            "art": "thunder",
+            "site": 0
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.436583143164171
+        }
+      }
+    },
+    {
+      "runId": "p48-06",
+      "mode": "mobile",
+      "state": "abyss-east",
+      "requestedState": "abyss-east",
+      "appliedState": "abyss-east",
+      "screenshotPath": "artifacts/p48/checks/p48-06/mobile-abyss-east.jpg",
+      "width": 844,
+      "height": 390,
+      "data": {
+        "zone": "abyss",
+        "mode": "combat",
+        "pads": [
+          {
+            "kind": "tower",
+            "level": 1,
+            "art": "thunder"
+          },
+          {
+            "kind": "ward",
+            "level": 2,
+            "art": "lotus"
+          },
+          {
+            "kind": "ward",
+            "level": 1,
+            "art": "blades"
+          },
+          {
+            "kind": "tower",
+            "level": 2,
+            "art": "flame"
+          }
+        ],
+        "renderer": {
+          "frame": 395,
+          "calls": 69,
+          "triangles": 140568,
+          "points": 620,
+          "lines": 0,
+          "geometries": 225,
+          "textures": 28
+        },
+        "pins": 0
+      },
+      "view": {
+        "posts": [
+          {
+            "visible": false,
+            "floor": [
+              -16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              -16.2,
+              8.209679878373054,
+              4.4352
+            ],
+            "ndc": [
+              0.28970482257865426,
+              0.47285745157929204,
+              1.006584429895674
+            ]
+          },
+          {
+            "visible": true,
+            "floor": [
+              16.2,
+              4.22,
+              -3.1
+            ],
+            "muzzle": [
+              16.16792796903274,
+              8.233781684937066,
+              3.851526585336023
+            ],
+            "ndc": [
+              -0.07951208828254142,
+              -0.2372501589971862,
+              0.994142004789901
+            ]
+          }
+        ],
+        "yaw": -84,
+        "pitch": -3,
+        "zoom": false,
+        "stage": 0,
+        "masonry": 342,
+        "sight": 0,
+        "effects": {
+          "shot-arrow": 0,
+          "shot-flame": 1,
+          "shot-ice": 0,
+          "shot-blades": 0,
+          "shot-thunder": 21,
+          "shot-wake": 0,
+          "shot-sparks": 9,
+          "plinth-sigils": 2,
+          "casting-shards": 12,
+          "shot-glow": 28,
+          "casting-glints": 0
+        },
+        "seconds": 2.999999999999999,
+        "shots": [
+          {
+            "age": 0.3333333333333333,
+            "x": 15.4,
+            "y": 8.056652306775925,
+            "z": -32,
+            "tower": true,
+            "side": 1,
+            "art": "flame",
+            "site": 3
+          },
+          {
+            "age": 0.3333333333333333,
+            "x": -15.4,
+            "y": 8.404170290585936,
+            "z": -32,
+            "tower": true,
+            "side": -1,
+            "art": "thunder",
+            "site": 0
+          }
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "result": {
+        "ok": true,
+        "metrics": {
+          "imageEntropy": 7.411697355782962
+        }
+      }
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "network": []
+}

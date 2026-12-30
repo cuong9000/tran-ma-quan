@@ -1,4 +1,5 @@
-import {aimHeight} from './campaigns'
+import {aimHeight,type Campaign} from './campaigns'
+import {guardianSpawn,guardianStations} from './guardianFormation'
 import type {Enemy,Game} from './game'
 import type {Order,SummonId} from './command'
 
@@ -23,12 +24,12 @@ export type Guardian=Vitality&Point&{
  target?:string,evadedAt:number,targetUid?:number,searchAt:number,counter?:Point[]
 }
 export type Departure={ally:Guardian,at:number,reason:'fallen'|'expired'|'recalled'}
-export function createGuardian(id:SummonId,age=0):Guardian{
- const maxHp=traits[id].hp,side=id==='immortal'||id==='phoenix'?1:-1
+export function createGuardian(id:SummonId,age=0,zone:Campaign='mountain'):Guardian{
+ const maxHp=traits[id].hp
  const strikes=age<windup?0:1+Math.floor((age-windup+1e-8)/interval)
  return {id,age,duration:lifetime,hp:maxHp,maxHp,skillAt:-1,blinkAt:-10,evadedAt:-10,searchAt:0,
   shield:0,strikes,nextStrike:windup+strikes*interval,dodge:0,pulse:99,x:0,y:3,z:-28,
-  position:{x:side*8,y:id==='tiger'||id==='turtle'?3:8,z:-19},threats:[],scan:0,hurtAt:-10,loss:0}
+  position:guardianSpawn(zone,id,age),threats:[],scan:0,hurtAt:-10,loss:0}
 }
 export function vitality({hp,skillAt,shield,nextStrike,strikes,dodge,blinkAt}:Vitality):Vitality{
  return {hp,skillAt,shield,nextStrike,strikes,dodge,blinkAt}
@@ -99,12 +100,16 @@ export function chooseTarget(g:Game,s:Guardian,order:Order){
 export function pursue(g:Game,s:Guardian,order:Order,enemy:Enemy|undefined,dt:number){
  const side=s.id==='immortal'||s.id==='phoenix'?1:-1,guard=order==='defend'
  const p=s.position,t=s.age,fly=flight(s),blink=t-s.blinkAt
- const depth=guard?(g.beach?27:19):clamp(enemy?-enemy.z-3:33,16,49)
- let x=side*(guard?7.6:10),z=-depth
+ const station=guardianStations[g.campaign][s.id]
+ const depth=guard?station.depth:clamp(enemy?-enemy.z-3:33,16,49)
+ let x=guard?station.x:side*10,z=-depth
  if(enemy&&!guard)x=clamp(enemy.x+side*(s.id==='tiger'?3.2:7),-depth*.51,depth*.51)
- if(fly){x+=3.6*Math.sin(t*1.36);z+=2.6*Math.cos(t*1.36)}
+ if(fly){
+  const orbit=guard?station.orbit:1
+  x+=3.6*orbit*Math.sin(t*1.36);z+=2.6*orbit*Math.cos(t*1.36)
+ }
  if(s.id==='immortal'&&blink<1.9){x=depth*.54;z=-depth-6}
- const y=g.heaven?9.8+(fly?1.6:0):s.id==='tiger'||s.id==='turtle'?(g.beach?2.3:2.9):fly?8.7:5.6
+ const y=station.y
  const velocity=blink<.16?85:fly?15:s.id==='turtle'?6:13
  const step=Math.min(1,velocity*dt/Math.max(.01,Math.hypot(x-p.x,y-p.y,z-p.z)))
  p.x+=(x-p.x)*step;p.z+=(z-p.z)*step;p.y+=(y-p.y)*step

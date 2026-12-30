@@ -38,14 +38,21 @@ export function showcase(renderer:T.WebGLRenderer,forge:ReturnType<typeof create
  }
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  let frame:HTMLElement|null=null,intermission=false,quiet=false
+ let combatRatio:number|undefined
  let weapon=-1,age=0,purchaseAge=9,drag=-1,x=0,y=0
  let aimX=0,aimY=0,lastDrag=0,moving=false
- const view={yaw:0,pitch:0,zoom:1,flash:0,dialTime:0}
+ const view={yaw:0,pitch:0,zoom:1,flash:0,dialTime:0,region:'coast'}
  function reset(){
   aimX=aimY=0
   moving=false
   age=0
   if(quiet)view.yaw=view.pitch=0
+ }
+ // The single model and base stay sharp even on the 65% battle setting.
+ // Restore the battle resolution before handing the canvas to another scene.
+ function restoreResolution(){
+  if(combatRatio!==undefined&&renderer.getPixelRatio()===1)renderer.setPixelRatio(combatRatio)
+  combatRatio=undefined
  }
  function cancel(){
   if(drag===-1)return
@@ -85,18 +92,13 @@ export function showcase(renderer:T.WebGLRenderer,forge:ReturnType<typeof create
    }else return
    e.preventDefault()
   }
-  const home=document.querySelector<HTMLButtonElement>('[data-view=reset]')!
-  home.onclick=reset
-  // Chrome may consume the first tap after a fast touch drag as a scroll stop.
-  // Touch pointers have implicit capture, so ignore releases outside the button.
-  home.onpointerup=e=>{
-   if(e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)===home)reset()
-  }
+
  }
  return {
   clear(){
    if(!intermission)return
    cancel()
+   restoreResolution()
    intermission=false;frame=null;weapon=-1
    deck.clear()
    renderer.domElement.classList.remove('forge-scene','reward-scene')
@@ -109,8 +111,10 @@ export function showcase(renderer:T.WebGLRenderer,forge:ReturnType<typeof create
    frame=document.getElementById('showcase')
    renderer.domElement.classList.toggle('forge-scene',!!frame)
    renderer.domElement.classList.toggle('reward-scene',!frame)
+   if(!frame)restoreResolution()
    deck.refresh()
    if(frame){
+    view.region=renderer.domElement.dataset.region??'coast'
     if(initial||weapon!==ui.weapon){
      reset();view.yaw=view.pitch=0;weapon=ui.weapon
     }
@@ -124,6 +128,10 @@ export function showcase(renderer:T.WebGLRenderer,forge:ReturnType<typeof create
    quiet=reduce||reduced.matches
    renderer.info.reset()
    if(!frame)return deck.render(renderer,dt,quiet||frozen)
+   if(renderer.getPixelRatio()<1){
+    combatRatio=renderer.getPixelRatio()
+    renderer.setPixelRatio(1)
+   }
    const {width,height,left,bottom}=frame.getBoundingClientRect()
    if(width<1||height<1)return false
    age+=dt;purchaseAge+=dt
@@ -142,6 +150,7 @@ export function showcase(renderer:T.WebGLRenderer,forge:ReturnType<typeof create
   dispose(){
    window.removeEventListener('blur',cancel)
    document.removeEventListener('visibilitychange',cancel)
+   restoreResolution()
    deck.dispose()
    forge.dispose()
   }

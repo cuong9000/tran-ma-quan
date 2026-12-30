@@ -7,10 +7,13 @@ import {sentry} from './sentry'
 import {compactPosts} from './compactPosts'
 import {watchtower} from './watchtower'
 import {towerSlot} from './spiritTower'
-import {ramparts,sightWindow} from './rampart'
+import {ramparts,sightWindow,rampartPosition,wingScale,wingTurn,padRise,buildingScale} from './rampart'
+import {postFoundation} from './bastionPost'
+import {towerProjectiles} from './towerProjectiles'
+import {bastionPulse} from './bastionPulse'
 import {aimHeight} from './campaigns'
 import type {Formation,Tower} from './command'
-import {crystalShrine} from './bastionPost'
+import {wardSlot} from './spiritWard'
 
 const gold=0xffbc54,brass=0x9d582c,ink=0x17233d
 const bone=0xffd6a2,armour=0x4d304a,coal=0x21162a,red=0xa12b35
@@ -23,7 +26,8 @@ const enamel={
  flame:{core:0xff5619,edge:0xffe166}
 }
 
-// Projectiles, wards and raiders share the same six reusable batches.
+// The six shared impact/raider batches remain independent of the detailed
+// projectile geometry and the short-lived casting effects.
 export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:DefencePost,sight?:T.Vector3){
  const field=arrayFx(scene,post)
  const root=new T.Group()
@@ -56,13 +60,38 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
  const glow=batch(new T.OctahedronGeometry(.55),true,'garrison-bolts')
  const band=batch(new T.BoxGeometry(),true)
  const start=new T.Vector3(),tip=new T.Vector3(),aim=new T.Vector3(),up=new T.Vector3(0,1,0)
+ const projectiles=towerProjectiles(scene,post),pulses=bastionPulse(scene,post)
+ const socket=new T.Vector3(),source=new T.Vector3()
  const stations=new T.Group()
  stations.name='watchtowers'
  scene.add(stations)
  type Shot=Game['garrison']['volleys'][number]
  const origins=new WeakMap<Shot,T.Vector3>()
- // The outer pads are the original watchtowers. Each wing has another pad
- // on the transverse wall and a separate gunner for the free sentry bolt.
+ const swordOrigins=new WeakMap<Target,T.Vector3>()
+ type Target=Game['command']['swordTargets'][number]
+ // All four sockets, including vacant ones, sit on the same paved deck.
+ const plinth=postFoundation()
+ const pads=new T.InstancedMesh(plinth.geometry,plinth.material,4)
+ pads.name='fortification-bases'
+ pads.visible=false
+ scene.add(pads)
+ sightWindow(pads,sight)
+ let padZone:Game['campaign']|undefined
+ function arrangePads(zone:Game['campaign']){
+  if(zone===padZone)return
+  padZone=zone
+  const scale=wingScale(zone)
+  for(let j=0;j<4;j++){
+   const p=rampartPosition(zone,j)
+   base.position.set(p.x,p.y-padRise*scale,p.z)
+   base.rotation.set(0,(j<2?1:-1)*wingTurn,0)
+   base.scale.setScalar(scale)
+   base.updateMatrixWorld()
+   pads.setMatrixAt(j,base.matrixWorld)
+  }
+  pads.instanceMatrix.needsUpdate=true
+  pads.computeBoundingSphere()
+ }
  function crew(s:number,index:number){
   const node=new T.Group(),guard=sentry(s)
   node.add(guard.root)
@@ -72,20 +101,19 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
   const team=crew(s,index),tower=watchtower(s)
   team.node.name='defence-site-'+index
   team.node.add(tower.root)
-  const mechanism=towerSlot(team.node,root=>{
-   root.scale.setScalar(.83)
-   sightWindow(root,sight)
-  })
-  return {...team,tower,mechanism,shrine:undefined as ReturnType<typeof crystalShrine>|undefined}
+  const fit=(root:T.Group)=>sightWindow(root,sight)
+  return {...team,tower,mechanism:towerSlot(team.node,fit),shrine:wardSlot(team.node,fit)}
  }
  const wings=sides.map(s=>{
   const outer=emplacement(s,s<0?0:3),inner=emplacement(s,s<0?1:2),bow=crew(s,-1)
   bow.node.name='wall-sentry'
-  stations.add(outer.node)
+  const mount=new T.Group()
+  mount.add(outer.node)
+  stations.add(mount)
   // These can be detached when idle to keep the bounds of the flank tight.
   sightWindow(inner.node,sight)
   sightWindow(bow.node,sight)
-  return {s,outer,inner,bow}
+  return {s,outer,inner,bow,mount}
  })
  type Post=ReturnType<typeof crew>|ReturnType<typeof emplacement>
  const posts=wings.flatMap<Post>(({outer,inner,bow})=>[outer,inner,bow])
@@ -94,35 +122,6 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
  sightWindow(stations,sight)
  const pivot=new T.Vector3()
  let previous:Game['garrison']|undefined,lastTime=0,health=0,hit=-Infinity
- function foundation(site:typeof ramparts.coast,s:number,offset:number,low:boolean){
-  // The drum passes through the rock even at the high coastal gate. The
-  // landing bridges the existing parapet and meets the lower wall walk.
-  plate(site.stone,0,-8.3,0,3.36,16,3.36)
-  if(!low){
-   for(let j=0;j<6;j++){
-    const y=-.65-.44*j
-    plate(site.stone,0,y,0,3.4-.03*j,.426,3.4-.03*j,0,0,j%2?.14:0)
-    plate(ink,0,y-.205,0,3.39-.03*j,.036,3.39-.03*j)
-   }
-   plate(brass,0,-1.07,0,3.48,.12,3.48)
-   plate(ink,0,-1.38,0,3.46,.43,3.46)
-   plate(brass,0,-1.62,0,3.48,.08,3.48)
-   for(let j=0;j<8;j++){
-    const a=tau*(j+.5)/8
-    block(gold,1.52*Math.sin(a),-1.36,1.52*Math.cos(a),.24,.24,.1,Math.PI/4,0,a)
-   }
-  }
-  plate(ink,0,-.42,0,3.51,.17,3.51)
-  plate(brass,0,-.295,0,3.56,.063,3.56)
-  plate(site.cap,0,-.19,0,3.63,.15,3.63)
-  plate(brass,0,-.092,0,3.51,.05,3.51)
-  plate(0x603424,0,-.034,0,3.55,.068,3.55)
-  const edge=offset-.69
-  block(site.cap,-s*(edge+1)*.5,-.16,0,edge-.82,.29,1.43)
-  for(let j=0;j<4;j++){
-   block(site.cap,-s*(edge+.2*j),-.473-.097*j,0,.215,.66-.19*j,1.33)
-  }
- }
  function aimStation(station:Post,g:Game,level:number,kind:Tower,reduced:boolean,low:boolean,ease:number){
   const {s,index,node,guard,direction}=station
   const clock=g.run.seconds,d=g.garrison
@@ -134,7 +133,8 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
    if(v.side===s&&from===index){shot=v;break}
   }
   node.getWorldPosition(pivot)
-  pivot.y+=(level?2.81*(1+.15*(level-1)):1.08)*node.scale.y
+  const size=wingScale(g.campaign)*buildingScale
+  pivot.y+=level?2.81*(1+.15*(level-1))*size:1.08
   if(shot){
    station.fired=clock-shot.age
    aim.set(shot.x,shot.y,shot.z)
@@ -146,8 +146,16 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
   direction.lerp(aim.sub(pivot).normalize(),shot&&!origins.has(shot)?1:ease).normalize()
   if(level&&'mechanism' in station){
    const rig=station.mechanism.show(kind,level)
-   const yaw=Math.atan2(direction.x,direction.z)
-   rig.update(clock,reduced,low,clock-station.fired,yaw)
+   rig.root.scale.setScalar(size)
+   rig.root.rotation.y=-s*Math.PI/2
+   const yaw=Math.atan2(direction.x,direction.z)-rig.root.rotation.y
+   const age=clock-station.fired
+   rig.update(clock,reduced,low,age,yaw)
+   if(!reduced&&age<.73){
+    rig.root.getWorldPosition(socket)
+    rig.muzzle.getWorldPosition(source)
+    pulses.emit(kind,socket,source,wingScale(g.campaign),age,low)
+   }
    // Snapshot both rails on release. Subsequent tracking must never drag an
    // already airborne bolt, even if the first target dies before impact.
    for(const v of d.volleys){
@@ -169,28 +177,27 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
   else if(g.hp<health)hit=clock
   const ease=reset||reduced?1:1-Math.exp(-12*(clock-lastTime))
   previous=d;lastTime=clock;health=g.hp
-  const across=Math.sin(site.angle),along=Math.cos(site.angle)
+  const size=wingScale(g.campaign)
   const built=d.sites.some(Boolean)
-  for(const {s,outer,inner,bow} of wings){
-   outer.node.position.set(s*site.x,site.y,site.z)
-   // Stagger the inner pad toward the courtyard so one roof doesn't hide
-   // the other as seen from the player's fixed position by the gate.
-   const offset=g.beach?2.38:1.94
-   inner.node.position.set(s*(offset*along-5.66*across),.72,5.66*along+offset*across)
-   inner.node.scale.setScalar(.76)
-   bow.node.position.set(-s*2.84*across,-.09,2.84*along)
-   bow.active=!!d.sites[outer.index]
-   if(bow.active){
-    if(!bow.node.parent)outer.node.add(bow.node)
-   }else bow.node.removeFromParent()
+  pads.visible=built
+  if(built)arrangePads(g.campaign)
+  for(const {s,outer,inner,bow,mount} of wings){
+   mount.position.set(s*site.x,site.y,site.z)
+   const occupied=!!d.sites[outer.index]
+   if(occupied){
+    const p=rampartPosition(g.campaign,outer.index)
+    outer.node.position.set(p.x,p.y,p.z).sub(mount.position)
+   }else outer.node.position.set(0,0,0)
    if(d.sites[inner.index]){
-    if(!inner.node.parent)outer.node.add(inner.node)
-    base.position.copy(outer.node.position).add(inner.node.position)
-    base.rotation.set(0,-s*site.angle,0)
-    base.scale.setScalar(1)
-    base.updateMatrixWorld()
-    foundation(site,s,offset,low)
+    const p=rampartPosition(g.campaign,inner.index)
+    inner.node.position.set(p.x,p.y,p.z).sub(mount.position)
+    if(!inner.node.parent)mount.add(inner.node)
    }else inner.node.removeFromParent()
+   // The sentry stays in the same recess even when a tower replaces its roof.
+   bow.active=occupied
+   if(occupied){
+    if(!bow.node.parent)mount.add(bow.node)
+   }else bow.node.removeFromParent()
   }
   for(const station of posts){
    const {index,s}=station
@@ -204,7 +211,7 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
    // that, bare stone and a guard clearly distinguish an empty flank.
    station.active=!pad&&outer
    station.pavilion=station.active&&!built
-   if(station.shrine)station.shrine.root.visible=false
+   if(pad?.kind!=='ward')station.shrine.clear()
    if(pad?.kind==='tower'){
     aimStation(station,g,pad.level,pad.art as Tower,reduced,low,ease)
     continue
@@ -212,49 +219,44 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
    station.mechanism.clear()
    if(pad?.kind==='ward'){
     const art=pad.art as Formation
-    if(low)compactWard(station.node,art,pad.level,reduced?0:clock,d.shield)
-    else{
-     if(!station.shrine){
-      station.shrine=crystalShrine()
-      sightWindow(station.shrine.root,sight)
-      station.node.add(station.shrine.root)
+    const ward=station.shrine.show(art,pad.level)
+    ward.root.scale.setScalar(size*buildingScale)
+    ward.root.rotation.y=-s*Math.PI/2
+    const age=art==='ward'?d.shieldAge:art==='blades'&&!g.command.swordTargets.length?Infinity:g.command.fieldAge
+    ward.update(clock,reduced,low,age)
+    if(!reduced&&age<1.4){
+     const tier=1+.15*(pad.level-1)
+     const gem=art==='ward'?1.64:art==='lotus'?2.008:.53
+     ward.root.getWorldPosition(socket)
+     ward.root.localToWorld(source.set(0,(2+gem)*tier,art==='ward'?.32*tier:0))
+     pulses.emit(art,socket,source,size,age,low)
+    }
+    if(art==='blades'&&age>.14&&age<.95){
+     // Duplicate sites pool their damage. Split the six actual contacts
+     // across them, without inventing extra strikes or chasing recycled foes.
+     const pads=d.sites.filter(p=>p?.art==='blades')
+     const n=pads.length
+     for(let j=pads.indexOf(pad);j<g.command.swordTargets.length;j+=n){
+      // Release the inner pair first, in step with the crown's wind-up.
+      const rank=j<3?2-j:j-3
+      const u=(age-.14-(reduced?0:rank*.048+(j>=3?.021:0)))/.365
+      if(u<0)continue
+      const p=g.command.swordTargets[j]
+      let origin=swordOrigins.get(p)
+      if(!origin){
+       origin=ward.swords[j].localToWorld(new T.Vector3(0,1.609,0))
+       swordOrigins.set(p,origin)
+      }
+      start.copy(origin)
+      tip.set(p.x,p.y,p.z)
+      projectiles.fire('blades',start,tip,u,low,reduced,j)
+      if(!reduced&&u>=1&&u<1.9)swordHit(u,j)
      }
-     station.shrine.root.visible=true
-     station.shrine.update(art,pad.level,clock,reduced)
     }
    }else if(station.active){
     station.tower.root.rotation.y=-s*site.angle
     if(station.pavilion)station.tower.update(g.campaign,0,'arrow',stage,clock,reduced,low)
     aimStation(station,g,0,'arrow',reduced,low,ease)
-   }
-  }
- }
- // Local +Y points along the real projectile path. Use the existing bright
- // batches for the taper, forks and crystals, even on the mobile render path.
- function trail(kind:Tower,u:number,low:boolean){
-  const {core,edge}=enamel[kind]
-  const count=low?5:8
-  if(kind==='thunder'){
-   let x=0
-   for(let i=0;i<count;i++){
-    const to=Math.sin(i*4.12+u*7.47)*.19,dx=to-x
-    const length=Math.sqrt(.19+dx*dx)
-    const a=Math.atan2(dx,.43)
-    band(core,.5*(to+x),-.43*(i+.5),0,.092,length,.092,a)
-    band(edge,.5*(to+x),-.43*(i+.5),.045,.046,length,.052,a)
-    if(i===2||i===4)glow(core,to*1.8,-.43*i-.49,.097,.059,.94,.061,to*3.6)
-    x=to
-   }
-  }else if(kind==='flame'){
-   glow(core,0,0,0,.55,.81,.5)
-   for(let i=0;i<count;i++){
-    const r=.33*(1-i/count),a=i*1.37+u*8
-    glow(i%3?core:edge,r*Math.cos(a),-.34*i,r*Math.sin(a),r,1.19,r,.23*Math.sin(a))
-   }
-  }else if(kind==='ice'){
-   for(let i=0;i<count;i++){
-    const x=.2*Math.cos(i*2.4),z=.2*Math.sin(i*2.4)
-    glow(i%2?edge:core,x,-.34*i,z,.14,1.36-.09*i,.13,x*.85)
    }
   }
  }
@@ -288,13 +290,12 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
  }
  function burst(impact:Impact,kind:Tower,low:boolean){
   if(impact.splashes||kind==='thunder'&&impact.level===3)connect(impact,kind,low)
-  if(kind==='arrow')return
   const {x,y,z,age}=impact
   const u=Math.min(1,age/.85)
   const out=1-u,reach=1-out*out*out
   const power=Math.min(1,u*9+.17)*out
   const {core,edge}=enamel[kind]
-  const count=low?7:13
+  const count=kind==='arrow'?(low?4:7):kind==='thunder'?(low?9:17):kind==='ice'?(low?8:15):low?7:13
   base.position.set(x,y,z)
   base.scale.setScalar(1)
   base.quaternion.copy(camera.quaternion)
@@ -303,7 +304,11 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
    const a=tau*j/count
    const c=Math.cos(a),s=Math.sin(a)
    const len=.8+.39*Math.cos(11*a)
-   if(kind==='flame'){
+   if(kind==='arrow'){
+    // Small jade splinters mark the leading edge of the bolt on impact.
+    const r=len*reach*1.65
+    glow(j%2?core:edge,r*c,r*s,.08,power*.104,power*.93,power*.104,a-Math.PI/2)
+   }else if(kind==='flame'){
     const r=reach*len*3.73
     const h=power*1.92*len
     glow(j%3?core:edge,c*r,h*(.7+u)+s*r*.49,s*r*.7,power*.83,h*2,power*.7,-c*.41)
@@ -348,23 +353,13 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
   const tRaider=g.breach.target
   if(tRaider)mark(tRaider,tRaider.y)
  }
- // Mobile shrines reuse the projectile batches instead of duplicating a
- // translucent dome, gemstone, inlay and all sixteen pairs of lotus petals.
- function compactWard(node:T.Group,art:Formation,level:number,clock:number,shield:number){
-  const c=art==='lotus'?0xff64ac:art==='blades'?0x92b6ff:0x26ffe2
-  node.getWorldPosition(base.position)
-  base.rotation.set(0,clock*.32,0)
-  base.scale.copy(node.scale)
+ function swordHit(t:number,index:number){
+  base.scale.setScalar(1)
+  base.position.copy(tip)
+  base.quaternion.copy(camera.quaternion)
   base.updateMatrixWorld()
-  plate(brass,0,.16,0,2.77,.32,2.77)
-  plate(gold,0,.38,0,2.31,.15,2.31)
-  plate(ink,0,.52,0,1.94,.17,1.94)
-  glow(c,0,1.73+.084*level+Math.sin(clock*2)*.08,0,.95,1.31+.2*level,.95)
-  for(let j=0;j<8;j++){
-   const a=tau*j/8,x=Math.cos(a),z=Math.sin(a)
-   spike(gold,.79*x,.86,.79*z,.56,.84,.56,-.58*x,.58*z)
-   band(shield?c:0x446374,1.34*x,.15+.09*level,1.34*z,.095,.085,.84,0,0,-a)
-  }
+  const w=.18*(1-(t-1)/.9)
+  for(let k=0;k<3;k++)glow(k?0x56ccff:0xf7faff,0,0,0,w,w*21,w,k*1.047+index)
  }
  function raider(g:Game,reduced:boolean){
   const t=g.breach.target
@@ -455,7 +450,13 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
   update(g:Game,clear:boolean,reduced:boolean,low=false){
    stations.visible=root.visible=!clear&&g.unified&&(g.state==='combat'||g.state==='paused')
    field.update(g,root.visible,reduced,low)
-   if(!root.visible){previous=undefined;return}
+   projectiles.begin()
+   pulses.begin()
+   if(!root.visible){
+    pads.visible=false;previous=undefined
+    projectiles.end();pulses.end()
+    return
+   }
    for(const m of meshes)m.count=0
    updatePosts(g,reduced,low)
    compact.update(low)
@@ -470,12 +471,14 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
     base.scale.set(1,Math.min(1,travel/(v.tower?3.7:1.32)),1)
     base.quaternion.setFromUnitVectors(up,aim.subVectors(tip,start).normalize())
     base.updateMatrixWorld()
-    const w=v.tower?.085:.043
     const kind=v.art??g.command.towerType
-    if(v.tower&&!reduced)trail(kind,u,low)
+    if(v.tower)projectiles.fire(kind,start,tip,u,low,reduced,v.site)
+    const w=v.tower?.032:.043
     glow(v.tower?enamel[kind].core:0x48ffd5,0,-.51,0,w,1.57,w)
     band(0xfffed2,0,-.19,0,w*.56,.79,w*.56)
    }
+   projectiles.end()
+   pulses.end()
    if(!reduced)for(const impact of g.command.towerImpacts)burst(impact,impact.art??g.command.towerType,low)
    statuses(g,reduced,low)
    raider(g,reduced)
@@ -486,11 +489,15 @@ export function defenceFx(scene:T.Scene,camera:T.PerspectiveCamera,post?:Defence
   },
   dispose(){
    field.dispose()
+   pulses.dispose()
+   projectiles.dispose()
    stations.removeFromParent()
+   pads.removeFromParent()
+   pads.dispose();pads.geometry.dispose();pads.material.dispose()
    compact.dispose()
    for(const post of posts){
     post.guard.dispose()
-    if('tower' in post){post.mechanism.clear();post.tower.dispose();post.shrine?.dispose()}
+    if('tower' in post){post.mechanism.clear();post.tower.dispose();post.shrine.clear()}
    }
    root.removeFromParent()
    for(const m of meshes){m.geometry.dispose();m.dispose()}

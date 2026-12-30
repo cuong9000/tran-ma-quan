@@ -11,8 +11,8 @@ const axis=new T.Vector3(0,1,0)
 function stringRig(model:T.Group, repeating:boolean){
  const rod=new T.CylinderGeometry(1,1,1,8)
  const fiber=new T.MeshStandardMaterial({
-  color:repeating?0x0c2238:0x28c8cd,
-  emissive:repeating?0x003341:0x137785,metalness:.2,roughness:.42
+  color:repeating?0xe4b676:0xe3bcff,
+  emissive:repeating?0x43290c:0x9242f1,metalness:.2,roughness:.42
  })
  const ends=[-1,1].map(s=>{
   const tip=repeating?new T.Vector3(s*521,-218,-687):bowTip(s)
@@ -28,7 +28,7 @@ function stringRig(model:T.Group, repeating:boolean){
   if(latch)latch.position.z=-depth
   if(repeating)pivot.set(0,-137,-309-depth)
   else pivot.set(nock.x,nock.y,nock.z-depth)
-  const r=repeating?3.85:.002
+  const r=repeating?4.2:.0026
   for(const {tip,line} of ends){
    direction.subVectors(pivot,tip)
    line.scale.set(r,direction.length(),r)

@@ -1,0 +1,123 @@
+{
+  "size": {
+    "width": 1152,
+    "height": 648
+  },
+  "frames": 582,
+  "bytes": 7882429,
+  "events": [
+    {
+      "name": "overview",
+      "frames": 0,
+      "time": 6540,
+      "gold": 415,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "pagoda-preview",
+      "frames": 96,
+      "time": 10261,
+      "gold": 415,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "pagoda",
+      "frames": 118,
+      "time": 11211,
+      "gold": 335,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "smithy-preview",
+      "frames": 287,
+      "time": 17015,
+      "gold": 335,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "smithy-1",
+      "frames": 315,
+      "time": 17973,
+      "gold": 275,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "smithy-2",
+      "frames": 403,
+      "time": 21191,
+      "gold": 175,
+      "training": {
+        "walls": 0,
+        "repair": 2,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "smithy-3",
+      "frames": 491,
+      "time": 24419,
+      "gold": 35,
+      "training": {
+        "walls": 0,
+        "repair": 3,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "end",
+      "frames": 578,
+      "time": 27808,
+      "gold": 35,
+      "training": {
+        "walls": 0,
+        "repair": 3,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    }
+  ],
+  "errors": []
+}

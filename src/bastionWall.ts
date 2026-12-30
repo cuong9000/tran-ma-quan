@@ -110,10 +110,10 @@ function banners(trim:Surface){
  }}
 }
 
-export function bastionWall(texture:T.Texture){
+export function bastionWall(texture:T.Texture,storeys=2){
  const random=dice(608)
  const stone=new Surface(),metal=new Surface(),wood=new Surface(),men=new Surface(),lamps=new Surface()
- const root=gateCitadel(true).root
+ const root=gateCitadel(true,storeys).root
  const shade=()=>.7+random()*.49
  // Wall battlements are solid, so silhouettes and cast shadows persist as
  // the camera descends. Individual floor pavers need only their upper face.

@@ -4,7 +4,7 @@ import {rider} from './rider'
 import {giantJoint} from './mountGiant'
 import {junk} from './junk'
 import * as T from 'three'
-import {Forge,cache,plume,iron,edge,cloth,gold,brass,wood,black,jade,cyan,ember,gilt,enamel,teak,type Point} from './meshForge'
+import {Forge,cache,plume,iron,edge,cloth,gold,brass,wood,black,cyan,ember,gilt,enamel,teak,type Point} from './meshForge'
 import {celestialModel} from './skyModels'
 import {abyssModel} from './abyssModels'
 import {carve} from './beastCarving'
@@ -898,33 +898,47 @@ export function enemyModel(id:string):T.Group {
 function cannon(f:Forge){
   const barrel=(z:number,l:number,r:number,c:number,end=r)=>
     f.rod([0,-.295,z],[0,-.295,z-l],r,c,end,32)
+  const radial=(a:number,r:number,z:number):Point=>[r*Math.sin(a),-.295+r*Math.cos(a),z]
   barrel(-.28,.85,.161,iron,.118)
+  barrel(-.30,.15,.163,black,.157)
   for(const z of [-.46,-.62,-.86,-1.06]){
     barrel(z,.06,.178,brass)
     barrel(z,.012,.181,gold,.185)
     barrel(z-.047,.012,.185,gilt,.181)
-    barrel(z-.015,.028,.18,enamel)
-    for(let i=-5;i<=5;i++){
-      const a=i*Math.PI/11
-      f.rod([.18*Math.sin(a),-.295+.18*Math.cos(a),z-.029],[.186*Math.sin(a),-.295+.186*Math.cos(a),z-.029],.01,gold,.007,6)
+    barrel(z-.015,.028,.18,black)
+    // Two interlocking flame cuts and a rivet per section of the bronze hoop.
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6
+      f.rod(radial(a,.18,z-.029),radial(a,.188,z-.029),.01,gold,.007,6)
+      f.curve([radial(a+.058,.182,z-.04),radial(a+.17,.183,z-.018),
+       radial(a+.31,.183,z-.04),radial(a+.45,.182,z-.019)],.0036,gold,8)
     }
   }
-  barrel(-.683,.17,.147,cyan)
+  // Openwork cage over a hot ceramic core. The glowing surfaces stay in the
+  // original energy batch so they dim and refill together during recoil.
+  barrel(-.683,.17,.147,ember)
+  barrel(-.746,.039,.149,ember)
   for(let i=0;i<12;i++){
-    const a=i*Math.PI/6,x=.15*Math.sin(a),y=-.295+.15*Math.cos(a)
-    f.rod([x,y,-.66],[x,y,-.88],.021,brass)
-    f.rod([x,y,-.89],[x,y,-1.07],.016,jade)
+    const a=i*Math.PI/6
+    f.rod(radial(a,.15,-.66),radial(a,.15,-.88),.018,brass)
+    f.rod(radial(a,.166,-.682),radial(a,.166,-.86),.006,gilt)
+    f.rod(radial(a,.15,-.89),radial(a,.15,-1.07),.016,iron)
+    f.rod(radial(a+.262,.145,-.704),radial(a+.262,.145,-.834),.012,ember,.003,5)
+    f.oval(radial(a+.262,.154,-.771),[.011,.011,.023],0xffd17a,1)
+    f.curve([radial(a,.166,-.976),radial(a+.262,.166,-.921),radial(a+.524,.166,-.976)],.005,gold,8)
+    f.oval(radial(a+.262,.163,-.964),[.009,.009,.022],ember)
   }
   for(const s of [-1,1]){
     for(let i=0;i<4;i++){
       const z=-.51-.1*i
-      f.rod([s*.146,-.237,z],[s*(.211+.017*i),-.166,z+.094],.044,enamel,.003,5)
+      f.rod([s*.146,-.237,z],[s*(.211+.017*i),-.166,z+.094],.044,black,.003,5)
       f.rod([s*.15,-.204,z],[s*(.211+.017*i),-.166,z+.094],.01,gilt,.001,5)
     }
     f.curve([[s*.09,-.201,-.38],[s*.181,-.187,-.559],[s*.207,-.207,-.812],[s*.242,-.18,-.97]],.013,brass)
     f.rod([s*.138,-.254,-.5],[s*.242,-.18,-.97],.032,gold,.012)
     f.rod([s*.242,-.18,-.97],[s*.203,-.104,-1.2],.032,brass,0)
-    f.oval([s*.242,-.18,-.97],[.032,.032,.05],cyan)
+    f.oval([s*.242,-.18,-.97],[.032,.032,.05],ember)
+    f.oval([s*.243,-.168,-.931],[.014,.015,.013],0xffd782,1)
   }
 }
 
@@ -933,6 +947,7 @@ function cannon(f:Forge){
 export const bowTip=(side:number)=>new T.Vector3(-.184-.348*side,-.202+.446*side,-.66)
 export const nock=new T.Vector3(-.134,-.158,-.375)
 export const arrowTip=new T.Vector3(-.163,-.137,-1.19)
+const ivory=0xf8dfad,boneShadow=0xa4744c,amethyst=0x543481,violet=0xbb86ff
 function bow(f:Forge){
   for(const s of [-1,1]){
     const point=(x:number,y:number,z:number):Point=>[-.184-s*x,-.202+s*y,z]
@@ -946,37 +961,46 @@ function bow(f:Forge){
       const p=arc.getPoint(t)
       return [p.x-s*offset*.78,p.y-s*offset*.62,p.z+front]
     }
-    f.curve(path,.034,wood,32)
+    f.curve(path,.034,ivory,32)
     for(const k of [-1,1]){
       f.curve(path.map(([x,y,z])=>[x+k*.022,y+k*.019,z+.017]),.0066,gold,29)
       f.curve(path.map(([x,y,z])=>[x+k*.012,y+k*.011,z+.03]),.0031,brass,26)
     }
+    // Overlapping ivory scutes run astride the violet crystal channel.
     for(let j=0;j<8;j++){
       const t=.19+.091*j
-      f.curve([at(t,-.017,.033),at(t+.077,0,.04),at(t,.017,.033)],.0038,j%3===0?gilt:gold,7)
-      f.rod(at(t+.015,0,.035),at(t+.057,0,.041),.008,j%2===0?jade:enamel,.002,6)
+      for(const side of [-1,1]){
+        f.rod(at(t,side*.027,.006),at(t+.106,side*.021,.018),.019,boneShadow,.003,6)
+        f.rod(at(t,side*.027,.011),at(t+.1,side*.021,.025),.017,ivory,.002,6)
+      }
+      f.curve([at(t,-.017,.033),at(t+.077,0,.04),at(t,.017,.033)],.0038,gold,7)
+      f.rod(at(t+.015,0,.035),at(t+.066,0,.041),.011,amethyst,.002,6)
+      f.oval(at(t+.032,0,.044),[.006,.006,.004],violet,1)
     }
     for(const t of [.17,.225,.55,.91]){
       f.rod(at(t-.026),at(t+.026),.043,brass,.046,16)
       f.rod(at(t-.015),at(t+.01),.045,gold,.047,16)
       f.oval(at(t,0,.044),[.017,.014,.008],gold)
-      f.oval(at(t,0,.051),[.01,.008,.006],cyan)
+      f.oval(at(t,0,.051),[.01,.008,.006],violet,1)
     }
     for(let i=0;i<3;i++){
       const t=.24+i*.09
       f.curve([at(t,-.018),at(t+.1,-.067),at(t+.24,-.107)],.007,gold,12)
-      f.rod(at(t+.096,-.066),at(t+.28,-.111),.013,brass,.0005)
+      f.rod(at(t+.096,-.066),at(t+.28,-.111),.013,ivory,.0005)
+      const end=at(t+.246,-.097,.016)
+      f.rod(at(t+.104,-.064,.003),end,.014,amethyst,.001,5)
+      f.oval(at(t+.135,-.073,.015),[.009,.013,.006],violet,1)
     }
     // Sculpted end cap, swept horns and a small luminous eye.
-    f.oval(edge(0,0,0),[.055,.037,.034],brass)
-    f.oval(edge(.039,-.008,.015),[.046,.022,.021],gold)
+    f.oval(edge(0,0,0),[.055,.037,.034],ivory)
+    f.oval(edge(.039,-.008,.015),[.046,.022,.021],ivory)
     f.curve([edge(-.058,-.045,.014),edge(-.036,.018,.022),edge(.012,.028,.02),edge(.07,-.005,.019)],.009,gilt)
     for(const k of [-1,1]){
       f.rod(edge(-.023,.012,.018*k),edge(-.063,.05,.032*k),.017,gold,.009)
       f.rod(edge(-.063,.05,.032*k),edge(-.124,.057,.057*k),.01,gilt,.0001)
     }
-    f.oval(edge(.008,.003,.033),[.016,.01,.007],enamel)
-    f.oval(edge(.009,.004,.04),[.01,.006,.004],cyan)
+    f.oval(edge(.008,.003,.033),[.016,.01,.007],amethyst)
+    f.oval(edge(.009,.004,.04),[.01,.006,.004],violet,1)
     f.rod(edge(.055,-.018,.028),edge(.062,-.045,.025),.007,gilt,.001)
   }
   // Wrapped glove on the bow hand and a layered lacquered vambrace.
@@ -1003,12 +1027,13 @@ function arrow(f:Forge){
  f.rod(along(0,.009),along(.944,.009),.002,gilt)
  for(const t of [.01,.15,.57,.84,.865])f.rod(along(t),along(t+.014),.012,gold)
  for(const k of [-1,1]){
-   f.rod(along(.02,0,k*.021),along(.15,0,k*.007),.006,cloth,.002)
+   f.rod(along(.02,0,k*.021),along(.15,0,k*.007),.006,ivory,.002)
    f.rod(along(.82,0,k*.034),along(.99,0,k*.001),.0075,gold,0)
-   f.rod(along(.85,.004,k*.02),along(.96,.004,0),.005,cyan,0)
+   f.rod(along(.85,.004,k*.02),along(.96,.004,0),.009,amethyst,0,5)
+   f.oval(along(.862,.01,k*.017),[.005,.004,.018],violet,1)
  }
- f.rod(along(.87),along(1),.021,gilt,0,5)
- f.rod(along(.87,.019),along(.99,.001),.005,cyan,0)
+ f.rod(along(.87),along(1),.021,amethyst,0,5)
+ f.rod(along(.87,.019),along(.99,.001),.004,gilt,0)
 }
 
 export function weaponModel(index:number):T.Group {

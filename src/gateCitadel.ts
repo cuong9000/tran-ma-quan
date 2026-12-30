@@ -76,7 +76,7 @@ function pattern(lattice:boolean){
  return tex
 }
 
-export function gateCitadel(keepOnly=false){
+export function gateCitadel(keepOnly=false,storeys=2){
  const root=new T.Group()
  root.name='Sea Dragon Pass'
  const wall=new Surface(),frame=new Surface(),metal=new Surface(),glaze=new Surface(),windows=new Surface(),lamps=new Surface()
@@ -204,7 +204,7 @@ export function gateCitadel(keepOnly=false){
  // The fortification view uses the same timber and tile details at human
  // scale, atop its own accessible gatehouse and defensive wall.
  if(keepOnly){
-  tower(0,1.2,0,3.61,2,2.76,.76)
+  tower(0,1.2,0,3.61,storeys,2.76,.76)
   timberWork()
   return {root,update(_time:number){}}
  }

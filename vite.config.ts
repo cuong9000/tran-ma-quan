@@ -15,6 +15,10 @@ export default defineConfig({
   codeSplitting:{
    includeDependenciesRecursively:false,
    groups:[
+    {name:'training-gallery',test:/[/\\](training(Gallery|Dusk|Gate|StationKit|Stations|Power)|city\w*)\.ts$/},
+    {name:'weapon-gallery',test:/[/\\](celestialDais|forgeDetails|evolution|showcase)\.ts$/},
+    {name:'defence-effects',test:/[/\\](towerProjectiles|bastionPulse|gateTerrace)\.ts$/},
+    {name:'ward-models',test:/[/\\](spiritWard|wardCrowns|wardLotus|wardPavilion|wardGallery)\.ts$/},
     {name:'tower-models',test:/[/\\](spiritTower|towerCrown|towerCrownKit)\.ts$/},
     {name:'bastion',test:/[/\\]bastion\w*\.ts$/},
     {name:'harbour',test:/[/\\]gate(?:Air|Citadel|Bridge|Ship|Land|Water)?\.ts$/},

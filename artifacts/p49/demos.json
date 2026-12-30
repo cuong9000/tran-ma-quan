@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "zone": "mountain",
+      "phase": "combat",
+      "id": "dragon",
+      "target": "Địch áp thành"
+    },
+    {
+      "zone": "grove",
+      "phase": "combat",
+      "id": "dragon",
+      "target": "Địch áp thành"
+    },
+    {
+      "zone": "heaven",
+      "phase": "combat",
+      "id": "dragon",
+      "target": "Địch áp thành"
+    },
+    {
+      "zone": "abyss",
+      "phase": "combat",
+      "id": "dragon",
+      "target": "Địch áp thành"
+    },
+    {
+      "zone": "coast",
+      "phase": "combat",
+      "id": "dragon",
+      "target": "Ma Kỵ Binh"
+    }
+  ],
+  "errors": []
+}

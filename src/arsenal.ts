@@ -51,9 +51,8 @@ export function arsenal(weapon:number,tier:number,equipped:number,saved:Campaign
  <div class="forge-body" style="--aura:${types[weapon].aura}">
   <div class="viewer">
    <div id="showcase" tabindex="0" role="group"
-    aria-label="${w.name} bậc ${roman[tier]}. Kéo hoặc dùng phím mũi tên để xoay. Nhấn Home để đặt lại."></div>
+    aria-label="${w.name} bậc ${roman[tier]}. Kéo hoặc dùng phím mũi tên để xoay."></div>
    <div class="orbit-actions"><span>${icon('swirl')}Kéo để xoay</span>
-    <button type="button" data-view="reset" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn">↺</button>
     ${savedTier?`<span class="recorded">${icon('check')}Đã lưu bậc ${roman[savedTier]}</span>`:''}
    </div>
    <div class="tiers" role="group" aria-label="Xem trước bậc vũ khí">${strip}</div>

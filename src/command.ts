@@ -63,6 +63,7 @@ export class Command {
  formation:Formation='ward'
  order:Order='defend'
  fieldAge=0
+ readonly swordTargets:Point[]=[]
  towerImpacts:TowerImpact[]=[]
  get towerImpact(){return this.towerImpacts.at(-1)}
  set towerImpact(point:TowerImpact|undefined){this.towerImpacts=point?[point]:[]}
@@ -163,7 +164,7 @@ export class Command {
   this.cooldown=recall
   this.mitigation=0
   this.departure=undefined
-  this.active=createGuardian(id)
+  this.active=createGuardian(id,0,g.campaign)
   return true
  }
  protect(amount:number){
@@ -181,6 +182,7 @@ export class Command {
   }
   this.fieldReady=true
   this.fieldAge=0
+  this.swordTargets.length=0
   this.towerImpacts.length=0
   if(this.order==='focus'){this.order='defend';this.focusUid=undefined}
  }
@@ -190,7 +192,7 @@ export class Command {
   return {spent:this.spent,order:this.order==='attack'?'attack':'defend',towerType:this.towerType,
    formation:this.formation,unlocked:[...this.unlocked],...(this.last?{last:{...this.last},vital:this.active?vitality(this.active):null}:{})}
  }
- restore(record:CommandRecord,seconds:number){
+ restore(record:CommandRecord,seconds:number,zone:Campaign='mountain'){
   this.spent=record.spent
   this.order=record.order
   this.unlocked=new Set(record.unlocked)
@@ -209,7 +211,7 @@ export class Command {
    this.last=legacy?{...record.last,legacy:true}:{...record.last}
    this.cooldown=left
    if(age<duration-1e-8&&record.vital!==null){
-    const ally=createGuardian(record.last.id,age)
+    const ally=createGuardian(record.last.id,age,zone)
     ally.duration=duration
     if(record.vital)Object.assign(ally,vitality(record.vital))
     this.active=ally
@@ -321,7 +323,8 @@ export class Command {
     this.fieldAge=0;this.fieldReady=false
     const lotus=g.garrison.rank('lotus'),blades=g.garrison.rank('blades')
     if(lotus)g.hp=Math.min(g.maxHp,g.hp+12*lotus)
-    if(blades)this.area(g,hit,{x:0,y:4,z:0},undefined,22*blades,6,80)
+    this.swordTargets.length=0
+    if(blades)this.area(g,hit,{x:0,y:4,z:0},undefined,22*blades,6,80,22*blades,this.swordTargets)
    }
   }
  }

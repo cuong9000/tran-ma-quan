@@ -6,6 +6,7 @@ import {towers} from './command'
 import {english} from './i18n'
 import {Game} from './game'
 import {defenceFx} from './defenceFx'
+import {buildingScale,wingScale} from './rampart'
 
 test.each(['arrow','thunder','flame','ice'] as const)('%s · all ranks preserve the octagon and crown proportions',art=>{
  let size:T.Vector3|undefined
@@ -78,10 +79,17 @@ test('two rails launch from separate sockets and keep their paths under a detail
  }
  expect(bolts.count).toBe(2)
  const dist=head(0).distanceTo(head(1))
- expect(dist).toBeCloseTo(.47*1.15*.83,4)
+ expect(dist).toBeCloseTo(.47*1.15*buildingScale*wingScale('grove'),4)
  for(const v of g.garrison.volleys)v.age=.2
  fx.update(g,false,false,true)
  expect(head(0).distanceTo(head(1))).toBeCloseTo(dist*.5,4)
+ const arrows=scene.getObjectByName('shot-arrow') as T.InstancedMesh
+ expect(arrows.count).toBe(2)
+ for(let i=0;i<2;i++){
+  const m=new T.Matrix4()
+  arrows.getMatrixAt(i,m)
+  expect(new T.Vector3().setFromMatrixPosition(m).distanceTo(head(i))).toBeLessThan(1e-5)
+ }
  fx.dispose()
 })
 

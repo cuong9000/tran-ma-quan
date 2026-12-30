@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "zone": "coast",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Hải Ưng\nHạ 0/88",
+      "health": "Thanh Long · 29s\n1800/1800 HP",
+      "withdrawn": true
+    },
+    {
+      "zone": "mountain",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Lang Kỵ\nHạ 0/234",
+      "health": "Bạch Hổ · 29s\n2500/2500 HP",
+      "withdrawn": true
+    },
+    {
+      "zone": "grove",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nSăn Ảnh Quỷ\nHạ 0/74",
+      "health": "Chu Tước · 29s\n1400/1400 HP",
+      "withdrawn": true
+    },
+    {
+      "zone": "heaven",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Vân Hồ\nHạ 0/54",
+      "health": "Huyền Vũ · 29s\n4500/4500 HP",
+      "withdrawn": true
+    },
+    {
+      "zone": "abyss",
+      "wave": "Đợt 7/10\nLượt 1/4\n00:01\nChặn Ma Thú Kỵ\nHạ 0/72",
+      "health": "Kiếm Tiên · 29s\n1498/1600 HP",
+      "withdrawn": true
+    }
+  ],
+  "errors": []
+}

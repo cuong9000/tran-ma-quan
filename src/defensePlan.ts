@@ -14,11 +14,27 @@ const orderIcon='<svg viewBox="0 0 32 32" class="order-token" aria-hidden="true"
 const soulIcon='<svg viewBox="0 0 32 32" class="order-token" aria-hidden="true"><path d="M16 1 28 17 16 31 4 17Z" fill="#7934c4" stroke="#e9baff"/><path d="M16 1 18 17 4 17Z" fill="#d69fff"/><path d="M16 31 18 17 28 17Z" fill="#b480ff"/></svg>'
 const costs=(n:number)=>orderIcon+`<span>${n} Lệnh xây</span>`
 const name=(k:Structure)=>k==='tower'?'Tháp':'Trận pháp'
+export const wardOrder=['ward','blades','lotus'] as const
+const cloud=`<svg class="ward-cloud" viewBox="0 0 86 62" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+ <path d="M1 61V16h6v-6h6V4h7V1h66M2 12V2h9v5M12 54V35h18c9 0 11-9 4-9h-6c-9 0-6-10 1-10h16l6-6h22M14 43h6m13-22h19c7 0 8-6 5-6h-3M18 30h8"/>
+ </svg>`
+const corners=cloud.repeat(4)
+function wardCards(g:Game,active:Art){
+ const cards=wardOrder.map((id,i)=>{
+  const {name,info,cost}=formations[id],price=g.command.learned(id)?0:cost
+  return btn('element-'+id,`<span class="ward-art" aria-hidden="true"></span>
+   <span class="ward-copy"><strong>${name}</strong><span>${info}</span>
+    <b>${price?soulIcon+price:'Chọn'}</b></span>${corners}`,'ward-card',
+    mark(id===active)+` aria-keyshortcuts="${i+1}"`)
+ }).join('')
+ return `<div class="ward-deck">${cards}</div>`+btn('detail',icon('back'),'ward-back','aria-label="Trở lại" aria-keyshortcuts="Escape"')
+}
 
 // UI previews never mutate a slot, spend orders or learn an art.
 export class DefensePlan{
  selected=-1
  magic=false
+ choosing=false
  kind:Structure='tower'
  art:Art='arrow'
  preview=true
@@ -27,6 +43,7 @@ export class DefensePlan{
  reset(magic=false){
   this.selected=-1
   this.magic=magic
+  this.choosing=false
   this.preview=true
  }
  select(g:Game,i:number){
@@ -35,6 +52,7 @@ export class DefensePlan{
   if(this.magic&&!site)return
   this.selected=i
   this.kind=site?.kind??'tower'
+  this.choosing=this.magic&&this.kind==='ward'
   this.art=site?.art??'arrow'
   this.preview=!site||site.level<3
  }
@@ -51,11 +69,14 @@ export class DefensePlan{
   else if(action==='site')this.select(g,Number(k))
   else if(a==='overview')this.reset(this.magic)
   else if(this.selected>=0){
-   if(a==='change'&&site){this.magic=true;this.art=site.art}
-   if(a==='detail'&&site){this.magic=false;this.preview=site.level<3}
+   if(a==='change'&&site){this.magic=true;this.art=site.art;this.choosing=site.kind==='ward'}
+   if(a==='detail'&&site){this.magic=false;this.choosing=false;this.preview=site.level<3}
    if(a==='inspect'&&site&&site.level<3)this.preview=!this.preview
    if(action==='choose'&&!site&&(k==='tower'||k==='ward'))this.kind=k
-   if(this.magic&&site&&action==='element'&&Object.hasOwn(site.kind==='tower'?towers:formations,k))this.art=k as Art
+   if(this.magic&&site&&action==='element'&&Object.hasOwn(site.kind==='tower'?towers:formations,k)){
+    this.art=k as Art
+    this.choosing=false
+   }
    if(action==='attune'&&this.magic&&site&&site.art!==this.art&&this.art===k&&g.command.attune(g,this.art,this.selected)){
     this.revision++
     return true
@@ -73,6 +94,7 @@ export class DefensePlan{
  html(g:Game,warning:string){
   const orders=g.garrison.orders(g),bank=g.command.souls(g),i=this.selected
   const site=g.garrison.sites[i],view=this.current(g)
+  if(this.choosing&&site)return wardCards(g,site.art)
   const back=i<0?'cards':'overview'
   const title=`<div class="fort-title brass"><strong>Phòng tuyến</strong><small>${campaignNames[g.campaign]}</small></div>`
   const header=`<header class="fort-top">${btn(back,icon('back')+'<span>Trở lại</span>','return brass')}${title}
@@ -91,18 +113,19 @@ export class DefensePlan{
     ${btn('arts',icon('swirl')+'Pháp thuật','seal',mark(this.magic))}</div>`+note
   }
   const preview=site&&!this.magic&&site.level<3?btn('inspect',this.preview?'Xem trước bậc '+ranks[view.level]:'Xem bậc tiếp theo','brass fort-compare',mark(this.preview)):''
-  const feature=view.kind==='tower'?`<div class="fort-ability"><b>${realms[view.level-1]}</b> · <span>${towers[view.art as Tower].skills[view.level-1]}</span></div>`:''
+  const skill=view.kind==='tower'?towers[view.art as Tower].skills[view.level-1]:formations[view.art as Formation].info
+  const feature=`<div class="fort-ability"><b>${realms[view.level-1]}</b> · <span>${skill}</span></div>`
   const open=`<aside class="fort-panel brass" aria-live="polite"><div class="fort-wing">${wing(i)}</div><h3>${label(view)}</h3>`
   if(site&&this.magic){
    const cost=g.command.learned(this.art)?0:arts[this.art].cost
    const active=site.art===this.art
-   const items=(Object.keys(view.kind==='tower'?towers:formations) as Art[]).map(id=>{
+   const items=view.kind==='ward'?feature+btn('change',icon('back')+'Trận pháp','brass minor'):(Object.keys(towers) as Tower[]).map(id=>{
     const price=g.command.learned(id)?0:arts[id].cost
-    const skill=view.kind==='tower'?towers[id as Tower].skills[view.level-1]:formations[id as Formation].info
+    const skill=towers[id].skills[view.level-1]
     return btn('element-'+id,`<strong>${arts[id].name}</strong><small>${skill}</small>
      <em>${site.art===id?'Đang dùng':price?soulIcon+price:'Đã mở'}</em>`,'art-option',mark(this.art===id))
    }).join('')
-   return header+open+`<div class="fort-options">${items}</div><small>Mở một lần, đổi miễn phí</small>
+   return header+open+`${view.kind==='ward'?items:'<div class="fort-options">'+items+'</div>'}<small>Mở một lần, đổi miễn phí</small>
    ${btn('attune-'+this.art,active?'Đang dùng':cost>bank?'Thiếu '+(cost-bank)+' Ma Hồn':cost?'Mở hệ · '+cost+' Ma Hồn':'Đổi hệ','seal',active||cost>bank?'disabled':'')}
    ${btn('detail',icon('citadel')+'Xây dựng','brass minor')}</aside>`+note
   }

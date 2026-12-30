@@ -340,3 +340,12 @@ main.command-view section{width:100%;height:100%;max-height:none;min-height:0;mi
  .guardian-name h3{font-size:1.06em;white-space:nowrap}
  .guardian-name em{font-size:.85em;white-space:nowrap}
 }
+
+/* Pre-battle inspection keeps the gallery controls but has no battle orders. */
+.guardian-preview .preview-instructions{
+ grid-column:1/-1;align-self:center;color:#a8f3e6;font:600 clamp(12px,2.2dvh,20px)/1.2 system-ui;
+ text-shadow:0 2px 4px #06131e
+}
+.guardian-preview .preview-cost{display:flex;gap:.22em;align-items:center;color:#ecd3ff;font:600 .96em system-ui}
+.guardian-preview .guardian-actions{align-items:center}
+@media(pointer:coarse){.guardian-preview .spirits kbd{display:none}}

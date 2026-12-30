@@ -1,0 +1,123 @@
+{
+  "size": {
+    "width": 1152,
+    "height": 648
+  },
+  "frames": 372,
+  "bytes": 3749903,
+  "events": [
+    {
+      "name": "overview",
+      "frames": 0,
+      "time": 5699,
+      "gold": 415,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "lightning",
+      "frames": 53,
+      "time": 7738,
+      "gold": 415,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "fire",
+      "frames": 74,
+      "time": 8747,
+      "gold": 415,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "swords",
+      "frames": 103,
+      "time": 9752,
+      "gold": 415,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "end",
+      "frames": 122,
+      "time": 10353,
+      "gold": 415,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "power-success",
+      "frames": 132,
+      "time": 10855,
+      "gold": 315,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 1,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "walls-success",
+      "frames": 276,
+      "time": 14814,
+      "gold": 215,
+      "training": {
+        "walls": 1,
+        "repair": 0,
+        "mana": 0,
+        "power": 1,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "end",
+      "frames": 357,
+      "time": 17153,
+      "gold": 215,
+      "training": {
+        "walls": 1,
+        "repair": 0,
+        "mana": 0,
+        "power": 1,
+        "haste": 0
+      },
+      "receipt": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,3297 @@
+{
+  "rows": [
+    {
+      "name": "tower",
+      "t": 2.8645333333392933,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 0,
+        "casting-shards": 0,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 105,
+        "calls": 77,
+        "triangles": 141383,
+        "points": 112,
+        "lines": 0,
+        "geometries": 74,
+        "textures": 24
+      }
+    },
+    {
+      "name": "tower",
+      "t": 2.8978666666726265,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 0,
+        "casting-shards": 0,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 700,
+        "calls": 72,
+        "triangles": 140603,
+        "points": 112,
+        "lines": 0,
+        "geometries": 90,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 2.9312000000059597,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 0,
+        "casting-shards": 0,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1499,
+        "calls": 72,
+        "triangles": 140603,
+        "points": 112,
+        "lines": 0,
+        "geometries": 90,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 2.964533333339293,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 0,
+        "casting-shards": 0,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 2111,
+        "calls": 73,
+        "triangles": 141013,
+        "points": 112,
+        "lines": 0,
+        "geometries": 91,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 2.997866666672626,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 11,
+        "plinth-sigils": 1,
+        "casting-shards": 8,
+        "shot-glow": 6,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.03333333333333333,
+          "x": 10.289930926403507,
+          "y": 3.54,
+          "z": -45.02133333327375,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 2655,
+        "calls": 74,
+        "triangles": 141549,
+        "points": 112,
+        "lines": 0,
+        "geometries": 92,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.0312000000059593,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 12,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.06666666666666667,
+          "x": 10.237636713568854,
+          "y": 3.54,
+          "z": -44.687999999940416,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 3284,
+        "calls": 82,
+        "triangles": 142561,
+        "points": 112,
+        "lines": 0,
+        "geometries": 100,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.0645333333392926,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.1,
+          "x": 10.20530664709878,
+          "y": 3.54,
+          "z": -44.35466666660709,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 3896,
+        "calls": 82,
+        "triangles": 143093,
+        "points": 112,
+        "lines": 0,
+        "geometries": 100,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.097866666672626,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.13333333333333333,
+          "x": 10.19350411299521,
+          "y": 3.54,
+          "z": -44.02133333327376,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 4423,
+        "calls": 82,
+        "triangles": 143131,
+        "points": 112,
+        "lines": 0,
+        "geometries": 100,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.131200000005959,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.16666666666666666,
+          "x": 10.193460869565214,
+          "y": 3.54,
+          "z": -44,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 4933,
+        "calls": 82,
+        "triangles": 143135,
+        "points": 112,
+        "lines": 0,
+        "geometries": 100,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.164533333339292,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.19999999999999998,
+          "x": 11.31592,
+          "y": 3.54,
+          "z": -43.733333333333334,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 5392,
+        "calls": 82,
+        "triangles": 143135,
+        "points": 112,
+        "lines": 0,
+        "geometries": 100,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.1978666666726254,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.2333333333333333,
+          "x": 11.26664,
+          "y": 3.54,
+          "z": -43.46666666666667,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 5936,
+        "calls": 83,
+        "triangles": 143679,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.2312000000059586,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.26666666666666666,
+          "x": 11.21736,
+          "y": 3.54,
+          "z": -43.2,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 6429,
+        "calls": 83,
+        "triangles": 143945,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.264533333339292,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.3,
+          "x": 11.16808,
+          "y": 3.54,
+          "z": -42.93333333333334,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 6871,
+        "calls": 83,
+        "triangles": 145037,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.297866666672625,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 0
+      },
+      "shots": [
+        {
+          "age": 0.3333333333333333,
+          "x": 11.1188,
+          "y": 3.54,
+          "z": -42.66666666666667,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 7381,
+        "calls": 83,
+        "triangles": 145305,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.3312000000059583,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 1,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 10,
+        "casting-glints": 0
+      },
+      "shots": [
+        {
+          "age": 0.36666666666666664,
+          "x": 11.06952,
+          "y": 3.54,
+          "z": -42.400000000000006,
+          "tower": true,
+          "side": 1,
+          "art": "ice",
+          "site": 2
+        }
+      ],
+      "renderer": {
+        "frame": 7857,
+        "calls": 82,
+        "triangles": 145317,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.3645333333392915,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 8282,
+        "calls": 82,
+        "triangles": 145323,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.3978666666726247,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 8775,
+        "calls": 78,
+        "triangles": 144075,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.431200000005958,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 9336,
+        "calls": 78,
+        "triangles": 144639,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.464533333339291,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 9829,
+        "calls": 78,
+        "triangles": 144671,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.4978666666726244,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 10237,
+        "calls": 78,
+        "triangles": 144673,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.5312000000059576,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 1,
+        "plinth-sigils": 2,
+        "casting-shards": 24,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.03333333333333333,
+          "x": -12.406240000000002,
+          "y": 3.54,
+          "z": -40.80000000000001,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 10815,
+        "calls": 78,
+        "triangles": 144677,
+        "points": 112,
+        "lines": 0,
+        "geometries": 101,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.564533333339291,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 4,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.06666666666666667,
+          "x": -12.349493333333337,
+          "y": 3.54,
+          "z": -40.533333333333346,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 11206,
+        "calls": 83,
+        "triangles": 145121,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.597866666672624,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 4,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.1,
+          "x": -12.29274666666667,
+          "y": 3.54,
+          "z": -40.26666666666668,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 11648,
+        "calls": 83,
+        "triangles": 145187,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.631200000005957,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 4,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.13333333333333333,
+          "x": -12.236000000000002,
+          "y": 3.54,
+          "z": -40.000000000000014,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 12073,
+        "calls": 83,
+        "triangles": 145227,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.6645333333392904,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 4,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.16666666666666666,
+          "x": -12.179253333333337,
+          "y": 3.54,
+          "z": -39.73333333333335,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 12481,
+        "calls": 83,
+        "triangles": 145249,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.6978666666726236,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 4,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.19999999999999998,
+          "x": -12.12250666666667,
+          "y": 3.54,
+          "z": -39.46666666666668,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 12923,
+        "calls": 83,
+        "triangles": 145289,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.731200000005957,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 4,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.2333333333333333,
+          "x": -12.065760000000004,
+          "y": 3.54,
+          "z": -39.20000000000002,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 13382,
+        "calls": 83,
+        "triangles": 145183,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.76453333333929,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 4,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 1,
+        "casting-glints": 1
+      },
+      "shots": [
+        {
+          "age": 0.26666666666666666,
+          "x": -12.009013333333337,
+          "y": 3.54,
+          "z": -38.93333333333335,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        }
+      ],
+      "renderer": {
+        "frame": 13773,
+        "calls": 83,
+        "triangles": 145185,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.7978666666726233,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 32,
+        "shot-glow": 47,
+        "casting-glints": 3
+      },
+      "shots": [
+        {
+          "age": 0.3,
+          "x": -11.95226666666667,
+          "y": 3.54,
+          "z": -38.666666666666686,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        },
+        {
+          "age": 0.03333333333333333,
+          "x": -4.401251932031444,
+          "y": 1.8900000000000001,
+          "z": -64.84324345592032,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.03333333333333333,
+          "x": 0.14406440931736256,
+          "y": 1.8900000000000001,
+          "z": -64.40824345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 14198,
+        "calls": 83,
+        "triangles": 145187,
+        "points": 112,
+        "lines": 0,
+        "geometries": 102,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.8312000000059565,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 22,
+        "plinth-sigils": 3,
+        "casting-shards": 40,
+        "shot-glow": 49,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.3333333333333333,
+          "x": -11.895520000000005,
+          "y": 3.54,
+          "z": -38.40000000000002,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        },
+        {
+          "age": 0.06666666666666667,
+          "x": -4.432140523745324,
+          "y": 1.8900000000000001,
+          "z": -64.48364345592032,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.06666666666666667,
+          "x": 0.15133038709737762,
+          "y": 1.8900000000000001,
+          "z": -64.04864345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 14572,
+        "calls": 85,
+        "triangles": 152167,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.8645333333392897,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 1,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 22,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 49,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.36666666666666664,
+          "x": -11.838773333333338,
+          "y": 3.54,
+          "z": -38.133333333333354,
+          "tower": true,
+          "side": -1,
+          "art": "arrow",
+          "site": 0
+        },
+        {
+          "age": 0.1,
+          "x": -4.46038825252895,
+          "y": 1.8900000000000001,
+          "z": -64.12404345592032,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.1,
+          "x": 0.15865240819855192,
+          "y": 1.8900000000000001,
+          "z": -63.68904345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 14963,
+        "calls": 85,
+        "triangles": 152479,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.897866666672623,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.13333333333333333,
+          "x": -4.488958792350216,
+          "y": 1.8900000000000001,
+          "z": -63.764443455920315,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.13333333333333333,
+          "x": 0.16602063529256436,
+          "y": 1.8900000000000001,
+          "z": -63.32944345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 15371,
+        "calls": 87,
+        "triangles": 152691,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.931200000005956,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.16666666666666666,
+          "x": -4.517797491385114,
+          "y": 1.8900000000000001,
+          "z": -63.404843455920314,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.16666666666666666,
+          "x": 0.17342523105109373,
+          "y": 1.8900000000000001,
+          "z": -62.96984345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 15728,
+        "calls": 86,
+        "triangles": 152327,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.9645333333392894,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.19999999999999998,
+          "x": -4.546849697809638,
+          "y": 1.8900000000000001,
+          "z": -63.045243455920314,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.19999999999999998,
+          "x": 0.1808563581458189,
+          "y": 1.8900000000000001,
+          "z": -62.61024345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 16068,
+        "calls": 86,
+        "triangles": 152349,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 3.9978666666726226,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.2333333333333333,
+          "x": -4.576060759799781,
+          "y": 1.8900000000000001,
+          "z": -62.685643455920314,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.2333333333333333,
+          "x": 0.18830417924841877,
+          "y": 1.8900000000000001,
+          "z": -62.25064345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 16442,
+        "calls": 86,
+        "triangles": 152405,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.031200000005956,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.26666666666666666,
+          "x": -4.6053760255315375,
+          "y": 1.8900000000000001,
+          "z": -62.32604345592031,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.26666666666666666,
+          "x": 0.19575885703057208,
+          "y": 1.8900000000000001,
+          "z": -61.89104345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 16731,
+        "calls": 86,
+        "triangles": 152415,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.0645333333392895,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 2
+      },
+      "shots": [
+        {
+          "age": 0.3,
+          "x": -4.634740843180902,
+          "y": 1.8900000000000001,
+          "z": -61.96644345592031,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.3,
+          "x": 0.20321055416395778,
+          "y": 1.8900000000000001,
+          "z": -61.53144345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 17105,
+        "calls": 86,
+        "triangles": 152417,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.097866666672623,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 0
+      },
+      "shots": [
+        {
+          "age": 0.3333333333333333,
+          "x": -4.664100560923866,
+          "y": 1.8900000000000001,
+          "z": -61.60684345592031,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.3333333333333333,
+          "x": 0.21064943332025463,
+          "y": 1.8900000000000001,
+          "z": -61.17184345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 17394,
+        "calls": 86,
+        "triangles": 152421,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.131200000005956,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 1,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 37,
+        "shot-wake": 0,
+        "shot-sparks": 18,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 48,
+        "casting-glints": 0
+      },
+      "shots": [
+        {
+          "age": 0.36666666666666664,
+          "x": -4.693400526936424,
+          "y": 1.8900000000000001,
+          "z": -61.24724345592031,
+          "tower": true,
+          "side": -1,
+          "art": "thunder",
+          "site": 1
+        },
+        {
+          "age": 0.36666666666666664,
+          "x": 0.2180656571711415,
+          "y": 1.8900000000000001,
+          "z": -60.81224345592031,
+          "tower": true,
+          "side": 1,
+          "art": "flame",
+          "site": 3
+        }
+      ],
+      "renderer": {
+        "frame": 17734,
+        "calls": 85,
+        "triangles": 152419,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.164533333339289,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 18057,
+        "calls": 85,
+        "triangles": 152457,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.197866666672622,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 3,
+        "casting-shards": 48,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 18380,
+        "calls": 80,
+        "triangles": 144829,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.2312000000059555,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 18703,
+        "calls": 80,
+        "triangles": 145773,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.264533333339289,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 19009,
+        "calls": 80,
+        "triangles": 145561,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.297866666672622,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 19349,
+        "calls": 80,
+        "triangles": 145575,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.331200000005955,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 19638,
+        "calls": 80,
+        "triangles": 145585,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.364533333339288,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 19961,
+        "calls": 80,
+        "triangles": 145587,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.397866666672622,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 20284,
+        "calls": 80,
+        "triangles": 145591,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.431200000005955,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 20573,
+        "calls": 80,
+        "triangles": 145611,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.464533333339288,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 32,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 20879,
+        "calls": 80,
+        "triangles": 145659,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.497866666672621,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 0,
+        "casting-shards": 0,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 21202,
+        "calls": 80,
+        "triangles": 145691,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "tower",
+      "t": 4.5312000000059545,
+      "region": "mountain",
+      "site": [
+        "arrow",
+        "thunder",
+        "ice",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 0,
+        "casting-shards": 0,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 21542,
+        "calls": 78,
+        "triangles": 145435,
+        "points": 112,
+        "lines": 0,
+        "geometries": 104,
+        "textures": 25
+      }
+    },
+    {
+      "name": "ward",
+      "t": 13.923333333333298,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 156,
+        "calls": 113,
+        "triangles": 263539,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 119,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 13.956666666666631,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 343,
+        "calls": 114,
+        "triangles": 263589,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 119,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 13.989999999999965,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 547,
+        "calls": 114,
+        "triangles": 263591,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 119,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.023333333333298,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 1,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 700,
+        "calls": 114,
+        "triangles": 263703,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 119,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.056666666666631,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 3,
+        "casting-shards": 16,
+        "shot-glow": 0,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 870,
+        "calls": 116,
+        "triangles": 262433,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 121,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.089999999999964,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 3,
+        "casting-shards": 23,
+        "shot-glow": 0,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1023,
+        "calls": 117,
+        "triangles": 261565,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 121,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.123333333333298,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 3,
+        "casting-shards": 30,
+        "shot-glow": 0,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1176,
+        "calls": 117,
+        "triangles": 262445,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 121,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.15666666666663,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 3,
+        "casting-shards": 30,
+        "shot-glow": 0,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1329,
+        "calls": 115,
+        "triangles": 262139,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 121,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.189999999999964,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 3,
+        "casting-shards": 37,
+        "shot-glow": 0,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1482,
+        "calls": 117,
+        "triangles": 262485,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 121,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.223333333333297,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 2,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 21,
+        "shot-glow": 2,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1652,
+        "calls": 114,
+        "triangles": 262111,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 121,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.25666666666663,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 3,
+        "shot-thunder": 0,
+        "shot-wake": 9,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 12,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1805,
+        "calls": 118,
+        "triangles": 263317,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 122,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.289999999999964,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 4,
+        "shot-thunder": 0,
+        "shot-wake": 18,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 22,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 1958,
+        "calls": 119,
+        "triangles": 265037,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.323333333333297,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 27,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 33,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 2111,
+        "calls": 117,
+        "triangles": 266363,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.35666666666663,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 36,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 42,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 2281,
+        "calls": 117,
+        "triangles": 268529,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.389999999999963,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 45,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 51,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 2434,
+        "calls": 116,
+        "triangles": 269641,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.423333333333296,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 60,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 2587,
+        "calls": 115,
+        "triangles": 269207,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.45666666666663,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 60,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 2740,
+        "calls": 114,
+        "triangles": 268883,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.489999999999963,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 60,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 2910,
+        "calls": 114,
+        "triangles": 268893,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.523333333333296,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 60,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 3063,
+        "calls": 114,
+        "triangles": 268901,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.55666666666663,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 6,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 60,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 3199,
+        "calls": 114,
+        "triangles": 268907,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.589999999999963,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 4,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 58,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 3352,
+        "calls": 114,
+        "triangles": 269645,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 123,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.623333333333296,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 3,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 57,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 3539,
+        "calls": 116,
+        "triangles": 269173,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.656666666666629,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 2,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 56,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 3709,
+        "calls": 116,
+        "triangles": 268693,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.689999999999962,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 54,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 3845,
+        "calls": 118,
+        "triangles": 272917,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.723333333333295,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 54,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 3998,
+        "calls": 117,
+        "triangles": 272293,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.756666666666629,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 54,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 54,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 4151,
+        "calls": 117,
+        "triangles": 271927,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.789999999999962,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 36,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 36,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 4321,
+        "calls": 117,
+        "triangles": 270163,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.823333333333295,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 27,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 27,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 4474,
+        "calls": 117,
+        "triangles": 267857,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.856666666666628,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 18,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 18,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 4644,
+        "calls": 117,
+        "triangles": 266695,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.889999999999961,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 0,
+        "casting-glints": 2
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 4814,
+        "calls": 117,
+        "triangles": 265531,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.923333333333295,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 4984,
+        "calls": 115,
+        "triangles": 263233,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    },
+    {
+      "name": "ward",
+      "t": 14.956666666666628,
+      "region": "mountain",
+      "site": [
+        "thunder",
+        "lotus",
+        "blades",
+        "flame"
+      ],
+      "effects": {
+        "shot-arrow": 0,
+        "shot-flame": 0,
+        "shot-ice": 0,
+        "shot-blades": 0,
+        "shot-thunder": 0,
+        "shot-wake": 0,
+        "shot-sparks": 0,
+        "plinth-sigils": 2,
+        "casting-shards": 28,
+        "shot-glow": 0,
+        "casting-glints": 0
+      },
+      "shots": [],
+      "renderer": {
+        "frame": 5154,
+        "calls": 114,
+        "triangles": 263187,
+        "points": 2512,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 27
+      }
+    }
+  ],
+  "errors": []
+}

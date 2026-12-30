@@ -1,0 +1,65 @@
+[
+  {
+    "art": "ward",
+    "rank": 1,
+    "height": 4.990000009536743,
+    "triangles": 9018,
+    "meshes": 8
+  },
+  {
+    "art": "ward",
+    "rank": 2,
+    "height": 5.738500010967254,
+    "triangles": 14898,
+    "meshes": 9
+  },
+  {
+    "art": "ward",
+    "rank": 3,
+    "height": 6.4870000123977665,
+    "triangles": 20554,
+    "meshes": 10
+  },
+  {
+    "art": "blades",
+    "rank": 1,
+    "height": 4.987906438382793,
+    "triangles": 12538,
+    "meshes": 19
+  },
+  {
+    "art": "blades",
+    "rank": 2,
+    "height": 5.724143221786866,
+    "triangles": 16978,
+    "meshes": 19
+  },
+  {
+    "art": "blades",
+    "rank": 3,
+    "height": 6.541599947929383,
+    "triangles": 18994,
+    "meshes": 20
+  },
+  {
+    "art": "lotus",
+    "rank": 1,
+    "height": 5,
+    "triangles": 13538,
+    "meshes": 7
+  },
+  {
+    "art": "lotus",
+    "rank": 2,
+    "height": 5.75,
+    "triangles": 18778,
+    "meshes": 8
+  },
+  {
+    "art": "lotus",
+    "rank": 3,
+    "height": 6.5,
+    "triangles": 26154,
+    "meshes": 11
+  }
+]

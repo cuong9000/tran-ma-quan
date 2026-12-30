@@ -17,18 +17,22 @@ const contact=`
   return smoothstep(0.,max(.045,scene*.004),scene-eye(gl_FragCoord.z));
  }`
 // A single seal keeps the firing lane readable even with four shrines.
-// The two outer quadrants and the two near quadrants match the four pads.
+// Split the seal left to right like the construction pads. Each art keeps
+// its own pulse even when both wings contribute to one seal.
 const quadrants=`
  uniform float type;
- uniform vec4 forms;
+ uniform vec4 forms,beat,alternate;
+ vec4 beatFor(float art){
+  return (art<.5)==(type<.5)?beat:alternate;
+ }
  uniform vec3 hues[3];
  float formAt(vec2 v){
-  float id=v.x<0.?(v.y<0.?forms.x:forms.y):(v.y<0.?forms.w:forms.z);
+  bool outside=abs(v.x)>abs(v.y);
+  float id=v.x<0.?(outside?forms.x:forms.y):(outside?forms.w:forms.z);
   return id<0.?type:id;
  }
  vec3 hue(float id){return id<.5?hues[0]:id<1.5?hues[1]:hues[2];}`
 const field=quadrants+`
- uniform vec4 beat;
  varying vec2 st;
  float line(float d,float w,float aa){return 1.-smoothstep(w,w+aa,abs(d));}
  void main(){
@@ -64,9 +68,10 @@ const field=quadrants+`
    form=line(r-(.205+.49*cos(3.141593*along)),.004,aa)
      +line(r-(.11+.416*sin(3.141593*along)),.003,aa);
   }
-  float charge=beat.y,release=beat.z;
+  vec4 pulse=beatFor(art);
+  float charge=pulse.y,release=pulse.z;
   float arc=.44+.56*pow(max(0.,.5+.5*cos(4.*a-t)),4.);
-  float wave=line(r-beat.w,.013,aa+.03)*release;
+  float wave=line(r-pulse.w,.013,aa+.03)*release;
   float body=.032*line(r-.82,.028,.12)+.04*line(r-.58,.001,.21);
   float light=(.52+.32*arc+charge*.27+release*.4);
   vec3 rgb=tint*(body+(rim*.74+form*(.38+.56*charge)+ticks*.41)*light+1.3*wave);
@@ -96,7 +101,7 @@ function seals(){
 }
 
 const motifVertex=quadrants+`
- uniform vec4 beat,site;
+ uniform vec4 site;
  varying vec2 st;
  varying float strength;
  varying float art;
@@ -106,7 +111,8 @@ const motifVertex=quadrants+`
   art=formAt(v);
   float p=uv.y,tip=clamp(sin(3.141592*p),0.,1.);
   float lift=0.,w=1.,r=.83;
-  float charge=beat.y,release=beat.z;
+  vec4 pulse=beatFor(art);
+  float charge=pulse.y,release=pulse.z;
   float height=site.y;
   float drift=.12*sin(beat.x+position.z);
   // Give the central firing lane and the horizon priority.
@@ -131,7 +137,6 @@ const motifVertex=quadrants+`
   gl_Position=projectionMatrix*modelViewMatrix*vec4(pos.x,y+lift,z,1.);
  }`
 const motifFragment=quadrants+`
- uniform vec4 beat;
  varying vec2 st;
  varying float strength;
  varying float art;
@@ -145,7 +150,8 @@ const motifFragment=quadrants+`
   if(art>.5&&art<1.5){
    col=mix(tint*(.7+.48*core+.39*trim),vec3(1.76,.79,.14),smoothstep(.66,.68,p));
   }
-  float a=.56+.25*beat.y+.67*beat.z;
+  vec4 pulse=beatFor(art);
+  float a=.56+.25*pulse.y+.67*pulse.z;
   gl_FragColor=vec4(col*strength*a,soft());
   #include <colorspace_fragment>
  }`
@@ -156,10 +162,10 @@ export function arrayFx(scene:T.Scene,post?:DefencePost){
  root.visible=false
  const layer=post?.root??scene
  layer.add(root)
- const beat=new T.Vector4(),site=new T.Vector4(),forms=new T.Vector4()
+ const beat=new T.Vector4(),alternate=new T.Vector4(),site=new T.Vector4(),forms=new T.Vector4()
  const palette=[0x45ffdf,0x92b6ff,0xff7cbc].map(c=>new T.Color(c)),hues=palette.map(c=>c.clone())
  const type={value:0}
- const uniforms={beat:{value:beat},site:{value:site},forms:{value:forms},hues:{value:hues},type,...post?.depth}
+ const uniforms={beat:{value:beat},alternate:{value:alternate},site:{value:site},forms:{value:forms},hues:{value:hues},type,...post?.depth}
  function surface(geo:T.BufferGeometry,vertexShader:string,fragmentShader:string){
   const mat=new T.ShaderMaterial({
    uniforms,vertexShader,fragmentShader:(post?contact:'float soft(){return 1.;}')+fragmentShader,
@@ -187,11 +193,14 @@ export function arrayFx(scene:T.Scene,post?:DefencePost){
    root.visible=visible&&!!g.garrison.ward
    if(!root.visible)return
    const formation=g.command.formation
-   const t=g.command.fieldAge
-   const quiet=reduced
-   const charge=quiet?0:T.MathUtils.smoothstep(t,12.25,13.92)
-   const release=quiet?0:1-T.MathUtils.smoothstep(t,.08,1.48)
-   beat.set(quiet?0:g.run.seconds*1.7,charge,release,T.MathUtils.smoothstep(t,-.17,1.33))
+   const clock=reduced?0:g.run.seconds*1.7
+   const shield=formation==='ward'?beat:alternate,field=formation==='ward'?alternate:beat
+   function pulse(v:T.Vector4,charge:number,age:number){
+    v.set(clock,reduced?0:T.MathUtils.smoothstep(charge,12.25,13.92),
+     reduced?0:1-T.MathUtils.smoothstep(age,.08,1.48),T.MathUtils.smoothstep(age,-.17,1.33))
+   }
+   pulse(shield,g.garrison.shieldCharge,g.garrison.shieldAge)
+   pulse(field,g.command.fieldAge,g.command.fieldAge)
    site.set(g.beach?18:16,g.heaven?6.23:g.beach?.22:1.16,g.beach?-31:-27,Number(g.beach))
    type.value=formation==='ward'?0:formation==='blades'?1:2
    const strength=(g.garrison.shield?.95:.49)*(low?.89:1)
@@ -204,7 +213,7 @@ export function arrayFx(scene:T.Scene,post?:DefencePost){
     forms.setComponent(i,id)
     if(id>0)enchanted=true
    }
-   spires.visible=!low||enchanted||charge+release>.02
+   spires.visible=!low||enchanted||shield.y+shield.z>.02
   },
   dispose(){
    root.removeFromParent()

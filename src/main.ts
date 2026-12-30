@@ -39,6 +39,7 @@ import {createForge} from './evolution'
 import {showcase} from './showcase'
 import {Workshop} from './workshop'
 import {bastion} from './bastion'
+import {trainingGallery} from './trainingGallery'
 import {branches} from './training'
 import {Portal} from './portal'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
@@ -69,6 +70,7 @@ import {regalia} from './regalia'
 import {fortressFx} from './fortressFx'
 import {defenceFx} from './defenceFx'
 import {guardianFx} from './guardianFx'
+import {passLens,passPitch} from './guardianFormation'
 import {fieldRelics} from './fieldRelics'
 import {weaponLight} from './weaponLight'
 import {cinematic} from './cinematic'
@@ -76,6 +78,7 @@ import {wind} from './wind'
 import {commandPanel,commandHud,selectGuardian} from './commandPanel'
 import {guardianPreview} from './guardianPreview'
 import {summonsList,type Order,type SummonId} from './command'
+import {wardOrder} from './defensePlan'
 import {dayWeather} from './dayWeather'
 import {campaigns} from './pass'
 
@@ -182,6 +185,7 @@ const forge=createForge(guns,scene.environment)
 const workshop=new Workshop(),display=showcase(renderer,forge,workshop,scene.environment,assets.texture('cards'))
 const portal=new Portal(scene.environment)
 let defenses:ReturnType<typeof bastion>|undefined
+let academy:ReturnType<typeof trainingGallery>|undefined
 const animateWeapon=weaponMotion(guns)
 const game=new Game()
 const prefs=readPreferences()
@@ -228,11 +232,15 @@ const passPreview=requested?.match(/^son-mon(?:-([1-9]|10))?$/)
 const grovePreview=requested?.match(/^u-minh-coc(?:-([1-9]|10))?$/)
 const heavenPreview=requested?.match(/^thien-tien-dai(?:-([1-9]|10))?$/)
 const abyssPreview=requested?.match(/^ma-vuc(?:-([1-9]|10))?$/)
-const previewCampaign:Campaign=assaultPreview??(abyssPreview?'abyss':heavenPreview?'heaven':grovePreview?'grove':passPreview?'mountain':'coast')
+const volleyPreview=import.meta.env.DEV&&requested==='volleys'
+const guardianDemo=import.meta.env.DEV&&requested==='guardians'
+const previewCampaign:Campaign=assaultPreview??(abyssPreview?'abyss':heavenPreview?'heaven':grovePreview?'grove':passPreview||volleyPreview?'mountain':'coast')
 const regionPreview=abyssPreview||heavenPreview||grovePreview||passPreview
 const towerPreview=import.meta.env.DEV&&requested==='towers'
-const fortPreview=towerPreview||import.meta.env.DEV&&requested==='defenses'
-const preview=towerPreview?9:fortPreview?6:assaultPreview?1:regionPreview?Number(regionPreview[1]??1):['4','7','9','10'].includes(requested??'')?Number(requested):requested==='forge'||requested==='training'?5:0
+const flankPreview=volleyPreview||import.meta.env.DEV&&(requested==='flanks'||requested==='flanks-right')
+const wardPreview=import.meta.env.DEV&&requested?.match(/^wards(?:-([123]))?$/)
+const fortPreview=flankPreview||wardPreview||towerPreview||import.meta.env.DEV&&requested==='defenses'
+const preview=guardianDemo?4:flankPreview||towerPreview||wardPreview?9:fortPreview?6:assaultPreview?1:regionPreview?Number(regionPreview[1]??1):['4','7','9','10'].includes(requested??'')?Number(requested):requested==='forge'||requested==='training'?5:0
 let earned=0
 function demoReward(wave:number){
  // Earn the preview's gold, stones and cards through the campaign rules.
@@ -257,11 +265,39 @@ function demoReward(wave:number){
 }
 function preparePreview(){
  if(!preview)return
+ if(guardianDemo){
+  game.startCampaign(previewCampaign,49)
+  game.wave=preview
+  game.kills=200
+  game.next(troopLimit())
+  game.update(game.beach?15:8)
+  yaw=0;pitch=passPitch[game.campaign]
+  game.pause()
+  commanding=true
+  return
+ }
  if(fortPreview){
   game.startCampaign(previewCampaign,45)
   game.wave=preview
-  game.kills=towerPreview?200:70
+  game.kills=flankPreview?410:towerPreview?200:70
   game.state='intermission'
+  if(flankPreview){
+   const arts=volleyPreview?['arrow','thunder','ice','flame'] as const:['thunder','lotus','blades','flame'] as const
+   arts.forEach((art,i)=>{
+    const kind=art==='lotus'||art==='blades'?'ward':'tower'
+    game.garrison.build(game,kind,i)
+    if(i===1||i===3)game.garrison.build(game,kind,i)
+    game.command.attune(game,art,i)
+   })
+   game.next(troopLimit())
+   yaw=requested==='flanks-right'?-84:84
+   pitch=game.campaign==='coast'?-12:-3
+   return
+  }
+  if(wardPreview){
+   for(let i=0;i<Number(wardPreview[1]??3);i++)game.garrison.build(game,'ward',0)
+   return
+  }
   if(towerPreview){
    // Four spent orders, leaving two to test either upgrade path.
    const elements=['arrow','thunder','flame','ice'] as const
@@ -331,6 +367,8 @@ function save(){
 }
 
 let yaw=0,pitch=-8,zoom=false,firing=false,tap=false,settings=false,last='',startGold=0
+// Browsing a guardian before deployment never enters the battle command state.
+let galleryId:SummonId|undefined
 let commanding=false,commandAim:Enemy|undefined,commandBoss:Enemy|undefined
 const zoomHint=matchMedia('(pointer:coarse)').matches?'Chạm nút ngắm':'Giữ chuột phải'
 function show(){
@@ -348,16 +386,21 @@ function show(){
  if(s==='victory'&&arrived)sound.play('win')
  if(resting&&arrived){
   workshop.reset(game)
-  if(fortPreview&&game.wave===preview&&!game.cardBreak)workshop.page='construction'
+  if(fortPreview&&game.wave===preview&&!game.cardBreak){
+   workshop.page='construction'
+   if(wardPreview){workshop.plan.reset(true);workshop.plan.select(game,0)}
+  }
   if(requested==='training'&&game.campaign==='coast'&&game.wave===5)workshop.page='training'
  }
+ const trainingBefore=main.classList.contains('training')
  const returnTo=main.classList.contains('construction')?'construct':main.classList.contains('forging')?'forge':'training'
  main.className=resting?'workshop '+workshop.page+(prefs.reduced?' still':''):''
  const browsing=s==='menu'&&portal.page==='arsenal'&&!settings
  canvas.classList.toggle('cartography',s==='menu'&&portal.page==='map')
  canvas.classList.toggle('pass-rewards',game.unified&&resting)
  canvas.classList.toggle('battle-view',s==='combat'||(s==='paused'&&!commanding)||s==='victory'||s==='defeat')
- if(!commanding)shrine.close()
+ if(s!=='preparation')galleryId=undefined
+ if(!commanding&&!galleryId)shrine.close()
  canvas.dataset.region=game.campaign
  if(!resting&&!browsing&&s!=='preparation')display.clear()
  if(arrived)forge.sync(game.tiers)
@@ -368,17 +411,27 @@ function show(){
  if(resting){
   const focused=document.activeElement instanceof HTMLButtonElement?document.activeElement.dataset.a:null
   const wasKeyboard=document.activeElement?.matches(':focus-visible')
+  const lastSite=main.querySelector<HTMLElement>('.training-info')?.dataset.branch
   $('section').innerHTML=workshop.html(game,earned,warning)
+  // Reduced motion disables all CSS animations, including the fade-out.
+  // Remove just this receipt, even if a second purchase has followed it.
+  const receipt=main.querySelector('.upgrade-success')
+  if(receipt)window.setTimeout(()=>receipt.remove(),2600)
   if(workshop.page==='construction'){
    display.clear()
    defenses??=bastion(scene.environment!)
    defenses.refresh(workshop.plan,returnTo!=='construct')
+  }else if(workshop.page==='training'){
+   display.clear()
+   academy??=trainingGallery(scene.environment!)
+   academy.refresh(workshop,!trainingBefore)
   }else display.refresh()
   if(wasKeyboard&&focused){
-   const target=focused==='cards'&&workshop.page==='rewards'?returnTo:focused
+   const target=focused==='cards'&&workshop.page==='rewards'?returnTo:
+    focused==='wide'&&lastSite?'branch-'+lastSite:focused
    const next=main.querySelector<HTMLButtonElement>('[data-a="'+target+'"]:enabled')??
-    main.querySelector<HTMLButtonElement>('.fort-kind button[aria-pressed=true], .fort-panel .seal:enabled, .fort-panel .minor, .fort-pin:enabled')??
-    main.querySelector<HTMLButtonElement>('.branch[aria-pressed=true], .seal:enabled, .tabs [aria-pressed=true], .blessing[aria-pressed=true]:enabled')??
+    main.querySelector<HTMLButtonElement>('.ward-card[aria-pressed=true], .fort-kind button[aria-pressed=true], .fort-panel .seal:enabled, .fort-panel .minor, .fort-pin:enabled')??
+    main.querySelector<HTMLButtonElement>('.branch[data-site=walls], .seal:enabled, .tabs [aria-pressed=true], .blessing[aria-pressed=true]:enabled')??
     main.querySelector<HTMLButtonElement>('.return')
    next?.focus({preventScroll:true})
   }
@@ -388,7 +441,16 @@ function show(){
  const section=$('main section')
  if(s==='preparation'){
   const focused=document.activeElement?.matches(':focus-visible')?(document.activeElement as HTMLElement).dataset.a:null
-  main.className='workshop forging preparation'+still
+  if(galleryId){
+   display.clear()
+   main.className='command-view'+still
+   section.innerHTML=commandPanel(game,undefined,undefined,galleryId)
+   shrine.open(section.querySelector<HTMLElement>('.guardian-stage')!,galleryId)
+   section.scrollTop=0
+   section.querySelector<HTMLButtonElement>('[data-a="command-close"]')?.focus({preventScroll:true})
+   return
+  }
+  main.className=(game.unified?'preparation celestial':'workshop forging preparation')+still
   section.innerHTML=briefing(game,zoomHint,game.unified&&!preview?camps.get(trialKey())?.wave:undefined)
   $('#note').textContent=warning
   display.refresh({weapon:game.weapon,tier:game.tiers[game.weapon]})
@@ -493,7 +555,16 @@ async function loadEntry(campaign:Campaign,a:string){
 }
 function action(a:string){
  if(contextLost||tour.active)return
- if(commanding){
+ if(game.state==='preparation'&&game.unified&&a.startsWith('preview-')&&!galleryId){
+  const selected=a.slice(8) as SummonId
+  if(summonsList.includes(selected)){
+   galleryId=selected
+   show()
+   sound.play('tap')
+  }
+  return
+ }
+ if(commanding||galleryId){
   const [kind,key]=a.split('-')
   if(a==='guardian-zoom'||a==='guardian-skill'||a==='guardian-art'){
    if(a==='guardian-zoom')shrine.zoom()
@@ -502,16 +573,27 @@ function action(a:string){
    return
   }
   if(kind==='inspect'&&summonsList.includes(key as SummonId)){
-   selectGuardian(main,game,key as SummonId)
+   selectGuardian(main,game,key as SummonId,!!galleryId)
+   if(galleryId)galleryId=key as SummonId
    shrine.select(key as SummonId)
    sound.play('tap')
+   return
+  }
+  if(galleryId){
+   if(a==='command-close'){
+    const id=galleryId
+    galleryId=undefined
+    show()
+    main.querySelector<HTMLButtonElement>('[data-a="preview-'+id+'"]')?.focus({preventScroll:true})
+    sound.play('back')
+   }
    return
   }
   if(kind!=='summon'&&kind!=='order'&&a!=='withdraw'&&a!=='command-close'&&a!=='resume')return
   // A quick key that can't summon still shows that ally and why it's unavailable.
   if(kind==='summon'&&summonsList.includes(key as SummonId)){
    const button=selectGuardian(main,game,key as SummonId)
-   if(button.disabled){shrine.select(key as SummonId);return}
+   if(!button||button.disabled){shrine.select(key as SummonId);return}
   }
   if(a==='order-boss'&&!commandBoss)return
   game.resume()
@@ -626,9 +708,8 @@ function action(a:string){
  else if(game.grove){yaw=0;pitch=game.wave===10?-3:game.wave<3?-4.6:-8}
  else if(game.wave===10){yaw=-20.8;pitch=.65}
  if(game.assault){
-  if(game.campaign==='coast'){yaw=game.beach?0:3;pitch=game.beach?-31.5:-3}
-  if(game.heaven){yaw=0;pitch=10}
-  if(game.mountain){yaw=0;pitch=0}
+  if(game.campaign==='coast'&&!game.beach){yaw=3;pitch=-3}
+  else if(game.beach||game.heaven||game.mountain){yaw=0;pitch=passPitch[game.campaign]}
  }
  }
  if(['next','resume'].includes(a)&&game.state==='combat'&&matchMedia('(pointer:fine)').matches)
@@ -696,8 +777,14 @@ touchZoom.addEventListener('touchend',e=>{
  if(finger&&touchZoom.contains(document.elementFromPoint(finger.clientX,finger.clientY)))action('zoom')
 },{passive:false})
 document.onclick=e=>{
+ const guide=main.querySelector<HTMLDetailsElement>('.cel-help[open]')
+ if(guide&&!guide.contains(e.target as Node))guide.open=false
  const a=(e.target as Element).closest<HTMLElement>('[data-a]')?.dataset.a
  if(a&&a!=='fire')action(a)
+ else if(game.state==='intermission'&&workshop.page==='training'&&!workshop.detail&&academy){
+  const site=academy.hit(e.clientX,e.clientY)
+  if(site)action('branch-'+site)
+ }
  else if(game.state==='menu')updateSoundButton()
 }
 window.onkeydown=e=>{
@@ -712,6 +799,16 @@ window.onkeydown=e=>{
   return
  }
  if(game.state==='menu')updateSoundButton()
+ if(game.state==='preparation'&&a==='escape'){
+  const guide=main.querySelector<HTMLDetailsElement>('.cel-help[open]')
+  if(guide){guide.open=false;guide.querySelector('summary')?.focus();return}
+ }
+ if(galleryId){
+  if(e.ctrlKey||e.altKey||e.metaKey)return
+  if(a==='escape')action('command-close')
+  else if(summonsList[+a-1])action('inspect-'+summonsList[+a-1])
+  return
+ }
  if(commanding){
   if(e.ctrlKey||e.altKey||e.metaKey)return
   if(a==='escape'||a==='c')action('command-close')
@@ -737,12 +834,17 @@ window.onkeydown=e=>{
  else if(game.state==='preparation'&&['1','2','3'].includes(a))action(a)
  else if(game.state==='intermission'){
   if((a==='escape'||a==='u')&&game.cardBreak)action('next')
-  else if(a==='escape'&&workshop.page!=='rewards')action(workshop.page==='construction'&&workshop.plan.selected>=0?'overview':'cards')
+  else if(a==='escape'&&workshop.page==='training'&&workshop.detail)action('wide')
+  else if(a==='escape'&&workshop.page!=='rewards')action(workshop.page==='construction'&&workshop.plan.selected>=0?workshop.plan.choosing?'detail':'overview':'cards')
   else if(workshop.page==='construction'){
-   if(!e.ctrlKey&&!e.metaKey&&/^[1-4]$/.test(a))action('site-'+(+a-1))
+   if(!e.ctrlKey&&!e.metaKey&&/^[1-4]$/.test(a)){
+    const index=+a-1
+    if(!workshop.plan.choosing)action('site-'+index)
+    else if(wardOrder[index])action('element-'+wardOrder[index])
+   }
   }
   else if(workshop.page==='training'){
-   if(branches[+a-1])action('branch-'+branches[+a-1])
+   if(!e.ctrlKey&&!e.metaKey&&!e.repeat&&branches[+a-1])action('branch-'+branches[+a-1])
   }else if(['1','2','3'].includes(a))action(workshop.forging?'weapon-'+(+a-1):'select-'+game.offers[+a-1])
  }
 }
@@ -1522,13 +1624,17 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   stepFrame(0)
   const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
   const posts=scene.getObjectByName('watchtowers')!.children.filter(node=>node instanceof T.Group).map(node=>{
-   const rig=node.children.find(child=>child.name.startsWith('spirit-'))
+   const rig=node.children[0].children.find(child=>child.name.startsWith('spirit-'))
    const muzzle=(rig?.getObjectByName('tower-muzzle')??node.getObjectByName('muzzle'))!.getWorldPosition(new T.Vector3())
    const visible=frustum.intersectsBox(new T.Box3().setFromObject(node,true))
    return {visible,floor:node.position.toArray(),muzzle:muzzle.toArray(),ndc:node.position.clone().project(camera).toArray()}
   })
-  return {posts,yaw,pitch,zoom,stage:walls.stage,masonry:walls.masonry,sight:sight.z,
-   shots:game.garrison.volleys.map(({age,x,y,z,tower,side})=>({age,x,y,z,tower,side}))}
+  const effects:Record<string,number>={}
+  for(const group of [scene,post.root])group.traverse(o=>{
+   if(o instanceof T.InstancedMesh&&/^(shot-|casting-|plinth-sigils)/.test(o.name))effects[o.name]=o.count
+  })
+  return {posts,yaw,pitch,zoom,stage:walls.stage,masonry:walls.masonry,sight:sight.z,effects,seconds:game.run.seconds,
+   shots:game.garrison.volleys.map(({age,x,y,z,tower,side,art,site})=>({age,x,y,z,tower,side,art,site}))}
  },
  // Stress fixture for the last campaign round, never included in the build.
  // Keep the gate alive while seeding a crowd. Combat after entry is live.
@@ -1712,7 +1818,7 @@ if(import.meta.env.DEV)Object.assign(window,{__THREE_GAME_TEST_HOOKS__:{
   if(!captureFrozen||!(seconds>0&&seconds<=5))return
   while(seconds>1e-9){
    const delta=Math.min(1/30,seconds)
-   if(commanding)shrine.render(delta,prefs.reduced||stillMotion.matches,prefs.quality===0)
+   if(commanding||galleryId)shrine.render(delta,prefs.reduced||stillMotion.matches,prefs.quality===0)
    else stepFrame(delta)
    seconds-=delta
   }
@@ -2261,8 +2367,9 @@ function stepFrame(dt:number){
  const boss=game.enemies.find(e=>e.def.isBoss)??fall.snapshot??(game.unified?game.enemies.find(e=>e.miniBoss):undefined)
  const dragon=boss?.id==='hai_long_vuong'?boss:undefined
  const closeUp=dragon&&!prefs.reduced&&!fall.snapshot?1-T.MathUtils.smoothstep(dragon.age,1.5,3.1):0
- camera.fov=zoom?(game.campaign==='coast'?cfg.zoomFov:32):Math.max(game.mountain?49:game.abyss?52:game.grove?51:game.heaven?55:cfg.defaultFov-21*closeUp,Math.min(96,narrowFov))
- if(game.beach)camera.fov=zoom?29:Math.max(62,Math.min(96,2*Math.atan(.76/camera.aspect)*180/Math.PI))
+ const lens=game.campaign==='coast'&&!game.beach?cfg.defaultFov-21*closeUp:passLens[game.campaign]
+ camera.fov=zoom?(game.campaign==='coast'?cfg.zoomFov:32):Math.max(lens,Math.min(96,narrowFov))
+ if(game.beach)camera.fov=zoom?29:Math.max(lens,Math.min(96,2*Math.atan(.76/camera.aspect)*180/Math.PI))
  camera.updateProjectionMatrix();camera.updateMatrixWorld()
  const sinking=fall.progress
  const storm=game.campaign==='coast'&&(game.wave===10||!!dragon)&&!clear
@@ -2319,7 +2426,7 @@ function stepFrame(dt:number){
 }
 if(!contextLost)renderer.setAnimationLoop(now=>{
  const dt=captureFrozen?0:Math.min(.1,Math.max(0,(now-previous)/1000));previous=now
- if(commanding){
+ if(commanding||galleryId){
   shrine.render(dt,prefs.reduced||stillMotion.matches,prefs.quality===0)
  }else if(game.state==='menu'){
   if(!display.render(dt,prefs.reduced,captureFrozen))portal.render(renderer,dt,prefs.reduced||captureFrozen,prefs.quality)
@@ -2333,6 +2440,8 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
    animateWorld(time+tour.seconds,game.enemies,weather,game.campaign,false,reduced,game,prefs.quality===0)
    if(game.unified)film.update(game.campaign,daylight.state,tour.seconds,0,reduced,prefs.quality===0,1)
    post.render(0)
+  }else if(resting&&workshop.page==='training'&&academy){
+   academy.render(renderer,game,dt,prefs.reduced||stillMotion.matches)
   }else if(resting&&workshop.page==='construction'&&defenses){
    defenses.render(renderer,game,workshop.plan,dt,prefs.reduced||stillMotion.matches||captureFrozen)
   }else if(!display.render(elapsed,prefs.reduced,captureFrozen)&&game.state!=='intermission')post.render(elapsed)
@@ -2370,7 +2479,8 @@ if(!contextLost)renderer.setAnimationLoop(now=>{
   fortressStage:walls.stage,masonry:walls.masonry,wallChips:walls.chips,bursts:walls.bursts,
   climate:daylight.state,breach:game.breach.target,gateBroken:game.breach.gateBroken,
   cinema:{bursts:weaponFx.count,light:film.intensity,sun:post.film.sunScreen.value,grade:post.film.film.value},
-  defence:{tower:game.garrison.tower,ward:game.garrison.ward,shield:game.garrison.shield,orders:game.garrison.orders(game),shots:game.garrison.volleys.length,sites:game.garrison.sites},
+  defence:{tower:game.garrison.tower,ward:game.garrison.ward,shield:game.garrison.shield,orders:game.garrison.orders(game),shots:game.garrison.volleys.length,sites:game.garrison.sites,
+   shieldAge:game.garrison.shieldAge,fieldAge:game.command.fieldAge,contacts:game.command.swordTargets.length},
   command:{souls:game.command.souls(game),order:game.command.order,active:game.command.active,cooldown:game.command.cooldown,exit:game.command.departure?.reason,
    fieldAge:game.command.fieldAge,formation:game.command.formation,tower:game.command.towerType,impact:game.command.towerImpact,open:commanding},
   ritual:game.enemies.find(e=>e.awakening)?.awakening,crest:heraldry.count,reaction:game.elements,
@@ -2416,6 +2526,7 @@ if(import.meta.hot)import.meta.hot.dispose(()=>{
  iceFx.dispose()
  display.dispose()
  defenses?.dispose()
+ academy?.dispose()
  portal.dispose()
  tsunami.dispose()
  aura.dispose()

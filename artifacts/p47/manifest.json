@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "runId": "p47-ward-2",
+  "captures": [
+    {
+      "mode": "desktop",
+      "state": "p47-rank1",
+      "report": "artifacts/p47/checks/p47-ward-2/desktop-rank1.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p47-rank2",
+      "report": "artifacts/p47/checks/p47-ward-2/desktop-rank2.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p47-cards",
+      "report": "artifacts/p47/checks/p47-ward-2/desktop-cards.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p47-detail",
+      "report": "artifacts/p47/checks/p47-ward-2/desktop-detail.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p47-overview",
+      "report": "artifacts/p47/checks/p47-ward-2/desktop-overview.json"
+    },
+    {
+      "mode": "desktop",
+      "state": "p47-combat",
+      "report": "artifacts/p47/checks/p47-ward-2/desktop-combat.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p47-portrait",
+      "report": "artifacts/p47/checks/p47-ward-2/mobile-portrait.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p47-cards",
+      "report": "artifacts/p47/checks/p47-ward-2/mobile-cards.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p47-detail",
+      "report": "artifacts/p47/checks/p47-ward-2/mobile-detail.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p47-overview",
+      "report": "artifacts/p47/checks/p47-ward-2/mobile-overview.json"
+    },
+    {
+      "mode": "mobile",
+      "state": "p47-combat",
+      "report": "artifacts/p47/checks/p47-ward-2/mobile-combat.json"
+    }
+  ],
+  "artifacts": [
+    "artifacts/p47/motion.webp",
+    "artifacts/p47/ranks.jpg",
+    "artifacts/p47/activation.webp"
+  ]
+}

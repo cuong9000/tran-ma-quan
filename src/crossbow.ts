@@ -12,7 +12,7 @@ export function crossbow(): T.Group {
   group.name = 'Nỏ Liên Châu'
   group.scale.setScalar(.001)
   const gold=0xd89334, pale=0xffdf94, bronze=0x793d14, dark=0x19121c
-  const lacquer=0x87271a, blue=0x193350, leather=0x21191a, teal=0x017878
+  const lacquer=0x9a391e, blue=0x193350, leather=0x21191a, teal=0x017878
   const jade=0x02fff1, white=0xcbfffe, skin=0xd08a61
   const grain = new Uint8Array(128*128*4)
   let seed=761
@@ -94,7 +94,7 @@ export function crossbow(): T.Group {
   }
 
   // Magazine and rails. The twin dark grooves frame a separate crystal bolt.
-  box([0,200,583],[144,118,786],dark,11)
+  box([0,200,583],[144,118,786],lacquer,11)
   box([0,178,608],[123,76,779],bronze,7)
   box([0,161,601],[113,55,774],dark,5)
   box([0,131,579],[46,13,728],0x051019,3)
@@ -123,6 +123,25 @@ export function crossbow(): T.Group {
       box([69,187,d],[14,90,21],gold,3)
       box([66,147,d],[14,9,17],pale)
       box([65,147,d],[7,11,8],bronze)
+    }
+    // The rack pinion sits ahead of the supporting hand, centred between
+    // the two stock ferrules. Its spokes, bezel and teeth share the gilt batch.
+    const hub=(x:number,r:number,a:number):P=>[x,200+r*Math.cos(a),600+r*Math.sin(a)]
+    rod(hub(68,0,0),hub(89,0,0),60,bronze,58,24)
+    rod(hub(88,0,0),hub(92,0,0),55,dark,54,24)
+    rod(hub(92,0,0),hub(100,0,0),28,gold,24,18)
+    gem([99,200,600],[10,22,22],teal,14)
+    gem([108,195,596],[2,8,6],jade)
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8
+      rod(hub(87,55,a),hub(87,66,a),6,gold,5,6)
+      rod(hub(96,52,a),hub(96,52,a+Math.PI/8),2.6,pale,2.6,5)
+      if(i%2===0)rod(hub(94,27,a),hub(94,51,a),3.8,gold,5,6)
+    }
+    for(const d of [540,661]){
+      const end=d<600?468:705
+      rod([73,183,d],[73,183,end],3.3,jade)
+      rod([73,219,d],[73,219,end],3,gold)
     }
     for(const x of [105,151]){
       box([x,200,839],[13,92,110],gold,4)
@@ -159,7 +178,8 @@ export function crossbow(): T.Group {
     }
     // Separate spring above the vermilion limbs.
     sweep([[142,169,839,9],[227,157,845,9],[345,168,828,7],[450,181,797,5],[527,185,763,2]],gold,18)
-    wire([[157,171,833],[231,159,838],[345,170,823],[450,183,792],[527,187,759]],teal,2.5,18)
+    wire([[157,171,833],[231,159,838],[345,170,823],[450,183,792],[527,187,759]],jade,2.5,18)
+    wire(arc.map(([x,y,d,h,w])=>[x,y-h*.94,d+w*.36]),jade,2.3,18)
     rod([342,166,825],[367,169,816],10,gold,9,10)
     // Cloisonné waves.
     sweep([[159,232,802,5],[187,206,798,15],[216,204,796,9],[228,211,794,5],[224,218,793,.4]],blue,12)
@@ -174,6 +194,18 @@ export function crossbow(): T.Group {
     }
     // Inward-facing dragon carved around the limb tip.
     gem([544,206,752],[46,61,36],bronze,13)
+    // The reverse of the dragon mask faces the viewer at the inspection
+    // angle. Layer its scales around the jade pivot instead of a bare cap.
+    rod([544,207,775],[544,207,790],34,gold,30,14)
+    rod([544,207,790],[544,207,794],26,dark,25,14)
+    gem([544,207,793],[19,19,9],teal,13)
+    gem([548,202,800],[7,7,3],jade)
+    for(let j=0;j<3;j++){
+      const x=10*j
+      sweep([[528+x,180,780,7],[557+x,194,783,7],[566+x,224,773,5],[543+x,261,757,.5]],gold,9)
+    }
+    sweep([[513,183,771,6],[537,169,788,7],[572,163,782,5],[606,132,770,.3]],pale,12)
+    sweep([[515,206,778,4],[500,193,791,6],[479,174,810,3],[464,169,800,.2]],gold,10)
     gem([531,170,740],[45,33,31],gold,13)
     gem([544,204,726],[38,43,25],gold)
     gem([508,188,731],[24,14,12],dark)
@@ -264,12 +296,18 @@ export function crossbow(): T.Group {
     rod([0,y,d],[0,y,d+15],13,gold,12,12)
     rod([0,y,d+13],[0,y,d+16],13,pale,12,12)
   }
-  rod([0,131,976],[0,131,1109],27,gold,0,4)
-  rod([0,125,968],[0,125,1066],17,jade,0,4)
+  // A broad jade leaf with a luminous spine. All three facets stay on the
+  // moving bolt, including its tip at the original muzzle coordinate.
+  rod([0,125,972],[0,125,1003],12,gold,17,8)
+  rod([0,125,1003],[0,125,1024],17,teal,35,4)
+  rod([0,125,1024],[0,125,1109],35,teal,0,4)
+  rod([0,91,1024],[0,125,1109],3.4,jade,1,6)
   rod([0,120,476],[0,122,918],20,teal,3,4)
   rod([0,104,484],[0,117,900],6,jade,.5,4)
   for(const s of [-1,1]){
     side=s
+    wire([[11,115,1000],[34,124,1024],[20,124,1058],[0,125,1109]],gold,2.1,10)
+    wire([[7,108,1015],[16,106,1025],[13,116,1059],[0,125,1109]],jade,3,10)
     wire([[19,120,478],[7,114,759],[2,118,913]],jade,2,8)
     wire([[0,99,490],[4,108,580],[1,108,625],[4,112,660],[1,115,764],[0,118,822]],white,1.2,9)
     wire([[15,119,470],[11,114,550],[6,109,560],[10,112,632],[2,115,741]],jade,1,10)

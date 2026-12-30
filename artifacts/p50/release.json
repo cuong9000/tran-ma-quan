@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "mode": "desktop",
+      "label": "production",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "3"
+    },
+    {
+      "mode": "phone",
+      "label": "production",
+      "crop": [],
+      "preview": 5,
+      "reset": false,
+      "region": "coast",
+      "weapon": "3"
+    }
+  ],
+  "errors": []
+}

@@ -194,33 +194,41 @@ export function spiritTower(art:Tower,level:number){
    weapon.root.rotation.y=yaw
    weapon.update(time,quiet,low,age)
   },
-  dispose(){
-   root.removeFromParent()
-   const resources=new Set<T.Material|T.BufferGeometry|T.Texture>()
-   root.traverse(o=>{
-    if(o instanceof T.Mesh||o instanceof T.Points||o instanceof T.Line||o instanceof T.Sprite){
-     if(!(o instanceof T.Sprite))resources.add(o.geometry)
-     for(const m of Array.isArray(o.material)?o.material:[o.material]){
-      resources.add(m)
-      for(const p of Object.values(m))if(p instanceof T.Texture)resources.add(p)
-     }
-     if(o instanceof T.InstancedMesh)o.dispose()
-    }
-   })
-   for(const r of resources)r.dispose()
-  }
+  dispose(){disposeModel(root)}
  }
 }
 
-// A site owns only the model it currently shows, including preview swaps.
+export function disposeModel(root:T.Group){
+ root.removeFromParent()
+ const resources=new Set<T.Material|T.BufferGeometry|T.Texture>()
+ root.traverse(o=>{
+  if(o instanceof T.Mesh||o instanceof T.Points||o instanceof T.Line||o instanceof T.Sprite){
+   if(!(o instanceof T.Sprite))resources.add(o.geometry)
+   for(const m of Array.isArray(o.material)?o.material:[o.material]){
+    resources.add(m)
+    for(const p of Object.values(m))if(p instanceof T.Texture)resources.add(p)
+   }
+   if(o instanceof T.InstancedMesh)o.dispose()
+  }
+ })
+ for(const r of resources)r.dispose()
+}
+
 export function towerSlot(parent:T.Group,onCreate?:(root:T.Group)=>void){
- let value:ReturnType<typeof spiritTower>|undefined,kind:Tower|undefined,rank=0
+ return modelSlot(spiritTower,parent,onCreate)
+}
+
+// A site owns only the model it currently shows, including preview swaps.
+export function modelSlot<A extends string,M extends {root:T.Group,dispose():void}>(
+ make:(art:A,level:number)=>M,parent:T.Group,onCreate?:(root:T.Group)=>void
+){
+ let value:M|undefined,kind:A|undefined,rank=0
  function clear(){value?.dispose();value=undefined;kind=undefined;rank=0}
  return {clear,
-  show(art:Tower,level:number){
+  show(art:A,level:number){
    if(value&&kind===art&&rank===level)return value
    clear()
-   value=spiritTower(art,level)
+   value=make(art,level)
    kind=art;rank=level
    onCreate?.(value.root)
    parent.add(value.root)

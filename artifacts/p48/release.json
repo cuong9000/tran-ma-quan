@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "mode": "desktop",
+      "name": "cards",
+      "overflow": [],
+      "cards": [
+        "Hộ Thành\nKhiên hồi sau 14 giây\nChọn",
+        "Kiếm Trận\nMỗi 14 giây đánh 6 địch\n36",
+        "Liên Hoa\nTăng 50% khiên, hồi máu thành\n36"
+      ],
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "mode": "desktop",
+      "name": "confirm",
+      "overflow": [],
+      "cards": [],
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "mode": "desktop",
+      "name": "reload",
+      "overflow": [],
+      "cards": [
+        "Fort Ward\nShield recharges in 14s\nSelect",
+        "Sword Circle\nHits 6 foes every 14s\n36",
+        "Lotus\n+50% shield, heals fort\nSelect"
+      ],
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "mode": "desktop",
+      "name": "wave7",
+      "overflow": [],
+      "cards": [],
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "mode": "desktop",
+      "name": "rank3",
+      "overflow": [],
+      "cards": [],
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "mode": "mobile",
+      "name": "cards",
+      "overflow": [],
+      "cards": [
+        "Hộ Thành\nKhiên hồi sau 14 giây\nChọn",
+        "Kiếm Trận\nMỗi 14 giây đánh 6 địch\n36",
+        "Liên Hoa\nTăng 50% khiên, hồi máu thành\n36"
+      ],
+      "width": 844,
+      "height": 390
+    },
+    {
+      "mode": "mobile",
+      "name": "resize-568",
+      "overflow": [],
+      "cards": [
+        "Hộ Thành\nKhiên hồi sau 14 giây\nChọn",
+        "Kiếm Trận\nMỗi 14 giây đánh 6 địch\n36",
+        "Liên Hoa\nTăng 50% khiên, hồi máu thành\n36"
+      ],
+      "width": 568,
+      "height": 320
+    },
+    {
+      "mode": "mobile",
+      "name": "resize-390",
+      "overflow": [],
+      "cards": [
+        "Hộ Thành\nKhiên hồi sau 14 giây\nChọn",
+        "Kiếm Trận\nMỗi 14 giây đánh 6 địch\n36",
+        "Liên Hoa\nTăng 50% khiên, hồi máu thành\n36"
+      ],
+      "width": 390,
+      "height": 844
+    },
+    {
+      "mode": "mobile",
+      "name": "resize-844",
+      "overflow": [],
+      "cards": [
+        "Hộ Thành\nKhiên hồi sau 14 giây\nChọn",
+        "Kiếm Trận\nMỗi 14 giây đánh 6 địch\n36",
+        "Liên Hoa\nTăng 50% khiên, hồi máu thành\n36"
+      ],
+      "width": 844,
+      "height": 390
+    },
+    {
+      "mode": "mobile",
+      "name": "confirm",
+      "overflow": [],
+      "cards": [],
+      "width": 844,
+      "height": 390
+    },
+    {
+      "mode": "mobile",
+      "name": "reload",
+      "overflow": [],
+      "cards": [
+        "Fort Ward\nShield recharges in 14s\nSelect",
+        "Sword Circle\nHits 6 foes every 14s\n36",
+        "Lotus\n+50% shield, heals fort\nSelect"
+      ],
+      "width": 844,
+      "height": 390
+    },
+    {
+      "mode": "mobile",
+      "name": "wave7",
+      "overflow": [],
+      "cards": [],
+      "width": 844,
+      "height": 390
+    },
+    {
+      "mode": "mobile",
+      "name": "rank3",
+      "overflow": [],
+      "cards": [],
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "errors": []
+}
