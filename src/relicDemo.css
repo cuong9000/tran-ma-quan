@@ -1,0 +1,92 @@
+dialog.relic-demo{
+ --rd-brass:linear-gradient(143deg,#7a4016,#ffe7a4 15%,#cc8945 30%,#ffe2a0 51%,#854514 73%,#ffefa2);
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;color:#ffdfa3;
+ width:min(94vw,566px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 18px);
+ overflow:auto;text-align:center;font:500 clamp(14px,1.25vw,18px)/1.25 "Segoe UI",system-ui,sans-serif;
+ padding:clamp(12px,2.8vh,24px) clamp(12px,3vw,27px);border:3px solid transparent;border-radius:16px;
+ background:radial-gradient(ellipse at 50% 15%,#194253,#06192e 63%,#030d1e) padding-box,var(--rd-brass) border-box;
+ box-shadow:inset 0 0 0 3px #101825,inset 0 0 0 4px #a67b45,0 20px 72px #000b;
+ text-shadow:0 2px 3px #020713;pointer-events:auto
+}
+.relic-demo::backdrop{background:#000a17d6}
+.relic-demo[open]{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.9vh,18px)}
+.relic-demo>*{flex:none}
+.relic-demo #rd-title{display:flex;align-items:center;justify-content:center;gap:.4em;
+ margin:0;font:bold clamp(24px,min(8vw,5.3vh),43px)/1.08 "Times New Roman",serif;letter-spacing:0}
+.relic-demo #rd-title b{color:var(--rd-tone)}
+.relic-demo #rd-title:before,.relic-demo #rd-title:after{content:"";display:block;width:min(10vw,65px);height:.45em;
+ background:var(--rd-brass);clip-path:polygon(0 50%,72% 39%,80% 0,100% 50%,80% 100%,72% 61%)}
+.relic-demo #rd-title:after{transform:rotate(180deg)}
+.relic-demo .rd-range{
+ display:block;width:100%;height:min(32vw,29dvh,182px);color:var(--rd-tone);
+ background:radial-gradient(ellipse at center,#133c55,#031327 80%);
+ border-block:1px solid #d59a45a6;box-shadow:inset 0 4px 8px #02071166
+}
+.relic-demo #rd-copy{margin:0;text-wrap:balance;line-height:1.32;color:#fff5d9;font-size:1em;font-weight:600}
+.relic-demo #rd-change{display:flex;align-items:center;justify-content:center;gap:1.35em;
+ width:100%;padding:.56em .16em;border-block:1px solid #e9c28140;
+ background:linear-gradient(90deg,transparent,#0f3440,transparent)}
+.relic-demo #rd-change div:first-child{display:grid;gap:.14em}
+.relic-demo #rd-change span+span{color:#cfdee5;font-size:.87em}
+.relic-demo #rd-change div:last-child{white-space:nowrap;font:bold 1.46em/1.15 Georgia,serif;font-variant-numeric:tabular-nums}
+.relic-demo #rd-change strong{color:var(--rd-tone)}
+.relic-demo #rd-change div:last-child span{font-size:.88em;margin-inline:.13em}
+dialog.relic-demo button[data-a="relic-close"]{
+ width:clamp(133px,35%,188px);margin:0;padding:6px 24px;min-height:44px;border:2px solid transparent;border-radius:22px;
+ color:#fff2c9;font:bold clamp(17px,2.2vw,21px)/1.12 "Times New Roman",serif;
+ box-shadow:inset 0 0 0 1px #849266,inset 0 0 10px #092919,0 3px 7px #0008;
+ background:linear-gradient(#23786f,#073738) padding-box,var(--rd-brass) border-box
+}
+dialog.relic-demo button:focus-visible{outline:2px solid #b4ffff;outline-offset:3px}
+dialog.relic-demo button:hover{filter:brightness(1.14)}
+@media(max-width:425px){
+ .relic-demo #rd-change{flex-direction:column;gap:.35em}
+ .relic-demo #rd-change div:last-child{font-size:1.45em}
+ .relic-demo[open]{gap:16px}
+}
+@media(max-height:490px){
+ .relic-demo[open]{gap:7px;padding-block:12px;font-size:14px}
+ .relic-demo .rd-range{height:min(31vw,30dvh)}
+ .relic-demo #rd-change{padding-block:.29em}
+ .relic-demo #rd-change div:last-child{font-size:1.31em}
+}
+@media(max-height:354px){
+ .relic-demo[open]{gap:5px;font-size:13px}
+ .relic-demo .rd-range{height:24dvh}
+}
+
+.rd-flash,.rd-ray,.rd-repeat,.rd-tick,.rd-flames,.rd-ripple,.rd-drop,.rd-shot{
+ filter:drop-shadow(0 0 4px currentColor)
+}
+.rd-shot{animation:rd-shot 2.4s infinite both}
+.rd-flash{animation:rd-flash var(--rd-speed,2.4s) infinite both}
+.rd-ray{fill:none;stroke-linejoin:round;stroke-dasharray:1 1;animation:rd-ray 2.4s infinite both}
+.rd-tick{animation:rd-tick var(--rd-burn) infinite both}
+.rd-hand{animation:rd-turn var(--rd-speed) linear infinite}
+.rd-gauge{stroke-dasharray:1 1;animation:rd-fill var(--rd-speed) linear infinite}
+.rd-flames{transform-origin:240px 104px;animation:rd-flare .38s ease-in-out alternate infinite}
+.rd-repeat{animation:rd-repeat var(--rd-speed) linear infinite}
+.rd-drop{animation:rd-drop 1s ease-in infinite}
+.rd-ripple{animation:rd-ripple 1s linear infinite;transform-origin:240px 94px}
+@keyframes rd-shot{
+ 0%{transform:translateX(-120px);opacity:0}
+ 10%,22%{opacity:1}
+ 22%,100%{transform:translateX(0)}
+ 48%,100%{opacity:0}
+}
+@keyframes rd-ray{
+ 0%{stroke-dashoffset:1;opacity:0}
+ 6%,23%{opacity:1}
+ 12%,100%{stroke-dashoffset:0}
+ 43%,100%{opacity:0}
+}
+@keyframes rd-flash{0%{opacity:0;transform:scale(.6)}1%,14%{opacity:1;transform:scale(1.2)}27%,100%{opacity:0;transform:scale(.6)}}
+@keyframes rd-tick{0%{opacity:0}1%,18%{opacity:1}28%,100%{opacity:0}}
+@keyframes rd-turn{to{transform:rotate(360deg)}}
+@keyframes rd-fill{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rd-flare{to{transform:scale(.94,.83) skewX(6deg)}}
+@keyframes rd-repeat{from{transform:translateX(-258px)}to{transform:translateX(0)}}
+@keyframes rd-drop{0%{transform:translateY(-19px);opacity:0}24%,69%{opacity:1}100%{transform:translateY(39px);opacity:0}}
+@keyframes rd-ripple{from{transform:scale(.3);opacity:1}to{transform:scale(1.1);opacity:.3}}
+.still .relic-demo *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.relic-demo *{animation:none!important}}

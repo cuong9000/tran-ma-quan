@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trấn Ma Quan · Năm trùm giữ ải</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 35% 0%,#213549,transparent 60vw),#0a111b;color:#edebe4;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:36px 22px 50px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{color:#ecc679;letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+h1,h2{color:#ffe7bc;font:500 clamp(26px,4vw,52px)/1.17 Georgia,serif;margin:10px 0 8px}
+h2{font-size:clamp(23px,3vw,35px)}
+p{margin:8px 0 18px;color:#c2d2de}
+a{color:#ffdc9d;text-underline-offset:.25em}
+video,img{display:block;width:100%}
+video,figure{border:1px solid #826942;border-radius:8px;background:#08111b;overflow:hidden;margin:0}
+video{max-height:72vh;aspect-ratio:16/9}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{cursor:pointer;background:#111e2d;border-radius:6px;color:#d8e6f4;border:1px solid #405468;font:600 14px system-ui;min-height:44px;padding:10px 16px}
+button[aria-pressed=true]{color:#ffdf9b;border-color:#dfb66c;background:#48331c}
+button:hover,button:focus-visible{outline:2px solid #f2d393}
+#bosses{display:grid;grid-template-columns:repeat(5,1fr);margin:22px 0 14px}
+#bosses button{padding:0 0 12px;overflow:hidden}
+#bosses img{height:110px;object-fit:cover;object-position:50% 40%;margin-bottom:12px}
+#battle{scroll-margin:12px;margin-top:34px;border-top:1px solid #425060;padding-top:22px}
+figure{position:relative;aspect-ratio:16/9}
+figure img{height:100%;object-fit:contain}
+figcaption{background:#0a111bf0;padding:5px 12px;color:#ffdf9b;position:absolute;bottom:0;left:0;font-size:12px;border-top-right-radius:6px}
+footer{padding-top:16px;font-size:14px}
+@media(max-width:800px){main{padding:20px 12px 36px}#bosses{grid-template-columns:repeat(3,1fr)}#bosses img{height:75px}button{font-size:13px;padding:9px}figcaption{display:none}}
+</style>
+<main>
+<header><div><small>Trấn Ma Quan &nbsp; / &nbsp; P58</small><h1>Năm trùm giữ ải</h1></div><a href="#battle">Xem ảnh trước và sau ↓</a></header>
+<p>Đợt 10 · Xem từng trùm tụ lực và tung đòn. Ở đoạn cuối, bốn phát nỏ phá Song Long Châu trước khi Hải Long Vương kịp phóng chiêu.</p>
+<video controls playsinline preload="metadata" poster="desktop-coast.jpg" src="ngu-vuong.webm" aria-label="Năm tuyệt kỹ và cảnh phá Song Long Châu"></video>
+<section id="battle">
+<small>Chọn trùm để xem chi tiết</small>
+<nav id="bosses" aria-label="Trùm"></nav>
+<div class="line"><h2 id="title"></h2><small id="zone"></small></div>
+<p id="copy"></p>
+<nav id="shots" aria-label="Ảnh trong trận"></nav>
+<figure aria-live="polite"><img id="frame" alt=""><figcaption></figcaption></figure>
+<footer><a id="full" target="_blank" rel="noopener">Mở ảnh gốc ↗</a><a href="ngu-vuong.webm" download>Tải video</a><a href="README.md">Nhật ký kiểm tra</a></footer>
+</section>
+</main>
+<script>
+const roster=[
+ ['mountain','Thiết Giáp Vương','Sơn Môn','Thiên Thạch','Mặt nạ và giáp vai mở theo nhịp lấy đà. Các cột lửa cuộn lên từng khối thiên thạch.'],
+ ['coast','Hải Long Vương','Hải Long Quan','Song Long Châu','Miện vảy và tua ngọc bám theo đầu rồng. Hai dòng nước nâng long châu lên cao rồi hạ xuống điểm phóng.'],
+ ['grove','Mộc Yêu Vương','U Minh Cốc','Đoạt Sinh','Vòm lá mở ra, dây gai vươn lên và từng luồng sinh khí xanh chảy ngược về vai.'],
+ ['heaven','Thiên Hỏa Phượng','Thiên Tiên Đài','Phượng Vũ','Mào lửa và lớp giáp cánh chuyển động theo nhịp vỗ. Quạt lông lửa kết thành năm hoặc bảy mũi phi kiếm.'],
+ ['abyss','Ma Đế','Ma Vực','Ma Đế Trấn Hồn','Vầng miện và giáp hông chuyển động khi Ma Đế giơ tay. Hai dây xích căng dần rồi đổ xuống lúc giáng đòn.']
+]
+const shots=[['base','Trước P58'],['desktop','Tụ chiêu'],['release','Tung đòn'],['break','Phá chiêu'],['touch','Điện thoại ngang']]
+const el=id=>document.getElementById(id)
+let selected=1,state=1
+function buttons(id,items,choose){
+ items.forEach(([key,label],index)=>{
+  const b=document.createElement('button')
+  if(id==='bosses'){
+   const img=new Image()
+   img.alt=''
+   img.src='desktop-'+key+'.jpg'
+   b.append(img)
+  }
+  b.append(label)
+  b.onclick=()=>{choose(index);show()}
+  el(id).append(b)
+ })
+}
+function show(){
+ const [key,name,place,art,copy]=roster[selected]
+ const [shot,label]=shots[state]
+ el('title').textContent=name+' · '+art
+ el('zone').textContent=place
+ el('copy').textContent=copy
+ el('frame').alt=name+' · '+label
+ el('frame').src=el('full').href=shot+'-'+key+'.jpg'
+ document.querySelector('figcaption').textContent=label+' · '+(shot==='touch'?'844 × 390 · cảm ứng mô phỏng':'1280 × 720')
+ for(const [id,i] of [['bosses',selected],['shots',state]])
+  Array.from(el(id).children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+buttons('bosses',roster,i=>selected=i)
+buttons('shots',shots,i=>state=i)
+show()
+</script>
+</html>

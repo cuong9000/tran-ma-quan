@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trấn Ma Quan · Nội thành 3D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:#ffedca;background:radial-gradient(ellipse at top,#243753,#070f1a 80%);font:16px/1.4 system-ui,sans-serif}
+main{max-width:1360px;margin:auto;padding:0 16px}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0}
+header{justify-content:space-between}
+h1{margin:0;font:bold clamp(20px,2.25vw,32px) Georgia,serif}
+button,a{display:inline-grid;place-items:center;min-height:44px;padding:6px 13px;border:1px solid #856b49;border-radius:9px;background:#0d1a2c;color:inherit;text-decoration:none;font:600 14px system-ui;cursor:pointer}
+a,button[aria-pressed=true]{background:#ffdf9b;color:#231812}
+:is(button,a):is(:focus-visible,:hover){outline:2px solid #5cf0dc;outline-offset:1px}
+figure{margin:0}
+video,img{display:block;width:100%;height:min(56.25vw - 18px,68dvh);object-fit:contain;border:1px solid #b68b56;border-radius:6px;background:#040911}
+figcaption{padding-top:9px;color:#dbe9fc;min-height:2em}
+[hidden]{display:none}
+@media(max-height:550px){main{max-width:100%}nav{flex-wrap:nowrap;overflow:auto}button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Trấn Ma Quan · Nội thành 3D</h1>
+ <a href="http://127.0.0.1:5186/?preview=city&amp;built=1">Chơi thử Nội thành</a>
+</header>
+<figure>
+ <video controls playsinline preload="metadata" poster="desktop-city.jpg" src="noi-thanh.webm" aria-label="Dựng Tụ Linh Tháp, Tiệm rèn và tháp tên rồi xem thần thú"></video>
+ <img hidden alt="">
+ <figcaption aria-live="polite">Từ nền móng đến Tiệm rèn bậc III, xây tháp tên và xem kỹ năng tại Điện thần thú.</figcaption>
+</figure>
+<nav aria-label="Cảnh chụp trong game">
+ <button aria-pressed="true">Video xây dựng</button>
+ <button data-shot="build-rank-iii" data-tip="Toàn thành sau khi cả năm nhánh đạt bậc III. Trên tường còn một bệ trống." aria-pressed="false">Hải Long Quan</button>
+ <button data-shot="compact-city" data-tip="Kiếm đá và lá đỏ trong chế độ giảm chuyển động trên màn hình ngang nhỏ." aria-pressed="false">Sơn Môn</button>
+ <button data-shot="tablet-city" data-tip="Đèn trong tán cây và hai ấn ngọc bên tường thành." aria-pressed="false">U Minh Cốc</button>
+ <button data-shot="desktop-city" data-tip="Đảo nổi, lầu tiên và hoa đào. Bốn bệ trên tường lần lượt đặt tháp Lôi, Liên Hoa, Kiếm Trận và tháp Lửa." aria-pressed="false">Thiên Tiên Đài</button>
+ <button data-shot="portrait-city" data-tip="Thành trên biển dung nham. Bản tiếng Anh trên màn hình dọc." aria-pressed="false">Ma Vực</button>
+ <button data-shot="phone-foundations" data-tip="Bốn nền đất và bốn bệ còn trống. Chọn dấu cộng để xem trước công trình." aria-pressed="false">Nền móng</button>
+ <button data-shot="phone-assembly" data-tip="Giàn dựng và dầm ngang hiện trong lúc lắp Tiệm rèn bậc I." aria-pressed="false">Dựng tiệm</button>
+ <button data-shot="phone-finished" data-tip="Thợ rèn vào vị trí khi lò và đe đã dựng xong." aria-pressed="false">Bậc I</button>
+ <button data-shot="desktop-smithy" data-tip="Tiệm rèn bậc III có hai gian bên. Nút Lò rèn đưa đến màn tiến hóa vũ khí." aria-pressed="false">Thợ rèn</button>
+ <button data-shot="phone-front" data-tip="Cùng cổng thành và cư dân, nhìn từ phía ngoài hai cánh." aria-pressed="false">Phòng tuyến</button>
+ <button data-shot="phone-ward" data-tip="Xem trước bậc tiếp theo trên bệ trong bên trái." aria-pressed="false">Liên Hoa</button>
+ <button data-shot="build-phone-guardian" data-tip="Xem tuyệt kỹ sinh tồn trong Điện thần thú." aria-pressed="false">Thần thú</button>
+ <button data-shot="build-forge" data-tip="Thông báo khi tiến hóa vũ khí thành công." aria-pressed="false">Tiến hóa</button>
+ <button data-shot="build-battle-coast" data-tip="Vào chiến đấu sau khi tải lại tiến độ, nâng bậc và tiến hóa vũ khí." aria-pressed="false">Đợt 7</button>
+</nav>
+</main>
+<script>
+const video=document.querySelector('video'),image=document.querySelector('img')
+const caption=document.querySelector('figcaption'),intro=caption.textContent
+const options=document.querySelectorAll('button')
+for(const choice of options)choice.onclick=()=>{
+ const name=choice.dataset.shot
+ for(const button of options)button.setAttribute('aria-pressed',String(button===choice))
+ video.hidden=!!name
+ image.hidden=!name
+ caption.textContent=choice.dataset.tip||intro
+ if(name){
+  video.pause()
+  image.alt=choice.textContent
+  image.src=name+'.jpg'
+ }else video.play().catch(()=>{})
+}
+</script>
+</body>
+</html>

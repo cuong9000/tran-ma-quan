@@ -18,7 +18,7 @@ describe('BattleAssets',()=>{
    expect(atlas.image).toBeNull()
    await assets.prepare(key as Campaign)
    expect(fetch.mock.calls.map(([url])=>url).sort()).toEqual(
-    ['bastion','cards','frost','spirit',...sky].map(x=>import.meta.env.BASE_URL+x+'.webp').sort())
+    ['bastion','frost','spirit',...sky].map(x=>import.meta.env.BASE_URL+x+'.webp').sort())
    expect(assets.texture('bastion')).toBe(atlas)
    expect(atlas.anisotropy).toBe(4)
    expect(atlas.image).toBe(image)
@@ -30,7 +30,7 @@ describe('BattleAssets',()=>{
   const assets=new BattleAssets(fetch)
   await Promise.all([assets.prepare('mountain'),assets.prepare('abyss'),assets.prepare('mountain')])
   await assets.prepare('abyss')
-  expect(fetch).toHaveBeenCalledTimes(6)
+  expect(fetch).toHaveBeenCalledTimes(5)
   expect(assets.texture('son-mon-dusk').version).toBe(1)
  })
  it('retries a missing image without redownloading the rest',async()=>{
@@ -44,7 +44,7 @@ describe('BattleAssets',()=>{
   expect(assets.texture('storm').image).toBeNull()
   fail=false
   await assets.prepare('coast')
-  expect(fetch).toHaveBeenCalledTimes(7)
+  expect(fetch).toHaveBeenCalledTimes(6)
   expect(fetch).toHaveBeenLastCalledWith(import.meta.env.BASE_URL+'storm.webp')
   expect(assets.texture('storm').image).toBe(image)
  })

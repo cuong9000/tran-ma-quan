@@ -5,7 +5,9 @@ import {fortress} from '../tran-ma-quan-spec/specs/battlefield-hai-long-quan.jso
 import balance from './balance.json'
 import {icon} from './treasure'
 import {branches,training,trainingValue,type Branch} from './training'
+import type {Absorption} from './relicStage'
 import './workshop.css'
+import './relicCards.css'
 import './training.css'
 import {DefensePlan} from './defensePlan'
 import './construction.css'
@@ -24,6 +26,7 @@ const flourish=`<svg aria-hidden="true" viewBox="0 0 144 32" fill="none" stroke=
  </svg>`
 const heading=(text:string)=>`<h2>${flourish}<span>${text}</span>${flourish}</h2>`
 const names=['Nỏ','Pháo','Cung']
+const grades=['','Linh phẩm','Tiên phẩm','Thần phẩm']
 const tints=['#4ff2e4','#ce98ff','#ffac4c','#95ec89','#ffe07b','#7fcdff']
 export function collected(game:Game){
  return '<div class="collected">'+game.ranks.map((n,id)=>n?
@@ -51,7 +54,7 @@ function successBanner(item:string,tier:number,gain:string,built=false){
 }
 
 function trainingPanel(game:Game,key:Branch,bought:boolean,detail:boolean){
- const title=`<div class="training-title">${heading('Thành & Phép')}<span>${game.regionName}</span></div>`
+ const title=`<div class="training-title">${heading(game.unified?'Nội thành':'Thành & Phép')}<span>${game.regionName}</span></div>`
  if(!detail){
   const choices=branches.map((id,i)=>{
    const name=tracks[id][0],rank=game.training[id]
@@ -59,8 +62,15 @@ function trainingPanel(game:Game,key:Branch,bought:boolean,detail:boolean){
    return button('branch-'+id,`${plus}<span class="site-label"><span>${name}</span>${rank?`<b>${roman[rank]}</b>`:''}</span>`,
     'branch',`data-site="${id}" aria-label="${name}, bậc ${rank}" aria-keyshortcuts="${i+1}"`)
   }).join('')
+  const district=game.unified?button('preview-dragon','<span>Điện thần thú</span>','city-sanctum','aria-keyshortcuts="6"')+
+   game.garrison.sites.map((site,i)=>{
+    const place=(i<2?'Cánh trái':'Cánh phải')+' · '+(i===0||i===3?'Bệ ngoài':'Bệ trong')
+    const label='Phòng tuyến · '+place+' · '+(site?'Bậc '+roman[site.level]:'Chưa xây')
+    return button('citypost-'+i,`<b><span>${site?roman[site.level]:'+'}</span></b>`,
+     'city-pad'+(site?' occupied':''),`data-pad="${i}" aria-label="${label}" title="${label}"`)
+   }).join(''):''
   return `${title}<div id="training-view" class="city-overview">
-   <div class="branches" role="group" aria-label="Chọn nâng cấp">${choices}</div>
+   <div class="branches" role="group" aria-label="Chọn nâng cấp">${choices}${district}</div>
   </div>`
  }
  const [name,,label,description]=tracks[key]
@@ -71,11 +81,14 @@ function trainingPanel(game:Game,key:Branch,bought:boolean,detail:boolean){
   return key==='haste'?(100-value)+'%':key==='power'?value+'%':trim(value)
  }
  const message=max?'Đã đạt bậc tối đa':price>game.gold?'Thiếu '+trim(price-game.gold)+' Kim Nguyên':''
+ const route=key==='repair'?button('cityforge',icon('forge')+'<span>Lò rèn</span>','city-service','aria-keyshortcuts="8"'):
+  key==='walls'&&game.unified?button('cityfort',icon('citadel')+'<span>Phòng tuyến</span><b>'+game.garrison.orders(game)+'</b>','city-service','aria-keyshortcuts="7"'):''
  const benefit=bought?`<div class="received"><span>${label}</span> ${stat(rank-1)} → <strong>${stat(rank)}</strong></div>`:''
  return `${title}
   <div class="training-body">
    <div id="training-view">
     ${button('wide','Toàn cảnh','wide','aria-keyshortcuts="Escape"')}
+    ${route}
     ${bought?successBanner(siteNames[key],rank,benefit,key!=='walls'&&rank===1):`<div class="demonstration"><span>${max?'Đang minh họa':building?'Xem trước xây dựng':'Xem trước nâng bậc'}</span><i></i></div>`}
    </div>
    <div class="training-info" data-branch="${key}">
@@ -102,11 +115,15 @@ export class Workshop {
  weapon=0
  tier=1
  chosen=-1
+ absorbed?:Absorption
  plan=new DefensePlan()
  forged=false
+ cityReturn=false
 
  reset(game:Game){
   this.plan.reset()
+  this.absorbed=undefined
+  this.cityReturn=false
   this.page='rewards'
   this.branch='walls'
   this.detail=false
@@ -121,12 +138,29 @@ export class Workshop {
   const [kind,value]=a.split('-')
   const id=Number(value)
   this.forged=this.bought=false
+  this.absorbed=undefined
   if(game.cardBreak&&kind!=='select'&&kind!=='claim')return
-  if(kind==='forge')this.page='forging'
-  if(kind==='cards')this.page='rewards'
-  if(kind==='training'){
-   this.page='training';this.branch='walls';this.detail=false;this.trainingCue++
+  if(this.page==='training'){
+   if(a==='cityforge'){
+    this.cityReturn=true
+    this.page='forging'
+    return
+   }
+   if(game.unified&&(a==='cityfort'||kind==='citypost'&&Number.isInteger(id)&&id>=0&&id<4)){
+    this.cityReturn=true
+    this.page='construction'
+    this.plan.reset()
+    if(kind==='citypost')this.plan.select(game,id)
+    return
+   }
   }
+  if(kind==='forge')this.page='forging'
+  if(kind==='training'||kind==='cards'&&this.cityReturn){
+   this.cityReturn=false
+   this.page='training';this.branch='walls';this.detail=false;this.trainingCue++
+   return
+  }
+  if(kind==='cards')this.page='rewards'
   if((kind==='construct'||kind==='arts')&&game.unified){
    this.page='construction'
   }
@@ -147,7 +181,10 @@ export class Workshop {
    return
   }
   if(kind==='select'&&game.picked<0&&game.offers.includes(id))this.chosen=id
-  if(kind==='claim'&&!this.forging&&game.pickCard(this.chosen)){
+  if(kind==='claim'&&this.page==='rewards'){
+   const index=game.offers.indexOf(this.chosen)
+   if(index<0||!game.pickCard(this.chosen))return
+   this.absorbed={id:this.chosen,index,rank:game.ranks[this.chosen]}
    if(game.pendingCards)this.chosen=game.offers[1]
    save()
   }
@@ -164,9 +201,9 @@ export class Workshop {
 
 
  html(game:Game,earned:number,warning:string){
-  if(this.page==='construction')return this.plan.html(game,warning)
+  if(this.page==='construction')return this.plan.html(game,warning,this.cityReturn)
   const back=game.cardBreak?button('next',icon('back')+'Trở lại trận','return'):
-   this.page!=='rewards'?button('cards',icon('back')+'Trở lại','return'):button('menu',icon('back')+'Trang chủ','return')
+   this.page!=='rewards'?button('cards',icon('back')+(this.cityReturn?'Nội thành':'Trở lại'),'return'):button('menu',icon('back')+'Trang chủ','return')
   return `<div class="work-top">${back}
    <div class="purse">${coin(game.gold)}${gem(game.gems)}</div></div>
    ${this.page==='training'?trainingPanel(game,this.branch,this.bought,this.detail):this.forging?this.forge(game):this.reward(game,earned)}
@@ -178,15 +215,15 @@ export class Workshop {
   const choice=game.offers.map((id,index)=>{
    const selected=this.chosen===id
    const rank=game.ranks[id]+Number(game.picked!==id)
-   const badge=claimed&&selected?'Đã nhận':'Bậc '+roman[rank]
+   const badge=grades[rank]
    const description=cards[id].description(rank).replace(/(\d+%?)/g,'<strong>$1</strong>')
    return button('select-'+id,`
     <span class="inscription">
-     <span class="rank">${badge}</span>
+     <span class="rank"><i>${roman[rank]}</i><span>${badge}</span></span>
      <span class="detail"><b>${cards[id].name}</b><span>${description}</span></span>
      <span class="pick-mark" aria-hidden="true">${icon('check')}</span>
     </span>`,
-    'blessing',`style="--tone:${tints[id]}" data-art="${id}" aria-keyshortcuts="${index+1}" ${pressed(selected)} ${claimed?'disabled':''}`)
+    'blessing',`style="--tone:${tints[id]}" data-art="${id}" data-rank="${rank}" aria-keyshortcuts="${index+1}" ${pressed(selected)} ${claimed?'disabled':''}`)
   }).join('')
   const service=(a:'repair'|'upgrade',label:string,summary:string,price:number,disabled:boolean)=>
    button(a,icon(a)+`<span>${label}<small>${summary}</small></span>`+coin(price),'service',disabled?'disabled':'')
@@ -196,10 +233,12 @@ export class Workshop {
   const entry=game.cardBreak?'Đợt '+game.wave+' · Tạm dừng':`Đợt ${game.wave} hoàn thành <i></i> +${earned} Kim Nguyên`
   return `<div class="reward-title">
    <div class="milestone">${entry}</div>
-   ${heading(claimed?'Đã nhận '+cards[game.picked].name:'Chọn nâng cấp')}
-   <div class="guidance">${claimed&&game.garrison.orders(game)?'Còn lệnh xây dựng · Dựng tháp để hỗ trợ bắn':claimed?'Hiệu lực đến hết chiến dịch':game.unified?'Chọn 1 trong 3 thẻ · Còn '+game.pendingCards+' lượt':'Chọn 1 trong 3 thẻ miễn phí'}</div></div>
+   ${heading(claimed?'Đã nhận '+cards[game.picked].name:'Chọn pháp bảo')}
+   <div class="guidance">${claimed&&game.garrison.orders(game)?'Còn lệnh xây dựng · Dựng tháp để hỗ trợ bắn':claimed?'Hiệu lực đến hết chiến dịch':game.unified?'Chọn 1 trong 3 · Còn '+game.pendingCards+' lượt':'Chọn 1 trong 3 pháp bảo miễn phí'}</div></div>
    <div class="deck ${claimed?'claimed':''}">${choice}</div>
-   <div class="decision">${claimed?button('next',next,'seal'):button('claim','Xác nhận','seal')}
+   <div class="decision">
+    ${button('relic-preview','<i aria-hidden="true"></i><span>Xem thử</span>','relic-try','aria-keyshortcuts="V" aria-haspopup="dialog"')}
+    ${claimed?button('next',next,'seal'):button('claim','Hấp thụ','seal')}
     ${claimed?'':button('next',later+icon('back'),'skip')}</div>
    ${game.cardBreak?'':`<div class="camp${game.unified?' fortified':''}">
    ${game.unified?button('construct',icon('citadel')+'<span>Xây dựng · '+game.garrison.orders(game)+'</span>','forge-link builder'):''}

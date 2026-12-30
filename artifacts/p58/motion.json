@@ -1,0 +1,4892 @@
+{
+ "size": {
+  "width": 1152,
+  "height": 648
+ },
+ "events": [
+  {
+   "zone": "coast",
+   "interrupt": false,
+   "start": 0,
+   "end": 95,
+   "sample": [
+    {
+     "ms": 40,
+     "t": 0.082,
+     "stage": "ritual",
+     "left": 2.3731333333333358,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 368957
+    },
+    {
+     "ms": 67,
+     "t": 0.109,
+     "stage": "ritual",
+     "left": 2.346633333333336,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 368957
+    },
+    {
+     "ms": 107,
+     "t": 0.149,
+     "stage": "ritual",
+     "left": 2.3066333333333358,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 368957
+    },
+    {
+     "ms": 147,
+     "t": 0.189,
+     "stage": "ritual",
+     "left": 2.2666333333333357,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 368957
+    },
+    {
+     "ms": 187,
+     "t": 0.229,
+     "stage": "ritual",
+     "left": 2.2266333333333357,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 368957
+    },
+    {
+     "ms": 214,
+     "t": 0.256,
+     "stage": "ritual",
+     "left": 2.1998333333333355,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 368957
+    },
+    {
+     "ms": 267,
+     "t": 0.309,
+     "stage": "ritual",
+     "left": 2.1466333333333356,
+     "flash": 0,
+     "calls": 139,
+     "triangles": 368503
+    },
+    {
+     "ms": 294,
+     "t": 0.336,
+     "stage": "ritual",
+     "left": 2.119733333333336,
+     "flash": 0,
+     "calls": 139,
+     "triangles": 368505
+    },
+    {
+     "ms": 347,
+     "t": 0.389,
+     "stage": "ritual",
+     "left": 2.066433333333336,
+     "flash": 0,
+     "calls": 139,
+     "triangles": 368505
+    },
+    {
+     "ms": 387,
+     "t": 0.429,
+     "stage": "ritual",
+     "left": 2.0263333333333358,
+     "flash": 0,
+     "calls": 139,
+     "triangles": 368505
+    },
+    {
+     "ms": 440,
+     "t": 0.482,
+     "stage": "ritual",
+     "left": 1.9732333333333363,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368101
+    },
+    {
+     "ms": 467,
+     "t": 0.509,
+     "stage": "ritual",
+     "left": 1.9465333333333366,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368103
+    },
+    {
+     "ms": 494,
+     "t": 0.536,
+     "stage": "ritual",
+     "left": 1.9198333333333357,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368155
+    },
+    {
+     "ms": 534,
+     "t": 0.576,
+     "stage": "ritual",
+     "left": 1.8798333333333357,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368155
+    },
+    {
+     "ms": 560,
+     "t": 0.602,
+     "stage": "ritual",
+     "left": 1.853133333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368159
+    },
+    {
+     "ms": 587,
+     "t": 0.629,
+     "stage": "ritual",
+     "left": 1.8265333333333365,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368159
+    },
+    {
+     "ms": 613,
+     "t": 0.655,
+     "stage": "ritual",
+     "left": 1.799933333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368163
+    },
+    {
+     "ms": 640,
+     "t": 0.682,
+     "stage": "ritual",
+     "left": 1.7730333333333363,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 368163
+    },
+    {
+     "ms": 667,
+     "t": 0.709,
+     "stage": "ritual",
+     "left": 1.746433333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 367255
+    },
+    {
+     "ms": 694,
+     "t": 0.736,
+     "stage": "ritual",
+     "left": 1.7197333333333362,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 367255
+    },
+    {
+     "ms": 734,
+     "t": 0.776,
+     "stage": "ritual",
+     "left": 1.6797333333333362,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 365665
+    },
+    {
+     "ms": 774,
+     "t": 0.816,
+     "stage": "ritual",
+     "left": 1.6396333333333357,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 366709
+    },
+    {
+     "ms": 975,
+     "t": 0.916,
+     "stage": "ritual",
+     "left": 1.5396333333333354,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 366713
+    },
+    {
+     "ms": 987,
+     "t": 0.928,
+     "stage": "ritual",
+     "left": 1.5275333333333359,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 366713
+    },
+    {
+     "ms": 1001,
+     "t": 0.941,
+     "stage": "ritual",
+     "left": 1.5141333333333353,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 366713
+    },
+    {
+     "ms": 1027,
+     "t": 0.968,
+     "stage": "ritual",
+     "left": 1.4877333333333358,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 366765
+    },
+    {
+     "ms": 1067,
+     "t": 1.008,
+     "stage": "ritual",
+     "left": 1.4475333333333358,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 366765
+    },
+    {
+     "ms": 1080,
+     "t": 1.021,
+     "stage": "ritual",
+     "left": 1.4342333333333357,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 365175
+    },
+    {
+     "ms": 1107,
+     "t": 1.048,
+     "stage": "ritual",
+     "left": 1.407533333333336,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 365175
+    },
+    {
+     "ms": 1134,
+     "t": 1.074,
+     "stage": "ritual",
+     "left": 1.3809333333333356,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 365175
+    },
+    {
+     "ms": 1174,
+     "t": 1.114,
+     "stage": "ritual",
+     "left": 1.3409333333333355,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 365179
+    },
+    {
+     "ms": 1187,
+     "t": 1.128,
+     "stage": "ritual",
+     "left": 1.327533333333336,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 365179
+    },
+    {
+     "ms": 1214,
+     "t": 1.154,
+     "stage": "ritual",
+     "left": 1.3009333333333355,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 365179
+    },
+    {
+     "ms": 1254,
+     "t": 1.194,
+     "stage": "ritual",
+     "left": 1.2609333333333355,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364271
+    },
+    {
+     "ms": 1280,
+     "t": 1.221,
+     "stage": "ritual",
+     "left": 1.2342333333333357,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364297
+    },
+    {
+     "ms": 1334,
+     "t": 1.275,
+     "stage": "ritual",
+     "left": 1.180833333333336,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364375
+    },
+    {
+     "ms": 1347,
+     "t": 1.288,
+     "stage": "ritual",
+     "left": 1.1672333333333358,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364375
+    },
+    {
+     "ms": 1374,
+     "t": 1.315,
+     "stage": "ritual",
+     "left": 1.1408333333333363,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364375
+    },
+    {
+     "ms": 1401,
+     "t": 1.341,
+     "stage": "ritual",
+     "left": 1.1141333333333354,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 365743
+    },
+    {
+     "ms": 1561,
+     "t": 1.441,
+     "stage": "ritual",
+     "left": 1.014133333333335,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 364159
+    },
+    {
+     "ms": 1587,
+     "t": 1.468,
+     "stage": "ritual",
+     "left": 0.9874333333333353,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 364159
+    },
+    {
+     "ms": 1601,
+     "t": 1.481,
+     "stage": "ritual",
+     "left": 0.9740333333333356,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 363251
+    },
+    {
+     "ms": 1614,
+     "t": 1.495,
+     "stage": "ritual",
+     "left": 0.9607333333333354,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 363251
+    },
+    {
+     "ms": 1641,
+     "t": 1.521,
+     "stage": "ritual",
+     "left": 0.9340333333333356,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 363307
+    },
+    {
+     "ms": 1761,
+     "t": 1.621,
+     "stage": "ritual",
+     "left": 0.8340333333333356,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 364405
+    },
+    {
+     "ms": 1774,
+     "t": 1.635,
+     "stage": "ritual",
+     "left": 0.8205333333333357,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 364407
+    },
+    {
+     "ms": 1787,
+     "t": 1.648,
+     "stage": "ritual",
+     "left": 0.8074333333333362,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 364407
+    },
+    {
+     "ms": 1801,
+     "t": 1.661,
+     "stage": "ritual",
+     "left": 0.7940333333333357,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 364407
+    },
+    {
+     "ms": 1827,
+     "t": 1.688,
+     "stage": "ritual",
+     "left": 0.7674333333333363,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 364389
+    },
+    {
+     "ms": 1841,
+     "t": 1.701,
+     "stage": "ritual",
+     "left": 0.7539333333333363,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 364389
+    },
+    {
+     "ms": 1894,
+     "t": 1.755,
+     "stage": "ritual",
+     "left": 0.7006333333333362,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 363539
+    },
+    {
+     "ms": 1921,
+     "t": 1.781,
+     "stage": "ritual",
+     "left": 0.6740333333333358,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 363539
+    },
+    {
+     "ms": 1948,
+     "t": 1.808,
+     "stage": "ritual",
+     "left": 0.6471333333333362,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 363539
+    },
+    {
+     "ms": 1974,
+     "t": 1.835,
+     "stage": "ritual",
+     "left": 0.6206333333333363,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 363541
+    },
+    {
+     "ms": 2001,
+     "t": 1.861,
+     "stage": "ritual",
+     "left": 0.5940333333333359,
+     "flash": 0,
+     "calls": 141,
+     "triangles": 363543
+    },
+    {
+     "ms": 2041,
+     "t": 1.901,
+     "stage": "ritual",
+     "left": 0.5540333333333358,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 361939
+    },
+    {
+     "ms": 2067,
+     "t": 1.928,
+     "stage": "ritual",
+     "left": 0.527333333333336,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 361939
+    },
+    {
+     "ms": 2094,
+     "t": 1.955,
+     "stage": "ritual",
+     "left": 0.5004333333333364,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 361941
+    },
+    {
+     "ms": 2121,
+     "t": 1.981,
+     "stage": "ritual",
+     "left": 0.47403333333333586,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 361995
+    },
+    {
+     "ms": 2148,
+     "t": 2.008,
+     "stage": "ritual",
+     "left": 0.4472333333333357,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 361977
+    },
+    {
+     "ms": 2174,
+     "t": 2.035,
+     "stage": "ritual",
+     "left": 0.42063333333333625,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 361981
+    },
+    {
+     "ms": 2228,
+     "t": 2.088,
+     "stage": "ritual",
+     "left": 0.3672333333333357,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 361991
+    },
+    {
+     "ms": 2281,
+     "t": 2.141,
+     "stage": "ritual",
+     "left": 0.3139333333333364,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 362039
+    },
+    {
+     "ms": 2308,
+     "t": 2.168,
+     "stage": "ritual",
+     "left": 0.28723333333333567,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 362021
+    },
+    {
+     "ms": 2334,
+     "t": 2.195,
+     "stage": "ritual",
+     "left": 0.2605333333333368,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 362025
+    },
+    {
+     "ms": 2361,
+     "t": 2.222,
+     "stage": "ritual",
+     "left": 0.23383333333333606,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 362029
+    },
+    {
+     "ms": 2401,
+     "t": 2.262,
+     "stage": "ritual",
+     "left": 0.19383333333333608,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 361151
+    },
+    {
+     "ms": 2428,
+     "t": 2.288,
+     "stage": "ritual",
+     "left": 0.1672333333333357,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 361151
+    },
+    {
+     "ms": 2454,
+     "t": 2.315,
+     "stage": "ritual",
+     "left": 0.14043333333333644,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 361153
+    },
+    {
+     "ms": 2508,
+     "t": 2.368,
+     "stage": "ritual",
+     "left": 0.08723333333333572,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 360249
+    },
+    {
+     "ms": 2548,
+     "t": 2.408,
+     "stage": "ritual",
+     "left": 0.04713333333333535,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 360691
+    },
+    {
+     "ms": 2574,
+     "t": 2.435,
+     "stage": "ritual",
+     "left": 0.020433333333336443,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 360695
+    },
+    {
+     "ms": 2614,
+     "t": 2.475,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.7133333333333333,
+     "calls": 140,
+     "triangles": 365335
+    },
+    {
+     "ms": 2641,
+     "t": 2.502,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6867333333333329,
+     "calls": 140,
+     "triangles": 365315
+    },
+    {
+     "ms": 2668,
+     "t": 2.528,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6599333333333336,
+     "calls": 141,
+     "triangles": 365365
+    },
+    {
+     "ms": 2774,
+     "t": 2.628,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5599333333333336,
+     "calls": 141,
+     "triangles": 365439
+    },
+    {
+     "ms": 2788,
+     "t": 2.642,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5467333333333328,
+     "calls": 139,
+     "triangles": 364535
+    },
+    {
+     "ms": 2814,
+     "t": 2.668,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5199333333333336,
+     "calls": 140,
+     "triangles": 365973
+    },
+    {
+     "ms": 2854,
+     "t": 2.708,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.480033333333334,
+     "calls": 141,
+     "triangles": 366571
+    },
+    {
+     "ms": 2881,
+     "t": 2.735,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.4532333333333329,
+     "calls": 140,
+     "triangles": 366391
+    },
+    {
+     "ms": 2975,
+     "t": 2.828,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3598333333333332,
+     "calls": 140,
+     "triangles": 366479
+    },
+    {
+     "ms": 2988,
+     "t": 2.842,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3464333333333336,
+     "calls": 140,
+     "triangles": 366513
+    },
+    {
+     "ms": 3001,
+     "t": 2.855,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3332333333333329,
+     "calls": 140,
+     "triangles": 366515
+    },
+    {
+     "ms": 3014,
+     "t": 2.868,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.32003333333333395,
+     "calls": 140,
+     "triangles": 366543
+    },
+    {
+     "ms": 3041,
+     "t": 2.895,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.29323333333333285,
+     "calls": 140,
+     "triangles": 366597
+    },
+    {
+     "ms": 3068,
+     "t": 2.922,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.2663333333333332,
+     "calls": 139,
+     "triangles": 366577
+    },
+    {
+     "ms": 3108,
+     "t": 2.962,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.22643333333333357,
+     "calls": 139,
+     "triangles": 366619
+    },
+    {
+     "ms": 3135,
+     "t": 2.989,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.1996333333333343,
+     "calls": 139,
+     "triangles": 366695
+    },
+    {
+     "ms": 3161,
+     "t": 3.015,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.17323333333333285,
+     "calls": 139,
+     "triangles": 366695
+    },
+    {
+     "ms": 3188,
+     "t": 3.042,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.14653333333333393,
+     "calls": 139,
+     "triangles": 366709
+    },
+    {
+     "ms": 3215,
+     "t": 3.068,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.11983333333333321,
+     "calls": 139,
+     "triangles": 367027
+    },
+    {
+     "ms": 3241,
+     "t": 3.095,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.0931333333333343,
+     "calls": 139,
+     "triangles": 367029
+    },
+    {
+     "ms": 3268,
+     "t": 3.122,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.06653333333333394,
+     "calls": 139,
+     "triangles": 367119
+    },
+    {
+     "ms": 3294,
+     "t": 3.148,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.039933333333333584,
+     "calls": 139,
+     "triangles": 367123
+    },
+    {
+     "ms": 3321,
+     "t": 3.175,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.013133333333334312,
+     "calls": 140,
+     "triangles": 373809
+    },
+    {
+     "ms": 3348,
+     "t": 3.202,
+     "stage": "warning",
+     "left": 0,
+     "flash": 0,
+     "calls": 140,
+     "triangles": 374357
+    }
+   ]
+  },
+  {
+   "zone": "mountain",
+   "interrupt": false,
+   "start": 99,
+   "end": 191,
+   "sample": [
+    {
+     "ms": 13,
+     "t": 3.215,
+     "stage": "ritual",
+     "left": 2.3999333333333355,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384757
+    },
+    {
+     "ms": 80,
+     "t": 3.282,
+     "stage": "ritual",
+     "left": 2.333233333333335,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384837
+    },
+    {
+     "ms": 94,
+     "t": 3.295,
+     "stage": "ritual",
+     "left": 2.319733333333335,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384811
+    },
+    {
+     "ms": 134,
+     "t": 3.335,
+     "stage": "ritual",
+     "left": 2.2798333333333356,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384743
+    },
+    {
+     "ms": 174,
+     "t": 3.375,
+     "stage": "ritual",
+     "left": 2.2397333333333354,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384575
+    },
+    {
+     "ms": 214,
+     "t": 3.415,
+     "stage": "ritual",
+     "left": 2.199633333333335,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384355
+    },
+    {
+     "ms": 240,
+     "t": 3.442,
+     "stage": "ritual",
+     "left": 2.173133333333335,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384103
+    },
+    {
+     "ms": 280,
+     "t": 3.482,
+     "stage": "ritual",
+     "left": 2.133133333333335,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384403
+    },
+    {
+     "ms": 307,
+     "t": 3.509,
+     "stage": "ritual",
+     "left": 2.106333333333336,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384167
+    },
+    {
+     "ms": 347,
+     "t": 3.549,
+     "stage": "ritual",
+     "left": 2.066333333333336,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384465
+    },
+    {
+     "ms": 387,
+     "t": 3.589,
+     "stage": "ritual",
+     "left": 2.0263333333333358,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 384475
+    },
+    {
+     "ms": 427,
+     "t": 3.629,
+     "stage": "ritual",
+     "left": 1.986433333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 384515
+    },
+    {
+     "ms": 467,
+     "t": 3.669,
+     "stage": "ritual",
+     "left": 1.946433333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 384429
+    },
+    {
+     "ms": 507,
+     "t": 3.709,
+     "stage": "ritual",
+     "left": 1.9063333333333354,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 384319
+    },
+    {
+     "ms": 534,
+     "t": 3.735,
+     "stage": "ritual",
+     "left": 1.879733333333335,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 384673
+    },
+    {
+     "ms": 560,
+     "t": 3.762,
+     "stage": "ritual",
+     "left": 1.8530333333333342,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 385931
+    },
+    {
+     "ms": 600,
+     "t": 3.802,
+     "stage": "ritual",
+     "left": 1.8130333333333342,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 388079
+    },
+    {
+     "ms": 654,
+     "t": 3.855,
+     "stage": "ritual",
+     "left": 1.7596333333333345,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 388401
+    },
+    {
+     "ms": 694,
+     "t": 3.895,
+     "stage": "ritual",
+     "left": 1.7196333333333345,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 389907
+    },
+    {
+     "ms": 720,
+     "t": 3.922,
+     "stage": "ritual",
+     "left": 1.693033333333334,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 389653
+    },
+    {
+     "ms": 747,
+     "t": 3.949,
+     "stage": "ritual",
+     "left": 1.6662333333333348,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 390165
+    },
+    {
+     "ms": 787,
+     "t": 3.989,
+     "stage": "ritual",
+     "left": 1.626333333333335,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 391447
+    },
+    {
+     "ms": 827,
+     "t": 4.029,
+     "stage": "ritual",
+     "left": 1.586133333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 391967
+    },
+    {
+     "ms": 867,
+     "t": 4.069,
+     "stage": "ritual",
+     "left": 1.5462333333333342,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 393873
+    },
+    {
+     "ms": 880,
+     "t": 4.082,
+     "stage": "ritual",
+     "left": 1.532933333333335,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 393965
+    },
+    {
+     "ms": 934,
+     "t": 4.136,
+     "stage": "ritual",
+     "left": 1.4795333333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 395683
+    },
+    {
+     "ms": 961,
+     "t": 4.162,
+     "stage": "ritual",
+     "left": 1.4528333333333345,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 396259
+    },
+    {
+     "ms": 1001,
+     "t": 4.202,
+     "stage": "ritual",
+     "left": 1.4128333333333345,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 397101
+    },
+    {
+     "ms": 1027,
+     "t": 4.229,
+     "stage": "ritual",
+     "left": 1.386233333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 397939
+    },
+    {
+     "ms": 1067,
+     "t": 4.269,
+     "stage": "ritual",
+     "left": 1.3460333333333332,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 398139
+    },
+    {
+     "ms": 1094,
+     "t": 4.296,
+     "stage": "ritual",
+     "left": 1.3194333333333346,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 397827
+    },
+    {
+     "ms": 1134,
+     "t": 4.336,
+     "stage": "ritual",
+     "left": 1.279533333333333,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 399393
+    },
+    {
+     "ms": 1201,
+     "t": 4.402,
+     "stage": "ritual",
+     "left": 1.2127333333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 398173
+    },
+    {
+     "ms": 1241,
+     "t": 4.442,
+     "stage": "ritual",
+     "left": 1.1727333333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 400009
+    },
+    {
+     "ms": 1281,
+     "t": 4.482,
+     "stage": "ritual",
+     "left": 1.1328333333333336,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 400021
+    },
+    {
+     "ms": 1321,
+     "t": 4.522,
+     "stage": "ritual",
+     "left": 1.0926333333333327,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 399993
+    },
+    {
+     "ms": 1347,
+     "t": 4.549,
+     "stage": "ritual",
+     "left": 1.0661333333333327,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 403341
+    },
+    {
+     "ms": 1387,
+     "t": 4.589,
+     "stage": "ritual",
+     "left": 1.0261333333333327,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 404371
+    },
+    {
+     "ms": 1441,
+     "t": 4.642,
+     "stage": "ritual",
+     "left": 0.972733333333333,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 404761
+    },
+    {
+     "ms": 1467,
+     "t": 4.669,
+     "stage": "ritual",
+     "left": 0.9460333333333323,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 404567
+    },
+    {
+     "ms": 1507,
+     "t": 4.709,
+     "stage": "ritual",
+     "left": 0.9059333333333337,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 404921
+    },
+    {
+     "ms": 1534,
+     "t": 4.736,
+     "stage": "ritual",
+     "left": 0.8794333333333337,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 404435
+    },
+    {
+     "ms": 1548,
+     "t": 4.749,
+     "stage": "ritual",
+     "left": 0.8658333333333333,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 405837
+    },
+    {
+     "ms": 1587,
+     "t": 4.789,
+     "stage": "ritual",
+     "left": 0.8260333333333323,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 406695
+    },
+    {
+     "ms": 1628,
+     "t": 4.829,
+     "stage": "ritual",
+     "left": 0.7858333333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 407389
+    },
+    {
+     "ms": 1654,
+     "t": 4.856,
+     "stage": "ritual",
+     "left": 0.7593333333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 407673
+    },
+    {
+     "ms": 1708,
+     "t": 4.909,
+     "stage": "ritual",
+     "left": 0.7058333333333334,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 408299
+    },
+    {
+     "ms": 1761,
+     "t": 4.963,
+     "stage": "ritual",
+     "left": 0.6525333333333323,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 409467
+    },
+    {
+     "ms": 1787,
+     "t": 4.989,
+     "stage": "ritual",
+     "left": 0.6259333333333338,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 409465
+    },
+    {
+     "ms": 1814,
+     "t": 5.016,
+     "stage": "ritual",
+     "left": 0.5992333333333331,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 409465
+    },
+    {
+     "ms": 1854,
+     "t": 5.056,
+     "stage": "ritual",
+     "left": 0.5593333333333335,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 410483
+    },
+    {
+     "ms": 1881,
+     "t": 5.083,
+     "stage": "ritual",
+     "left": 0.5324333333333339,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 405473
+    },
+    {
+     "ms": 1908,
+     "t": 5.109,
+     "stage": "ritual",
+     "left": 0.5058333333333335,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 405429
+    },
+    {
+     "ms": 1948,
+     "t": 5.149,
+     "stage": "ritual",
+     "left": 0.4658333333333335,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 404597
+    },
+    {
+     "ms": 1974,
+     "t": 5.176,
+     "stage": "ritual",
+     "left": 0.43923333333333314,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 405155
+    },
+    {
+     "ms": 2014,
+     "t": 5.216,
+     "stage": "ritual",
+     "left": 0.3990333333333324,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 406735
+    },
+    {
+     "ms": 2041,
+     "t": 5.243,
+     "stage": "ritual",
+     "left": 0.3723333333333335,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 406281
+    },
+    {
+     "ms": 2068,
+     "t": 5.269,
+     "stage": "ritual",
+     "left": 0.3456333333333328,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 406283
+    },
+    {
+     "ms": 2121,
+     "t": 5.323,
+     "stage": "ritual",
+     "left": 0.2925333333333324,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 407011
+    },
+    {
+     "ms": 2174,
+     "t": 5.376,
+     "stage": "ritual",
+     "left": 0.23903333333333243,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 409313
+    },
+    {
+     "ms": 2214,
+     "t": 5.416,
+     "stage": "ritual",
+     "left": 0.1991333333333328,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 409791
+    },
+    {
+     "ms": 2241,
+     "t": 5.443,
+     "stage": "ritual",
+     "left": 0.17233333333333353,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 412793
+    },
+    {
+     "ms": 2268,
+     "t": 5.469,
+     "stage": "ritual",
+     "left": 0.14583333333333354,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 412793
+    },
+    {
+     "ms": 2294,
+     "t": 5.496,
+     "stage": "ritual",
+     "left": 0.11903333333333245,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 413467
+    },
+    {
+     "ms": 2321,
+     "t": 5.523,
+     "stage": "ritual",
+     "left": 0.09253333333333245,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 416515
+    },
+    {
+     "ms": 2348,
+     "t": 5.549,
+     "stage": "ritual",
+     "left": 0.06563333333333282,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 418783
+    },
+    {
+     "ms": 2374,
+     "t": 5.576,
+     "stage": "ritual",
+     "left": 0.039133333333332826,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 419463
+    },
+    {
+     "ms": 2415,
+     "t": 5.616,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.72,
+     "calls": 143,
+     "triangles": 421431
+    },
+    {
+     "ms": 2441,
+     "t": 5.643,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6935,
+     "calls": 143,
+     "triangles": 421919
+    },
+    {
+     "ms": 2468,
+     "t": 5.669,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6667999999999993,
+     "calls": 143,
+     "triangles": 421931
+    },
+    {
+     "ms": 2508,
+     "t": 5.709,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6268999999999997,
+     "calls": 143,
+     "triangles": 423677
+    },
+    {
+     "ms": 2534,
+     "t": 5.736,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6001000000000004,
+     "calls": 143,
+     "triangles": 424275
+    },
+    {
+     "ms": 2574,
+     "t": 5.776,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5601000000000004,
+     "calls": 143,
+     "triangles": 423001
+    },
+    {
+     "ms": 2601,
+     "t": 5.803,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5335,
+     "calls": 142,
+     "triangles": 425197
+    },
+    {
+     "ms": 2641,
+     "t": 5.843,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.49329999999999924,
+     "calls": 142,
+     "triangles": 424497
+    },
+    {
+     "ms": 2655,
+     "t": 5.856,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.48,
+     "calls": 142,
+     "triangles": 424185
+    },
+    {
+     "ms": 2694,
+     "t": 5.896,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.4401000000000004,
+     "calls": 142,
+     "triangles": 421359
+    },
+    {
+     "ms": 2708,
+     "t": 5.91,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.4265,
+     "calls": 142,
+     "triangles": 418403
+    },
+    {
+     "ms": 2735,
+     "t": 5.936,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.39989999999999964,
+     "calls": 142,
+     "triangles": 418403
+    },
+    {
+     "ms": 2761,
+     "t": 5.963,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3733999999999996,
+     "calls": 142,
+     "triangles": 419665
+    },
+    {
+     "ms": 2788,
+     "t": 5.989,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3467999999999993,
+     "calls": 142,
+     "triangles": 419663
+    },
+    {
+     "ms": 2828,
+     "t": 6.03,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3066999999999989,
+     "calls": 142,
+     "triangles": 420619
+    },
+    {
+     "ms": 2855,
+     "t": 6.056,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.28,
+     "calls": 142,
+     "triangles": 420313
+    },
+    {
+     "ms": 2895,
+     "t": 6.096,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.24000000000000005,
+     "calls": 141,
+     "triangles": 421269
+    },
+    {
+     "ms": 2935,
+     "t": 6.136,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.20000000000000007,
+     "calls": 141,
+     "triangles": 421309
+    },
+    {
+     "ms": 2961,
+     "t": 6.163,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.17319999999999897,
+     "calls": 141,
+     "triangles": 420947
+    },
+    {
+     "ms": 2988,
+     "t": 6.19,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.14660000000000042,
+     "calls": 138,
+     "triangles": 419601
+    },
+    {
+     "ms": 3015,
+     "t": 6.216,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.1198999999999997,
+     "calls": 138,
+     "triangles": 419601
+    },
+    {
+     "ms": 3041,
+     "t": 6.243,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.09329999999999934,
+     "calls": 138,
+     "triangles": 420123
+    },
+    {
+     "ms": 3068,
+     "t": 6.27,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.06669999999999898,
+     "calls": 138,
+     "triangles": 420735
+    },
+    {
+     "ms": 3108,
+     "t": 6.31,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.026600000000000436,
+     "calls": 139,
+     "triangles": 431075
+    },
+    {
+     "ms": 3215,
+     "t": 6.41,
+     "stage": "quiet",
+     "left": 0,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 428165
+    }
+   ]
+  },
+  {
+   "zone": "grove",
+   "interrupt": false,
+   "start": 196,
+   "end": 285,
+   "sample": [
+    {
+     "ms": 13,
+     "t": 6.423,
+     "stage": "ritual",
+     "left": 2.4000333333333344,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297349
+    },
+    {
+     "ms": 53,
+     "t": 6.463,
+     "stage": "ritual",
+     "left": 2.3600333333333343,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297349
+    },
+    {
+     "ms": 93,
+     "t": 6.503,
+     "stage": "ritual",
+     "left": 2.319933333333334,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 120,
+     "t": 6.53,
+     "stage": "ritual",
+     "left": 2.293133333333335,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 147,
+     "t": 6.557,
+     "stage": "ritual",
+     "left": 2.266433333333334,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 187,
+     "t": 6.597,
+     "stage": "ritual",
+     "left": 2.2263333333333355,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 214,
+     "t": 6.623,
+     "stage": "ritual",
+     "left": 2.1998333333333355,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 253,
+     "t": 6.663,
+     "stage": "ritual",
+     "left": 2.1599333333333344,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 280,
+     "t": 6.69,
+     "stage": "ritual",
+     "left": 2.1332333333333353,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 307,
+     "t": 6.716,
+     "stage": "ritual",
+     "left": 2.1065333333333345,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 360,
+     "t": 6.77,
+     "stage": "ritual",
+     "left": 2.0532333333333352,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 387,
+     "t": 6.796,
+     "stage": "ritual",
+     "left": 2.026633333333335,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 297903
+    },
+    {
+     "ms": 400,
+     "t": 6.81,
+     "stage": "ritual",
+     "left": 2.013133333333335,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 440,
+     "t": 6.85,
+     "stage": "ritual",
+     "left": 1.973133333333335,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 467,
+     "t": 6.877,
+     "stage": "ritual",
+     "left": 1.9464333333333341,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 507,
+     "t": 6.917,
+     "stage": "ritual",
+     "left": 1.906433333333334,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 534,
+     "t": 6.943,
+     "stage": "ritual",
+     "left": 1.8798333333333355,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 560,
+     "t": 6.97,
+     "stage": "ritual",
+     "left": 1.8531333333333346,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 587,
+     "t": 6.997,
+     "stage": "ritual",
+     "left": 1.8263333333333354,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 627,
+     "t": 7.037,
+     "stage": "ritual",
+     "left": 1.7863333333333353,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 640,
+     "t": 7.05,
+     "stage": "ritual",
+     "left": 1.7730333333333341,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 667,
+     "t": 7.077,
+     "stage": "ritual",
+     "left": 1.7463333333333353,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 694,
+     "t": 7.103,
+     "stage": "ritual",
+     "left": 1.719733333333335,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 734,
+     "t": 7.143,
+     "stage": "ritual",
+     "left": 1.6797333333333349,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297901
+    },
+    {
+     "ms": 774,
+     "t": 7.183,
+     "stage": "ritual",
+     "left": 1.6397333333333348,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297885
+    },
+    {
+     "ms": 800,
+     "t": 7.21,
+     "stage": "ritual",
+     "left": 1.6129333333333338,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297885
+    },
+    {
+     "ms": 840,
+     "t": 7.25,
+     "stage": "ritual",
+     "left": 1.573033333333334,
+     "flash": 0,
+     "calls": 88,
+     "triangles": 297885
+    },
+    {
+     "ms": 867,
+     "t": 7.277,
+     "stage": "ritual",
+     "left": 1.5463333333333351,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 907,
+     "t": 7.317,
+     "stage": "ritual",
+     "left": 1.506333333333335,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 934,
+     "t": 7.343,
+     "stage": "ritual",
+     "left": 1.479533333333334,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 987,
+     "t": 7.397,
+     "stage": "ritual",
+     "left": 1.4262333333333346,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1041,
+     "t": 7.45,
+     "stage": "ritual",
+     "left": 1.372833333333335,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1067,
+     "t": 7.477,
+     "stage": "ritual",
+     "left": 1.346333333333335,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1107,
+     "t": 7.517,
+     "stage": "ritual",
+     "left": 1.306133333333334,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1134,
+     "t": 7.543,
+     "stage": "ritual",
+     "left": 1.2795333333333336,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1174,
+     "t": 7.584,
+     "stage": "ritual",
+     "left": 1.2394333333333332,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1214,
+     "t": 7.623,
+     "stage": "ritual",
+     "left": 1.1995333333333333,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1240,
+     "t": 7.65,
+     "stage": "ritual",
+     "left": 1.172933333333333,
+     "flash": 0,
+     "calls": 89,
+     "triangles": 298429
+    },
+    {
+     "ms": 1281,
+     "t": 7.69,
+     "stage": "ritual",
+     "left": 1.1328333333333342,
+     "flash": 0,
+     "calls": 92,
+     "triangles": 304369
+    },
+    {
+     "ms": 1321,
+     "t": 7.73,
+     "stage": "ritual",
+     "left": 1.0928333333333342,
+     "flash": 0,
+     "calls": 97,
+     "triangles": 305735
+    },
+    {
+     "ms": 1361,
+     "t": 7.77,
+     "stage": "ritual",
+     "left": 1.0527333333333337,
+     "flash": 0,
+     "calls": 97,
+     "triangles": 305735
+    },
+    {
+     "ms": 1387,
+     "t": 7.797,
+     "stage": "ritual",
+     "left": 1.0262333333333338,
+     "flash": 0,
+     "calls": 97,
+     "triangles": 305735
+    },
+    {
+     "ms": 1427,
+     "t": 7.837,
+     "stage": "ritual",
+     "left": 0.9861333333333334,
+     "flash": 0,
+     "calls": 97,
+     "triangles": 305735
+    },
+    {
+     "ms": 1454,
+     "t": 7.863,
+     "stage": "ritual",
+     "left": 0.959533333333333,
+     "flash": 0,
+     "calls": 97,
+     "triangles": 305735
+    },
+    {
+     "ms": 1481,
+     "t": 7.89,
+     "stage": "ritual",
+     "left": 0.9327333333333337,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 311675
+    },
+    {
+     "ms": 1507,
+     "t": 7.917,
+     "stage": "ritual",
+     "left": 0.906033333333333,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 311675
+    },
+    {
+     "ms": 1534,
+     "t": 7.944,
+     "stage": "ritual",
+     "left": 0.8793333333333341,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 311675
+    },
+    {
+     "ms": 1587,
+     "t": 7.997,
+     "stage": "ritual",
+     "left": 0.8261333333333334,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 311675
+    },
+    {
+     "ms": 1614,
+     "t": 8.024,
+     "stage": "ritual",
+     "left": 0.7994333333333327,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 311675
+    },
+    {
+     "ms": 1654,
+     "t": 8.064,
+     "stage": "ritual",
+     "left": 0.7593333333333341,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1681,
+     "t": 8.09,
+     "stage": "ritual",
+     "left": 0.7327333333333337,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1734,
+     "t": 8.144,
+     "stage": "ritual",
+     "left": 0.679333333333334,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1761,
+     "t": 8.17,
+     "stage": "ritual",
+     "left": 0.652533333333333,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1801,
+     "t": 8.21,
+     "stage": "ritual",
+     "left": 0.6126333333333334,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1827,
+     "t": 8.237,
+     "stage": "ritual",
+     "left": 0.5859333333333326,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1854,
+     "t": 8.264,
+     "stage": "ritual",
+     "left": 0.5591333333333334,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1881,
+     "t": 8.29,
+     "stage": "ritual",
+     "left": 0.5326333333333334,
+     "flash": 0,
+     "calls": 96,
+     "triangles": 317189
+    },
+    {
+     "ms": 1921,
+     "t": 8.33,
+     "stage": "ritual",
+     "left": 0.4926333333333334,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329069
+    },
+    {
+     "ms": 1961,
+     "t": 8.37,
+     "stage": "ritual",
+     "left": 0.45253333333333307,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329069
+    },
+    {
+     "ms": 1974,
+     "t": 8.384,
+     "stage": "ritual",
+     "left": 0.4392333333333338,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329069
+    },
+    {
+     "ms": 2028,
+     "t": 8.437,
+     "stage": "ritual",
+     "left": 0.3858333333333342,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329069
+    },
+    {
+     "ms": 2067,
+     "t": 8.477,
+     "stage": "ritual",
+     "left": 0.34593333333333276,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2094,
+     "t": 8.504,
+     "stage": "ritual",
+     "left": 0.3190333333333331,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2134,
+     "t": 8.544,
+     "stage": "ritual",
+     "left": 0.27913333333333346,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2188,
+     "t": 8.597,
+     "stage": "ritual",
+     "left": 0.2258333333333342,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2214,
+     "t": 8.624,
+     "stage": "ritual",
+     "left": 0.19913333333333347,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2241,
+     "t": 8.65,
+     "stage": "ritual",
+     "left": 0.1725333333333331,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2294,
+     "t": 8.704,
+     "stage": "ritual",
+     "left": 0.1190333333333331,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2321,
+     "t": 8.731,
+     "stage": "ritual",
+     "left": 0.09243333333333274,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2374,
+     "t": 8.784,
+     "stage": "ritual",
+     "left": 0.03913333333333347,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2401,
+     "t": 8.811,
+     "stage": "ritual",
+     "left": 0.012333333333334199,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329089
+    },
+    {
+     "ms": 2441,
+     "t": 8.851,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.7134333333333318,
+     "calls": 95,
+     "triangles": 328703
+    },
+    {
+     "ms": 2468,
+     "t": 8.877,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6866333333333325,
+     "calls": 95,
+     "triangles": 328703
+    },
+    {
+     "ms": 2494,
+     "t": 8.904,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6599333333333318,
+     "calls": 95,
+     "triangles": 328703
+    },
+    {
+     "ms": 2534,
+     "t": 8.944,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6201333333333325,
+     "calls": 95,
+     "triangles": 328703
+    },
+    {
+     "ms": 2561,
+     "t": 8.971,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5933333333333333,
+     "calls": 95,
+     "triangles": 328703
+    },
+    {
+     "ms": 2601,
+     "t": 9.011,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5534333333333318,
+     "calls": 96,
+     "triangles": 329425
+    },
+    {
+     "ms": 2654,
+     "t": 9.064,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.500033333333334,
+     "calls": 96,
+     "triangles": 329425
+    },
+    {
+     "ms": 2681,
+     "t": 9.091,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.4733333333333333,
+     "calls": 96,
+     "triangles": 329425
+    },
+    {
+     "ms": 2721,
+     "t": 9.131,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.4332333333333311,
+     "calls": 96,
+     "triangles": 329979
+    },
+    {
+     "ms": 2774,
+     "t": 9.184,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.380033333333334,
+     "calls": 96,
+     "triangles": 329979
+    },
+    {
+     "ms": 2814,
+     "t": 9.224,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3399333333333318,
+     "calls": 96,
+     "triangles": 329979
+    },
+    {
+     "ms": 2868,
+     "t": 9.277,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.286533333333334,
+     "calls": 96,
+     "triangles": 329979
+    },
+    {
+     "ms": 2921,
+     "t": 9.331,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.23313333333333253,
+     "calls": 95,
+     "triangles": 329977
+    },
+    {
+     "ms": 2974,
+     "t": 9.384,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.1799333333333318,
+     "calls": 95,
+     "triangles": 329977
+    },
+    {
+     "ms": 3014,
+     "t": 9.424,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.1399333333333318,
+     "calls": 95,
+     "triangles": 329977
+    },
+    {
+     "ms": 3055,
+     "t": 9.464,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.09973333333333108,
+     "calls": 95,
+     "triangles": 329977
+    },
+    {
+     "ms": 3094,
+     "t": 9.504,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.0599333333333318,
+     "calls": 95,
+     "triangles": 329977
+    },
+    {
+     "ms": 3135,
+     "t": 9.544,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.01983333333333325,
+     "calls": 95,
+     "triangles": 329977
+    },
+    {
+     "ms": 3175,
+     "t": 9.584,
+     "stage": "quiet",
+     "left": 0,
+     "flash": 0,
+     "calls": 94,
+     "triangles": 329593
+    }
+   ]
+  },
+  {
+   "zone": "heaven",
+   "interrupt": false,
+   "start": 290,
+   "end": 389,
+   "sample": [
+    {
+     "ms": 13,
+     "t": 9.598,
+     "stage": "ritual",
+     "left": 2.3999333333333337,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 40,
+     "t": 9.624,
+     "stage": "ritual",
+     "left": 2.3734333333333337,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 67,
+     "t": 9.651,
+     "stage": "ritual",
+     "left": 2.3466333333333345,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 107,
+     "t": 9.691,
+     "stage": "ritual",
+     "left": 2.3067333333333333,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 147,
+     "t": 9.731,
+     "stage": "ritual",
+     "left": 2.2663333333333355,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 187,
+     "t": 9.771,
+     "stage": "ritual",
+     "left": 2.2265333333333364,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 213,
+     "t": 9.797,
+     "stage": "ritual",
+     "left": 2.2000333333333364,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 267,
+     "t": 9.851,
+     "stage": "ritual",
+     "left": 2.146633333333335,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 334,
+     "t": 9.918,
+     "stage": "ritual",
+     "left": 2.0798333333333363,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 360,
+     "t": 9.944,
+     "stage": "ritual",
+     "left": 2.053233333333334,
+     "flash": 0,
+     "calls": 105,
+     "triangles": 290066
+    },
+    {
+     "ms": 400,
+     "t": 9.984,
+     "stage": "ritual",
+     "left": 2.013233333333334,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 427,
+     "t": 10.011,
+     "stage": "ritual",
+     "left": 1.986333333333336,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 467,
+     "t": 10.051,
+     "stage": "ritual",
+     "left": 1.9465333333333366,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 494,
+     "t": 10.078,
+     "stage": "ritual",
+     "left": 1.9198333333333357,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 520,
+     "t": 10.104,
+     "stage": "ritual",
+     "left": 1.8931333333333349,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 547,
+     "t": 10.131,
+     "stage": "ritual",
+     "left": 1.8665333333333363,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 560,
+     "t": 10.144,
+     "stage": "ritual",
+     "left": 1.8532333333333333,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 587,
+     "t": 10.171,
+     "stage": "ritual",
+     "left": 1.826433333333334,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 614,
+     "t": 10.198,
+     "stage": "ritual",
+     "left": 1.7998333333333354,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 640,
+     "t": 10.224,
+     "stage": "ritual",
+     "left": 1.7731333333333346,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 680,
+     "t": 10.264,
+     "stage": "ritual",
+     "left": 1.7331333333333345,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 707,
+     "t": 10.291,
+     "stage": "ritual",
+     "left": 1.7064333333333337,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 734,
+     "t": 10.318,
+     "stage": "ritual",
+     "left": 1.6797333333333329,
+     "flash": 0,
+     "calls": 104,
+     "triangles": 290064
+    },
+    {
+     "ms": 760,
+     "t": 10.344,
+     "stage": "ritual",
+     "left": 1.6531333333333342,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 787,
+     "t": 10.371,
+     "stage": "ritual",
+     "left": 1.6261333333333343,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 814,
+     "t": 10.398,
+     "stage": "ritual",
+     "left": 1.5996333333333344,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 854,
+     "t": 10.438,
+     "stage": "ritual",
+     "left": 1.5597333333333327,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 880,
+     "t": 10.464,
+     "stage": "ritual",
+     "left": 1.5330333333333357,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 894,
+     "t": 10.478,
+     "stage": "ritual",
+     "left": 1.5196333333333343,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 920,
+     "t": 10.504,
+     "stage": "ritual",
+     "left": 1.4930333333333357,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 960,
+     "t": 10.545,
+     "stage": "ritual",
+     "left": 1.4529333333333334,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1000,
+     "t": 10.584,
+     "stage": "ritual",
+     "left": 1.4130333333333356,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1014,
+     "t": 10.598,
+     "stage": "ritual",
+     "left": 1.3996333333333342,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1054,
+     "t": 10.638,
+     "stage": "ritual",
+     "left": 1.3595333333333355,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1080,
+     "t": 10.665,
+     "stage": "ritual",
+     "left": 1.3329333333333333,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1121,
+     "t": 10.705,
+     "stage": "ritual",
+     "left": 1.2928333333333346,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1134,
+     "t": 10.718,
+     "stage": "ritual",
+     "left": 1.2796333333333338,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1174,
+     "t": 10.758,
+     "stage": "ritual",
+     "left": 1.2395333333333352,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1200,
+     "t": 10.784,
+     "stage": "ritual",
+     "left": 1.2130333333333352,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1227,
+     "t": 10.811,
+     "stage": "ritual",
+     "left": 1.1862333333333324,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1254,
+     "t": 10.838,
+     "stage": "ritual",
+     "left": 1.1595333333333353,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1281,
+     "t": 10.865,
+     "stage": "ritual",
+     "left": 1.1328333333333345,
+     "flash": 0,
+     "calls": 103,
+     "triangles": 289920
+    },
+    {
+     "ms": 1307,
+     "t": 10.891,
+     "stage": "ritual",
+     "left": 1.1062333333333323,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1347,
+     "t": 10.931,
+     "stage": "ritual",
+     "left": 1.0662333333333323,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1374,
+     "t": 10.958,
+     "stage": "ritual",
+     "left": 1.0395333333333352,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1401,
+     "t": 10.985,
+     "stage": "ritual",
+     "left": 1.0128333333333344,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1427,
+     "t": 11.011,
+     "stage": "ritual",
+     "left": 0.9861333333333336,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1467,
+     "t": 11.051,
+     "stage": "ritual",
+     "left": 0.9461333333333336,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1494,
+     "t": 11.078,
+     "stage": "ritual",
+     "left": 0.9193333333333343,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1521,
+     "t": 11.105,
+     "stage": "ritual",
+     "left": 0.8927333333333322,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1547,
+     "t": 11.131,
+     "stage": "ritual",
+     "left": 0.8661333333333336,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1574,
+     "t": 11.158,
+     "stage": "ritual",
+     "left": 0.8394333333333329,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1601,
+     "t": 11.185,
+     "stage": "ritual",
+     "left": 0.8125333333333351,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1627,
+     "t": 11.211,
+     "stage": "ritual",
+     "left": 0.7861333333333337,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1667,
+     "t": 11.251,
+     "stage": "ritual",
+     "left": 0.7461333333333336,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1681,
+     "t": 11.265,
+     "stage": "ritual",
+     "left": 0.7325333333333351,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1707,
+     "t": 11.292,
+     "stage": "ritual",
+     "left": 0.705933333333333,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1734,
+     "t": 11.318,
+     "stage": "ritual",
+     "left": 0.6795333333333351,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1774,
+     "t": 11.358,
+     "stage": "ritual",
+     "left": 0.639433333333333,
+     "flash": 0,
+     "calls": 108,
+     "triangles": 291286
+    },
+    {
+     "ms": 1814,
+     "t": 11.398,
+     "stage": "ritual",
+     "left": 0.5993333333333344,
+     "flash": 0,
+     "calls": 109,
+     "triangles": 291648
+    },
+    {
+     "ms": 1841,
+     "t": 11.425,
+     "stage": "ritual",
+     "left": 0.5726333333333337,
+     "flash": 0,
+     "calls": 109,
+     "triangles": 291648
+    },
+    {
+     "ms": 1881,
+     "t": 11.465,
+     "stage": "ritual",
+     "left": 0.5327333333333322,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292370
+    },
+    {
+     "ms": 1907,
+     "t": 11.492,
+     "stage": "ritual",
+     "left": 0.5059333333333329,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292370
+    },
+    {
+     "ms": 1947,
+     "t": 11.532,
+     "stage": "ritual",
+     "left": 0.4659333333333329,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292370
+    },
+    {
+     "ms": 2001,
+     "t": 11.585,
+     "stage": "ritual",
+     "left": 0.41263333333333363,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292370
+    },
+    {
+     "ms": 2028,
+     "t": 11.612,
+     "stage": "ritual",
+     "left": 0.38583333333333436,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292370
+    },
+    {
+     "ms": 2081,
+     "t": 11.665,
+     "stage": "ritual",
+     "left": 0.33263333333333367,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292752
+    },
+    {
+     "ms": 2121,
+     "t": 11.705,
+     "stage": "ritual",
+     "left": 0.29253333333333514,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292752
+    },
+    {
+     "ms": 2148,
+     "t": 11.732,
+     "stage": "ritual",
+     "left": 0.2658333333333344,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 292752
+    },
+    {
+     "ms": 2188,
+     "t": 11.772,
+     "stage": "ritual",
+     "left": 0.22583333333333444,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 293114
+    },
+    {
+     "ms": 2214,
+     "t": 11.798,
+     "stage": "ritual",
+     "left": 0.19913333333333372,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 293114
+    },
+    {
+     "ms": 2254,
+     "t": 11.838,
+     "stage": "ritual",
+     "left": 0.15923333333333228,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 293114
+    },
+    {
+     "ms": 2281,
+     "t": 11.865,
+     "stage": "ritual",
+     "left": 0.13243333333333301,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 293114
+    },
+    {
+     "ms": 2321,
+     "t": 11.905,
+     "stage": "ritual",
+     "left": 0.0925333333333352,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 293114
+    },
+    {
+     "ms": 2361,
+     "t": 11.945,
+     "stage": "ritual",
+     "left": 0.052333333333334474,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 293114
+    },
+    {
+     "ms": 2374,
+     "t": 11.958,
+     "stage": "ritual",
+     "left": 0.0390333333333352,
+     "flash": 0,
+     "calls": 110,
+     "triangles": 293114
+    },
+    {
+     "ms": 2414,
+     "t": 11.998,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.72,
+     "calls": 125,
+     "triangles": 298818
+    },
+    {
+     "ms": 2454,
+     "t": 12.038,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6799999999999999,
+     "calls": 126,
+     "triangles": 299370
+    },
+    {
+     "ms": 2494,
+     "t": 12.078,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6399999999999999,
+     "calls": 126,
+     "triangles": 299370
+    },
+    {
+     "ms": 2534,
+     "t": 12.118,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5999000000000013,
+     "calls": 126,
+     "triangles": 299732
+    },
+    {
+     "ms": 2574,
+     "t": 12.158,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5599000000000013,
+     "calls": 126,
+     "triangles": 299732
+    },
+    {
+     "ms": 2601,
+     "t": 12.185,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5332999999999991,
+     "calls": 126,
+     "triangles": 299732
+    },
+    {
+     "ms": 2614,
+     "t": 12.198,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5199000000000013,
+     "calls": 126,
+     "triangles": 299732
+    },
+    {
+     "ms": 2654,
+     "t": 12.238,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.47990000000000127,
+     "calls": 126,
+     "triangles": 300454
+    },
+    {
+     "ms": 2694,
+     "t": 12.278,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.43999999999999984,
+     "calls": 126,
+     "triangles": 300454
+    },
+    {
+     "ms": 2721,
+     "t": 12.305,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.41320000000000057,
+     "calls": 126,
+     "triangles": 300454
+    },
+    {
+     "ms": 2748,
+     "t": 12.332,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3865999999999984,
+     "calls": 126,
+     "triangles": 300454
+    },
+    {
+     "ms": 2788,
+     "t": 12.372,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.34649999999999986,
+     "calls": 126,
+     "triangles": 300454
+    },
+    {
+     "ms": 2814,
+     "t": 12.399,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.31979999999999914,
+     "calls": 126,
+     "triangles": 300454
+    },
+    {
+     "ms": 2841,
+     "t": 12.425,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.2929000000000013,
+     "calls": 126,
+     "triangles": 300454
+    },
+    {
+     "ms": 2881,
+     "t": 12.465,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.25309999999999844,
+     "calls": 125,
+     "triangles": 300452
+    },
+    {
+     "ms": 2908,
+     "t": 12.492,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.2264999999999999,
+     "calls": 125,
+     "triangles": 300452
+    },
+    {
+     "ms": 2948,
+     "t": 12.532,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.1864999999999999,
+     "calls": 125,
+     "triangles": 300452
+    },
+    {
+     "ms": 2974,
+     "t": 12.559,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.15979999999999916,
+     "calls": 125,
+     "triangles": 300452
+    },
+    {
+     "ms": 3001,
+     "t": 12.585,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.13320000000000062,
+     "calls": 125,
+     "triangles": 300452
+    },
+    {
+     "ms": 3041,
+     "t": 12.625,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.09309999999999845,
+     "calls": 125,
+     "triangles": 300452
+    },
+    {
+     "ms": 3068,
+     "t": 12.652,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.06640000000000136,
+     "calls": 125,
+     "triangles": 300814
+    },
+    {
+     "ms": 3094,
+     "t": 12.679,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.039799999999999176,
+     "calls": 125,
+     "triangles": 300814
+    },
+    {
+     "ms": 3121,
+     "t": 12.705,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.013200000000000631,
+     "calls": 125,
+     "triangles": 300814
+    },
+    {
+     "ms": 3148,
+     "t": 12.732,
+     "stage": "quiet",
+     "left": 0,
+     "flash": 0,
+     "calls": 124,
+     "triangles": 300238
+    }
+   ]
+  },
+  {
+   "zone": "abyss",
+   "interrupt": false,
+   "start": 394,
+   "end": 489,
+   "sample": [
+    {
+     "ms": 53,
+     "t": 12.785,
+     "stage": "ritual",
+     "left": 2.360033333333336,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 279907
+    },
+    {
+     "ms": 80,
+     "t": 12.812,
+     "stage": "ritual",
+     "left": 2.333233333333337,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 107,
+     "t": 12.839,
+     "stage": "ritual",
+     "left": 2.3066333333333344,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 160,
+     "t": 12.892,
+     "stage": "ritual",
+     "left": 2.253333333333335,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 187,
+     "t": 12.919,
+     "stage": "ritual",
+     "left": 2.2266333333333344,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 213,
+     "t": 12.945,
+     "stage": "ritual",
+     "left": 2.200033333333336,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 254,
+     "t": 12.985,
+     "stage": "ritual",
+     "left": 2.1598333333333355,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 280,
+     "t": 13.012,
+     "stage": "ritual",
+     "left": 2.133233333333337,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 320,
+     "t": 13.052,
+     "stage": "ritual",
+     "left": 2.093333333333336,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 360,
+     "t": 13.092,
+     "stage": "ritual",
+     "left": 2.053333333333336,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 280385
+    },
+    {
+     "ms": 387,
+     "t": 13.119,
+     "stage": "ritual",
+     "left": 2.0264333333333346,
+     "flash": 0,
+     "calls": 134,
+     "triangles": 282153
+    },
+    {
+     "ms": 414,
+     "t": 13.146,
+     "stage": "ritual",
+     "left": 1.9997333333333376,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 440,
+     "t": 13.172,
+     "stage": "ritual",
+     "left": 1.9731333333333354,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 480,
+     "t": 13.212,
+     "stage": "ritual",
+     "left": 1.9331333333333354,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 507,
+     "t": 13.239,
+     "stage": "ritual",
+     "left": 1.9064333333333345,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 534,
+     "t": 13.265,
+     "stage": "ritual",
+     "left": 1.879833333333336,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 560,
+     "t": 13.292,
+     "stage": "ritual",
+     "left": 1.8532333333333373,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 600,
+     "t": 13.332,
+     "stage": "ritual",
+     "left": 1.813133333333335,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 627,
+     "t": 13.359,
+     "stage": "ritual",
+     "left": 1.7862333333333371,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 654,
+     "t": 13.386,
+     "stage": "ritual",
+     "left": 1.7597333333333371,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 694,
+     "t": 13.426,
+     "stage": "ritual",
+     "left": 1.719733333333337,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 720,
+     "t": 13.452,
+     "stage": "ritual",
+     "left": 1.693133333333335,
+     "flash": 0,
+     "calls": 133,
+     "triangles": 282151
+    },
+    {
+     "ms": 760,
+     "t": 13.492,
+     "stage": "ritual",
+     "left": 1.6530333333333362,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282007
+    },
+    {
+     "ms": 787,
+     "t": 13.519,
+     "stage": "ritual",
+     "left": 1.6263333333333354,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282007
+    },
+    {
+     "ms": 827,
+     "t": 13.559,
+     "stage": "ritual",
+     "left": 1.5863333333333354,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282007
+    },
+    {
+     "ms": 867,
+     "t": 13.599,
+     "stage": "ritual",
+     "left": 1.5464333333333338,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282007
+    },
+    {
+     "ms": 894,
+     "t": 13.626,
+     "stage": "ritual",
+     "left": 1.5197333333333367,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282007
+    },
+    {
+     "ms": 934,
+     "t": 13.666,
+     "stage": "ritual",
+     "left": 1.4797333333333367,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282007
+    },
+    {
+     "ms": 960,
+     "t": 13.692,
+     "stage": "ritual",
+     "left": 1.4530333333333358,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282007
+    },
+    {
+     "ms": 987,
+     "t": 13.719,
+     "stage": "ritual",
+     "left": 1.426333333333335,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282651
+    },
+    {
+     "ms": 1027,
+     "t": 13.759,
+     "stage": "ritual",
+     "left": 1.386333333333335,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282651
+    },
+    {
+     "ms": 1054,
+     "t": 13.786,
+     "stage": "ritual",
+     "left": 1.3596333333333341,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282651
+    },
+    {
+     "ms": 1080,
+     "t": 13.812,
+     "stage": "ritual",
+     "left": 1.3330333333333355,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282651
+    },
+    {
+     "ms": 1120,
+     "t": 13.852,
+     "stage": "ritual",
+     "left": 1.2929333333333333,
+     "flash": 0,
+     "calls": 132,
+     "triangles": 282651
+    },
+    {
+     "ms": 1160,
+     "t": 13.892,
+     "stage": "ritual",
+     "left": 1.2529333333333332,
+     "flash": 0,
+     "calls": 131,
+     "triangles": 285549
+    },
+    {
+     "ms": 1187,
+     "t": 13.919,
+     "stage": "ritual",
+     "left": 1.2262333333333362,
+     "flash": 0,
+     "calls": 131,
+     "triangles": 285549
+    },
+    {
+     "ms": 1227,
+     "t": 13.959,
+     "stage": "ritual",
+     "left": 1.1862333333333361,
+     "flash": 0,
+     "calls": 131,
+     "triangles": 285549
+    },
+    {
+     "ms": 1267,
+     "t": 13.999,
+     "stage": "ritual",
+     "left": 1.146233333333336,
+     "flash": 0,
+     "calls": 131,
+     "triangles": 285549
+    },
+    {
+     "ms": 1307,
+     "t": 14.039,
+     "stage": "ritual",
+     "left": 1.106233333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287637
+    },
+    {
+     "ms": 1347,
+     "t": 14.079,
+     "stage": "ritual",
+     "left": 1.066233333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287637
+    },
+    {
+     "ms": 1374,
+     "t": 14.106,
+     "stage": "ritual",
+     "left": 1.0395333333333352,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287637
+    },
+    {
+     "ms": 1401,
+     "t": 14.133,
+     "stage": "ritual",
+     "left": 1.012733333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287637
+    },
+    {
+     "ms": 1441,
+     "t": 14.173,
+     "stage": "ritual",
+     "left": 0.9726333333333338,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1467,
+     "t": 14.199,
+     "stage": "ritual",
+     "left": 0.9462333333333359,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1494,
+     "t": 14.226,
+     "stage": "ritual",
+     "left": 0.9195333333333352,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1521,
+     "t": 14.253,
+     "stage": "ritual",
+     "left": 0.8927333333333359,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1561,
+     "t": 14.292,
+     "stage": "ritual",
+     "left": 0.8528333333333344,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1601,
+     "t": 14.333,
+     "stage": "ritual",
+     "left": 0.8126333333333338,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1641,
+     "t": 14.373,
+     "stage": "ritual",
+     "left": 0.7727333333333359,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1667,
+     "t": 14.399,
+     "stage": "ritual",
+     "left": 0.745933333333333,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1694,
+     "t": 14.426,
+     "stage": "ritual",
+     "left": 0.719433333333333,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1747,
+     "t": 14.479,
+     "stage": "ritual",
+     "left": 0.6661333333333338,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1774,
+     "t": 14.506,
+     "stage": "ritual",
+     "left": 0.6394333333333331,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1787,
+     "t": 14.519,
+     "stage": "ritual",
+     "left": 0.6260333333333352,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1827,
+     "t": 14.559,
+     "stage": "ritual",
+     "left": 0.5861333333333337,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 287901
+    },
+    {
+     "ms": 1854,
+     "t": 14.586,
+     "stage": "ritual",
+     "left": 0.5593333333333345,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288545
+    },
+    {
+     "ms": 1881,
+     "t": 14.613,
+     "stage": "ritual",
+     "left": 0.5323333333333344,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288545
+    },
+    {
+     "ms": 1907,
+     "t": 14.639,
+     "stage": "ritual",
+     "left": 0.5060333333333351,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288545
+    },
+    {
+     "ms": 1934,
+     "t": 14.666,
+     "stage": "ritual",
+     "left": 0.47923333333333584,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288545
+    },
+    {
+     "ms": 1974,
+     "t": 14.706,
+     "stage": "ritual",
+     "left": 0.43923333333333586,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288545
+    },
+    {
+     "ms": 2001,
+     "t": 14.733,
+     "stage": "ritual",
+     "left": 0.41253333333333514,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288545
+    },
+    {
+     "ms": 2027,
+     "t": 14.759,
+     "stage": "ritual",
+     "left": 0.38593333333333296,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288545
+    },
+    {
+     "ms": 2054,
+     "t": 14.786,
+     "stage": "ritual",
+     "left": 0.3593333333333344,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288565
+    },
+    {
+     "ms": 2081,
+     "t": 14.813,
+     "stage": "ritual",
+     "left": 0.33263333333333367,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288565
+    },
+    {
+     "ms": 2107,
+     "t": 14.839,
+     "stage": "ritual",
+     "left": 0.30593333333333295,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288565
+    },
+    {
+     "ms": 2134,
+     "t": 14.866,
+     "stage": "ritual",
+     "left": 0.27923333333333583,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288565
+    },
+    {
+     "ms": 2174,
+     "t": 14.906,
+     "stage": "ritual",
+     "left": 0.23923333333333585,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288565
+    },
+    {
+     "ms": 2201,
+     "t": 14.933,
+     "stage": "ritual",
+     "left": 0.21263333333333367,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 288565
+    },
+    {
+     "ms": 2241,
+     "t": 14.973,
+     "stage": "ritual",
+     "left": 0.17253333333333515,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 289287
+    },
+    {
+     "ms": 2267,
+     "t": 14.999,
+     "stage": "ritual",
+     "left": 0.14593333333333297,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 289287
+    },
+    {
+     "ms": 2294,
+     "t": 15.026,
+     "stage": "ritual",
+     "left": 0.11923333333333588,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 289287
+    },
+    {
+     "ms": 2334,
+     "t": 15.066,
+     "stage": "ritual",
+     "left": 0.07923333333333589,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 289287
+    },
+    {
+     "ms": 2374,
+     "t": 15.106,
+     "stage": "ritual",
+     "left": 0.03903333333333516,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 289287
+    },
+    {
+     "ms": 2401,
+     "t": 15.133,
+     "stage": "ritual",
+     "left": 0.012433333333332977,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 289287
+    },
+    {
+     "ms": 2428,
+     "t": 15.159,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.72,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2468,
+     "t": 15.2,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6799000000000014,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2494,
+     "t": 15.226,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.6532000000000007,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2548,
+     "t": 15.28,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5999000000000014,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2588,
+     "t": 15.32,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5597999999999993,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2641,
+     "t": 15.373,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.5065999999999986,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2681,
+     "t": 15.413,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.4662999999999993,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2734,
+     "t": 15.466,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.4132000000000008,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2775,
+     "t": 15.507,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3729000000000015,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2814,
+     "t": 15.546,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.3330999999999986,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2854,
+     "t": 15.586,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.2932000000000008,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2881,
+     "t": 15.613,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.2664000000000015,
+     "calls": 137,
+     "triangles": 286293
+    },
+    {
+     "ms": 2934,
+     "t": 15.666,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.2132000000000008,
+     "calls": 136,
+     "triangles": 286291
+    },
+    {
+     "ms": 2975,
+     "t": 15.706,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.1730000000000001,
+     "calls": 136,
+     "triangles": 286291
+    },
+    {
+     "ms": 3001,
+     "t": 15.733,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.1465000000000001,
+     "calls": 136,
+     "triangles": 286291
+    },
+    {
+     "ms": 3041,
+     "t": 15.773,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.10640000000000156,
+     "calls": 136,
+     "triangles": 286291
+    },
+    {
+     "ms": 3068,
+     "t": 15.8,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.07970000000000084,
+     "calls": 136,
+     "triangles": 286291
+    },
+    {
+     "ms": 3108,
+     "t": 15.84,
+     "stage": "release",
+     "left": 0,
+     "flash": 0.03959999999999866,
+     "calls": 136,
+     "triangles": 286291
+    },
+    {
+     "ms": 3148,
+     "t": 15.88,
+     "stage": "warning",
+     "left": 0,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 290085
+    }
+   ]
+  },
+  {
+   "zone": "coast",
+   "interrupt": true,
+   "start": 492,
+   "end": 558,
+   "sample": [
+    {
+     "ms": 27,
+     "t": 15.907,
+     "stage": "ritual",
+     "left": 2.006633333333336,
+     "flash": 0,
+     "calls": 139,
+     "triangles": 368505
+    },
+    {
+     "ms": 54,
+     "t": 15.933,
+     "stage": "ritual",
+     "left": 1.9798333333333367,
+     "flash": 0,
+     "calls": 139,
+     "triangles": 368557
+    },
+    {
+     "ms": 94,
+     "t": 15.973,
+     "stage": "ritual",
+     "left": 1.9398333333333366,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 368105
+    },
+    {
+     "ms": 120,
+     "t": 16,
+     "stage": "ritual",
+     "left": 1.9131333333333358,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 368105
+    },
+    {
+     "ms": 160,
+     "t": 16.04,
+     "stage": "ritual",
+     "left": 1.8732333333333342,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 368157
+    },
+    {
+     "ms": 187,
+     "t": 16.067,
+     "stage": "ritual",
+     "left": 1.8465333333333371,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 368161
+    },
+    {
+     "ms": 213,
+     "t": 16.093,
+     "stage": "ritual",
+     "left": 1.819933333333335,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 368161
+    },
+    {
+     "ms": 240,
+     "t": 16.12,
+     "stage": "ritual",
+     "left": 1.7931333333333357,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 368161
+    },
+    {
+     "ms": 267,
+     "t": 16.147,
+     "stage": "ritual",
+     "left": 1.766533333333337,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 367257
+    },
+    {
+     "ms": 307,
+     "t": 16.187,
+     "stage": "ritual",
+     "left": 1.726533333333337,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 367257
+    },
+    {
+     "ms": 334,
+     "t": 16.213,
+     "stage": "ritual",
+     "left": 1.6998333333333362,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 367257
+    },
+    {
+     "ms": 360,
+     "t": 16.24,
+     "stage": "ritual",
+     "left": 1.6731333333333354,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 367257
+    },
+    {
+     "ms": 374,
+     "t": 16.254,
+     "stage": "ritual",
+     "left": 1.6594333333333346,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 365667
+    },
+    {
+     "ms": 414,
+     "t": 16.293,
+     "stage": "ritual",
+     "left": 1.619733333333334,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 365717
+    },
+    {
+     "ms": 440,
+     "t": 16.32,
+     "stage": "ritual",
+     "left": 1.593233333333334,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 366853
+    },
+    {
+     "ms": 480,
+     "t": 16.36,
+     "stage": "ritual",
+     "left": 1.5531333333333353,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 366853
+    },
+    {
+     "ms": 507,
+     "t": 16.387,
+     "stage": "ritual",
+     "left": 1.5261333333333353,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 366853
+    },
+    {
+     "ms": 547,
+     "t": 16.427,
+     "stage": "ritual",
+     "left": 1.486333333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 366857
+    },
+    {
+     "ms": 560,
+     "t": 16.44,
+     "stage": "ritual",
+     "left": 1.4732333333333338,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 366857
+    },
+    {
+     "ms": 587,
+     "t": 16.467,
+     "stage": "ritual",
+     "left": 1.446333333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 366909
+    },
+    {
+     "ms": 614,
+     "t": 16.494,
+     "stage": "ritual",
+     "left": 1.4194333333333344,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 366909
+    },
+    {
+     "ms": 640,
+     "t": 16.52,
+     "stage": "ritual",
+     "left": 1.3929333333333345,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 365319
+    },
+    {
+     "ms": 680,
+     "t": 16.56,
+     "stage": "ritual",
+     "left": 1.3529333333333344,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 365319
+    },
+    {
+     "ms": 707,
+     "t": 16.587,
+     "stage": "ritual",
+     "left": 1.3263333333333358,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 365323
+    },
+    {
+     "ms": 734,
+     "t": 16.613,
+     "stage": "ritual",
+     "left": 1.2997333333333336,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 365323
+    },
+    {
+     "ms": 774,
+     "t": 16.654,
+     "stage": "ritual",
+     "left": 1.2595333333333365,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 365205
+    },
+    {
+     "ms": 801,
+     "t": 16.68,
+     "stage": "ritual",
+     "left": 1.2328333333333357,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364323
+    },
+    {
+     "ms": 827,
+     "t": 16.707,
+     "stage": "ritual",
+     "left": 1.2063333333333357,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364323
+    },
+    {
+     "ms": 854,
+     "t": 16.734,
+     "stage": "ritual",
+     "left": 1.1796333333333349,
+     "flash": 0,
+     "calls": 136,
+     "triangles": 364323
+    },
+    {
+     "ms": 894,
+     "t": 16.774,
+     "stage": "ritual",
+     "left": 1.1396333333333348,
+     "flash": 0,
+     "calls": 137,
+     "triangles": 364351
+    },
+    {
+     "ms": 920,
+     "t": 16.8,
+     "stage": "break",
+     "left": 0,
+     "flash": 1.0932999999999993,
+     "calls": 143,
+     "triangles": 364869
+    },
+    {
+     "ms": 960,
+     "t": 16.84,
+     "stage": "break",
+     "left": 0,
+     "flash": 1.0532999999999992,
+     "calls": 143,
+     "triangles": 364849
+    },
+    {
+     "ms": 987,
+     "t": 16.867,
+     "stage": "break",
+     "left": 0,
+     "flash": 1.0265999999999984,
+     "calls": 142,
+     "triangles": 363259
+    },
+    {
+     "ms": 1014,
+     "t": 16.894,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.9999000000000013,
+     "calls": 142,
+     "triangles": 363261
+    },
+    {
+     "ms": 1040,
+     "t": 16.92,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.9732999999999992,
+     "calls": 142,
+     "triangles": 363261
+    },
+    {
+     "ms": 1067,
+     "t": 16.947,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.9465999999999984,
+     "calls": 142,
+     "triangles": 363263
+    },
+    {
+     "ms": 1094,
+     "t": 16.974,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.9195999999999984,
+     "calls": 142,
+     "triangles": 363263
+    },
+    {
+     "ms": 1134,
+     "t": 17.014,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.8797999999999991,
+     "calls": 142,
+     "triangles": 363521
+    },
+    {
+     "ms": 1174,
+     "t": 17.054,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.8399999999999999,
+     "calls": 142,
+     "triangles": 363547
+    },
+    {
+     "ms": 1201,
+     "t": 17.081,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.8129000000000013,
+     "calls": 142,
+     "triangles": 363547
+    },
+    {
+     "ms": 1227,
+     "t": 17.107,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.7864999999999999,
+     "calls": 142,
+     "triangles": 363527
+    },
+    {
+     "ms": 1267,
+     "t": 17.147,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.7464999999999998,
+     "calls": 142,
+     "triangles": 363531
+    },
+    {
+     "ms": 1294,
+     "t": 17.174,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.7197000000000006,
+     "calls": 142,
+     "triangles": 363585
+    },
+    {
+     "ms": 1334,
+     "t": 17.214,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.6797999999999991,
+     "calls": 142,
+     "triangles": 363587
+    },
+    {
+     "ms": 1361,
+     "t": 17.241,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.6529999999999998,
+     "calls": 142,
+     "triangles": 362685
+    },
+    {
+     "ms": 1414,
+     "t": 17.294,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.5997000000000006,
+     "calls": 141,
+     "triangles": 362687
+    },
+    {
+     "ms": 1441,
+     "t": 17.321,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.5729999999999998,
+     "calls": 141,
+     "triangles": 362687
+    },
+    {
+     "ms": 1467,
+     "t": 17.347,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.5462999999999991,
+     "calls": 141,
+     "triangles": 362649
+    },
+    {
+     "ms": 1494,
+     "t": 17.374,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.5197000000000006,
+     "calls": 141,
+     "triangles": 362655
+    },
+    {
+     "ms": 1521,
+     "t": 17.401,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.4929999999999999,
+     "calls": 140,
+     "triangles": 361065
+    },
+    {
+     "ms": 1547,
+     "t": 17.427,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.4664000000000013,
+     "calls": 140,
+     "triangles": 361093
+    },
+    {
+     "ms": 1587,
+     "t": 17.467,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.4262999999999991,
+     "calls": 140,
+     "triangles": 361097
+    },
+    {
+     "ms": 1614,
+     "t": 17.494,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.39970000000000055,
+     "calls": 140,
+     "triangles": 361099
+    },
+    {
+     "ms": 1641,
+     "t": 17.521,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.3729000000000013,
+     "calls": 140,
+     "triangles": 361105
+    },
+    {
+     "ms": 1681,
+     "t": 17.561,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.3329000000000013,
+     "calls": 140,
+     "triangles": 361127
+    },
+    {
+     "ms": 1721,
+     "t": 17.601,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.29299999999999987,
+     "calls": 138,
+     "triangles": 360223
+    },
+    {
+     "ms": 1774,
+     "t": 17.654,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.23959999999999843,
+     "calls": 138,
+     "triangles": 360253
+    },
+    {
+     "ms": 1801,
+     "t": 17.681,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.21279999999999916,
+     "calls": 137,
+     "triangles": 360071
+    },
+    {
+     "ms": 1828,
+     "t": 17.707,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.18609999999999843,
+     "calls": 137,
+     "triangles": 360071
+    },
+    {
+     "ms": 1867,
+     "t": 17.747,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.14629999999999915,
+     "calls": 137,
+     "triangles": 360103
+    },
+    {
+     "ms": 1894,
+     "t": 17.774,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.11970000000000061,
+     "calls": 137,
+     "triangles": 360105
+    },
+    {
+     "ms": 1934,
+     "t": 17.814,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.07959999999999844,
+     "calls": 137,
+     "triangles": 360091
+    },
+    {
+     "ms": 1948,
+     "t": 17.827,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.06620000000000062,
+     "calls": 137,
+     "triangles": 360117
+    },
+    {
+     "ms": 1974,
+     "t": 17.854,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.039599999999998435,
+     "calls": 137,
+     "triangles": 360121
+    },
+    {
+     "ms": 2001,
+     "t": 17.881,
+     "stage": "break",
+     "left": 0,
+     "flash": 0.012900000000001344,
+     "calls": 137,
+     "triangles": 360173
+    },
+    {
+     "ms": 2028,
+     "t": 17.907,
+     "stage": "warning",
+     "left": 0,
+     "flash": 0,
+     "calls": 138,
+     "triangles": 360903
+    }
+   ]
+  }
+ ],
+ "frames": 558,
+ "bytes": 7318600,
+ "errors": []
+}

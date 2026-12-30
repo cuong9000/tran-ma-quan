@@ -206,7 +206,7 @@ function celestialBrief(game:Game,camp?:number){
    <p>Hạ địch nhanh để rút ngắn đợt. Lưu sau đợt 3, 6, 9.</p>
    <p>Kiếm miễn phí khi đầy Tuyệt kỹ</p>
    <p class="cel-pc">Di chuột để ngắm · <kbd>Trái</kbd> Bắn · <kbd>Phải</kbd> Phóng to<br>
-   <kbd>1–3</kbd> Đổi vũ khí · <kbd>R</kbd> Nạp đạn<br><kbd>U</kbd> Chọn thẻ · <kbd>Esc</kbd> Tạm dừng</p>
+   <kbd>1–3</kbd> Đổi vũ khí · <kbd>R</kbd> Nạp đạn<br><kbd>U</kbd> Chọn pháp bảo · <kbd>Esc</kbd> Tạm dừng</p>
    <p class="cel-touch">Vuốt để ngắm · Giữ BẮN để tấn công</p>
   </div>
  </details>

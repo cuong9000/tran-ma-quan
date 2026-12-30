@@ -1,3 +1,15 @@
+P58 · Nâng cấp mô hình và hiệu ứng chiến đấu cho năm trùm đợt 10. Thêm chuyển động khi tụ lực, ra đòn và phá chiêu. Giữ nguyên sát thương, thời gian và vùng trúng đòn. Đạt 901 kiểm thử. [Video và 25 ảnh so sánh](p58/index.html) · [Cách kiểm tra](p58/README.md).
+
+P57 · Camera bay từ bản đồ qua mây đến năm chiến trường. Có thể bỏ qua, quay lại hoặc giảm chuyển động. Giữ màn chọn vũ khí và mốc lưu. Đạt 878 kiểm thử và 10 chuyến bay trên bản đóng gói ở hai cấu hình Chrome. [Video và 16 ảnh](p57/index.html) · [Hướng dẫn và kiểm tra](p57/README.md).
+
+P56 · Bản đồ thế giới 3D nối năm quan. Chạm công trình để bay tới, xem thời tiết, sao và đợt đã vượt của từng quan. Đạt 865 kiểm thử và 42 trạng thái giao diện trên sáu kích thước màn hình. Đã kiểm tra vào đợt 7 từ trại trên bản đóng gói bằng chuột và cảm ứng mô phỏng. [Video và 12 ảnh](p56/index.html) · [Cách chơi và kiểm tra](p56/README.md).
+
+P55 · Sáu thẻ pháp bảo có mô hình 3D, phẩm chất theo bậc I–III và hiệu ứng hấp thụ. Xem thử trước khi nhận, giữ lượt hoặc sử dụng giữa trận. Đã kiểm tra 849 bài kiểm thử, 44 cảnh UI và bản đóng gói với dữ liệu trại cũ. [Video và 12 ảnh](p55/index.html) · [Cách chơi và kiểm tra](p55/README.md).
+
+P54 · Bỏ qua Lò rèn thần binh 3D theo yêu cầu.
+
+P53 · Nội thành và Phòng tuyến dùng chung mô hình cổng, tháp và trận pháp. Cả năm quan có cảnh quan riêng, cư dân, lính tuần tra, thợ rèn và hiệu ứng dựng nhà. Từ Nội thành có thể vào Lò rèn hoặc xem năm thần thú. Đạt 837 kiểm thử, 42 cảnh giao diện và sáu lượt kiểm tra bản đóng gói. [Video và ảnh](p53/index.html) · [Kết quả và cách chơi](p53/README.md).
+
 P52 · Đã chuyển Thành & Phép thành nội thành 3D với tường có sẵn và bốn nền móng. Chạm trực tiếp để xem trước, xây dựng và nâng đến bậc III. Giữ giá, chỉ số và tiến trình. Đạt 825 kiểm thử và build, kiểm tra Chrome trên năm quan. [Xem ảnh và video](p52/index.html) · [Báo cáo](p52/README.md).
 
 P51 · Đã dựng Thành & Phép 3D, thêm camera và minh họa riêng cho năm nhánh. Nâng bậc và tiến hóa vũ khí có thông báo thành công. Dấu bậc đồng bộ giữa trại và bệ bắn. Đạt 816 kiểm thử, build và kiểm tra Chrome trên năm quan. [Video, ảnh và kiểm tra](p51/README.md).

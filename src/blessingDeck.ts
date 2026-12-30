@@ -1,10 +1,11 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
+import {aspectColours,gradeColours,absorption,relicPool,relicStage,disposeProps,type Absorption} from './relicStage'
+
 // The visible metalwork is in the WebGL scene. The DOM owns the text,
 // focus, accessible names and hit boxes, independent of the floating pose.
 type Point = [number,number]
-const palette=[0x39e1dc,0xb468ff,0xff7419,0x60ed71,0xffbc32,0x5aaaff]
 const brass=0x88451a, gilt=0xe59b42, pale=0xffdd87, bronze=0x411600
 const rad=Math.PI/180
 const transform=(points:Point[],x:number,y:number,dx=1,dy=1):Point[]=>points.map(([a,b])=>[x+a*dx,y+b*dy])
@@ -87,6 +88,7 @@ function mold(w:number,h:number,horizontal:boolean){
  press(diamond(...socket,19),4,4,gilt,2)
  press(diamond(...socket,15),1,9,bronze,.6)
  const metal=mergeGeometries(parts)
+ parts.forEach(part=>part.dispose())
  const face=shape(cut(w,h,8))
  const panel=new T.ShapeGeometry(face)
  const pp=panel.attributes.position
@@ -94,11 +96,11 @@ function mold(w:number,h:number,horizontal:boolean){
  panel.translate(0,0,.4)
  const side=horizontal?h:w
  const photo=new T.ShapeGeometry(shape(cut(w,h,9).map(([x,y])=>[horizontal?Math.min(x,line):x,horizontal?y:Math.min(y,line)])))
- // A square atlas cell is cropped symmetrically to the aperture.
+ // Enamel landscape fills the opening behind the floating relic.
  const ps=photo.attributes.position
  for(let j=0;j<ps.count;j++){
   const x=(ps.getX(j)+w*.5)/side,y=(h*.5-ps.getY(j))/side
-  photo.attributes.uv.setXY(j,x,1-y-(horizontal?0:(w-line)/w*.5))
+  photo.attributes.uv.setXY(j,x,1-y*side/(horizontal?h:line))
  }
  photo.translate(0,0,1.4)
  const jewel=new T.OctahedronGeometry(13.6,0)
@@ -130,7 +132,7 @@ function aura(w:number,h:number,light:boolean){
  return map
 }
 
-function build(w:number,h:number,horizontal:boolean,atlas:T.Texture){
+function build(w:number,h:number,horizontal:boolean){
  const model=mold(w,h,horizontal)
  const shadow=aura(w,h,false),glow=aura(w,h,true)
  const plane=new T.PlaneGeometry(w+136,h+136)
@@ -140,9 +142,12 @@ function build(w:number,h:number,horizontal:boolean,atlas:T.Texture){
   const pivot=new T.Group()
   const metal=new T.MeshStandardMaterial({vertexColors:true,roughness:.24,metalness:.69})
   const jewel=new T.MeshPhysicalMaterial({roughness:.14,metalness:.35,flatShading:true,clearcoat:1})
-  const image=atlas.clone()
-  image.repeat.set(.332,.498)
-  const ink=new T.MeshBasicMaterial({map:image,toneMapped:false})
+  const ink=new T.MeshBasicMaterial({toneMapped:false})
+  const stage=relicStage()
+  const size=horizontal?h*.351:h*.193
+  stage.root.position.set(horizontal?(h-w)*.5:0,horizontal?0:h*.168,size*.83+2.4)
+  stage.root.scale.setScalar(size)
+  pivot.add(stage.root)
   const shade=new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false,toneMapped:false})
   const lit=new T.MeshBasicMaterial({map:glow,transparent:true,depthWrite:false,toneMapped:false})
   const back=new T.Mesh(plane,shade),halo=new T.Mesh(plane,lit)
@@ -150,17 +155,18 @@ function build(w:number,h:number,horizontal:boolean,atlas:T.Texture){
   pivot.add(back,halo,new T.Mesh(model.metal,metal),new T.Mesh(model.panel,stock),
    new T.Mesh(model.jewel,jewel),new T.Mesh(model.photo,ink))
   group.add(pivot)
-  return {pivot,metal,jewel,ink,image,lit,shade,id:-1,active:0,rx:0,ry:0}
+  return {pivot,metal,jewel,ink,stage,lit,shade,id:-1,pulse:0,active:0,rx:0,ry:0}
  })
  return {group,cards,dispose(){
   model.dispose();shadow.dispose();glow.dispose();plane.dispose();stock.dispose()
   for(const c of cards){
-   c.metal.dispose();c.jewel.dispose();c.ink.dispose();c.image.dispose();c.lit.dispose();c.shade.dispose()
+   c.metal.dispose();c.jewel.dispose();c.ink.dispose();c.lit.dispose();c.shade.dispose()
+   c.stage.crown.clear();disposeProps(c.stage.root)
   }
  }}
 }
 
-export function blessingDeck(environment:T.Texture,atlas:T.Texture){
+export function blessingDeck(environment:T.Texture){
  const scene=new T.Scene()
  const camera=new T.OrthographicCamera(0,1,1,0,1,2000)
  camera.position.z=800
@@ -171,17 +177,20 @@ export function blessingDeck(environment:T.Texture,atlas:T.Texture){
  const rim=new T.DirectionalLight(0xc4eeff,.84)
  rim.position.set(2,-3,1)
  scene.add(key,rim,new T.HemisphereLight(0xfff6eb,0x8eaac9,.72))
- atlas.colorSpace=T.SRGBColorSpace
- atlas.anisotropy=4
+ const pool=relicPool(),flight=absorption()
+ scene.add(flight.root)
+ let destination:HTMLElement|null=null
  let set:ReturnType<typeof build>|undefined,layout=''
  let nodes:HTMLButtonElement[]=[]
  let focus=-1,px=0,py=0,age=0,justOpened=false
- function refresh(){
+ function refresh(receipt?:Absorption){
   const opening=!nodes.length
   nodes=Array.from(document.querySelectorAll<HTMLButtonElement>('.blessing'))
   focus=-1
-  if(!nodes.length)return
-  if(opening){age=0;justOpened=true}
+  if(!nodes.length){destination=null;flight.stop();return}
+  destination=document.querySelector('.rewards .decision .seal')
+  if(opening||receipt){age=0;justOpened=true}
+  if(receipt)flight.start(receipt,pool.get(receipt.id).root)
   nodes.forEach((button,i)=>{
    button.onpointermove=e=>{
     if(button.disabled||e.pointerType==='touch')return
@@ -192,7 +201,7 @@ export function blessingDeck(environment:T.Texture,atlas:T.Texture){
   })
  }
  function render(renderer:T.WebGLRenderer,dt:number,still:boolean){
-  if(!nodes.length||!atlas.image)return false
+  if(!nodes.length)return false
   const bounds=nodes.map(n=>n.getBoundingClientRect())
   const {width,height}=bounds[0]
   if(!width||!height)return false
@@ -203,11 +212,12 @@ export function blessingDeck(environment:T.Texture,atlas:T.Texture){
   if(!set||layout!==keySize){
    layout=keySize
    if(set){scene.remove(set.group);set.dispose()}
-   set=build(w,h,horizontal,atlas)
+   set=build(w,h,horizontal)
    scene.add(set.group)
    justOpened=true
   }
   camera.right=innerWidth;camera.top=innerHeight;camera.updateProjectionMatrix()
+  if(destination&&flight.root.visible)flight.update(dt,still,bounds[flight.index],destination.getBoundingClientRect(),horizontal)
   const instant=still||dt===0
   if(!still)age+=dt
   const travel=instant?1:1-Math.exp(-16*dt)
@@ -216,15 +226,21 @@ export function blessingDeck(environment:T.Texture,atlas:T.Texture){
    const node=nodes[index],rect=bounds[index]
    const id=Number(node.dataset.art)
    if(horizontal&&node.style.getPropertyValue('--art-span')!==rect.height+'px')node.style.setProperty('--art-span',rect.height+'px')
+   const tier=Number(node.dataset.rank)||1
+   const relic=pool.get(id)
    if(id!==card.id){
     card.id=id
-    card.image.offset.set(id%3/3+.0006,id<3?.501:.001)
-    card.jewel.color.setHex(palette[id]);card.jewel.emissive.copy(card.jewel.color)
+    card.ink.map=pool.sky(id)
+    card.stage.crown.clear()
+    card.stage.crown.add(relic.root)
+    card.jewel.color.setHex(aspectColours[id]);card.jewel.emissive.copy(card.jewel.color)
    }
    const chosen=node.getAttribute('aria-pressed')==='true'
    const dim=node.disabled&&!chosen
    const over=focus===index&&!still
-   const mix=justOpened?1:travel
+   if(chosen&&(justOpened||card.active<.015))card.pulse=1
+   card.pulse=still?0:Math.max(0,card.pulse-dt*1.9)
+   const mix=justOpened||instant?1:travel
    card.active+=(Number(chosen)-card.active)*mix
    const a=card.active
    const tilt=horizontal?0:(index-1)*(1-a)*13
@@ -239,12 +255,24 @@ export function blessingDeck(environment:T.Texture,atlas:T.Texture){
    g.position.set(rect.left+width/2,innerHeight-rect.top-height/2+offset,a*35)
    g.scale.setScalar(scale*factor)
    g.rotation.set((card.rx-1-entry*12)*rad,(card.ry+entry*(1-index)*17)*rad,horizontal?0:(1-index)*2.45*(1-a)*rad)
-   card.ink.color.setScalar(dim?.31:.85+.15*a)
+   const same=flight.index===index
+   const draw=same?1-T.MathUtils.smoothstep(flight.progress,.02,.51):0
+   const appear=same?T.MathUtils.smoothstep(flight.progress,.44,.94):1
+   const pulse=Math.sin(card.pulse*Math.PI)
+   const t=still?0:age
+   card.stage.update(t,id,tier,a,pulse,draw)
+   const crown=card.stage.crown
+   crown.scale.setScalar((dim?.68:.88+.11*a+.03*Number(over)+pulse*.07)*(1-.78*Math.min(1,entry))*appear)
+   crown.rotation.set(-.065+.055*Math.sin(t*1.4),still?0:.28*Math.sin(t*1.09+index*.86)+card.ry*.018+Math.min(1,entry)*1.44,.032*Math.sin(t*1.45))
+   crown.position.y=.059+.038*Math.sin(t*2)+.04*pulse
+   relic.update(t,pulse)
+   card.ink.color.setScalar(dim?.24:.72+.28*a)
    card.jewel.emissiveIntensity=dim?.06:.22+.36*a
-   card.metal.emissive.setHex(0xf98d24)
-   card.metal.emissiveIntensity=(over?.09:.01)+a*.083
-   card.metal.color.setScalar(dim?.3:.70)
-   card.lit.opacity=a*(still?.88:.86+.12*Math.sin(age*2))
+   card.metal.emissive.setHex(gradeColours[tier])
+   card.metal.emissiveIntensity=dim?.016:.066+(over?.052:0)+a*.13+pulse*.27
+   card.metal.color.setScalar(dim?.28:.72)
+   card.lit.color.setHex(gradeColours[tier]).multiplyScalar(1.8)
+   card.lit.opacity=a*(still?.92:.9+.09*Math.sin(age*2))
    const css=node.firstElementChild as HTMLElement
    // Keep the small phone inscriptions on the pixel grid as the frame expands.
    css.style.transform=horizontal?'translateY('+Math.round(-offset)+'px)':
@@ -254,5 +282,5 @@ export function blessingDeck(environment:T.Texture,atlas:T.Texture){
   renderer.render(scene,camera)
   return true
  }
- return {refresh,render,clear(){nodes=[]},dispose(){set?.dispose();atlas.dispose()}}
+ return {refresh,render,clear(){nodes=[];destination=null;flight.stop()},dispose(){set?.dispose();pool.dispose();flight.dispose()}}
 }

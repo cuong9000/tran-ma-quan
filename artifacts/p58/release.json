@@ -1,0 +1,75 @@
+{
+ "runs": [
+  {
+   "width": 1280,
+   "height": 720,
+   "touch": false,
+   "zone": "mountain",
+   "label": "THIẾT GIÁP VƯƠNG\n3400 / 3400\nI · Thiết giáp"
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "touch": false,
+   "zone": "coast",
+   "label": "HẢI LONG VƯƠNG\n3200 / 3200\nI · Thiết giáp"
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "touch": false,
+   "zone": "grove",
+   "label": "MỘC YÊU VƯƠNG\n3200 / 3200\nI · Thiết giáp"
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "touch": false,
+   "zone": "heaven",
+   "label": "THIÊN HỎA PHƯỢNG\n3500 / 3500\nI · Thiết giáp"
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "touch": false,
+   "zone": "abyss",
+   "label": "MA ĐẾ\n4200 / 4200\nPhá Ma Ấn ×2 · Giảm 80% sát thương"
+  },
+  {
+   "width": 844,
+   "height": 390,
+   "touch": true,
+   "zone": "mountain",
+   "label": "IRONCLAD KING\n3400 / 3400\nI · Ironclad"
+  },
+  {
+   "width": 844,
+   "height": 390,
+   "touch": true,
+   "zone": "coast",
+   "label": "SEA DRAGON KING\n3200 / 3200\nI · Ironclad"
+  },
+  {
+   "width": 844,
+   "height": 390,
+   "touch": true,
+   "zone": "grove",
+   "label": "GROVE LORD\n3200 / 3200\nI · Ironclad"
+  },
+  {
+   "width": 844,
+   "height": 390,
+   "touch": true,
+   "zone": "heaven",
+   "label": "SKY PHOENIX\n3500 / 3500\nI · Ironclad"
+  },
+  {
+   "width": 844,
+   "height": 390,
+   "touch": true,
+   "zone": "abyss",
+   "label": "DEMON EMPEROR\n4200 / 4200\nBreak seals ×2 · Damage reduced by 80%"
+  }
+ ],
+ "errors": []
+}

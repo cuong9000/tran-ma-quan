@@ -27,9 +27,9 @@ export function battleHud(root:HTMLElement){
   </div>
   <div id="money" class="brass">${icon('coin')}<b title="Kim Nguyên"></b>${icon('gem')}<b title="Linh Thạch"></b></div>
   <button data-a="pause" class="brass" aria-label="Tạm dừng" title="Tạm dừng (Esc)">${glyph('<path fill="currentColor" d="M9 7h3v18H9zm11 0h3v18h-3z"/>')}</button>
-  <button type="button" data-a="choices" class="brass" aria-keyshortcuts="U" title="Chọn thẻ (U)" hidden>
+  <button type="button" data-a="choices" class="brass" aria-keyshortcuts="U" title="Chọn pháp bảo (U)" hidden>
    ${glyph('<path d="M10 3h17v24H10zM6 6H4v23h15"/><path fill="currentColor" d="m18.5 8 4 7-4 7-4-7z"/>')}
-   Thẻ <b></b><kbd>U</kbd>
+   Pháp bảo <b></b><kbd>U</kbd>
   </button>
  </header>
  <div id="alert" role="status"></div><div id="left"></div><div id="right"></div>

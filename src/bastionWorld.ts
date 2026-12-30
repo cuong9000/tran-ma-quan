@@ -90,8 +90,8 @@ function karsts(texture:T.Texture){
  for(const s of [-1,1]){
   // Stagger the outcrops along the abutments and leave both approaches
   // unobstructed. Low clumps of pines soften the outer corners.
-  for(let i=0;i<20;i++){
-   const x=s*(6.82+i*.72),z=4.73+random()*2.02
+  for(let i=0;i<10;i++){
+   const x=s*(12.64+i*.91),z=4.73+random()*2.02
    crag(x,z,2.66+random()*3.24,1.32+random()*.8)
    crag(x,z+2.56,1.77+random()*1.95,1.52+random()*.95)
    crag(x,-z,3.12+random()*1.9,1.49+random()*.92)
@@ -100,8 +100,8 @@ function karsts(texture:T.Texture){
  }
  const islands=[[-20,-19,13,5],[-12,-14,5,1.76],[-8,-34,9,3],[23,-21,14,6],[30,-8,13,6],[51,-24,18,12],[17,-52,16,9],[-40,-52,25,13],[-41,-16,19,10],[-26,13,9,5],[32,11,9,4]]
  for(const [x,z,h,w] of islands){
-  for(let i=0;i<12;i++){
-   const a=i*2.4,d=Math.sqrt(i/12)
+  for(let i=0;i<8;i++){
+   const a=i*2.4,d=Math.sqrt(i/8)
    crag(x+w*cos(a)*d,z+w*sin(a)*d,h*(1-d*.79)*(.63+random()*.44),w*(.24+random()*.3))
   }
  }
@@ -166,6 +166,10 @@ export function bastionWorld(scene:T.Scene,dusk=false){
  sea.mesh.position.y=seaLevel
  scene.add(mist.group,sea.mesh)
  const fleet=gateShip(),boats=[fleet.root,fleet.root.clone(),fleet.root.clone()]
+ // Only the nearest ship needs its fine brass railings and lamps at this distance.
+ for(const far of boats.slice(1))for(const part of far.children){
+  if(part.name==='Brass railings'||part.name==='Gallery and lamps')part.visible=false
+ }
  // Negative X leads towards the closer wing in the elevated camp view.
  const routes=[[-5.47,-17.34,.552,-.41],[5.38,-31.56,.482,.37],[1.86,-41.31,.461,-.35]]
  scene.add(...boats)

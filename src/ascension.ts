@@ -9,6 +9,7 @@ export const ultimates={
 export type Awakening={
  phase:number,age:number,left:number,hits:number,flash:number,broken:boolean
 }
+export const ritualFlash={broken:1.12,release:.72}
 export const ritualTime=(phase:number)=>phase===2?3:3.6
 export function ritualName(e:Enemy){
  switch(e.id){
@@ -26,7 +27,7 @@ export function counter(e:Enemy,points:number){
  if(a.hits)return false
  a.left=0
  a.broken=true
- a.flash=1.12
+ a.flash=ritualFlash.broken
  return true
 }
 
@@ -46,7 +47,7 @@ export function awaken(e:Enemy,dt:number){
  a.left=Math.max(0,a.left-dt)
  if(a.left<1e-8){
   a.left=0
-  a.flash=.72
+  a.flash=ritualFlash.release
   return 'release'
  }
 }

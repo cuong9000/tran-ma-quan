@@ -1,8 +1,10 @@
 import * as T from 'three'
 import {Forge,brass,gilt,gold,iron,type Point} from './meshForge'
 import {carve} from './beastCarving'
-import {boss,siege,grove,heaven,abyss} from './balance.json'
+import {gathering,aftermath} from './bossMotion'
 import type {Enemy} from './game'
+import {beastCrown} from './bossBeasts'
+import {lordCrown} from './bossLords'
 
 // One articulated pair per final boss. Coordinates are local to the moving
 // socket, not to the battlefield. Both sides reference the same baked mesh.
@@ -104,21 +106,20 @@ function mantle(f:Forge){
 type Crest={
  socket:(side:number)=>string
  anchor:Point
- warning:number
  sculpt:(f:Forge)=>void
  swing:number
  pitch:number
  beat:number
 }
 const designs:Record<string,Crest>={
- mountain_king:{socket:()=>'ram',anchor:[1.18,.07,4.02],warning:siege.warning,sculpt:shears,swing:.52,pitch:.09,beat:0},
- hai_long_vuong:{socket:()=>'skull',anchor:[2.28,.81,2.23],warning:boss.warning,sculpt:gill,swing:.31,pitch:.26,beat:.054},
- grove_lord:{socket:()=>'',anchor:[.78,2.85,.12],warning:grove.warning,sculpt:blossom,swing:-.59,pitch:.32,beat:.132},
- sky_phoenix:{socket:()=>'tails',anchor:[1.22,-.13,.56],warning:heaven.warning,sculpt:streamers,swing:.49,pitch:-.21,beat:.137},
- demon_emperor:{socket:s=>'wing'+s,anchor:[.93,.797,.03],warning:abyss.warning,sculpt:mantle,swing:.47,pitch:.19,beat:.052}
+ mountain_king:{socket:()=>'ram',anchor:[1.18,.07,4.02],sculpt:shears,swing:.52,pitch:.09,beat:0},
+ hai_long_vuong:{socket:()=>'skull',anchor:[2.28,.81,2.23],sculpt:gill,swing:.31,pitch:.26,beat:.054},
+ grove_lord:{socket:()=>'',anchor:[.78,2.85,.12],sculpt:blossom,swing:-.59,pitch:.32,beat:.132},
+ sky_phoenix:{socket:()=>'tails',anchor:[1.22,-.13,.56],sculpt:streamers,swing:.49,pitch:-.21,beat:.137},
+ demon_emperor:{socket:s=>'wing'+s,anchor:[.93,.797,.03],sculpt:mantle,swing:.47,pitch:.19,beat:.052}
 }
 const templates=new Map<string,T.Mesh>()
-const rigs=new WeakMap<T.Group,{design:Crest,parts:T.Mesh[]}>()
+const rigs=new WeakMap<T.Group,{design:Crest,parts:T.Mesh[],detail:ReturnType<typeof beastCrown>}>()
 const noHit=()=>{}
 
 export function adornBoss(m:T.Group,id:string){
@@ -144,13 +145,14 @@ export function adornBoss(m:T.Group,id:string){
   socket.add(part)
   return part
  })
- rigs.set(m,{design,parts})
+ rigs.set(m,{design,parts,detail:beastCrown(m,id)??lordCrown(m,id)})
 }
 
 const smooth=T.MathUtils.smoothstep
 export function animateBoss(m:T.Group,e:Enemy,reduced:boolean,low=false){
  const rig=rigs.get(m)
  if(!rig)return
+ rig.detail?.(e,reduced,low)
  const {design,parts}=rig
  if(e.id==='hai_long_vuong'){
   const key=low?'gills-low':e.id
@@ -163,9 +165,8 @@ export function animateBoss(m:T.Group,e:Enemy,reduced:boolean,low=false){
   }
   parts[0].geometry=parts[1].geometry=plate.geometry
  }
- const warning=design.warning+(e.id==='grove_lord'&&e.phase===2?.8:0)
- const wind=e.critical?smooth(warning-e.attack,0,warning*.81)*smooth(e.attack,0,.22):0
- const release=e.lastSurge===undefined?0:1-smooth(e.age-e.lastSurge,0,.67)
+ const wind=smooth(gathering(e),0,.81)
+ const release=smooth(aftermath(e),0,1)
  const action=reduced?0:wind-.48*release+(e.phase===2?.16:0)
  for(let i=0;i<parts.length;i++){
   const part=parts[i],side=part.scale.x

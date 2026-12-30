@@ -4,6 +4,7 @@ import {GateBatch,dice,weatherStone} from './gateLand'
 import {pineBough} from './bastionWorld'
 import {trainingGate} from './trainingGate'
 import type {Branch} from './training'
+import type {Campaign} from './campaigns'
 
 export const plots:Record<Branch,[number,number,number]>={
  walls:[0,0,11.75],repair:[-6.17,0,4.77],power:[6.17,0,4.77],
@@ -34,6 +35,7 @@ function courtyardTrees(){
  const group=new T.Group()
  const canopy=leaves.mesh(new T.MeshLambertMaterial({map:pineBough(),vertexColors:true,side:T.DoubleSide,alphaTest:.37}))
  canopy.castShadow=true
+ canopy.name='Boughs'
  group.add(timber.mesh('Windswept pines',new T.MeshStandardMaterial({vertexColors:true})),canopy)
  return group
 }
@@ -49,7 +51,7 @@ function paths(granite:T.Texture){
    const x=(col+row%2*.5)*1.086
    if(Math.abs(x)>12.82)continue
    const road=Math.abs(x)<1.38||Math.abs(z+.6)<1.07
-   stone.block(x,-.063,z,1.074,.126,.789,road?cream:0x897d74,.77+.29*r())
+   stone.quad([x-.537,0,z+.3945],[x+.537,0,z+.3945],[x+.537,0,z-.3945],[x-.537,0,z-.3945],road?cream:0x897d74,.77+.29*r())
   }
  }
  for(const s of sides){
@@ -124,39 +126,6 @@ function paths(granite:T.Texture){
  return root
 }
 
-function porter(color:number){
- const root=new T.Group(),body=new Surface()
- const mat=new T.MeshStandardMaterial({vertexColors:true})
- for(const s of sides){
-  body.rod([.11*s,.63,0],[.16*s,.43,.062],.061,color,.044)
-  body.rod([.16*s,.43,.062],[.1*s,.42,.16],.054,color,.044)
- }
- body.rod([0,.25,0],[0,.66,0],.166,color,.13,8)
- body.rod([0,.42,0],[0,.476,0],.153,0x44281d,.16)
- body.rod([0,.64,0],[0,.81,0],.094,0xc7855f,.093,7)
- body.rod([0,.781,0],[0,.932,0],.257,0xdaa758,.012,12)
- body.block(0,.547,-.171,.254,.352,.112,0x98562e)
- body.block(0,.585,-.178,.255,.033,.119,0xf1c370)
- root.add(body.mesh('Merchant',mat))
- const feet=sides.map(s=>{
-  const leg=new Surface()
-  leg.block(0,-.143,0,.08,.278,.112,0x281f25)
-  leg.block(0,-.262,.039,.083,.057,.157,0x151829)
-  const obj=leg.mesh('Walk',mat)
-  obj.position.set(s*.066,.29,0)
-  root.add(obj)
-  return obj
- })
- return {root,walk(t:number,index:number){
-  const a=t*.14+index*1.87,d=sin(a)*(index===1?9.3:3.56)
-  if(index===1)root.position.set(d,0,-.6)
-  else root.position.set(index===0?-.4:.47,0,d+(index===0?-5.54:4.42))
-  root.rotation.y=(index===1?PI/2:0)+Math.atan2(.052,cos(a))
-  feet[0].rotation.x=sin(11*d)*.49
-  feet[1].rotation.x=-feet[0].rotation.x
- }}
-}
-
 // Geometry shared with the firing line stays in the original local gate coordinates.
 export function cityCourt(scene:T.Scene,wall:T.Group,granite:T.Texture){
  const gate=trainingGate(),upper=gateCitadel(true,1).root
@@ -206,15 +175,31 @@ export function cityCourt(scene:T.Scene,wall:T.Group,granite:T.Texture){
  const brass=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.35,metalness:.34})
  const additions=wings.map((surface,i)=>surface.mesh('Bastion course '+(i+1),brass))
  wall.add(gate.root,upper,...additions)
- const people=[0x9a3623,0x307683,0x4d4769].map(porter)
- scene.add(paths(granite),...people.map(p=>p.root))
+ const yard=paths(granite)
+ scene.add(yard)
+ const floor=yard.getObjectByName('Inner court masonry') as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>
+ const canopy=yard.getObjectByName('Boughs') as T.Mesh<T.BufferGeometry,T.MeshLambertMaterial>
+ const roof=upper.getObjectByName('Glazed tile') as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>
+ const styles={
+  coast:[0xfff7f0,0xfffbd7], mountain:[0xffe3bb,0xff8234], grove:[0xb8eac9,0xaeffa6],
+  heaven:[0xebfaff,0xffc9f3],abyss:[0x996682,0xe45140]
+ }
+ let region:Campaign|undefined
  return {
   preview(rank:number){
    const items:T.Object3D[]=[gate.root.children[rank],additions[rank-1]]
    if(rank===2)items.push(upper)
    return items
   },
-  pose(t:number,rank:number,demo:number,success:number,quiet:boolean){
+  pose(t:number,rank:number,demo:number,success:number,quiet:boolean,zone:Campaign){
+   if(zone!==region){
+    region=zone
+    const [stone,foliage]=styles[zone]
+    floor.material.color.setHex(stone)
+    canopy.material.color.setHex(foliage)
+    if(zone==='heaven'||zone==='mountain'||zone==='abyss')canopy.material.color.multiplyScalar(2.3)
+    roof.material.color.copy((wall.getObjectByName('Glazed tile') as typeof roof).material.color)
+   }
    const f=success<0||quiet?1:T.MathUtils.smoothstep(success,0,.56)
    gate.pose(t,rank,demo,success,quiet)
    for(let i=0;i<3;i++){
@@ -224,7 +209,6 @@ export function cityCourt(scene:T.Scene,wall:T.Group,granite:T.Texture){
    }
    upper.visible=rank>=2
    upper.scale.y=.86*(rank===2?.04+.96*f:1)
-   people.forEach((p,i)=>p.walk(t,i))
   }
  }
 }

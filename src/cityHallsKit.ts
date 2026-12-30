@@ -136,9 +136,9 @@ export function lantern(k:Shop,x:number,y:number,z:number){
 
 // Each rib follows a concave pitch and the corners sweep up towards the
 // flying eaves. Separate stepped courses give the glazed tiles relief.
-export function roof(k:Shop,power:boolean,x:number,y:number,z:number,w:number,d:number,rise:number,ornate:boolean){
+export function roof(k:Shop,power:boolean,x:number,y:number,z:number,w:number,d:number,rise:number,ornate:boolean,jade=false){
  const {masonry:m,brass:b}=k
- const tile=power?0x564090:0xb54a23,cap=power?0x8176c4:0xdf7632
+ const tile=jade?0x0b6953:power?0x564090:0xb54a23,cap=jade?0x21b790:power?0x8176c4:0xdf7632
  const n=Math.ceil(2*w/.17)
  const arch=(u:number,t:number,s:number):Point=>[
   x+w*u*(1-t*.28),y+rise*t**1.65+(ornate?.32:.11)*u**6*(1-.39*t),z+s*d*(1-t)

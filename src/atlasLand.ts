@@ -1,10 +1,19 @@
 import * as T from 'three'
 
-// The orthographic chart is authored on a 40 × 32 relief. Negative samples
+// The central archipelago is authored on a 40 × 32 relief. Negative samples
 // encode bathymetry, positive samples are extruded to form the mountain ranges.
 export const sites=[
  [-12.6,-6.6],[-4,5.15],[.55,-9.1],[12.85,-3.55],[9.7,10]
 ]
+
+export const approachYaw=[-.29,.32,-.28,.28,-.32]
+const approaches=sites.map(([x,z],i)=>({x,z,slope:Math.tan(approachYaw[i])}))
+export function onApproach(x:number,z:number){
+ return approaches.some(a=>{
+  const d=z-a.z
+  return d>.6&&d<4.3&&Math.abs(x-a.x-d*a.slope)<1.95
+ })
+}
 
 function noiseField(rand:()=>number){
  const v=Float32Array.from({length:256*256},()=>rand()*2-1)
@@ -42,14 +51,36 @@ export function relief(rand:()=>number){
   let y=base*.38+smooth(base,-.18,.98)*(.14+high*high*(.82+.8*n(x*.23,z*.23))+.13*grain)
   const r=min(...sites.map(([sx,sz])=>(sx-x)**2+((sz-z)*1.18)**2))
   y=T.MathUtils.lerp(.56,y,smooth(r,3.6,10.7))
+  // Flatten narrow approaches through the ridges immediately in front of
+  // each shrine. In a low oblique view the volcanic rim can hide the doors.
+  for(const a of approaches){
+   const forward=z-a.z
+   if(forward<.5||forward>6)continue
+   const gap=Math.abs(x-a.x-forward*a.slope)
+   const road=smooth(forward,.5,1.7)*(1-smooth(forward,3.3,6))*(1-smooth(gap,1.4,2.9))
+   y=T.MathUtils.lerp(y,min(y,.55+.065*forward),road)
+  }
+  // Cut the harbour into the southern shore, in the local frame of the
+  // quay. Preserve the rock under the gatehouse stairs and the two towers.
+  const dx=x-sites[1][0],dz=z-sites[1][1]
+  const fore=.976*dz-.218*dx,side=Math.abs(.976*dx+.218*dz)
+  if(fore>.59&&fore<3.5&&side<2.5){
+   const bay=smooth(fore,.59+.41*(1-smooth(side,.4,.82)),1.39)
+    *(1-smooth(side,1.5,2.5))*(1-smooth(fore,2.05,3.5))
+   y=T.MathUtils.lerp(y,min(y,-.82),bay)
+  }
   return y
  }
- const count=240,rows=190,geometry=new T.PlaneGeometry(44,37,count,rows).rotateX(-Math.PI/2)
+ // Extra, increasingly wide strips carry the ocean past the camera horizon.
+ const count=248,rows=204,geometry=new T.PlaneGeometry(44*count/208,37*rows/164,count,rows).rotateX(-Math.PI/2)
  const pos=geometry.getAttribute('position')
  const attr=new Float32Array(pos.count*4)
  for(let i=0;i<pos.count;i++){
-  const x=pos.getX(i),z=pos.getZ(i),h=sample(x,z)
-  pos.setY(i,max(0,h))
+  const u=pos.getX(i),v=pos.getZ(i)
+  const x=u+Math.sign(u)*max(0,Math.abs(u)-22)**2*9
+  const z=v+Math.sign(v)*max(0,Math.abs(v)-18.5)**2*9
+  const h=sample(x,z)
+  pos.setXYZ(i,x,max(0,h),z)
   attr[i*4]=h
   attr[i*4+1]=1-smooth(hypot(x-1,z+10)+n(x*.36,z*.45),4,9)
   attr[i*4+2]=1-smooth(hypot(x-12,z-11)+n(x,z)*.43,5,10)
@@ -75,9 +106,9 @@ export function relief(rand:()=>number){
  }
  const map=new T.CanvasTexture(c)
  map.flipY=false
- const clock={value:0}
+ const clock={value:0},haze={value:new T.Color()},fogRange={value:new T.Vector2()}
  const material=new T.ShaderMaterial({
-  uniforms:{clock,shadows:{value:map}},
+  uniforms:{clock,haze,fogRange,shadows:{value:map}},
   vertexShader:`
    attribute vec4 relief;
    varying vec4 vData;
@@ -93,6 +124,8 @@ export function relief(rand:()=>number){
    varying vec3 p,n;
    uniform float clock;
    uniform sampler2D shadows;
+   uniform vec3 haze;
+   uniform vec2 fogRange;
    float hash(vec2 b){
     vec3 v=fract(vec3(b.xyx)*.1031);
     v+=dot(v,v.yzx+33.33);
@@ -139,14 +172,17 @@ export function relief(rand:()=>number){
      col*=.9+.19*fine;
      col+=vec3(1.,.30,.05)*vData.z*smoothstep(.91,.99,w+.1);
     }
-    col*=.18+.82*texture2D(shadows,uv/vec2(44.,37.)+.5).r;
+    vec2 edge=abs(uv/vec2(44.,37.));
+    col*=mix(.18+.82*texture2D(shadows,uv/vec2(44.,37.)+.5).r,1.,smoothstep(.48,.5,max(edge.x,edge.y)));
     float mist=noise(uv*.43+clock*.021)+noise(uv*1.6+clock*.032)*.37;
     col=mix(col,vec3(.82,.94,1.),smoothstep(.86,1.29,mist)*.24);
     col=mix(col,vec3(.40,.68,.88),smoothstep(4.,19.,-p.z)*.18);
-    col*=1.-.43*smoothstep(.58,1.35,length(uv/vec2(22.,17.)));
+    col*=1.-.30*smoothstep(.58,1.35,length(uv/vec2(22.,17.)));
+    float depth=1./gl_FragCoord.w;
+    col=mix(col,haze,smoothstep(fogRange.x,fogRange.y,depth));
     gl_FragColor=vec4(col,1.);
    }
   `
  })
- return {ground:new T.Mesh(geometry,material),clock,sample,map,shade}
+ return {ground:new T.Mesh(geometry,material),clock,sample,map,shade,haze,fogRange}
 }

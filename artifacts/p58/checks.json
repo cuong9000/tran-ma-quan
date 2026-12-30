@@ -1,0 +1,1468 @@
+{
+ "runId": "p58-1798622815996",
+ "states": [
+  {
+   "zone": "mountain",
+   "mode": "desktop",
+   "charge": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 3,
+     "triangles": 764
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1088,
+    "renderer": {
+     "frame": 105,
+     "calls": 137,
+     "triangles": 429835,
+     "points": 112,
+     "lines": 0,
+     "geometries": 121,
+     "textures": 25
+    },
+    "frostCooldown": 0,
+    "simTime": 0,
+    "fits": true
+   },
+   "contrast": [
+    61,
+    56,
+    43
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 704
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1088,
+    "renderer": {
+     "frame": 292,
+     "calls": 142,
+     "triangles": 431681,
+     "points": 112,
+     "lines": 0,
+     "geometries": 123,
+     "textures": 25
+    },
+    "frostCooldown": 0,
+    "simTime": 1.3833333333333366,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 192
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1055,
+    "renderer": {
+     "frame": 479,
+     "calls": 136,
+     "triangles": 426945,
+     "points": 112,
+     "lines": 0,
+     "geometries": 123,
+     "textures": 25
+    },
+    "frostCooldown": 0,
+    "simTime": 1.513333333333337,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1055,
+    "renderer": {
+     "frame": 649,
+     "calls": 133,
+     "triangles": 432877,
+     "points": 112,
+     "lines": 0,
+     "geometries": 123,
+     "textures": 25
+    },
+    "frostCooldown": 0,
+    "simTime": 2.673333333333336,
+    "fits": true
+   }
+  },
+  {
+   "zone": "coast",
+   "mode": "desktop",
+   "charge": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 2,
+     "triangles": 1216
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 751,
+     "calls": 137,
+     "triangles": 365605,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 114,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 2.673333333333336,
+    "fits": true
+   },
+   "contrast": [
+    55,
+    51,
+    47
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 512
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 938,
+     "calls": 139,
+     "triangles": 367323,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 118,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 4.0566666666666675,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 192
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 1108,
+     "calls": 141,
+     "triangles": 366149,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 118,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 4.186666666666667,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "warning",
+     "pieces": 0,
+     "triangles": 512
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 1261,
+     "calls": 136,
+     "triangles": 362513,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 118,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 5.346666666666663,
+    "fits": true
+   }
+  },
+  {
+   "zone": "grove",
+   "mode": "desktop",
+   "charge": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 16,
+     "triangles": 896
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 1329,
+     "calls": 91,
+     "triangles": 298575,
+     "points": 520,
+     "lines": 0,
+     "geometries": 99,
+     "textures": 31
+    },
+    "frostCooldown": 0,
+    "simTime": 5.346666666666663,
+    "fits": true
+   },
+   "contrast": [
+    63,
+    59,
+    40
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 384
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1200,
+    "renderer": {
+     "frame": 1516,
+     "calls": 95,
+     "triangles": 328703,
+     "points": 520,
+     "lines": 0,
+     "geometries": 103,
+     "textures": 31
+    },
+    "frostCooldown": 0,
+    "simTime": 6.729999999999994,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 192
+    },
+    "bossId": "grove_lord",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 1635,
+     "calls": 98,
+     "triangles": 305323,
+     "points": 520,
+     "lines": 0,
+     "geometries": 103,
+     "textures": 31
+    },
+    "frostCooldown": 0,
+    "simTime": 6.859999999999994,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "grove_lord",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 1805,
+     "calls": 92,
+     "triangles": 328173,
+     "points": 520,
+     "lines": 0,
+     "geometries": 103,
+     "textures": 31
+    },
+    "frostCooldown": 0,
+    "simTime": 8.019999999999989,
+    "fits": true
+   }
+  },
+  {
+   "zone": "heaven",
+   "mode": "desktop",
+   "charge": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 7,
+     "triangles": 1024
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1120,
+    "renderer": {
+     "frame": 1873,
+     "calls": 105,
+     "triangles": 290066,
+     "points": 195,
+     "lines": 0,
+     "geometries": 117,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 8.019999999999989,
+    "fits": true
+   },
+   "contrast": [
+    59,
+    60,
+    53
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 576
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1120,
+    "renderer": {
+     "frame": 2060,
+     "calls": 126,
+     "triangles": 299732,
+     "points": 195,
+     "lines": 0,
+     "geometries": 119,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 9.40333333333332,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 192
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1086,
+    "renderer": {
+     "frame": 2247,
+     "calls": 109,
+     "triangles": 290746,
+     "points": 195,
+     "lines": 0,
+     "geometries": 119,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 9.533333333333319,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1086,
+    "renderer": {
+     "frame": 2400,
+     "calls": 108,
+     "triangles": 292432,
+     "points": 195,
+     "lines": 0,
+     "geometries": 119,
+     "textures": 32
+    },
+    "frostCooldown": 0,
+    "simTime": 10.693333333333314,
+    "fits": true
+   }
+  },
+  {
+   "zone": "abyss",
+   "mode": "desktop",
+   "charge": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 26,
+     "triangles": 3376
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1344,
+    "renderer": {
+     "frame": 2485,
+     "calls": 131,
+     "triangles": 289201,
+     "points": 620,
+     "lines": 0,
+     "geometries": 159,
+     "textures": 33
+    },
+    "frostCooldown": 0,
+    "simTime": 10.693333333333314,
+    "fits": true
+   },
+   "contrast": [
+    67,
+    59,
+    49
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 256
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1344,
+    "renderer": {
+     "frame": 2672,
+     "calls": 137,
+     "triangles": 287247,
+     "points": 620,
+     "lines": 0,
+     "geometries": 161,
+     "textures": 33
+    },
+    "frostCooldown": 0,
+    "simTime": 12.076666666666645,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 192
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1339,
+    "renderer": {
+     "frame": 2808,
+     "calls": 137,
+     "triangles": 286343,
+     "points": 620,
+     "lines": 0,
+     "geometries": 161,
+     "textures": 33
+    },
+    "frostCooldown": 0,
+    "simTime": 12.206666666666644,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1339,
+    "renderer": {
+     "frame": 2961,
+     "calls": 134,
+     "triangles": 286845,
+     "points": 620,
+     "lines": 0,
+     "geometries": 161,
+     "textures": 33
+    },
+    "frostCooldown": 0,
+    "simTime": 13.366666666666639,
+    "fits": true
+   }
+  },
+  {
+   "mode": "desktop",
+   "input": "Q",
+   "before": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 16,
+     "triangles": 896
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 3012,
+     "calls": 91,
+     "triangles": 298575,
+     "points": 520,
+     "lines": 0,
+     "geometries": 116,
+     "textures": 33
+    },
+    "frostCooldown": 0,
+    "simTime": 13.366666666666639,
+    "fits": true
+   },
+   "iced": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 16,
+     "triangles": 896
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 3097,
+     "calls": 102,
+     "triangles": 315393,
+     "points": 520,
+     "lines": 0,
+     "geometries": 124,
+     "textures": 34
+    },
+    "frostCooldown": 17.679999999999986,
+    "simTime": 13.686666666666637,
+    "fits": true
+   }
+  },
+  {
+   "zone": "mountain",
+   "mode": "touch",
+   "charge": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 3,
+     "triangles": 196
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1088,
+    "renderer": {
+     "frame": 64,
+     "calls": 114,
+     "triangles": 181164,
+     "points": 112,
+     "lines": 0,
+     "geometries": 141,
+     "textures": 13
+    },
+    "frostCooldown": 0,
+    "simTime": 0.1,
+    "fits": true
+   },
+   "contrast": [
+    54,
+    49,
+    40
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 136
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1088,
+    "renderer": {
+     "frame": 86,
+     "calls": 119,
+     "triangles": 180886,
+     "points": 112,
+     "lines": 0,
+     "geometries": 143,
+     "textures": 13
+    },
+    "frostCooldown": 0,
+    "simTime": 1.483333333333337,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 40
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1055,
+    "renderer": {
+     "frame": 94,
+     "calls": 113,
+     "triangles": 179924,
+     "points": 112,
+     "lines": 0,
+     "geometries": 143,
+     "textures": 13
+    },
+    "frostCooldown": 0,
+    "simTime": 1.6133333333333373,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "mountain",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "mountain_king",
+    "bossHp": 1055,
+    "renderer": {
+     "frame": 100,
+     "calls": 110,
+     "triangles": 181254,
+     "points": 112,
+     "lines": 0,
+     "geometries": 143,
+     "textures": 13
+    },
+    "frostCooldown": 0,
+    "simTime": 2.7733333333333356,
+    "fits": true
+   }
+  },
+  {
+   "zone": "coast",
+   "mode": "touch",
+   "charge": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 2,
+     "triangles": 808
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 112,
+     "calls": 88,
+     "triangles": 197326,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 130,
+     "textures": 18
+    },
+    "frostCooldown": 0,
+    "simTime": 2.7733333333333356,
+    "fits": true
+   },
+   "contrast": [
+    46,
+    41,
+    40
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 104
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 130,
+     "calls": 97,
+     "triangles": 203132,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 134,
+     "textures": 18
+    },
+    "frostCooldown": 0,
+    "simTime": 4.156666666666667,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 40
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 138,
+     "calls": 92,
+     "triangles": 198026,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 134,
+     "textures": 18
+    },
+    "frostCooldown": 0,
+    "simTime": 4.286666666666667,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "coast",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "warning",
+     "pieces": 0,
+     "triangles": 104
+    },
+    "bossId": "hai_long_vuong",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 144,
+     "calls": 92,
+     "triangles": 198480,
+     "points": 0,
+     "lines": 1500,
+     "geometries": 134,
+     "textures": 18
+    },
+    "frostCooldown": 0,
+    "simTime": 5.446666666666663,
+    "fits": true
+   }
+  },
+  {
+   "zone": "grove",
+   "mode": "touch",
+   "charge": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 4,
+     "triangles": 232
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 154,
+     "calls": 73,
+     "triangles": 193488,
+     "points": 520,
+     "lines": 0,
+     "geometries": 119,
+     "textures": 19
+    },
+    "frostCooldown": 0,
+    "simTime": 5.446666666666663,
+    "fits": true
+   },
+   "contrast": [
+    62,
+    48,
+    40
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 104
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1200,
+    "renderer": {
+     "frame": 178,
+     "calls": 77,
+     "triangles": 208950,
+     "points": 520,
+     "lines": 0,
+     "geometries": 123,
+     "textures": 19
+    },
+    "frostCooldown": 0,
+    "simTime": 6.829999999999994,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 40
+    },
+    "bossId": "grove_lord",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 184,
+     "calls": 80,
+     "triangles": 197666,
+     "points": 520,
+     "lines": 0,
+     "geometries": 123,
+     "textures": 19
+    },
+    "frostCooldown": 0,
+    "simTime": 6.959999999999994,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "grove_lord",
+    "bossHp": 990,
+    "renderer": {
+     "frame": 190,
+     "calls": 74,
+     "triangles": 208772,
+     "points": 520,
+     "lines": 0,
+     "geometries": 123,
+     "textures": 19
+    },
+    "frostCooldown": 0,
+    "simTime": 8.119999999999989,
+    "fits": true
+   }
+  },
+  {
+   "zone": "heaven",
+   "mode": "touch",
+   "charge": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 7,
+     "triangles": 712
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1120,
+    "renderer": {
+     "frame": 200,
+     "calls": 87,
+     "triangles": 229783,
+     "points": 195,
+     "lines": 0,
+     "geometries": 137,
+     "textures": 20
+    },
+    "frostCooldown": 0,
+    "simTime": 8.119999999999989,
+    "fits": true
+   },
+   "contrast": [
+    56,
+    53,
+    52
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 264
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1120,
+    "renderer": {
+     "frame": 222,
+     "calls": 108,
+     "triangles": 239449,
+     "points": 195,
+     "lines": 0,
+     "geometries": 139,
+     "textures": 20
+    },
+    "frostCooldown": 0,
+    "simTime": 9.50333333333332,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 40
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1086,
+    "renderer": {
+     "frame": 230,
+     "calls": 91,
+     "triangles": 230551,
+     "points": 195,
+     "lines": 0,
+     "geometries": 139,
+     "textures": 20
+    },
+    "frostCooldown": 0,
+    "simTime": 9.633333333333319,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "heaven",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "sky_phoenix",
+    "bossHp": 1086,
+    "renderer": {
+     "frame": 236,
+     "calls": 90,
+     "triangles": 232533,
+     "points": 195,
+     "lines": 0,
+     "geometries": 139,
+     "textures": 20
+    },
+    "frostCooldown": 0,
+    "simTime": 10.793333333333313,
+    "fits": true
+   }
+  },
+  {
+   "zone": "abyss",
+   "mode": "touch",
+   "charge": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 16,
+     "triangles": 2024
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1344,
+    "renderer": {
+     "frame": 244,
+     "calls": 113,
+     "triangles": 208383,
+     "points": 620,
+     "lines": 0,
+     "geometries": 179,
+     "textures": 21
+    },
+    "frostCooldown": 0,
+    "simTime": 10.793333333333313,
+    "fits": true
+   },
+   "contrast": [
+    61,
+    51,
+    43
+   ],
+   "released": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 3.1499999999999986,
+     "left": 0,
+     "hits": 4,
+     "broken": false,
+     "flash": 0.5699999999999976
+    },
+    "invocation": {
+     "stage": "release",
+     "pieces": 0,
+     "triangles": 104
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1344,
+    "renderer": {
+     "frame": 264,
+     "calls": 118,
+     "triangles": 209537,
+     "points": 620,
+     "lines": 0,
+     "geometries": 180,
+     "textures": 21
+    },
+    "frostCooldown": 0,
+    "simTime": 12.176666666666645,
+    "fits": true
+   },
+   "broken": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 1.896666666666667,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0.9899999999999998
+    },
+    "invocation": {
+     "stage": "break",
+     "pieces": 0,
+     "triangles": 40
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1339,
+    "renderer": {
+     "frame": 270,
+     "calls": 118,
+     "triangles": 208561,
+     "points": 620,
+     "lines": 0,
+     "geometries": 180,
+     "textures": 21
+    },
+    "frostCooldown": 0,
+    "simTime": 12.306666666666644,
+    "fits": true
+   },
+   "after": {
+    "phase": "combat",
+    "region": "abyss",
+    "ritual": {
+     "phase": 2,
+     "age": 3.0566666666666635,
+     "left": 0,
+     "hits": 0,
+     "broken": true,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "quiet",
+     "pieces": 0,
+     "triangles": 0
+    },
+    "bossId": "demon_emperor",
+    "bossHp": 1339,
+    "renderer": {
+     "frame": 276,
+     "calls": 115,
+     "triangles": 209359,
+     "points": 620,
+     "lines": 0,
+     "geometries": 180,
+     "textures": 21
+    },
+    "frostCooldown": 0,
+    "simTime": 13.466666666666638,
+    "fits": true
+   }
+  },
+  {
+   "mode": "touch",
+   "input": "tap",
+   "before": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 4,
+     "triangles": 232
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 282,
+     "calls": 73,
+     "triangles": 193488,
+     "points": 520,
+     "lines": 0,
+     "geometries": 136,
+     "textures": 21
+    },
+    "frostCooldown": 0,
+    "simTime": 13.466666666666638,
+    "fits": true
+   },
+   "iced": {
+    "phase": "combat",
+    "region": "grove",
+    "ritual": {
+     "phase": 2,
+     "age": 1.7666666666666666,
+     "left": 1.2333333333333367,
+     "hits": 4,
+     "broken": false,
+     "flash": 0
+    },
+    "invocation": {
+     "stage": "ritual",
+     "pieces": 4,
+     "triangles": 232
+    },
+    "bossId": "grove_lord",
+    "bossHp": 1024,
+    "renderer": {
+     "frame": 302,
+     "calls": 84,
+     "triangles": 203656,
+     "points": 520,
+     "lines": 0,
+     "geometries": 144,
+     "textures": 22
+    },
+    "frostCooldown": 17.679999999999986,
+    "simTime": 13.786666666666637,
+    "fits": true
+   }
+  }
+ ],
+ "errors": []
+}

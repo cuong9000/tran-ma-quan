@@ -1,0 +1,1633 @@
+{
+  "errors": [],
+  "samples": [
+    {
+      "file": "desktop-attack",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        73,
+        57,
+        61
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 9 HOÀN THÀNH\n+115 KIM NGUYÊN\nChọn pháp bảo\nChọn 1 trong 3 · Còn 1 lượt\nI\nLINH PHẨM\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nII\nTIÊN PHẨM\nLôi Điện\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\nIII\nTHẦN PHẨM\nHỏa Tiễn\nGây 72 sát thương lửa trong 2 giây.\nXem thử\nHấp thụ\nGiữ thẻ · Vào đợt 10\nXây dựng · 6\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 72,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "desktop-effect-0",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        48,
+        48,
+        39
+      ],
+      "issues": [],
+      "text": "Vạn Tiễn\nI\n\nBắn thêm 1 mục tiêu với 35% sát thương.\n\nMục tiêu phụ\n0 → 1\nĐóng",
+      "renderer": {
+        "frame": 118,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "desktop-effect-2",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        64,
+        43,
+        32
+      ],
+      "issues": [],
+      "text": "Hỏa Tiễn\nIII\n−18\n−18\n−18\n−18\n\nGây 72 sát thương lửa trong 2 giây.\n\nSát thương lửa\n48 → 72\nĐóng",
+      "renderer": {
+        "frame": 164,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "desktop-effect-1",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        59,
+        46,
+        44
+      ],
+      "issues": [],
+      "text": "Lôi Điện\nII\n\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\n\nMục tiêu sét lan\n1 → 2\nĐóng",
+      "renderer": {
+        "frame": 239,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "desktop-attack-claimed",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        68,
+        51,
+        59
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 9 HOÀN THÀNH\n+115 KIM NGUYÊN\nĐã nhận Lôi Điện\nCòn lệnh xây dựng · Dựng tháp để hỗ trợ bắn\nI\nLINH PHẨM\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nII\nTIÊN PHẨM\nLôi Điện\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\nIII\nTHẦN PHẨM\nHỏa Tiễn\nGây 72 sát thương lửa trong 2 giây.\nXem thử\nVào đợt 10\nXây dựng · 6\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 346,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        0,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "desktop-support",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        72,
+        55,
+        42
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 6 HOÀN THÀNH\n+115 KIM NGUYÊN\nChọn pháp bảo\nChọn 1 trong 3 · Còn 1 lượt\nIII\nTHẦN PHẨM\nThần Tốc\nGiảm 30% thời gian nạp đạn.\nII\nTIÊN PHẨM\nLiên Kích\nTăng 20% tốc độ bắn.\nI\nLINH PHẨM\nLinh Tuyền\nHồi thêm 1 linh lực mỗi giây.\nXem thử\nHấp thụ\nGiữ thẻ · Vào đợt 7\nXây dựng · 4\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 107,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "desktop-effect-3",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        52,
+        46,
+        34
+      ],
+      "issues": [],
+      "text": "Thần Tốc\nIII\n\nGiảm 30% thời gian nạp đạn.\n\nThời gian nạp (giây)\nNỏ Liên Châu\n1,6 → 1,4\nĐóng",
+      "renderer": {
+        "frame": 155,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "desktop-effect-5",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        53,
+        51,
+        47
+      ],
+      "issues": [],
+      "text": "Linh Tuyền\nI\n\nHồi thêm 1 linh lực mỗi giây.\n\nHồi linh lực mỗi giây\n2 → 3\nĐóng",
+      "renderer": {
+        "frame": 195,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "desktop-effect-4",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        54,
+        43,
+        32
+      ],
+      "issues": [],
+      "text": "Liên Kích\nII\n\nTăng 20% tốc độ bắn.\n\nTốc độ bắn (phát/giây)\nNỏ Liên Châu\n5,5 → 6\nĐóng",
+      "renderer": {
+        "frame": 238,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "desktop-support-claimed",
+      "width": 1440,
+      "height": 810,
+      "language": "vi",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        71,
+        53,
+        41
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 6 HOÀN THÀNH\n+115 KIM NGUYÊN\nĐã nhận Liên Kích\nCòn lệnh xây dựng · Dựng tháp để hỗ trợ bắn\nIII\nTHẦN PHẨM\nThần Tốc\nGiảm 30% thời gian nạp đạn.\nII\nTIÊN PHẨM\nLiên Kích\nTăng 20% tốc độ bắn.\nI\nLINH PHẨM\nLinh Tuyền\nHồi thêm 1 linh lực mỗi giây.\nXem thử\nVào đợt 7\nXây dựng · 4\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 340,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "phone-attack",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        67,
+        53,
+        55
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 9 COMPLETE\n+115 GOLD\nChoose a relic\nPick 1 of 3 · Picks left: 1\nI\nSPIRIT\nMultishot\nExtra targets: 1 at 35% damage.\nII\nCELESTIAL\nLightning\nLightning jumps: 2 at 50%.\nIII\nDIVINE\nFire Arrow\nDeal 72 fire damage over 2 seconds.\nPreview\nAbsorb\nSave card · Start wave 10\nBuild · 6\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 115,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "phone-effect-0",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        46,
+        48,
+        39
+      ],
+      "issues": [],
+      "text": "Multishot\nI\n\nExtra targets: 1 at 35% damage.\n\nExtra targets\n0 → 1\nClose",
+      "renderer": {
+        "frame": 184,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "phone-effect-2",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        67,
+        42,
+        32
+      ],
+      "issues": [],
+      "text": "Fire Arrow\nIII\n−18\n−18\n−18\n−18\n\nDeal 72 fire damage over 2 seconds.\n\nFire damage\n48 → 72\nClose",
+      "renderer": {
+        "frame": 263,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "phone-effect-1",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        61,
+        46,
+        45
+      ],
+      "issues": [],
+      "text": "Lightning\nII\n\nLightning jumps: 2 at 50% damage each.\n\nLightning jumps\n1 → 2\nClose",
+      "renderer": {
+        "frame": 365,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "phone-attack-claimed",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        64,
+        48,
+        55
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 9 COMPLETE\n+115 GOLD\nClaimed Lightning\nBuild orders available · Build a tower for covering fire\nI\nSPIRIT\nMultishot\nExtra targets: 1 at 35% damage.\nII\nCELESTIAL\nLightning\nLightning jumps: 2 at 50%.\nIII\nDIVINE\nFire Arrow\nDeal 72 fire damage over 2 seconds.\nPreview\nStart wave 10\nBuild · 6\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 477,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        0,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "phone-support",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        69,
+        55,
+        44
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 6 COMPLETE\n+115 GOLD\nChoose a relic\nPick 1 of 3 · Picks left: 1\nIII\nDIVINE\nQuick Reload\nSave 30% on reload time.\nII\nCELESTIAL\nRapid Fire\nGain 20% fire rate.\nI\nSPIRIT\nMana Spring\nRestore 1 extra mana per second.\nPreview\nAbsorb\nSave card · Start wave 7\nBuild · 4\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 122,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "phone-effect-3",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        51,
+        46,
+        35
+      ],
+      "issues": [],
+      "text": "Quick Reload\nIII\n\nReduce reload time by 30%.\n\nReload time (seconds)\nRepeating Crossbow\n1.6 → 1.4\nClose",
+      "renderer": {
+        "frame": 193,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "phone-effect-5",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        51,
+        52,
+        48
+      ],
+      "issues": [],
+      "text": "Mana Spring\nI\n\nRestore 1 extra mana per second.\n\nMana per second\n2 → 3\nClose",
+      "renderer": {
+        "frame": 273,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "phone-effect-4",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        56,
+        44,
+        30
+      ],
+      "issues": [],
+      "text": "Rapid Fire\nII\n\nIncrease fire rate by 20%.\n\nFire rate (shots/s)\nRepeating Crossbow\n5.5 → 6\nClose",
+      "renderer": {
+        "frame": 362,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "phone-support-claimed",
+      "width": 844,
+      "height": 390,
+      "language": "en",
+      "pass": "son-mon",
+      "quiet": false,
+      "contrast": [
+        67,
+        51,
+        40
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 6 COMPLETE\n+115 GOLD\nClaimed Rapid Fire\nBuild orders available · Build a tower for covering fire\nIII\nDIVINE\nQuick Reload\nSave 30% on reload time.\nII\nCELESTIAL\nRapid Fire\nGain 20% fire rate.\nI\nSPIRIT\nMana Spring\nRestore 1 extra mana per second.\nPreview\nStart wave 7\nBuild · 4\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 472,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "portrait-attack",
+      "width": 390,
+      "height": 844,
+      "language": "vi",
+      "pass": "u-minh-coc",
+      "quiet": false,
+      "contrast": [
+        76,
+        60,
+        54
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 9 HOÀN THÀNH\n+115 KIM NGUYÊN\nChọn pháp bảo\nChọn 1 trong 3 · Còn 1 lượt\nI\nLINH PHẨM\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nII\nTIÊN PHẨM\nLôi Điện\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\nIII\nTHẦN PHẨM\nHỏa Tiễn\nGây 72 sát thương lửa trong 2 giây.\nXem thử\nHấp thụ\nGiữ thẻ · Vào đợt 10\nXây dựng · 6\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 117,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "portrait-effect-1",
+      "width": 390,
+      "height": 844,
+      "language": "vi",
+      "pass": "u-minh-coc",
+      "quiet": false,
+      "contrast": [
+        61,
+        48,
+        45
+      ],
+      "issues": [],
+      "text": "Lôi Điện\nII\n\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\n\nMục tiêu sét lan\n1 → 2\nĐóng",
+      "renderer": {
+        "frame": 210,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "portrait-attack-claimed",
+      "width": 390,
+      "height": 844,
+      "language": "vi",
+      "pass": "u-minh-coc",
+      "quiet": false,
+      "contrast": [
+        67,
+        50,
+        48
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 9 HOÀN THÀNH\n+115 KIM NGUYÊN\nĐã nhận Lôi Điện\nCòn lệnh xây dựng · Dựng tháp để hỗ trợ bắn\nI\nLINH PHẨM\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nII\nTIÊN PHẨM\nLôi Điện\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\nIII\nTHẦN PHẨM\nHỏa Tiễn\nGây 72 sát thương lửa trong 2 giây.\nXem thử\nVào đợt 10\nXây dựng · 6\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 315,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        0,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "portrait-support",
+      "width": 390,
+      "height": 844,
+      "language": "vi",
+      "pass": "u-minh-coc",
+      "quiet": false,
+      "contrast": [
+        76,
+        59,
+        50
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 6 HOÀN THÀNH\n+115 KIM NGUYÊN\nChọn pháp bảo\nChọn 1 trong 3 · Còn 1 lượt\nIII\nTHẦN PHẨM\nThần Tốc\nGiảm 30% thời gian nạp đạn.\nII\nTIÊN PHẨM\nLiên Kích\nTăng 20% tốc độ bắn.\nI\nLINH PHẨM\nLinh Tuyền\nHồi thêm 1 linh lực mỗi giây.\nXem thử\nHấp thụ\nGiữ thẻ · Vào đợt 7\nXây dựng · 4\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 126,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "portrait-effect-4",
+      "width": 390,
+      "height": 844,
+      "language": "vi",
+      "pass": "u-minh-coc",
+      "quiet": false,
+      "contrast": [
+        52,
+        45,
+        36
+      ],
+      "issues": [],
+      "text": "Liên Kích\nII\n\nTăng 20% tốc độ bắn.\n\nTốc độ bắn (phát/giây)\nNỏ Liên Châu\n5,5 → 6\nĐóng",
+      "renderer": {
+        "frame": 191,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "portrait-support-claimed",
+      "width": 390,
+      "height": 844,
+      "language": "vi",
+      "pass": "u-minh-coc",
+      "quiet": false,
+      "contrast": [
+        67,
+        50,
+        44
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 6 HOÀN THÀNH\n+115 KIM NGUYÊN\nĐã nhận Liên Kích\nCòn lệnh xây dựng · Dựng tháp để hỗ trợ bắn\nIII\nTHẦN PHẨM\nThần Tốc\nGiảm 30% thời gian nạp đạn.\nII\nTIÊN PHẨM\nLiên Kích\nTăng 20% tốc độ bắn.\nI\nLINH PHẨM\nLinh Tuyền\nHồi thêm 1 linh lực mỗi giây.\nXem thử\nVào đợt 7\nXây dựng · 4\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 295,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "compact-attack",
+      "width": 667,
+      "height": 375,
+      "language": "vi",
+      "pass": "ma-vuc",
+      "quiet": true,
+      "contrast": [
+        67,
+        51,
+        56
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 9 HOÀN THÀNH\n+115 KIM NGUYÊN\nChọn pháp bảo\nChọn 1 trong 3 · Còn 1 lượt\nI\nLINH PHẨM\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nII\nTIÊN PHẨM\nLôi Điện\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\nIII\nTHẦN PHẨM\nHỏa Tiễn\nGây 72 sát thương lửa trong 2 giây.\nXem thử\nHấp thụ\nGiữ thẻ · Vào đợt 10\nXây dựng · 6\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 123,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "compact-effect-1",
+      "width": 667,
+      "height": 375,
+      "language": "vi",
+      "pass": "ma-vuc",
+      "quiet": true,
+      "contrast": [
+        65,
+        50,
+        51
+      ],
+      "issues": [],
+      "text": "Lôi Điện\nII\n\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\n\nMục tiêu sét lan\n1 → 2\nĐóng",
+      "renderer": {
+        "frame": 212,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "compact-attack-claimed",
+      "width": 667,
+      "height": 375,
+      "language": "vi",
+      "pass": "ma-vuc",
+      "quiet": true,
+      "contrast": [
+        66,
+        48,
+        57
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 9 HOÀN THÀNH\n+115 KIM NGUYÊN\nĐã nhận Lôi Điện\nCòn lệnh xây dựng · Dựng tháp để hỗ trợ bắn\nI\nLINH PHẨM\nVạn Tiễn\nBắn thêm 1 mục tiêu với 35% sát thương.\nII\nTIÊN PHẨM\nLôi Điện\nSét lan qua 2 mục tiêu, mỗi lần gây 50%.\nIII\nTHẦN PHẨM\nHỏa Tiễn\nGây 72 sát thương lửa trong 2 giây.\nXem thử\nVào đợt 10\nXây dựng · 6\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 319,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 0,
+      "ranks": [
+        0,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "compact-support",
+      "width": 667,
+      "height": 375,
+      "language": "vi",
+      "pass": "ma-vuc",
+      "quiet": true,
+      "contrast": [
+        70,
+        53,
+        42
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 6 HOÀN THÀNH\n+115 KIM NGUYÊN\nChọn pháp bảo\nChọn 1 trong 3 · Còn 1 lượt\nIII\nTHẦN PHẨM\nThần Tốc\nGiảm 30% thời gian nạp đạn.\nII\nTIÊN PHẨM\nLiên Kích\nTăng 20% tốc độ bắn.\nI\nLINH PHẨM\nLinh Tuyền\nHồi thêm 1 linh lực mỗi giây.\nXem thử\nHấp thụ\nGiữ thẻ · Vào đợt 7\nXây dựng · 4\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 124,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "compact-effect-4",
+      "width": 667,
+      "height": 375,
+      "language": "vi",
+      "pass": "ma-vuc",
+      "quiet": true,
+      "contrast": [
+        60,
+        47,
+        32
+      ],
+      "issues": [],
+      "text": "Liên Kích\nII\n\nTăng 20% tốc độ bắn.\n\nTốc độ bắn (phát/giây)\nNỏ Liên Châu\n5,5 → 6\nĐóng",
+      "renderer": {
+        "frame": 193,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "compact-support-claimed",
+      "width": 667,
+      "height": 375,
+      "language": "vi",
+      "pass": "ma-vuc",
+      "quiet": true,
+      "contrast": [
+        70,
+        52,
+        42
+      ],
+      "issues": [],
+      "text": "Trang chủ\n530\n4\nĐỢT 6 HOÀN THÀNH\n+115 KIM NGUYÊN\nĐã nhận Liên Kích\nCòn lệnh xây dựng · Dựng tháp để hỗ trợ bắn\nIII\nTHẦN PHẨM\nThần Tốc\nGiảm 30% thời gian nạp đạn.\nII\nTIÊN PHẨM\nLiên Kích\nTăng 20% tốc độ bắn.\nI\nLINH PHẨM\nLinh Tuyền\nHồi thêm 1 linh lực mỗi giây.\nXem thử\nVào đợt 7\nXây dựng · 4\nTiến hóa vũ khí\nThành & Phép\nSửa thành\nThành đã đầy máu\n100\nTăng sát thương\nCấp 1 · +20% cơ bản\n100\nChơi thử · Không ghi vào chiến dịch",
+      "renderer": {
+        "frame": 298,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 0,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "tablet-attack",
+      "width": 1024,
+      "height": 768,
+      "language": "en",
+      "pass": "thien-tien-dai",
+      "quiet": false,
+      "contrast": [
+        69,
+        50,
+        54
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 9 COMPLETE\n+115 GOLD\nChoose a relic\nPick 1 of 3 · Picks left: 1\nI\nSPIRIT\nMultishot\nExtra targets: 1 at 35% damage.\nII\nCELESTIAL\nLightning\nLightning jumps: 2 at 50%.\nIII\nDIVINE\nFire Arrow\nDeal 72 fire damage over 2 seconds.\nPreview\nAbsorb\nSave card · Start wave 10\nBuild · 6\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 124,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "tablet-effect-1",
+      "width": 1024,
+      "height": 768,
+      "language": "en",
+      "pass": "thien-tien-dai",
+      "quiet": false,
+      "contrast": [
+        63,
+        48,
+        45
+      ],
+      "issues": [],
+      "text": "Lightning\nII\n\nLightning jumps: 2 at 50% damage each.\n\nLightning jumps\n1 → 2\nClose",
+      "renderer": {
+        "frame": 217,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "tablet-attack-claimed",
+      "width": 1024,
+      "height": 768,
+      "language": "en",
+      "pass": "thien-tien-dai",
+      "quiet": false,
+      "contrast": [
+        68,
+        49,
+        57
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 9 COMPLETE\n+115 GOLD\nClaimed Lightning\nBuild orders available · Build a tower for covering fire\nI\nSPIRIT\nMultishot\nExtra targets: 1 at 35% damage.\nII\nCELESTIAL\nLightning\nLightning jumps: 2 at 50%.\nIII\nDIVINE\nFire Arrow\nDeal 72 fire damage over 2 seconds.\nPreview\nStart wave 10\nBuild · 6\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 326,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        0,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "tablet-support",
+      "width": 1024,
+      "height": 768,
+      "language": "en",
+      "pass": "thien-tien-dai",
+      "quiet": false,
+      "contrast": [
+        72,
+        52,
+        40
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 6 COMPLETE\n+115 GOLD\nChoose a relic\nPick 1 of 3 · Picks left: 1\nIII\nDIVINE\nQuick Reload\nSave 30% on reload time.\nII\nCELESTIAL\nRapid Fire\nGain 20% fire rate.\nI\nSPIRIT\nMana Spring\nRestore 1 extra mana per second.\nPreview\nAbsorb\nSave card · Start wave 7\nBuild · 4\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 127,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "tablet-effect-4",
+      "width": 1024,
+      "height": 768,
+      "language": "en",
+      "pass": "thien-tien-dai",
+      "quiet": false,
+      "contrast": [
+        62,
+        48,
+        32
+      ],
+      "issues": [],
+      "text": "Rapid Fire\nII\n\nIncrease fire rate by 20%.\n\nFire rate (shots/s)\nRepeating Crossbow\n5.5 → 6\nClose",
+      "renderer": {
+        "frame": 197,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "tablet-support-claimed",
+      "width": 1024,
+      "height": 768,
+      "language": "en",
+      "pass": "thien-tien-dai",
+      "quiet": false,
+      "contrast": [
+        71,
+        51,
+        40
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 6 COMPLETE\n+115 GOLD\nClaimed Rapid Fire\nBuild orders available · Build a tower for covering fire\nIII\nDIVINE\nQuick Reload\nSave 30% on reload time.\nII\nCELESTIAL\nRapid Fire\nGain 20% fire rate.\nI\nSPIRIT\nMana Spring\nRestore 1 extra mana per second.\nPreview\nStart wave 7\nBuild · 4\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 310,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "small-attack",
+      "width": 568,
+      "height": 320,
+      "language": "en",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        69,
+        52,
+        55
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 9 COMPLETE\n+115 GOLD\nChoose a relic\nI\nSPIRIT\nMultishot\nExtra targets: 1 at 35% damage.\nII\nCELESTIAL\nLightning\nLightning jumps: 2 at 50%.\nIII\nDIVINE\nFire Arrow\nDeal 72 fire damage over 2 seconds.\nPreview\nAbsorb\nSave card · Start wave 10\nBuild · 6\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 121,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "small-effect-1",
+      "width": 568,
+      "height": 320,
+      "language": "en",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        58,
+        47,
+        45
+      ],
+      "issues": [],
+      "text": "Lightning\nII\n\nLightning jumps: 2 at 50% damage each.\n\nLightning jumps\n1 → 2\nClose",
+      "renderer": {
+        "frame": 213,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 50,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "small-attack-claimed",
+      "width": 568,
+      "height": 320,
+      "language": "en",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        67,
+        50,
+        56
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 9 COMPLETE\n+115 GOLD\nClaimed Lightning\nI\nSPIRIT\nMultishot\nExtra targets: 1 at 35% damage.\nII\nCELESTIAL\nLightning\nLightning jumps: 2 at 50%.\nIII\nDIVINE\nFire Arrow\nDeal 72 fire damage over 2 seconds.\nPreview\nStart wave 10\nBuild · 6\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 324,
+        "calls": 63,
+        "triangles": 19918,
+        "points": 0,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        0,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 9
+    },
+    {
+      "file": "small-support",
+      "width": 568,
+      "height": 320,
+      "language": "en",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        72,
+        54,
+        43
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 6 COMPLETE\n+115 GOLD\nChoose a relic\nIII\nDIVINE\nQuick Reload\nSave 30% on reload time.\nII\nCELESTIAL\nRapid Fire\nGain 20% fire rate.\nI\nSPIRIT\nMana Spring\nRestore 1 extra mana per second.\nPreview\nAbsorb\nSave card · Start wave 7\nBuild · 4\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 123,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "small-effect-4",
+      "width": 568,
+      "height": 320,
+      "language": "en",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        50,
+        41,
+        32
+      ],
+      "issues": [],
+      "text": "Rapid Fire\nII\n\nIncrease fire rate by 20%.\n\nFire rate (shots/s)\nRepeating Crossbow\n5.5 → 6\nClose",
+      "renderer": {
+        "frame": 203,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 45,
+        "textures": 14
+      },
+      "pendingCards": 1,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    },
+    {
+      "file": "small-support-claimed",
+      "width": 568,
+      "height": 320,
+      "language": "en",
+      "pass": "hai-long-quan",
+      "quiet": false,
+      "contrast": [
+        70,
+        52,
+        42
+      ],
+      "issues": [],
+      "text": "Home\n530\n4\nWAVE 6 COMPLETE\n+115 GOLD\nClaimed Rapid Fire\nIII\nDIVINE\nQuick Reload\nSave 30% on reload time.\nII\nCELESTIAL\nRapid Fire\nGain 20% fire rate.\nI\nSPIRIT\nMana Spring\nRestore 1 extra mana per second.\nPreview\nStart wave 7\nBuild · 4\nEvolve weapon\nFort & spells\nRepair fort\nWall already at full health\n100\nBoost damage\nLevel 1 · +20% base\n100\nPractice · Campaign unaffected",
+      "renderer": {
+        "frame": 310,
+        "calls": 59,
+        "triangles": 28714,
+        "points": 0,
+        "lines": 0,
+        "geometries": 47,
+        "textures": 15
+      },
+      "pendingCards": 0,
+      "ranks": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ],
+      "gold": 530,
+      "gems": 4,
+      "cardBreak": false,
+      "wave": 6
+    }
+  ]
+}

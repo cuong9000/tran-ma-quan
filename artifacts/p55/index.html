@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trấn Ma Quan · Pháp bảo 3D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:#ffedca;background:radial-gradient(ellipse at top,#243753,#070f1a 80%);font:16px/1.4 system-ui,sans-serif}
+main{max-width:1360px;margin:auto;padding:0 16px}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0}
+header{justify-content:space-between}
+h1{margin:0;font:bold clamp(20px,2.25vw,32px) Georgia,serif}
+button,a{display:inline-grid;place-items:center;min-height:44px;padding:6px 13px;border:1px solid #856b49;border-radius:9px;background:#0d1a2c;color:inherit;text-decoration:none;font:600 14px system-ui;cursor:pointer}
+a,button[aria-pressed=true]{background:#ffdf9b;color:#231812}
+:is(button,a):is(:focus-visible,:hover){outline:2px solid #5cf0dc;outline-offset:1px}
+figure{margin:0}
+video,img{display:block;width:100%;height:min(56.25vw - 18px,68dvh);object-fit:contain;border:1px solid #b68b56;border-radius:6px;background:#040911}
+figcaption{padding-top:9px;color:#dbe9fc;min-height:2em}
+[hidden]{display:none}
+@media(max-height:550px){main{max-width:100%}nav{flex-wrap:nowrap;overflow:auto}button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Trấn Ma Quan · Pháp bảo 3D</h1>
+ <a href="http://127.0.0.1:5186/?preview=relics&amp;queue=1">Chơi thử hai lượt</a>
+</header>
+<figure>
+ <video controls playsinline preload="metadata" poster="desktop-attack.jpg" src="phap-bao.webm" aria-label="Xem thử và hấp thụ hai pháp bảo"></video>
+ <img hidden alt="">
+ <figcaption aria-live="polite">Lựa chọn, xem thử và hấp thụ Hỏa Tiễn cùng Linh Tuyền qua hai lượt liên tiếp.</figcaption>
+</figure>
+<nav aria-label="Cảnh chụp trong game">
+ <button aria-pressed="true">Video trong game</button>
+ <button data-shot="desktop-attack" data-tip="Vạn Tiễn, Lôi Điện và Hỏa Tiễn với ba phẩm chất." aria-pressed="false">Pháp bảo tấn công</button>
+ <button data-shot="desktop-support" data-tip="Thần Tốc, Liên Kích và Linh Tuyền." aria-pressed="false">Pháp bảo hỗ trợ</button>
+ <button data-shot="desktop-effect-0" data-tip="Mũi tên tách từ mục tiêu đầu tiên và bay đến các bia phụ." aria-pressed="false">Vạn Tiễn</button>
+ <button data-shot="desktop-effect-1" data-tip="Tia sét lan qua từng mục tiêu." aria-pressed="false">Lôi Điện</button>
+ <button data-shot="desktop-effect-2" data-tip="Bốn nhịp cháy trong hai giây. Bậc III tăng tổng sát thương lửa từ 48 lên 72." aria-pressed="false">Hỏa Tiễn</button>
+ <button data-shot="desktop-effect-3" data-tip="So sánh thời gian nạp đạn của vũ khí đang dùng." aria-pressed="false">Thần Tốc</button>
+ <button data-shot="desktop-effect-4" data-tip="Xem tốc độ bắn sau khi tăng bậc." aria-pressed="false">Liên Kích</button>
+ <button data-shot="desktop-effect-5" data-tip="Linh lực hồi mỗi giây gồm mức cơ bản và phần cộng thêm." aria-pressed="false">Linh Tuyền</button>
+ <button data-shot="phone-support" data-tip="Bản tiếng Anh, chạm để chọn rồi nhấn Preview." aria-pressed="false">Điện thoại ngang</button>
+ <button data-shot="portrait-attack" data-tip="Khung thẻ đổi chiều để giữ đủ chỗ cho mô hình và nội dung." aria-pressed="false">Điện thoại dọc</button>
+ <button data-shot="build-phone-midwave" data-tip="Dùng lượt chưa nhận trong đợt 7. Xem thử trước khi trở lại trận." aria-pressed="false">Giữa trận</button>
+ <button data-shot="build-phone-collected" data-tip="Biểu tượng thu nhỏ trong màn tạm dừng được kết xuất từ sáu mô hình 3D." aria-pressed="false">Đã nhận</button>
+</nav>
+</main>
+<script>
+const video=document.querySelector('video'),image=document.querySelector('img')
+const caption=document.querySelector('figcaption'),intro=caption.textContent
+const options=document.querySelectorAll('button')
+for(const choice of options)choice.onclick=()=>{
+ const name=choice.dataset.shot
+ for(const button of options)button.setAttribute('aria-pressed',String(button===choice))
+ video.hidden=!!name
+ image.hidden=!name
+ caption.textContent=choice.dataset.tip||intro
+ if(name){
+  video.pause()
+  image.alt=choice.textContent
+  image.src=name+'.jpg'
+ }else video.play().catch(()=>{})
+}
+</script>
+</body>
+</html>

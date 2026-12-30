@@ -1,0 +1,50 @@
+{
+  "runs": [
+    {
+      "width": 1366,
+      "height": 768,
+      "touch": false,
+      "en": false,
+      "full": [
+        "Sơn Môn",
+        "Hải Long Quan",
+        "U Minh Cốc",
+        "Thiên Tiên Đài",
+        "Ma Vực"
+      ],
+      "checks": [
+        "direct-home",
+        "keyboard-skip",
+        "cancel-in-field",
+        "space-skip",
+        "raid-cancel",
+        "resume-wave7",
+        "legacy-causeway",
+        "game-reduced"
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "en": true,
+      "full": [
+        "Mountain Gate",
+        "Sea Dragon Pass",
+        "Shadow Vale",
+        "Celestial Terrace",
+        "Demon Realm"
+      ],
+      "checks": [
+        "direct-home",
+        "cancel-in-field",
+        "rotation-skip",
+        "raid-cancel",
+        "resume-wave7",
+        "legacy-causeway",
+        "system-reduced"
+      ]
+    }
+  ],
+  "errors": []
+}

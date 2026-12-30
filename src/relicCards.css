@@ -1,0 +1,52 @@
+/* The grade always uses the same text, numeral and metal colour. The
+   elemental colour belongs to the displayed relic and its damage values. */
+.blessing[data-rank="1"]{--grade:#85ffda}
+.blessing[data-rank="2"]{--grade:#e5b6ff}
+.blessing[data-rank="3"]{--grade:#ffdf7c}
+.rewards .rank{
+ color:var(--grade);gap:.5em;min-width:51%;top:1.8%;padding:.27em .96em .32em;
+ background:linear-gradient(155deg,#783910,var(--grade) 31%,#ab7230 56%,var(--grade));
+ font:700 clamp(10px,4.6cqw,22px)/1.15 var(--serif);letter-spacing:.05em
+}
+.rewards .rank:before{background:linear-gradient(110deg,#020b1ef2,#0a1a31cf,#051023f5),var(--grade)}
+.rewards .rank i{
+ color:#fff5cc;font:inherit;letter-spacing:0;border-right:1px solid #fadea872;padding-right:.5em
+}
+.rewards .detail b{font-size:clamp(17px,10.5cqw,46px)}
+.rewards .detail>span{font-size:1.05em}
+.rewards .relic-try{
+ display:flex;position:absolute;right:calc(100% + 24px);align-items:center;justify-content:center;
+ gap:.58em;color:#a3fff1;padding-inline:1em;border-radius:5px;border-block:1px solid #69cdb899;
+ background:linear-gradient(90deg,#08223744,#0b3948cc,#08223744);font-weight:650;white-space:nowrap
+}
+.relic-try i{width:1em;height:1.15em;background:linear-gradient(#fffdc2,#71e9da);clip-path:polygon(5% 3%,95% 50%,5% 97%)}
+.rewards .relic-try:hover{box-shadow:0 0 10px #85ffe849}
+.rewards.still .pick-mark{transition:none}
+@media(min-width:540px) and (max-height:560px) and (min-aspect-ratio:6/5){
+ .rewards .rank{font-size:clamp(9.5px,5.45cqw,12px);padding:.23em 1em .29em}
+ .rewards .detail b{font-size:clamp(14px,10cqw,25px)}
+ .rewards .detail>span{font-size:clamp(10px,6.41cqw,14px)}
+ .rewards .relic-try{font-size:13px;right:calc(100% + 14px)}
+ .rewards #note{bottom:16%;max-width:14vw}
+}
+@media(max-width:539px),(max-aspect-ratio:9/10),(max-width:680px) and (min-height:561px),(max-width:680px) and (max-aspect-ratio:6/5){
+ .rewards .rank{min-width:0;clip-path:none;background:none;padding:0;font-size:clamp(10px,3.1cqw,17px)}
+ .rewards .detail b{font-size:clamp(18px,5.65cqw,30px)}
+ .rewards .detail>span{font-size:1em}
+ .rewards .decision{width:100%;justify-content:center;gap:2%}
+ .rewards .decision .relic-try,.rewards .decision .skip{
+  position:static;width:26%;font-size:clamp(11px,3.15vw,17px);padding-inline:.2em;white-space:normal;line-height:1.2;gap:.26em
+ }
+ .rewards .decision .skip svg{display:none}
+ .rewards .decision .seal{min-width:0;width:43%;font-size:clamp(15px,4.62vw,25px);padding-inline:.9em}
+ .rewards:has(.claimed) .decision .relic-try{position:absolute;right:auto;left:1%}
+}
+@media(max-width:539px) and (max-height:655px){
+ .rewards .detail>span{font-size:11.5px}
+}
+@media(max-width:790px) and (min-aspect-ratio:6/5){
+ .rewards .camp.fortified button.service{padding-inline:4px;line-height:1.06;gap:.25em}
+ .rewards .camp.fortified .service>span:not(.coin){min-width:0;white-space:normal}
+ .rewards .camp.fortified .service small{white-space:normal;text-wrap:balance}
+ .rewards .camp.fortified .service .coin{flex:none;gap:1px;font-size:.92em}
+}

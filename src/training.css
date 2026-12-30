@@ -59,7 +59,7 @@ main.training .wide{position:absolute;top:0;left:0;padding:0 1.55em;font-weight:
 main.training .branch{
  position:absolute;display:grid;justify-items:center;align-content:end;
  font:bold clamp(15px,min(1.87vw,3.34vh),34px)/1.12 var(--serif);
- color:#ffdf96;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation
+ color:#ffdf96;cursor:pointer;min-width:max-content;min-height:44px;touch-action:manipulation;transform:translateX(-50%)
 }
 .training .branch:focus-visible{outline:none}
 .site-label,.site-plus{
@@ -214,4 +214,43 @@ main.training .seal{
  main.training .branch{font-size:clamp(13px,3.55vw,22px);padding:0}
  .upgrade-success{font-size:clamp(13px,3.2vw,19px)}
  .demonstration{width:59%}
+}
+
+/* Projected routes stay on the buildings, with a larger invisible touch area. */
+main.training .city-sanctum,main.training .city-pad{
+ position:absolute;display:grid;place-items:center;min-height:44px;min-width:44px;
+ font:bold clamp(13px,min(1.58vw,3.05vh),31px)/1.13 var(--serif);color:#ffdf96;
+ background:none;border:0;box-shadow:none;touch-action:manipulation
+}
+main.training .city-sanctum{
+ transform:translate(-50%,-80%);align-items:end;white-space:nowrap;height:max(44px,13vh)
+}
+.city-sanctum span,main.training .city-service{
+ color:#ffedaf;background:linear-gradient(#15534f,#03232d) padding-box,var(--gild) border-box;
+ border:2px solid transparent;box-shadow:inset 0 0 0 1px #18170b,0 3px 6px #0009;
+ padding:.28em .73em;text-shadow:0 2px #2d1302;border-radius:2em
+}
+main.training .city-pad{
+ width:max(44px,7vw);height:max(44px,11vh);transform:translate(-50%,-50%);
+}
+.city-pad b{
+ display:grid;place-items:center;transform:rotate(45deg);border-radius:16%;border:2px solid transparent;
+ background:linear-gradient(135deg,#784126,#130f1a) padding-box,var(--gild) border-box;
+ box-shadow:0 2px 4px #0009;width:1.68em;height:1.68em
+}
+.city-pad b span{transform:rotate(-45deg);font-size:1.38em;line-height:1}
+.city-pad.occupied b{transform:translateY(1.14em) rotate(45deg)}
+.city-pad.occupied span{font-size:.85em;color:#ffe9ac}
+main.training .city-service{
+ position:absolute;left:0;top:max(50px,6.5vh);min-height:44px;display:flex;
+ align-items:center;gap:.5em;font:bold clamp(13px,1.32vw,24px)/1.1 var(--serif)
+}
+.city-service .relic-icon{width:1.35em;height:1.35em}
+.city-service b{font-size:.94em;color:#85f9c6}
+.city-sanctum:is(:hover,:focus-visible) span,.city-pad:is(:hover,:focus-visible) b,
+main.training .city-service:is(:hover,:focus-visible){box-shadow:0 0 0 2px #5fefce,0 0 18px #20dfd1}
+@media(max-width:520px){
+ .site-label{padding-inline:.9em}
+ main.training .city-sanctum{font-size:12px;height:65px}
+ main.training .city-pad{height:48px;width:46px;font-size:12px}
 }

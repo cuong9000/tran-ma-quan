@@ -91,13 +91,14 @@ export class DefensePlan{
   return false
  }
 
- html(g:Game,warning:string){
+ html(g:Game,warning:string,fromCity=false){
   const orders=g.garrison.orders(g),bank=g.command.souls(g),i=this.selected
   const site=g.garrison.sites[i],view=this.current(g)
   if(this.choosing&&site)return wardCards(g,site.art)
   const back=i<0?'cards':'overview'
   const title=`<div class="fort-title brass"><strong>Phòng tuyến</strong><small>${campaignNames[g.campaign]}</small></div>`
-  const header=`<header class="fort-top">${btn(back,icon('back')+'<span>Trở lại</span>','return brass')}${title}
+  const backLabel=i<0&&fromCity?'Nội thành':'Trở lại'
+  const header=`<header class="fort-top">${btn(back,icon('back')+'<span>'+backLabel+'</span>','return brass')}${title}
    <div class="fort-bank brass" role="status">${costs(orders)}<i></i>${soulIcon}<span>${bank} Ma Hồn</span></div></header>`
   const note=`<div id="note" role="status">${warning}</div>`
   if(!view){

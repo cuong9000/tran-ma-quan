@@ -121,6 +121,7 @@ export function wind(scene:T.Scene){
    mesh.visible=true
    mesh.geometry.instanceCount=low?Math.ceil(profile.count*.45):profile.count
    state.value.set(time,modes.indexOf(zone),zone==='abyss'||zone==='grove'?1:1-.51*night,1-T.MathUtils.smoothstep(weather,.34,.95))
+   return mesh
   },
   dispose(){release();mat.dispose()}
  }

@@ -235,7 +235,10 @@ export function bastionWall(texture:T.Texture,storeys=2){
  stone.block(0,road-2.16,23.11,7.23,4.16,69,basalt)
  for(let j=0;j<86;j++){
   const z=-10+j*.78
-  for(let i=-2;i<=2;i++)stone.block(i*1.375,road-.101,z,1.35,.202,.755,0x99897a,shade())
+  for(let i=-2;i<=2;i++){
+   const x=i*1.375
+   stone.quad([x-.675,road,z+.3775],[x+.675,road,z+.3775],[x+.675,road,z-.3775],[x-.675,road,z-.3775],0x99897a,shade())
+  }
   for(const s of both)stone.block(s*3.521,road-.06,z,.248,.344,.754,cap)
  }
  for(const s of both)metal.block(s*2.187,road+.01,30.56,.093,.038,52.3,bronze)

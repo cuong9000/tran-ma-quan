@@ -4,13 +4,15 @@ import {gateScene} from './gate'
 import {arsenal} from './arsenal'
 import {icon} from './treasure'
 import type {CampaignRecord} from './save'
-import {campaignNames,mapCampaigns,type Campaign} from './campaigns'
+import {campaignNames,type Campaign} from './campaigns'
 import {weapons} from '../tran-ma-quan-spec/specs/weapons.json'
 import {maxTier} from './progression'
 import {finalWave} from './pass'
-import {clockText,readBest} from './honours'
-import {trials,trialIds} from './challenge'
+import {clockText} from './honours'
+import {trials} from './challenge'
 import './portal.css'
+import './atlas.css'
+import {atlasProgress,type AtlasProgress} from './atlasProgress'
 import {languageSwitch} from './languageUI'
 
 const glyphs={
@@ -64,30 +66,48 @@ function home(s:CampaignRecord|undefined,warning:string,active:Campaign){
   </svg>
  </button>${warning?`<p role="alert" id="note">${warning}</p>`:''}`
 }
-function worldMap(index:number,s?:CampaignRecord){
- const active=mapCampaigns[index]
- const paced=s?.version===2?!!s.battle:!!active&&trialIds.some(id=>readBest(active,id,true))
- const bestMode=active&&[...trialIds].reverse().find(id=>readBest(active,id,paced))||'normal'
- const best=active&&readBest(active,bestMode,paced)
+// One crest per destination. The same buttons move into a compact switcher
+// in the close view, so touch and keyboard always have access to all five.
+const crests=[
+ 'M2 25 11 8l4 7 5-11 10 21H2Zm8-3 6-8 5 8M6 28h20',
+ 'M2 22c6 1 8-14 18-14 6 0 10 5 9 10-4-5-12-4-11 1 0 4 6 3 9 2M3 26q5-4 9-1t9 0q4-2 9 0',
+ 'M16 29V11m0 9L9 14m7 9 7-8M9 22Q3 21 4 15 2 10 9 9q0-6 7-6t7 6q7 1 5 7 0 6-6 6M10 29h12',
+ 'M1 23h24q6 0 4-5t-7-3Q21 5 13 7 7 8 8 15q-6-1-6 4m8 0h6q5 0 3-4t-6 0M8 27h13',
+ 'M15 29C4 26 2 17 9 11q0 4 3 5Q10 10 18 2q-1 6 4 10 2-1 2-4 9 17-5 21 3-6-2-10-5 5-2 10Z'
+]
+const crest=(i:number)=>`<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${crests[i]}"/></svg>`
+
+function worldMap(index:number,records:AtlasProgress[],close:boolean){
+ const {save:s,best,completed}=records[index]
  const [name,terrain,summary]=regions[index]
- const completed=s?s.wave-1+Number(s.version===2&&s.intermission):0
- return `<div class="map-head">${back}<h2>Bản đồ thế giới</h2></div>
- <div class="map-layout">
- <div id="relief" role="group" aria-label="Các vùng">
- ${regions.map(([label],i)=>`<button data-a="region-${i}" type="button" aria-pressed="${i===index}" aria-label="${label}${mapCampaigns[i]?'':' · Chưa mở'}" class="map-pin ${mapCampaigns[i]?'open':''}"><span class="landmark"></span>${mapCampaigns[i]?'<i></i>':icon('lock')}${label}</button>`).join('')}
+ const victories=records.filter(r=>r.best).length
+ return `<div class="map-head">${back}<h2>Bản đồ thế giới</h2>
+  <div class="atlas-score"><span>Đã chinh phục</span><b>${victories} / ${regions.length}</b></div>
  </div>
+ <div id="relief" class="${close?'atlas-close':''}" role="group" aria-label="Các vùng">
+ ${close?`<button type="button" data-a="atlas-wide">${icon('back')}Toàn cảnh</button>`:''}
+ <div class="map-pins">
+ ${regions.map(([label],i)=>{
+   const {best,save}=records[i]
+   return `<button data-a="region-${i}" type="button" aria-pressed="${i===index}" aria-label="${label}" title="${label}" class="map-pin">
+    <span class="landmark"></span>${crest(i)}<span class="pin-name">${label}</span>
+    ${best?`<span class="pin-medal" role="img" aria-label="${best.stars} trên 3 sao">${'★'.repeat(best.stars)}</span>`:save?`<small>${save.wave}/${finalWave}</small>`:''}
+   </button>`
+  }).join('')}
+ </div></div>
  <div class="map-info" aria-live="polite">
+ <div class="atlas-crest" aria-hidden="true">${crest(index)}</div>
  <span class="land-kind">${terrain}</span><h3>${name}</h3>
  <p>${summary}</p>
  ${best?`<div class="map-best">
-  <strong>Kỷ lục${bestMode==='normal'?'':' · '+trials[bestMode].name}</strong>
+  <strong>${best.legacy?'Kỷ lục cũ':'Kỷ lục'}${best.mode==='normal'?'':' · '+trials[best.mode].name}</strong>
   <span role="img" aria-label="${best.stars} trên 3 sao">${'★'.repeat(best.stars)}<b>${'☆'.repeat(3-best.stars)}</b></span>
   ${best.seconds===null?'':`<div>Thời gian <time>${clockText(best.seconds)}</time> · Bắn trúng ${best.accuracy}</div>`}
  </div>`:''}
- ${active?`<div class="itinerary">${s?`${progress(s)}
- <div class="stages" aria-hidden="true">${Array.from({length:finalWave},(_,i)=>`<i class="${i<completed?'won':i===completed?'here':''}"></i>`).join('')}</div>`:finalWave+' đợt liên tiếp'}</div>
- ${s?`<div class="map-play">${play(s)}<button type="button" data-a="raid">Xuất trận</button></div>`:play()}`:`<div class="sealed">${icon('lock')}Chưa mở</div><button type="button" data-a="region-1" class="to-port">${icon('back')}Hải Long Quan</button>`}
- </div></div>`
+ <div class="itinerary">${s?progress(s):finalWave+' đợt liên tiếp'}
+ <div class="stages" aria-hidden="true">${Array.from({length:finalWave},(_,i)=>`<i class="${i<completed?'won':i===completed&&s?'here':''}"></i>`).join('')}</div></div>
+ ${s?`<div class="map-play">${play(s)}<button type="button" data-a="raid">Xuất trận</button></div>`:play()}
+ </div>`
 }
 
 const preference='tmqStartingWeapon'
@@ -103,6 +123,7 @@ function starter(){
 export class Portal{
  page:'home'|'map'|'arsenal'|'new'='home'
  region=1
+ close=false
  equipped=starter()
  weapon=this.equipped
  tier=1
@@ -120,10 +141,11 @@ export class Portal{
   const [kind,value]=a.split('-')
   const id=Number(value)
   if(a==='home'||a==='menu')this.page='home'
-  if(a==='map'){this.page='map';this.region=1}
+  if(a==='map'){this.page='map';this.region=1;this.close=false;this.atlas?.reset()}
+  if(this.page==='map'&&a==='atlas-wide')this.close=false
   if(a==='new'&&s)this.page='new'
   if(a==='arsenal'){this.page='arsenal';this.weapon=this.equipped;this.tier=1}
-  if(this.page==='map'&&kind==='region'&&regions[id])this.region=id
+  if(this.page==='map'&&kind==='region'&&regions[id]){this.region=id;this.close=true}
   if(this.page!=='arsenal')return
   if(kind==='weapon'&&weapons[id]){this.weapon=id;this.tier=1}
   if(kind==='tier'&&Number.isInteger(id)&&id>=1&&id<=maxTier)this.tier=id
@@ -155,8 +177,7 @@ export class Portal{
    section.innerHTML=arsenal(this.weapon,this.tier,this.equipped,s)+(this.temporary?'<div id="note">Chỉ áp dụng cho phiên này</div>':'')
   }else if(this.page==='map'){
    this.atlas??=createAtlas(this.environment)
-   const selected=mapCampaigns[this.region]
-   section.innerHTML=worldMap(this.region,selected?slots[selected]:undefined)
+   section.innerHTML=worldMap(this.region,atlasProgress(slots),this.close)
    this.panel=section.querySelector('#relief')
    this.pins=Array.from(section.querySelectorAll('.map-pin'))
   }else section.innerHTML=home(s,warning,active)
@@ -167,23 +188,27 @@ export class Portal{
   }
  }
 
- render(renderer:T.WebGLRenderer,dt:number,still:boolean,quality:number){
+ resetView(){this.atlas?.reset()}
+ render(renderer:T.WebGLRenderer,dt:number,still:boolean,quality:number,departure?:number){
   const quiet=still||this.reduced.matches
   if(!quiet)this.elapsed+=dt
   const time=quiet?0:this.elapsed
   renderer.info.reset()
   if(!this.panel||!this.atlas){this.gate.render(renderer,time,quiet,quality);return}
-  const {width,height,left,bottom}=this.panel.getBoundingClientRect()
+  const frame=this.panel.getBoundingClientRect()
+  const {width,height}=frame
   if(width<1||height<1)return
-  renderer.setViewport(left,innerHeight-bottom,width,height)
-  this.atlas.render(renderer,width,height,this.region,time)
-  renderer.setViewport(0,0,innerWidth,innerHeight)
+  const arrived=this.atlas.render(renderer,innerWidth,innerHeight,frame,this.region,this.close,time,dt,quiet,quality===0,departure)
+  if(this.close||departure!==undefined)return
+  this.panel.classList.toggle('returning',!arrived)
+  if(!arrived)return
   this.pins.forEach((b,i)=>{
    const pin=this.atlas!.pins[i]
-   const edge=i===3?Math.max(65,Math.min(100,innerWidth*.08)):50
-   const x=Math.round(Math.max(edge,Math.min(width-edge,pin.x*width)))
-   const y=Math.round(Math.min(height-32,pin.y*height))
-   b.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
+   const half=b.offsetWidth/2
+   const x=Math.round(Math.max(half,Math.min(width-half,pin.x)))
+   const y=Math.round(Math.max(22,Math.min(height-22,pin.y+b.offsetHeight*.38)))
+   // Translate before the button press scale so a distant pin stays under the pointer.
+   b.style.translate=`calc(${x}px - 50%) calc(${y}px - 50%)`
   })
  }
  dispose(){this.gate.dispose();this.atlas?.dispose()}

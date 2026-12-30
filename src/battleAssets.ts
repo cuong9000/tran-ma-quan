@@ -1,7 +1,7 @@
 import {ImageLoader,Texture} from 'three'
 import type {Campaign} from './campaigns'
 
-const shared=['bastion','cards','frost','spirit'] as const
+const shared=['bastion','frost','spirit'] as const
 const skies={
  coast:['long-bay','storm'],
  mountain:['son-mon-dusk'],

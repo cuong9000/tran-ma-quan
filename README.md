@@ -1,5 +1,17 @@
 # Trấn Ma Quan · Hải Long Quan, Sơn Môn, U Minh Cốc, Thiên Tiên Đài và Ma Vực
 
+## P53–P58 · Nội thành, pháp bảo, bản đồ và năm trùm
+
+[Chơi Trấn Ma Quan](https://game2.cuongnm.click/) · [Nhật ký phát triển](artifacts/game-progress.md) · [Rà soát trước khi phát hành P58](CONG-VIEC-CON-LAI-P58.md)
+
+| Mốc | Nội dung | Hình ảnh và video |
+| --- | --- | --- |
+| [P58](artifacts/p58/README.md) | Năm trùm có giáp và hiệu ứng riêng khi tụ lực, ra đòn và bị phá chiêu. | [So sánh trước và sau](artifacts/p58/index.html) |
+| [P57](artifacts/p57/README.md) | Camera bay từ bản đồ vào chiến trường. Có thể bỏ qua hoặc quay lại bản đồ. | [Chuyển cảnh](artifacts/p57/index.html) |
+| [P56](artifacts/p56/README.md) | Chọn một trong năm quan trên bản đồ thế giới 3D và xem tiến trình. | [Bản đồ](artifacts/p56/index.html) |
+| [P55](artifacts/p55/README.md) | Xem trước sáu pháp bảo 3D và hiệu ứng theo từng bậc. | [Pháp bảo](artifacts/p55/index.html) |
+| [P53](artifacts/p53/README.md) | Nội thành có cư dân, lính tuần tra, thợ rèn và kiến trúc nhất quán với Phòng tuyến. | [Nội thành](artifacts/p53/index.html) |
+
 ## P46 · Trụ tháp tiên hiệp
 
 Tháp đã xây tự ngắm và bắn từ vũ khí trên mái. Mỗi hệ Nỏ, Lôi, Hỏa và Băng có ba bậc với kỹ năng riêng. Trong **Xây dựng**, chọn bệ để xem trước bậc tiếp theo hoặc mở **Đổi hệ**. Khi giao chiến, xoay sang trái hoặc phải để xem từng cánh.

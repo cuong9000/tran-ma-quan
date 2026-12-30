@@ -1,0 +1,67 @@
+{
+  "runs": [
+    {
+      "touch": false,
+      "before": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "first": [
+        0,
+        1,
+        3,
+        0,
+        0,
+        1
+      ],
+      "final": [
+        0,
+        1,
+        3,
+        0,
+        1,
+        1
+      ],
+      "midWaveResumed": false,
+      "wave": "Đợt 7/10\nLượt 1/4\n00:00\nChặn Hải Ưng\nHạ 0/88",
+      "gold": 840,
+      "gems": 4
+    },
+    {
+      "touch": true,
+      "before": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "first": [
+        0,
+        1,
+        3,
+        0,
+        0,
+        1
+      ],
+      "final": [
+        0,
+        1,
+        3,
+        0,
+        1,
+        1
+      ],
+      "midWaveResumed": true,
+      "wave": "Wave 7/10\nRound 1/4\n00:00\nStop Sea Hawks\nKills 0/88",
+      "gold": 840,
+      "gems": 4
+    }
+  ],
+  "errors": []
+}

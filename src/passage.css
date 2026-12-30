@@ -1,0 +1,44 @@
+/* P57. Keep the atlas frame measurable until its camera has left the map. */
+main.portal.departing{visibility:hidden}
+#passage{
+ --accent:#ffe09a;--arrival:0;--travel:0;
+ position:absolute;inset:0;z-index:30;isolation:isolate;overflow:hidden;
+ pointer-events:auto;touch-action:none;background:linear-gradient(#000e20a6,transparent 20%,transparent 69%,#010a19be);
+ --pad:max(2.3vw,env(safe-area-inset-left),env(safe-area-inset-right));
+}
+#passage[data-zone=coast]{--accent:#a0f8ff}
+#passage[data-zone=grove]{--accent:#baffdb}
+#passage[data-zone=heaven]{--accent:#ffecba}
+#passage[data-zone=abyss]{--accent:#ffaf78}
+#passage button{
+ position:absolute;top:max(3vh,env(safe-area-inset-top));margin:0;
+ min-height:44px;display:flex;align-items:center;gap:.55em;padding:0 1.06em;
+ font:bold clamp(14px,min(1.62vw,3.3vh),29px) Georgia,"Times New Roman",serif;
+ border:0;border-block:1px solid;border-radius:0;
+ border-image:linear-gradient(90deg,transparent,#ffd57f 22%,#fff1b4,#ffd57f 78%,transparent) 1;
+ background:linear-gradient(90deg,transparent,#05192ede 23%,#05192ede 77%,transparent);
+ color:#fff1c4;text-shadow:0 1px 4px #000
+}
+#passage button:is(:hover,:focus-visible){color:white;filter:drop-shadow(0 0 6px #fcb64a)}
+#passage button:focus-visible{outline:2px solid #ffe3a0;outline-offset:1px}
+#passage button svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:2;fill:none}
+#passage .passage-skip{right:var(--pad)}
+#passage .passage-back{left:var(--pad)}
+.passage-place{
+ position:absolute;left:0;right:0;bottom:max(6vh,env(safe-area-inset-bottom));text-align:center;
+ opacity:var(--arrival);transform:translateY(calc((1 - var(--arrival))*1em));
+ background:radial-gradient(ellipse at 50% 56%,#06182acc,transparent 67%);padding:.28em 0;
+ text-shadow:0 2px 4px #021124,0 0 13px #031322;
+ font-size:clamp(12px,min(1.15vw,2.55vh),24px)
+}
+.passage-mark{color:var(--accent);display:flex;align-items:center;justify-content:center;gap:.92em}
+.passage-mark svg{width:2.4em;height:2.4em;filter:drop-shadow(0 1px 3px #08162f)}
+.passage-mark:before,.passage-mark:after{
+ content:"";height:.35em;width:min(13em,23vw);background:linear-gradient(90deg,transparent,var(--accent));
+ clip-path:polygon(0 42%,93% 36%,96% 0,100% 50%,96% 100%,93% 64%,0 58%)
+}
+.passage-mark:after{transform:scaleX(-1)}
+#passage h2{margin:.04em 0 .08em;color:#fff1c6;font:bold clamp(31px,min(5.2vw,8.1vh),98px) "Times New Roman",serif}
+.passage-place span{color:var(--accent);text-transform:uppercase;font-weight:700;letter-spacing:.26em;padding-left:.26em}
+#passage>i{position:absolute;bottom:0;left:0;right:0;height:3px;transform-origin:left;transform:scaleX(var(--travel));background:var(--accent);box-shadow:0 0 9px var(--accent)}
+@media(max-height:470px){.passage-place{bottom:3vh}.passage-mark svg{width:1.75em;height:1.75em}.passage-place span{font-size:10px}}

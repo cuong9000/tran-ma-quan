@@ -1,23 +1,15 @@
 import * as T from 'three'
-import {sites,relief} from './atlasLand'
+import {sites,relief,onApproach} from './atlasLand'
+
+import {atlasCamera} from './atlasCamera'
+import {atlasMonument} from './atlasMonuments'
+import {atlasWeather} from './atlasWeather'
+import {atlasFleet} from './atlasFleet'
+import {disposeBastionScene,pineBough} from './bastionWorld'
 
 const pi=Math.PI,turn=pi*2
-const gold=0xffbd4a,red=0xbe301b,ink=0x17203b,rock=0x95867b,ivory=0xffe8ac
-const jade=0x008c98,purple=0x5738a1,amber=0xffbb21
-const {sin,cos,hypot,max,min}=Math
-
-// A curved tile roof with upturned corners and a profiled gilded ridge.
-function eaves(){
- const g=new T.PlaneGeometry(2,2,12,10).rotateX(-pi/2)
- const p=g.getAttribute('position')
- for(let i=0;i<p.count;i++){
-  const a=p.getX(i),b=Math.abs(p.getZ(i))
-  p.setY(i,(1-b)**2+.49*a**6*(.42+.7*b))
-  p.setX(i,a*(.72+b*.28))
- }
- g.computeVertexNormals()
- return g
-}
+const ivory=0xffe8ac
+const {sin,cos,hypot,max}=Math
 
 export function createAtlas(environment:T.Texture){
  let seed=586
@@ -25,29 +17,32 @@ export function createAtlas(environment:T.Texture){
   seed=(Math.imul(seed,1664525)+1013904223)>>>0
   return seed/4294967296
  }
- const scene=new T.Scene(),camera=new T.OrthographicCamera(-20,20,12,-12,.1,130)
+ const scene=new T.Scene(),flight=atlasCamera()
+ const {camera,pose,focus}=flight
+ const fog=new T.Fog(0x92c1d9,60,100)
+ const sky=[0x9fbbcb,0x71abca,0x64568f,0xebd5ae,0x9f5063].map(c=>new T.Color(c))
+ const horizon=fog.color.clone()
+ scene.fog=fog;scene.background=fog.color
  scene.environment=environment
- scene.environmentIntensity=.31
- const sun=new T.DirectionalLight(0xffe4bc,1.89),rim=new T.DirectionalLight(0xb3edff,.92)
+ scene.environmentIntensity=.43
+ const sun=new T.DirectionalLight(0xffe4bc,2.35),rim=new T.DirectionalLight(0xb3edff,1.25)
  sun.position.set(-7,10,5);rim.position.set(2,3,-4)
- scene.add(new T.HemisphereLight(0xffedce,0x84769a,.67),sun,rim)
- const {ground,clock,sample,map,shade}=relief(rand)
+ scene.add(new T.HemisphereLight(0xffedce,0x84769a,.78),sun,rim)
+ const {ground,clock,sample,map,shade,haze,fogRange}=relief(rand)
  const island=new T.Group()
  scene.add(island);island.add(ground)
- const tile=eaves(),box=new T.BoxGeometry(),crag=new T.DodecahedronGeometry(1),
-       pillar=new T.CylinderGeometry(1,1,1,9),arrow=new T.ConeGeometry(1,1,6),gem=new T.OctahedronGeometry(1),
-       bough=new T.IcosahedronGeometry(1),arch=new T.TorusGeometry(1,.085,6,32)
- const stone=new T.MeshStandardMaterial({roughness:.79}),
-       metal=new T.MeshStandardMaterial({metalness:.52,roughness:.29}),
+ const spray=new T.PlaneGeometry(),arrow=new T.ConeGeometry(1,1,6),gem=new T.OctahedronGeometry(1),
+       bough=new T.IcosahedronGeometry(1)
+ const leaf=new T.MeshLambertMaterial({map:pineBough(),alphaTest:.24,side:T.DoubleSide}),
        light=new T.MeshBasicMaterial({toneMapped:false}),
        bark=new T.MeshLambertMaterial()
- const shapes:T.BufferGeometry[]=[tile,box,crag,pillar,arrow,gem,bough,arch]
- const materials:T.Material[]=[stone,metal,light,bark]
+ const shapes:T.BufferGeometry[]=[spray,arrow,gem,bough]
+ const materials:T.Material[]=[leaf,light,bark]
  // Hold one batch per shape and material. Transform the whole local assembly
  // when fitting the chart rather than stretching the monuments with the coast.
  const batches=new Map<number,{geo:T.BufferGeometry,mat:T.Material,items:[T.Matrix4,number][]}>()
  const local=new T.Object3D(),color=new T.Color()
- function put(geo:T.BufferGeometry,c:number,x:number,y:number,z:number,w:number,h:number,d:number,ry=0,rz=0,mat:T.Material=stone,rx=0){
+ function put(geo:T.BufferGeometry,c:number,x:number,y:number,z:number,w:number,h:number,d:number,ry=0,rz=0,mat:T.Material=bark,rx=0){
   const key=shapes.indexOf(geo)*10+materials.indexOf(mat)
   let bin=batches.get(key)
   if(!bin){bin={geo,mat,items:[]};batches.set(key,bin)}
@@ -66,13 +61,20 @@ export function createAtlas(environment:T.Texture){
  function pine(x:number,y:number,z:number,s:number,a:number,b:number){
   shade(x+s*.21,z-s*.08,s*.93,s*.66,.92)
   put(arrow,0x492c27,x,y+s*.32,z,s*.11,s*.98,s*.11,0,0,bark)
-  put(bough,a,x,y+s*.54,z,s*.51,s*.35,s*.45,s,0,bark)
-  put(bough,b,x-s*.15,y+s*.81,z,s*.37,s*.27,s*.35,0,0,bark)
-  if(s>.55)put(bough,b,x+s*.25,y+s*.62,z+.05,s*.32,s*.23,s*.25,0,0,bark)
+  // Overlapping textured sprays tilted towards both camera elevations.
+  const tall=s>.42&&rand()<.58
+  const layers=tall?4:3
+  for(let j=0;j<layers;j++){
+   const w=s*(tall?1.38-j*.245:1.2-j*.15)
+   const dx=tall?0:sin(5*j)*s*.21
+   const cy=y+s*(.49+j*(tall?.235:.143))
+   put(spray,j===0?a:b,x+dx,cy,z,w,.76*w,1,.27*sin(j+s),.13*sin(j*23+s),leaf,-.58)
+   put(spray,j===0?a:b,x+dx,cy,z,.91*w,.67*w,1,1.53+.8*sin(j*27),0,leaf,-.66)
+  }
  }
  for(let i=0;i<3250;i++){
   const x=rand()*42-21,z=rand()*36-18,h=sample(x,z)
-  if(h<-.28||sites.some(([a,b])=>hypot(a-x,b-z)<2.13))continue
+  if(h<-.28||onApproach(x,z)||sites.some(([a,b])=>hypot(a-x,b-z)<2.35))continue
   const ash=hypot(x-11,z-12)<8
   const spirits=hypot(x,z+10)<6
   if(h<.18||h>1.5||ash||rand()<.13){
@@ -84,176 +86,79 @@ export function createAtlas(environment:T.Texture){
    if(ash&&rand()<.3)put(gem,0xff5822,x,h+.2,z,.095,.56,.09,1,.15,light)
   }else{
    const s=.17+rand()**2*.72
-   const a=spirits?0x311c60:0x103a38,b=spirits?0x9120da:rand()<.11?0xe97215:rand()<.3?0x76962c:0x1a7762
+   const a=spirits?0x4d356c:0x205a50,b=spirits?0x9963bf:rand()<.11?0xf59437:rand()<.3?0x98b055:0x48a888
    pine(x,h-.11,z,s,a,b)
   }
  }
- // Small red-sailed junks give the sea scale.
- for(const [x,z,s] of [[1.6,5,.8],[2.8,6.5,.49],[-.4,9,.61],[-13,10.6,.82],[6.8,-2,.53]]){
-  const y=.21*s
-  shade(x,z,s*1.32,s*.56,.98)
-  put(bough,0x6c3218,x,y,z,s,s*.32,s*.46)
-  put(box,0xa16329,x,y*1.76,z,s*1.53,.07,s*.67)
-  put(box,0x412325,x,y*1.06,z+s*.42,s*1.62,.24*s,.14)
-  for(const side of [-1,1])put(box,0x482725,x+side*s*.79,y*1.48,z,.51*s,.26*s,s*.56,0,side*.43)
-  put(box,ink,x,y+s*.91,z,.074,s*1.75,.074)
-  put(gem,red,x+.28*s,y+s*1.93,z,.35*s,.09*s,.07*s)
-  for(let k=0;k<4;k++){
-   put(box,0xbc2415,x,y+s*(.48+k*.31),z+.07,s*(1.09-.12*k),.32*s,.08,-.18)
-   put(box,0x502118,x,y+s*(.34+k*.31),z+.07,s*(1.09-.12*k),.05,.11,-.18)
+ const ships=atlasFleet(shade)
+ island.add(ships.fleet)
+ // The routes follow the surface, crossing water and mountain passes.
+ const roads=[
+  [sites[0],[-8.1,-4.2],[-5.2,-1.9],[-5,.1],sites[1]],
+  [sites[1],[.7,2.3],[3.4,-2],[3.9,-5.3],sites[2]],
+  [sites[2],[5.9,-7.4],[8.4,-4.7],sites[3]],
+  [sites[3],[10,.8],[10.9,3.2],[12.3,5.9],sites[4]],
+  [sites[1],[.68,8.58],[4.6,10],sites[4]]
+ ].map(points=>{
+  const path=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)))
+  const length=path.getLength()
+  const stones=path.getSpacedPoints(Math.ceil(length/.52)).filter(({x,z})=>
+   sites.every(([a,b])=>hypot(a-x,b-z)>2.45))
+  for(const p of stones){
+   p.y=max(0,sample(p.x,p.z))+.14
+   put(gem,ivory,p.x,p.y,p.z,.11,.085,.115,0,0,light)
   }
- }
- // The route passes through the central anchorage and around each headland.
- for(const coords of [
-  [[-4,5],[-5,.1],[-4,-3],[-7,-5],[-12,-6]],
-  [[-4,5],[.7,2.3],[3.4,-2],[3.9,-5.3],[2,-9]],
-  [[3.9,-5.3],[6,-4.9],[8,-3.6],[13,-4]],
-  [[3.4,-2],[6,.4],[10,2.1],[12.3,5.9],[10,10]],
-  [[-4,5],[.68,8.58],[4.6,10],[9,10]]
- ]){
-  const line=new T.CatmullRomCurve3(coords.map(([x,z])=>new T.Vector3(x,0,z)))
-  for(const {x,z} of line.getSpacedPoints(Math.ceil(line.getLength()/.43))){
-   if(sample(x,z)<-.13)put(gem,ivory,x,.048,z,.084,.055,.11,0,0,light)
+  return new T.CatmullRomCurve3(stones)
+ })
+ // Carved ridges in the distance, behind the northern sea.
+ for(let i=0;i<125;i++){
+  const x=rand()*92-46,z=-21-rand()*21,h=2+rand()**2*9
+  for(let j=0;j<4;j++){
+   const w=.6+rand()*1.9
+   put(bough,0x425571,x+j*.64,-1,z+rand(),w,h*(1-.19*j),w,rand(),rand()*.22,bark)
   }
  }
  bake(island)
-
- function pagoda(x:number,y:number,z:number,size:number,levels:number,roof:number){
-  const w=size
-  for(let i=0;i<levels;i++){
-   const r=w*(1-i*.135)
-   put(box,ink,x,y+r*.32,z,r*1.22,r*.72,r*.85)
-   put(box,0x60170f,x,y+r*.31,z,r*1.2,r*.47,r*.91)
-   for(let j=-2;j<=2;j++)put(box,j===0?ivory:amber,x+j*.23*r,y+.29*r,z+.464*r,r*.145,r*.30,.04,0,0,light)
-   put(box,gold,x,y+.03,z,1.55*r,r*.08,1.08*r,0,0,metal)
-   put(box,ink,x,y+.05,z+.59*r,1.44*r,.057*r,.085*r)
-   put(box,0x421a14,x,y+.53*r,z,1.43*r,.12*r,r*1.03)
-   for(let j=-3;j<=3;j++)put(box,red,x+j*.215*r,y+.14*r,z+.59*r,.049*r,.22*r,.048*r)
-   for(const sign of [-1,1]){
-    put(box,red,x+sign*.62*r,y+.30*r,z+.42*r,.095*r,.61*r,.115*r)
-    put(box,gold,x+sign*.62*r,y+.13*r,z+.42*r,.12*r,.15*r,.14*r)
-   }
-   put(tile,gold,x,y+.57*r,z,r*1.055,.50*r,r*.79,0,0,metal)
-   put(tile,roof,x,y+.615*r,z,r,.53*r,r*.73,0,0,metal)
-   for(let j=-4;j<=4;j++){
-    const a=j/4,b=.45*(a**6)
-    put(box,j%4===0?gold:0x152038,x+.91*r*a,y+(.695+b)*r,z+.539*r,.039*r,.035*r,.46*r,0,0,metal,.32)
-    put(box,j%4===0?gold:0x152038,x+.79*r*a,y+(.93+b*.67)*r,z+.17*r,.038*r,.032*r,.55*r,0,0,metal,.92)
-   }
-   put(box,gold,x,y+1.16*r,z,r*1.47,r*.09,r*.11,0,0,metal)
-   for(const sign of [-1,1]){
-    put(gem,gold,x+sign*.81*r,y+1.245*r,z,.085*r,.22*r,.10*r,0,-sign*.8,metal)
-    put(gem,amber,x+sign*.80*r,y+.55*r,z+.52*r,.10*r,.17*r,.10*r,0,0,light)
-   }
-   y+=r
-  }
-  put(gem,gold,x,y+w*.32,z,.115*w,.41*w,.115*w,0,0,metal)
- }
- function flag(x:number,y:number,z:number,s:number){
-  put(pillar,gold,x,y+s*.9,z,.037*s,s*1.85,.037*s)
-  put(gem,gold,x,y+s*1.93,z,.105*s,s*.23,.105*s)
-  put(box,red,x+s*.29,y+s*1.29,z,.61*s,.86*s,.08,-.22)
-  put(gem,amber,x+s*.29,y+s*1.29,z+.061,.13*s,.3*s,.05,0,0,light)
- }
- const markers: T.Group[]=[]
- for(let i=0;i<5;i++){
-  const [sx,sz]=sites[i]
-  shade(sx+.62,sz-.39,3.33,2.19,1)
-  shade(sx+1.02,sz-.41,2.64,1.83,.85)
-  const mount=new T.Group()
-  markers.push(mount);scene.add(mount)
-  if(i===0||i===1){
-   const w=i===1?2.2:1.84
-   put(box,ink,0,.14,0,w*2,.60,1.51)
-   put(box,rock,0,.41,0,w*2,.43,1.47)
-   put(box,ivory,0,.68,0,w*2.08,.093,1.56)
-   for(let j=-6;j<=6;j++)put(box,rock,j*w/7,.79,.67,.2,.23,.22)
-   for(let j=0;j<5;j++)put(box,0xd5b281,0,.25-j*.08,.86+.12*j,1.22,.14,.35)
-   put(box,ink,0,.41,.78,.74,.76,.10)
-   put(box,red,0,.39,.86,.49,.59,.04)
-   put(box,amber,0,.61,.89,.22,.19,.04,0,0,light)
-   for(const d of [-1,1])for(let k=0;k<3;k++)put(box,ink,d*(.57+k*.29),.43,.75,.095,.15,.05)
-   for(const d of [-1,1]){
-    put(box,rock,d*w*.83,.30,0,.77,1.11,1.73)
-    put(box,ivory,d*w*.83,.81,0,.85,.12,1.8)
-    pagoda(d*w*.83,.86,.01,i===0?.90:.70,i===0?2:1,i===0?red:jade)
-    flag(d*w*1.08,.48,.71,.86)
-   }
-   pagoda(0,.76,0,i===1?1.42:1,i===1?3:1,i===1?0x115786:0x176953)
-   if(i===1)for(const d of [-1,1])pagoda(d*1.31,.45,-1.12,.76,2,jade)
-  }
-  if(i===2){
-   // Spreading plum canopy framing a luminous, broken spirit gate.
-   for(let j=0;j<9;j++){
-    const a=turn*j/9,r=1.38+.57*rand(),x=r*cos(a),z=-.97+sin(a)*r*.64
-    const y=.98+rand()*1.64
-    put(pillar,0x39203f,x*.68,y*.44,z,.157,y*1.33,.15,0,-.25*x)
-    for(let k=0;k<14;k++){
-     const c=k<5?0x511760:k<12?0x982ed5:0xff99f5
-     put(crag,c,x+(rand()-.5)*1.47,y+k*.077,z+(rand()-.5)*1.25,.49,.33,.48,rand()*turn)
-    }
-   }
-   for(const r of [1.17,1.01])put(arch,r>1.1?gold:0x91faff,0,1.22,.95,r,r,r,0,0,r>1.1?metal:light)
-   put(gem,0xb2ffff,0,1.22,.68,.30,.8,.32,0,0,light)
-   for(const d of [-1,1])pagoda(d*1.35,.08,.79,.62,1,purple)
-  }
-  if(i===3){
-   // Three floating terraces. The polished stone tapers below the court.
-   for(const d of [-1,0,1]){
-    const r=d?.76:1.27,x=d*1.86,y=d===0?1.55:d===1?2.36:1.16
-    put(arrow,0x366473,x,y-.72*r,0,r,1.58*r,r,0,pi)
-    put(pillar,ivory,x,y,0,r,.22,r)
-    put(pillar,gold,x,y+.14,0,r*1.02,.095,r*1.02)
-    pagoda(x,y+.20,0,r*.83,d?1:2,jade)
-    for(let j=-3;j<=3;j++){
-     const drop=y*.86-rand()*.39
-     put(box,j%2?0x64bfc9:0xb6faff,x+j*.095*r,y-.5*drop,r*.987,.084*r,drop,.06,0,0,light)
-     put(gem,0x72c8d9,x+j*.095*r,y-drop-.08,r*.987,.036,.11,.048,0,0,light)
-    }
-   }
-  }
-  if(i===4){
-   for(let j=0;j<20;j++){
-    const a=j/20*turn,x=1.82*cos(a),z=1.08*sin(a),h=1.88-z+rand()*.93
-    put(gem,0x35202e,x,.29,z,.65,h,.61,a,-x*.18)
-    put(gem,0xff450b,x,.29,z+.46,.13,h*.78,.11,a,-x*.18,light)
-   }
-   pagoda(0,.40,0,1.38,3,0x521527)
-   for(let j=-1;j<=1;j++)put(gem,0xff8013,j*.48,1.1,1.18,.22,1.19,.18,0,-j*.29,light)
-  }
-  bake(mount)
- }
+ const markers=sites.map(([x,z],i)=>{
+  const mount=new T.Group(),monument=atlasMonument(i),weather=atlasWeather(i)
+  shade(x+.45,z-.23,3.3,2.7,1)
+  mount.add(monument.root,weather.root)
+  mount.position.set(x,.56,z)
+  monument.root.rotation.y=[.17,-.22,.13,-.22,.12][i]
+  scene.add(mount)
+  return {mount,monument,weather}
+ })
 
  const aura=new T.Group()
  scene.add(aura)
  const runes=new T.MeshBasicMaterial({color:0xffdd74,toneMapped:false,transparent:true,opacity:.94,depthWrite:false})
- for(const [inner,outer] of [[2.61,2.72],[3.09,3.14]]){
+ for(const [inner,outer] of [[2.41,2.48],[2.81,2.85]]){
   const edge=new T.Mesh(new T.RingGeometry(inner,outer,72),runes)
   edge.rotation.x=-pi/2
   aura.add(edge)
  }
  for(let i=0;i<12;i++){
   const a=i*turn/12
-  put(gem,ivory,2.89*cos(a),0,2.89*sin(a),.34,.10,.17,-a,0,light)
+  put(gem,ivory,2.66*cos(a),0,2.66*sin(a),.19,.09,.13,-a,0,light)
  }
  bake(aura)
  // Semi-transparent gold light well, feathered upwards to silhouette the
  // current destination. Use the same on-screen size as the compass below.
- const well=new T.CylinderGeometry(3.12,2.7,2.64,48,1,true)
+ const well=new T.CylinderGeometry(2.86,2.46,2.64,48,1,true)
  const wash=new T.ShaderMaterial({
   side:T.DoubleSide,depthWrite:false,transparent:true,blending:T.AdditiveBlending,
-  uniforms:{clock},
+  uniforms:{clock,opacity:{value:1}},
   vertexShader:`
    varying vec2 v;
    void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
   `,
   fragmentShader:`
-   uniform float clock;
+   uniform float clock,opacity;
    varying vec2 v;
    void main(){
     float bands=.5+.5*cos(v.x*201.06193+clock*1.5);
     float glow=pow(1.-v.y,2.)*(.19+.23*pow(bands,15.));
-    gl_FragColor=vec4(1.,.64,.18,glow);
+    gl_FragColor=vec4(1.,.64,.18,glow*opacity);
    }
   `
  })
@@ -270,7 +175,7 @@ export function createAtlas(environment:T.Texture){
  c.fillStyle=gradient;c.fillRect(0,0,128,128)
  shadow.map=new T.CanvasTexture(canvas)
  const pad=new T.PlaneGeometry(7.4,5.6).rotateX(-pi/2)
- for(const m of markers){
+ for(const {mount:m} of markers){
   const contact=new T.Mesh(pad,shadow)
   contact.position.set(.42,.014,-.14);m.add(contact)
  }
@@ -285,46 +190,61 @@ export function createAtlas(environment:T.Texture){
   local.updateMatrix();clouds.setMatrixAt(j,local.matrix)
  }
  island.add(clouds)
+ const beacons=roads.map(()=>{
+  const material=new T.SpriteMaterial({map:shadow.map,color:0xffbc54,transparent:true,depthWrite:false,
+   blending:T.AdditiveBlending,toneMapped:false})
+  const sprite=new T.Sprite(material)
+  sprite.scale.setScalar(1.18)
+  island.add(sprite)
+  return sprite
+ })
  const pins=sites.map(()=>({x:0,y:0}))
  const pin=new T.Vector3()
  return {
-  pins,
-  render(renderer:T.WebGLRenderer,width:number,height:number,selected:number,time:number){
-   const aspect=width/height,span=40/aspect
-   // For taller screens expand the distance between islands along the view.
-   const depth=min(.75,max(.54,1/aspect))
-   const stretch=span/(depth*32)
+  pins,reset:flight.reset,
+  render(renderer:T.WebGLRenderer,width:number,height:number,frame:DOMRect,selected:number,close:boolean,
+   time:number,dt:number,quiet:boolean,low:boolean,departure?:number){
+   const arrived=flight.update(width,height,frame,selected,close,dt,quiet,departure)
+   const {stretch,distance}=pose
    island.scale.z=stretch
-   camera.top=span*.5;camera.bottom=-camera.top
-   camera.position.set(.64*sin(time*.18),depth*64,64*Math.sqrt(1-depth*depth))
-   camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld()
-   for(const [i,[x,z]] of sites.entries()){
-    const m=markers[i]
-    m.position.set(x,.56,z*stretch)
-    m.rotation.y=(i===1?-.32:.31)+sin(.32*time)*.025
-    const k=min(1.23,max(.74,1.84/aspect))
-    m.scale.setScalar(i===2?k*min(1,1.58/aspect):k)
-    if(i===3)m.position.y+=.16*sin(time*1.25)
-    pin.set(x,.56,z*stretch).project(camera)
-    pins[i].x=(pin.x+1)/2
-    pins[i].y=min(1-23/height,(1-pin.y)/2+max(.077,24/height))
+   fog.near=distance-(1-pose.close)*2
+   fog.far=distance+T.MathUtils.lerp(38,18,pose.close)
+   fog.color.copy(horizon)
+   for(let i=0;i<sites.length;i++){
+    const [x,z]=sites[i],{mount,monument,weather}=markers[i]
+    mount.position.z=z*stretch
+    // Hide distant sprites behind the haze during the final approach.
+    mount.visible=pose.close<.92||camera.position.distanceTo(mount.position)<fog.far
+    if(mount.visible){
+     monument.update(time,focus[i])
+     weather.update(time,focus[i],low)
+    }
+    fog.color.lerp(sky[i],focus[i])
+    pin.set(x,.56,z*stretch+2).project(camera)
+    pins[i].x=(pin.x+1)*width/2-frame.left
+    pins[i].y=(1-pin.y)*height/2-frame.top
    }
-   aura.position.copy(markers[selected].position)
-   aura.position.y=.81
-   aura.scale.copy(markers[selected].scale)
+   fogRange.value.set(fog.near,fog.far)
+   haze.value.copy(fog.color).convertLinearToSRGB()
+   aura.position.copy(markers[selected].mount.position)
+   aura.position.y=.78
    aura.rotation.y=time*.23
+   aura.visible=pose.close<.98
+   point.intensity=4.8*(1-pose.close)
    clouds.position.x=sin(time*.087)*1.16
    clouds.position.z=cos(time*.113)*.54
-   runes.opacity=.84+.16*sin(time*2)
+   runes.opacity=(.84+.16*sin(time*2))*(1-pose.close)
+   wash.uniforms.opacity.value=1-pose.close
    clock.value=time
+   ships.update(time)
+   for(let i=0;i<roads.length;i++){
+    const beacon=beacons[i],t=(time*.095+i*.39)%1
+    roads[i].getPoint(t,beacon.position)
+    beacon.material.opacity=sin(t*pi)*(1-pose.close)
+   }
    renderer.render(scene,camera)
+   return arrived
   },
-  dispose(){
-   scene.traverse(obj=>{if(obj instanceof T.InstancedMesh)obj.dispose()})
-   for(const shape of [...shapes,pad,well,ground.geometry])shape.dispose()
-   for(const child of aura.children)if(child instanceof T.Mesh&&child.geometry instanceof T.RingGeometry)child.geometry.dispose()
-   shadow.map?.dispose();map.dispose()
-   for(const m of [...materials,runes,shadow,mist,wash,ground.material])m.dispose()
-  }
+  dispose(){disposeBastionScene(scene,environment);map.dispose()}
  }
 }

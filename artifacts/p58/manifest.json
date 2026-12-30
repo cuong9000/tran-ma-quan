@@ -1,0 +1,75 @@
+{
+ "runId": "p58-1798622815996",
+ "captures": [
+  {
+   "mode": "desktop",
+   "width": 1280,
+   "height": 720,
+   "zone": "mountain",
+   "file": "desktop-mountain.jpg"
+  },
+  {
+   "mode": "desktop",
+   "width": 1280,
+   "height": 720,
+   "zone": "coast",
+   "file": "desktop-coast.jpg"
+  },
+  {
+   "mode": "desktop",
+   "width": 1280,
+   "height": 720,
+   "zone": "grove",
+   "file": "desktop-grove.jpg"
+  },
+  {
+   "mode": "desktop",
+   "width": 1280,
+   "height": 720,
+   "zone": "heaven",
+   "file": "desktop-heaven.jpg"
+  },
+  {
+   "mode": "desktop",
+   "width": 1280,
+   "height": 720,
+   "zone": "abyss",
+   "file": "desktop-abyss.jpg"
+  },
+  {
+   "mode": "touch",
+   "width": 844,
+   "height": 390,
+   "zone": "mountain",
+   "file": "touch-mountain.jpg"
+  },
+  {
+   "mode": "touch",
+   "width": 844,
+   "height": 390,
+   "zone": "coast",
+   "file": "touch-coast.jpg"
+  },
+  {
+   "mode": "touch",
+   "width": 844,
+   "height": 390,
+   "zone": "grove",
+   "file": "touch-grove.jpg"
+  },
+  {
+   "mode": "touch",
+   "width": 844,
+   "height": 390,
+   "zone": "heaven",
+   "file": "touch-heaven.jpg"
+  },
+  {
+   "mode": "touch",
+   "width": 844,
+   "height": 390,
+   "zone": "abyss",
+   "file": "touch-abyss.jpg"
+  }
+ ]
+}

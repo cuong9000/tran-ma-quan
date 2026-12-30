@@ -1,0 +1,235 @@
+{
+  "size": {
+    "width": 1152,
+    "height": 648
+  },
+  "frames": 1207,
+  "bytes": 11975229,
+  "events": [
+    {
+      "name": "approach",
+      "frames": 43,
+      "phase": "menu",
+      "passage": {
+        "zone": "coast",
+        "seconds": 0.6402999999999998,
+        "landing": 0,
+        "veil": 0,
+        "field": false,
+        "dolly": 0.45091549295774636,
+        "title": 0,
+        "progress": 0.17446866485013618
+      },
+      "seconds": 0,
+      "simTime": 0,
+      "calls": 50,
+      "triangles": 248272,
+      "textures": 10,
+      "geometries": 39,
+      "contrast": [
+        56,
+        47,
+        49
+      ]
+    },
+    {
+      "name": "clouds-coast",
+      "frames": 54,
+      "phase": "menu",
+      "passage": {
+        "zone": "coast",
+        "seconds": 1.1002999999999998,
+        "landing": 0,
+        "veil": 0.3194704439128839,
+        "field": false,
+        "dolly": 0.7748591549295774,
+        "title": 0,
+        "progress": 0.29980926430517707
+      },
+      "seconds": 0,
+      "simTime": 0,
+      "calls": 43,
+      "triangles": 247597,
+      "textures": 11,
+      "geometries": 41,
+      "contrast": [
+        44,
+        47,
+        50
+      ]
+    },
+    {
+      "name": "arrival-coast",
+      "frames": 83,
+      "phase": "menu",
+      "passage": {
+        "zone": "coast",
+        "seconds": 2.2072000000000007,
+        "landing": 0.349866666666667,
+        "veil": 0,
+        "field": true,
+        "dolly": 1,
+        "title": 1,
+        "progress": 0.6014168937329702
+      },
+      "seconds": 0,
+      "simTime": 0,
+      "calls": 13,
+      "triangles": 75058,
+      "textures": 15,
+      "geometries": 54,
+      "contrast": [
+        39,
+        45,
+        50
+      ]
+    },
+    {
+      "name": "arrival-mountain",
+      "frames": 268,
+      "phase": "menu",
+      "passage": {
+        "zone": "mountain",
+        "seconds": 1.8205999999999987,
+        "landing": 0.3424888888888883,
+        "veil": 0,
+        "field": true,
+        "dolly": 1,
+        "title": 1,
+        "progress": 0.5516969696969694
+      },
+      "seconds": 0,
+      "simTime": 0.7870000000000003,
+      "calls": 11,
+      "triangles": 81966,
+      "textures": 31,
+      "geometries": 117,
+      "contrast": [
+        45,
+        33,
+        31
+      ]
+    },
+    {
+      "name": "clouds-grove",
+      "frames": 451,
+      "phase": "menu",
+      "passage": {
+        "zone": "grove",
+        "seconds": 0.7267999999999996,
+        "landing": 0,
+        "veil": 0.3079140062495404,
+        "field": false,
+        "dolly": 0.6921904761904757,
+        "title": 0,
+        "progress": 0.22024242424242413
+      },
+      "seconds": 0,
+      "simTime": 1.5338999999999985,
+      "calls": 16,
+      "triangles": 184561,
+      "textures": 31,
+      "geometries": 117,
+      "contrast": [
+        34,
+        48,
+        37
+      ]
+    },
+    {
+      "name": "arrival-grove",
+      "frames": 512,
+      "phase": "menu",
+      "passage": {
+        "zone": "grove",
+        "seconds": 1.8405999999999991,
+        "landing": 0.35137777777777734,
+        "veil": 0,
+        "field": true,
+        "dolly": 1,
+        "title": 1,
+        "progress": 0.5577575757575756
+      },
+      "seconds": 0,
+      "simTime": 1.5338999999999985,
+      "calls": 13,
+      "triangles": 112786,
+      "textures": 32,
+      "geometries": 126,
+      "contrast": [
+        27,
+        62,
+        68
+      ]
+    },
+    {
+      "name": "arrival-heaven",
+      "frames": 781,
+      "phase": "menu",
+      "passage": {
+        "zone": "heaven",
+        "seconds": 1.8205000000000007,
+        "landing": 0.3424444444444447,
+        "veil": 0,
+        "field": true,
+        "dolly": 1,
+        "title": 1,
+        "progress": 0.5516666666666669
+      },
+      "seconds": 0,
+      "simTime": 2.4409999999999976,
+      "calls": 18,
+      "triangles": 83298,
+      "textures": 33,
+      "geometries": 135,
+      "contrast": [
+        52,
+        40,
+        39
+      ]
+    },
+    {
+      "name": "arrival-abyss",
+      "frames": 1050,
+      "phase": "menu",
+      "passage": {
+        "zone": "abyss",
+        "seconds": 1.8206999999999967,
+        "landing": 0.3425333333333318,
+        "veil": 0,
+        "field": true,
+        "dolly": 1,
+        "title": 1,
+        "progress": 0.5517272727272717
+      },
+      "seconds": 0,
+      "simTime": 3.2278999999999956,
+      "calls": 9,
+      "triangles": 37830,
+      "textures": 34,
+      "geometries": 140,
+      "contrast": [
+        45,
+        28,
+        28
+      ]
+    },
+    {
+      "name": "battle",
+      "frames": 1188,
+      "phase": "combat",
+      "seconds": 0.8466999999999898,
+      "simTime": 4.888199999999983,
+      "calls": 38,
+      "triangles": 144564,
+      "textures": 40,
+      "geometries": 165,
+      "contrast": [
+        55,
+        31,
+        24
+      ]
+    }
+  ],
+  "errors": []
+}

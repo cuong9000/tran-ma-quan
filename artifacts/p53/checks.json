@@ -1,0 +1,1307 @@
+{
+  "errors": [],
+  "samples": [
+    {
+      "id": "phone",
+      "name": "city",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        59,
+        47,
+        50
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 82,
+        "calls": 149,
+        "triangles": 277782,
+        "points": 156,
+        "lines": 0,
+        "geometries": 120,
+        "textures": 27
+      }
+    },
+    {
+      "id": "phone",
+      "name": "guardian",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        42,
+        45,
+        49
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 124,
+        "calls": 11,
+        "triangles": 22418,
+        "points": 0,
+        "lines": 0,
+        "geometries": 131,
+        "textures": 28
+      }
+    },
+    {
+      "id": "phone",
+      "name": "smithy",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        60,
+        53,
+        45
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 150,
+        "calls": 100,
+        "triangles": 239132,
+        "points": 156,
+        "lines": 0,
+        "geometries": 131,
+        "textures": 28
+      }
+    },
+    {
+      "id": "phone",
+      "name": "ward",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        69,
+        51,
+        44
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 207,
+        "calls": 131,
+        "triangles": 267720,
+        "points": 156,
+        "lines": 0,
+        "geometries": 168,
+        "textures": 30
+      }
+    },
+    {
+      "id": "phone",
+      "name": "front",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        58,
+        44,
+        43
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 245,
+        "calls": 148,
+        "triangles": 276426,
+        "points": 156,
+        "lines": 0,
+        "geometries": 168,
+        "textures": 30
+      }
+    },
+    {
+      "id": "phone",
+      "name": "gate",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        63,
+        50,
+        43
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 296,
+        "calls": 142,
+        "triangles": 272438,
+        "points": 156,
+        "lines": 0,
+        "geometries": 169,
+        "textures": 30
+      }
+    },
+    {
+      "id": "phone",
+      "name": "foundations",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        55,
+        45,
+        50
+      ],
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 86,
+        "calls": 63,
+        "triangles": 153210,
+        "points": 156,
+        "lines": 0,
+        "geometries": 56,
+        "textures": 20
+      }
+    },
+    {
+      "id": "phone",
+      "name": "plan",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        46,
+        39,
+        41
+      ],
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 166,
+        "calls": 66,
+        "triangles": 154676,
+        "points": 156,
+        "lines": 1983,
+        "geometries": 73,
+        "textures": 21
+      }
+    },
+    {
+      "id": "phone",
+      "name": "assembly",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        50,
+        48,
+        47
+      ],
+      "gold": 2940,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 189,
+        "calls": 67,
+        "triangles": 155948,
+        "points": 156,
+        "lines": 0,
+        "geometries": 75,
+        "textures": 20
+      }
+    },
+    {
+      "id": "phone",
+      "name": "finished",
+      "width": 844,
+      "height": 390,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "hai-long-quan",
+      "deviation": [
+        53,
+        44,
+        46
+      ],
+      "gold": 2940,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 226,
+        "calls": 64,
+        "triangles": 153554,
+        "points": 156,
+        "lines": 0,
+        "geometries": 75,
+        "textures": 22
+      }
+    },
+    {
+      "id": "portrait",
+      "name": "city",
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "quiet": false,
+      "pass": "ma-vuc",
+      "deviation": [
+        60,
+        45,
+        41
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 86,
+        "calls": 135,
+        "triangles": 230528,
+        "points": 156,
+        "lines": 0,
+        "geometries": 113,
+        "textures": 24
+      }
+    },
+    {
+      "id": "portrait",
+      "name": "guardian",
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "quiet": false,
+      "pass": "ma-vuc",
+      "deviation": [
+        51,
+        53,
+        57
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 146,
+        "calls": 11,
+        "triangles": 22418,
+        "points": 0,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 25
+      }
+    },
+    {
+      "id": "portrait",
+      "name": "smithy",
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "quiet": false,
+      "pass": "ma-vuc",
+      "deviation": [
+        53,
+        44,
+        41
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 190,
+        "calls": 80,
+        "triangles": 166062,
+        "points": 156,
+        "lines": 0,
+        "geometries": 124,
+        "textures": 25
+      }
+    },
+    {
+      "id": "portrait",
+      "name": "ward",
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "quiet": false,
+      "pass": "ma-vuc",
+      "deviation": [
+        54,
+        50,
+        43
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 263,
+        "calls": 73,
+        "triangles": 197048,
+        "points": 156,
+        "lines": 0,
+        "geometries": 161,
+        "textures": 27
+      }
+    },
+    {
+      "id": "portrait",
+      "name": "front",
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "quiet": false,
+      "pass": "ma-vuc",
+      "deviation": [
+        53,
+        42,
+        39
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 327,
+        "calls": 135,
+        "triangles": 230528,
+        "points": 156,
+        "lines": 0,
+        "geometries": 161,
+        "textures": 27
+      }
+    },
+    {
+      "id": "portrait",
+      "name": "gate",
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "quiet": false,
+      "pass": "ma-vuc",
+      "deviation": [
+        64,
+        46,
+        35
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 390,
+        "calls": 111,
+        "triangles": 215764,
+        "points": 156,
+        "lines": 0,
+        "geometries": 162,
+        "textures": 27
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "city",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        63,
+        52,
+        50
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 79,
+        "calls": 141,
+        "triangles": 257556,
+        "points": 156,
+        "lines": 0,
+        "geometries": 116,
+        "textures": 26
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "guardian",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        51,
+        53,
+        56
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 107,
+        "calls": 11,
+        "triangles": 22418,
+        "points": 0,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 27
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "smithy",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        65,
+        55,
+        43
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 142,
+        "calls": 84,
+        "triangles": 213626,
+        "points": 156,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 27
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "ward",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        68,
+        55,
+        48
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 187,
+        "calls": 98,
+        "triangles": 239226,
+        "points": 156,
+        "lines": 0,
+        "geometries": 164,
+        "textures": 29
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "front",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        62,
+        47,
+        44
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 224,
+        "calls": 140,
+        "triangles": 256200,
+        "points": 156,
+        "lines": 0,
+        "geometries": 164,
+        "textures": 29
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "gate",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        67,
+        53,
+        46
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 265,
+        "calls": 133,
+        "triangles": 251284,
+        "points": 156,
+        "lines": 0,
+        "geometries": 165,
+        "textures": 29
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "foundations",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        54,
+        49,
+        51
+      ],
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 78,
+        "calls": 55,
+        "triangles": 132984,
+        "points": 156,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 19
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "plan",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        44,
+        40,
+        43
+      ],
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 125,
+        "calls": 54,
+        "triangles": 131176,
+        "points": 156,
+        "lines": 1983,
+        "geometries": 69,
+        "textures": 20
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "assembly",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        51,
+        51,
+        50
+      ],
+      "gold": 2940,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 143,
+        "calls": 55,
+        "triangles": 132448,
+        "points": 156,
+        "lines": 0,
+        "geometries": 71,
+        "textures": 19
+      }
+    },
+    {
+      "id": "desktop",
+      "name": "finished",
+      "width": 1440,
+      "height": 810,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "thien-tien-dai",
+      "deviation": [
+        57,
+        48,
+        50
+      ],
+      "gold": 2940,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 172,
+        "calls": 53,
+        "triangles": 131172,
+        "points": 156,
+        "lines": 0,
+        "geometries": 71,
+        "textures": 21
+      }
+    },
+    {
+      "id": "compact",
+      "name": "city",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        53,
+        42,
+        41
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 58,
+        "calls": 131,
+        "triangles": 248938,
+        "points": 156,
+        "lines": 0,
+        "geometries": 117,
+        "textures": 26
+      }
+    },
+    {
+      "id": "compact",
+      "name": "guardian",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        46,
+        51,
+        54
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 62,
+        "calls": 9,
+        "triangles": 12228,
+        "points": 0,
+        "lines": 0,
+        "geometries": 126,
+        "textures": 27
+      }
+    },
+    {
+      "id": "compact",
+      "name": "smithy",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        58,
+        48,
+        35
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 67,
+        "calls": 85,
+        "triangles": 210752,
+        "points": 156,
+        "lines": 0,
+        "geometries": 126,
+        "textures": 27
+      }
+    },
+    {
+      "id": "compact",
+      "name": "ward",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        65,
+        49,
+        41
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 93,
+        "calls": 99,
+        "triangles": 237872,
+        "points": 156,
+        "lines": 0,
+        "geometries": 163,
+        "textures": 29
+      }
+    },
+    {
+      "id": "compact",
+      "name": "front",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        53,
+        41,
+        35
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 102,
+        "calls": 130,
+        "triangles": 247582,
+        "points": 156,
+        "lines": 0,
+        "geometries": 163,
+        "textures": 29
+      }
+    },
+    {
+      "id": "compact",
+      "name": "gate",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        59,
+        46,
+        39
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 107,
+        "calls": 120,
+        "triangles": 241326,
+        "points": 156,
+        "lines": 0,
+        "geometries": 163,
+        "textures": 29
+      }
+    },
+    {
+      "id": "compact",
+      "name": "foundations",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        48,
+        39,
+        42
+      ],
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 58,
+        "calls": 55,
+        "triangles": 129400,
+        "points": 156,
+        "lines": 0,
+        "geometries": 52,
+        "textures": 19
+      }
+    },
+    {
+      "id": "compact",
+      "name": "plan",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        43,
+        33,
+        33
+      ],
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 69,
+        "calls": 55,
+        "triangles": 128818,
+        "points": 156,
+        "lines": 1983,
+        "geometries": 67,
+        "textures": 20
+      }
+    },
+    {
+      "id": "compact",
+      "name": "assembly",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        47,
+        39,
+        40
+      ],
+      "gold": 2940,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 73,
+        "calls": 53,
+        "triangles": 128190,
+        "points": 156,
+        "lines": 0,
+        "geometries": 65,
+        "textures": 21
+      }
+    },
+    {
+      "id": "compact",
+      "name": "finished",
+      "width": 667,
+      "height": 375,
+      "lang": "en",
+      "quiet": true,
+      "pass": "son-mon",
+      "deviation": [
+        47,
+        39,
+        40
+      ],
+      "gold": 2940,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "renderer": {
+        "frame": 77,
+        "calls": 53,
+        "triangles": 128190,
+        "points": 156,
+        "lines": 0,
+        "geometries": 65,
+        "textures": 21
+      }
+    },
+    {
+      "id": "tablet",
+      "name": "city",
+      "width": 1024,
+      "height": 768,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "u-minh-coc",
+      "deviation": [
+        58,
+        47,
+        42
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 85,
+        "calls": 141,
+        "triangles": 254988,
+        "points": 156,
+        "lines": 0,
+        "geometries": 116,
+        "textures": 26
+      }
+    },
+    {
+      "id": "tablet",
+      "name": "guardian",
+      "width": 1024,
+      "height": 768,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "u-minh-coc",
+      "deviation": [
+        49,
+        54,
+        59
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 141,
+        "calls": 11,
+        "triangles": 22418,
+        "points": 0,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 27
+      }
+    },
+    {
+      "id": "tablet",
+      "name": "smithy",
+      "width": 1024,
+      "height": 768,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "u-minh-coc",
+      "deviation": [
+        63,
+        51,
+        38
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 177,
+        "calls": 92,
+        "triangles": 222490,
+        "points": 156,
+        "lines": 0,
+        "geometries": 127,
+        "textures": 27
+      }
+    },
+    {
+      "id": "tablet",
+      "name": "ward",
+      "width": 1024,
+      "height": 768,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "u-minh-coc",
+      "deviation": [
+        68,
+        56,
+        46
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 223,
+        "calls": 94,
+        "triangles": 229400,
+        "points": 156,
+        "lines": 0,
+        "geometries": 164,
+        "textures": 29
+      }
+    },
+    {
+      "id": "tablet",
+      "name": "front",
+      "width": 1024,
+      "height": 768,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "u-minh-coc",
+      "deviation": [
+        58,
+        45,
+        42
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 266,
+        "calls": 141,
+        "triangles": 254988,
+        "points": 156,
+        "lines": 0,
+        "geometries": 164,
+        "textures": 29
+      }
+    },
+    {
+      "id": "tablet",
+      "name": "gate",
+      "width": 1024,
+      "height": 768,
+      "lang": "vi",
+      "quiet": false,
+      "pass": "u-minh-coc",
+      "deviation": [
+        68,
+        53,
+        44
+      ],
+      "gold": 900,
+      "training": {
+        "walls": 3,
+        "repair": 3,
+        "mana": 3,
+        "power": 3,
+        "haste": 3
+      },
+      "renderer": {
+        "frame": 312,
+        "calls": 131,
+        "triangles": 247378,
+        "points": 156,
+        "lines": 0,
+        "geometries": 165,
+        "textures": 29
+      }
+    }
+  ]
+}

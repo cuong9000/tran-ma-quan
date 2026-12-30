@@ -264,6 +264,7 @@ export function fieldRelics(scene:T.Scene){
    model.visible=true
    model.position.y=zone==='heaven'?.48*sin(t*.67):0
    lamps.color.setScalar(1.12+.12*sin(t*2.25)+.04*sin(t*3.66))
+   return model
   },
   dispose(){release();lamps.dispose()}
  }

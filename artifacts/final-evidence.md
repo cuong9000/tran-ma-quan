@@ -1,5 +1,39 @@
 # Trấn Ma Quan · Chiến tích và năm chiến trường
 
+## P58 · Mô hình và tuyệt kỹ của năm trùm
+
+- [Video và ảnh trước sau](p58/index.html) · [Chi tiết kiểm tra](p58/README.md) · [Chuyển động](p58/motion.json).
+- 901/901 kiểm thử. Đã build, kiểm tra 75 tệp và [vào đợt 10 từ trại trên bản đóng gói](p58/release.json) tại năm quan bằng chuột và cảm ứng mô phỏng, tiếng Việt và tiếng Anh.
+- [Mười lượt thử hiệu ứng](p58/checks.json) dùng đợt 10 thiết lập trước. Đã kiểm tra băng, phá chiêu, tung tuyệt kỹ và hết hiệu ứng. Kiểm tra phá chiêu dùng xử lý trúng đạn trực tiếp trong bản phát triển. Chưa đo trên điện thoại thật hoặc chơi tay từ đợt 1 đến 10. Cự trảo áp sát có thể che một phần trùm.
+
+## P57 · Chuyển cảnh từ bản đồ vào chiến trường
+
+[Video và 16 ảnh](p57/index.html) · [Điều khiển, mã nguồn và cách kiểm tra](p57/README.md) · [Bản đóng gói](p57/release.json) · [Dữ liệu khung hình](p57/motion.json)
+
+Năm đường bay nối mô hình thu nhỏ với địa hình chiến trường thật. Cả năm chuyến giữ nguyên dữ liệu trận và đồng hồ khi đang bay. Kiểm tra Chrome ở 1366 × 768 VI và 844 × 390 EN, gồm hủy, bỏ qua, giảm chuyển động và tải trại cũ. Xoay dọc ở 390 × 844. Chụp được chiến đấu Ma Vực và đợt 7 Hải Long Quan. Đạt 878 kiểm thử, build và kiểm tra 75 tệp. Các khung hạ cánh lấy mẫu sử dụng 9–18 lượt vẽ. Chưa đo trên thiết bị di động thật.
+
+## P56 · Bản đồ thế giới 3D
+
+[Video và 12 ảnh](p56/index.html) · [Điều khiển, mã nguồn và kết quả](p56/README.md) · [Bản đóng gói](p56/release.json) · [Số liệu chuyển động](p56/motion.json)
+
+Toàn cảnh có năm tuyến nối năm quan. Camera chuyển sang cận cảnh khi chọn địa danh, có thể chuyển đích giữa đường hoặc bỏ qua hoạt cảnh bằng chế độ giảm hiệu ứng. Số quan đã thắng và sao lấy từ kỷ lục. Thanh tiến trình lấy từ lượt lưu của quan đang chọn.
+
+Đạt 865 kiểm thử và kiểm tra 74 tệp bản đóng gói. Đã kiểm tra 42 trạng thái ở sáu kích thước trên Chrome, gồm giao diện VI và EN. Thử tiếp tục trại tới đợt 7 trên máy tính và điện thoại mô phỏng. Đã thử chạm công trình của cả năm quan, đổi hướng khi đang bay và xoay ngang dọc. Chrome đọc đủ 12 ảnh và phát được video 16,84 giây. Chưa đo trên điện thoại vật lý.
+
+Tự đánh giá phần bản đồ theo thang 0–3, dựa vào ảnh toàn cảnh, năm cận cảnh và bản đóng gói. Mỹ thuật 2, kiến trúc chính 2, phân biệt năm địa hình 3, điểm tương tác 2, môi trường 2, vật liệu 2, ánh sáng 2, chuyển động 2, giao diện 2, bằng chứng hiệu năng 2. Tổng 21/30. Mô hình đá và cây được giản lược để giữ toàn cảnh trong 56 lượt vẽ tại khung lấy mẫu.
+
+## P55 · Hệ thống thẻ pháp bảo
+
+[Video và 12 ảnh](p55/index.html) · [Hướng dẫn và kiểm tra](p55/README.md) · [Giao diện](p55/checks.json) · [Hoạt cảnh](p55/motion.json) · [Lưu và tải lại](p55/release.json)
+
+Đã thử chọn, xem trước và hấp thụ pháp bảo trong trại và giữa trận ở Hải Long Quan. Đã kiểm tra giao diện các quan còn lại bằng chế độ chơi thử. Dùng Chrome với cảm ứng giả lập, chưa đo trên điện thoại thật.
+
+## P53 · Thế giới nội thành 3D
+
+[Video và 14 ảnh](p53/index.html) · [Năm quan và cách chơi](p53/README.md) · [Giao diện](p53/checks.json) · [Giao dịch](p53/motion.json) · [Bản đóng gói](p53/release.json)
+
+Chọn Thành & Phép trong trại để xây nhà, vào Phòng tuyến, tiến hóa vũ khí và xem thần thú. Đã kiểm tra lưu và tải lại trước khi vào đợt 7 trên cả năm quan. Phần cảm ứng dùng Chrome giả lập. Chưa thử trên điện thoại thật hoặc đưa P53 lên hosting.
+
 ## P52 · Nội thành
 
 [Ảnh và video](p52/index.html) · [Kết quả kiểm tra](p52/README.md) · [Nền móng](p52/desktop-overview.jpg) · [Bậc III](p52/build-rank-iii.jpg)

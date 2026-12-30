@@ -614,6 +614,8 @@ export function world(scene: THREE.Scene,assets:BattleAssets) {
     ambient.intensity=.86-.21*storm
     scene.environmentIntensity=.52-.08*storm
   }
-  return {animate,prepare,ready,sun,rim,ambient,noise,surfaceLight}
+  // These are the battle scene roots that can be shown before deployment.
+  const scenery=new Set<THREE.Object3D>([sun,rim,ambient,coast,pass,forest,heavens,abyss])
+  return {animate,prepare,ready,sun,rim,ambient,noise,surfaceLight,scenery}
 }
 

@@ -371,7 +371,7 @@ main.workshop{
  .camp .forge-link span{font-size:1.15em}
 }
 
-.spell{display:block;background:url('/cards.webp') no-repeat 0 0/300% 200%}
+.spell{display:block;background:url('/relics.webp') no-repeat 0 0/300% 200%}
 .collected{display:flex;align-items:center;flex-wrap:wrap;gap:4px;justify-content:flex-start;margin:12px 0}
 .collected:empty{display:none}
 .collected span{display:flex;gap:5px;align-items:center;font-size:13px;padding-right:8px;background:#02192bcc;color:#ffdda3}

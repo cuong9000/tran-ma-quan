@@ -1,0 +1,151 @@
+{
+  "size": {
+    "width": 1152,
+    "height": 648
+  },
+  "frames": 792,
+  "bytes": 10371916,
+  "events": [
+    {
+      "name": "overview",
+      "frames": 0,
+      "time": 5677,
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "pagoda-preview",
+      "frames": 88,
+      "time": 9447,
+      "gold": 3000,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 0,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "pagoda",
+      "frames": 105,
+      "time": 10415,
+      "gold": 2920,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "smithy-preview",
+      "frames": 272,
+      "time": 16217,
+      "gold": 2920,
+      "training": {
+        "walls": 0,
+        "repair": 0,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "smithy-1",
+      "frames": 301,
+      "time": 17158,
+      "gold": 2860,
+      "training": {
+        "walls": 0,
+        "repair": 1,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "smithy-2",
+      "frames": 398,
+      "time": 20318,
+      "gold": 2760,
+      "training": {
+        "walls": 0,
+        "repair": 2,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "smithy-3",
+      "frames": 491,
+      "time": 23570,
+      "gold": 2620,
+      "training": {
+        "walls": 0,
+        "repair": 3,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": true
+    },
+    {
+      "name": "tower",
+      "frames": 626,
+      "time": 29444,
+      "gold": 2620,
+      "training": {
+        "walls": 0,
+        "repair": 3,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "guardian",
+      "frames": 755,
+      "time": 34612,
+      "gold": 2620,
+      "training": {
+        "walls": 0,
+        "repair": 3,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    },
+    {
+      "name": "end",
+      "frames": 785,
+      "time": 35650,
+      "gold": 2620,
+      "training": {
+        "walls": 0,
+        "repair": 3,
+        "mana": 1,
+        "power": 0,
+        "haste": 0
+      },
+      "receipt": false
+    }
+  ],
+  "errors": []
+}

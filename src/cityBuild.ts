@@ -9,7 +9,7 @@ export function building(key:Plot,rank:number,granite:T.Texture,preview=false){
  const model=key==='mana'||key==='haste'?cityTower(key,rank):cityHall(key,rank)
  model.root.position.set(...plots[key])
  const rear=key==='mana'||key==='haste'
- const rise={value:20},finish=new Set<T.Material>()
+ const rise={value:20},floor={value:-1},finish=new Set<T.Material>()
  const delayed:T.Object3D[]=[],shadows:T.Mesh[]=[]
  model.root.traverse(node=>{
   if(node instanceof T.Sprite||node instanceof T.InstancedMesh)delayed.push(node)
@@ -40,11 +40,12 @@ export function building(key:Plot,rank:number,granite:T.Texture,preview=false){
   body.onBeforeCompile=shader=>{
    shader.uniforms.weathering={value:granite}
    shader.uniforms.buildHeight=rise
+   shader.uniforms.removeBelow=floor
    shader.vertexShader='varying vec3 cityPos;\n'+shader.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\n cityPos=(modelMatrix*vec4(position,1.)).xyz;')
-   shader.fragmentShader='uniform sampler2D weathering;uniform float buildHeight;varying vec3 cityPos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+   shader.fragmentShader='uniform sampler2D weathering;uniform float buildHeight,removeBelow;varying vec3 cityPos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
-    if(cityPos.y>buildHeight)discard;
+    if(cityPos.y>buildHeight||cityPos.y<removeBelow)discard;
     ${lit?'':`
     vec2 grain=vec2(cityPos.x+.63*cityPos.z,cityPos.y-.84*cityPos.z);
     float patina=clamp(texture2D(weathering,grain*.62).g*.8+texture2D(weathering,grain*vec2(2.4,.37)).r*.52,.13,1.);
@@ -55,11 +56,19 @@ export function building(key:Plot,rank:number,granite:T.Texture,preview=false){
   }
  })
  const height=(rear?[0,3.69,5.59,7.52]:[0,3.25,4.12,4.57])[rank]
- return {...model,rank,reveal(phase:number){
+ return {...model,rank,
+  // Keep the previous storeys intact above the moving joining seam.
+  replaceBelow(y:number){
+   floor.value=y
+   for(const effect of delayed)effect.visible=false
+   for(const mesh of shadows)mesh.castShadow=false
+  },
+  reveal(phase:number){
   const assembling=phase>=0&&phase<.61
   rise.value=assembling?(rear?.512:.28)+height*T.MathUtils.smoothstep(phase,0,.61):20
   for(const light of delayed)light.visible=!assembling||phase>.34
   for(const mesh of shadows)mesh.castShadow=!preview&&!assembling
+  return rise.value
  }}
 }
 
