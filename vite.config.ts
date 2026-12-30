@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import {defineConfig} from 'vite'
 import {readFileSync} from 'node:fs'
 
@@ -7,6 +8,9 @@ const credit=readFileSync(new URL('./ops/pixelfx-LICENSE.txt',import.meta.url),'
 
 // Keep the renderer and Three's shared classes cacheable across game updates.
 export default defineConfig({
+ // The cPanel release command has a 65s deadline and a single worker.
+ // Reuse that worker across files. Normal local and CI runs keep file isolation.
+ test:{isolate:!process.argv.includes('--maxWorkers=1')},
  plugins:[{name:'pixelfx-notice',transformIndexHtml:{
   order:'post',
   handler:html=>html+'\n<!-- pixelfx\n'+credit+'\n-->\n'
